@@ -22,6 +22,7 @@ import { AppMenu, Dialog, type AppMenuSection } from '../kit';
 import { LazySurface } from '../lazy';
 import { downloadJson } from '../profile/download';
 import { ImportDialog } from '../profile/ImportDialog';
+import { ReportImportDialog } from '../report/ReportImportDialog';
 import { useUiStore } from '../uiStore';
 import { saveStatus } from './state';
 
@@ -115,6 +116,8 @@ export function ProfileMenu() {
   const [dialog, setDialog] = useState<DialogKind | null>(null);
   const [importState, setImportState] = useState<ImportState>(EMPTY_IMPORT);
   const fileInput = useRef<HTMLInputElement>(null);
+  const reportInput = useRef<HTMLInputElement>(null);
+  const [reportText, setReportText] = useState<string | null>(null);
 
   if (profile === undefined) return null;
 
@@ -216,6 +219,14 @@ export function ProfileMenu() {
             fileInput.current?.click();
           },
         },
+        {
+          id: 'import-report',
+          label: 'Import battle report',
+          icon: <Upload size={ICON} aria-hidden />,
+          onSelect: () => {
+            reportInput.current?.click();
+          },
+        },
       ],
     },
     ...(accountSection === null ? [] : [accountSection]),
@@ -308,6 +319,26 @@ export function ProfileMenu() {
           const file = event.target.files?.[0];
           event.target.value = '';
           if (file) readFile(file);
+        }}
+      />
+
+      <input
+        ref={reportInput}
+        type="file"
+        accept="application/json,.json"
+        aria-label="Battle report file"
+        style={{ display: 'none' }}
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = '';
+          if (file) void file.text().then(setReportText);
+        }}
+      />
+
+      <ReportImportDialog
+        text={reportText}
+        onClose={() => {
+          setReportText(null);
         }}
       />
 
