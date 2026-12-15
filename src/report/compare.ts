@@ -1,7 +1,7 @@
 /**
  * B-47: the Bonuses tab's numbers. For every unit type the report's army fought with, what the report's effects
  * gave it (strength, health, chance to deal double damage) against what Pyrrhic gives it for the same march once
- * the report's setup is applied. Percentages as the game states them; a gap is the report minus Pyrrhic.
+ * the report's setup is applied. Percentages as the game states them; the interface shows Pyrrhic as a share of the report (B-64); the gap (report minus Pyrrhic) only orders and colours.
  */
 import { getUnits } from '@/data';
 import { healthPercent, strengthPercent, unitFamily } from '@/engine';
@@ -87,11 +87,18 @@ export function gapLevel(gap: number): GapLevel {
   return size < SAME_LIMIT ? 'same' : size <= NEAR_LIMIT ? 'near' : 'far';
 }
 
+/** Pyrrhic's figure as a share of the report's, in percent: under 100 means Pyrrhic is weaker. 100 when the report states nothing. */
+export function shareOf(figure: { report: number; pyrrhic: number }): number {
+  return figure.report <= 0 ? 100 : (figure.pyrrhic / figure.report) * 100;
+}
+
 export interface RecapFigure {
   report: number;
   pyrrhic: number;
-  /** Report minus Pyrrhic, in points. */
+  /** Report minus Pyrrhic, in points; it only orders and colours, the interface shows {@link share}. */
   gap: number;
+  /** Pyrrhic as a share of the report, in percent. */
+  share: number;
 }
 
 export interface RecapRow {
@@ -124,10 +131,13 @@ export interface RecapWorst {
   /** The unit's own category, so its pill carries its own glyph. */
   category: string;
   gap: number;
+  share: number;
 }
 
 export interface RecapTotal {
   gap: number;
+  /** Pyrrhic's mean as a share of the report's mean. */
+  share: number;
   worst: RecapWorst;
 }
 
@@ -140,7 +150,12 @@ const mean = (values: readonly number[]): number => values.reduce((a, b) => a + 
 const figure = (rows: readonly RecapRow[], metric: 'strength' | 'health'): RecapFigure => {
   const report = mean(rows.map((row) => row[metric].report));
   const pyrrhic = mean(rows.map((row) => row[metric].pyrrhic));
-  return { report, pyrrhic, gap: mean(rows.map((row) => row[metric].gap)) };
+  return {
+    report,
+    pyrrhic,
+    gap: mean(rows.map((row) => row[metric].gap)),
+    share: shareOf({ report, pyrrhic }),
+  };
 };
 const biggest = (strength: number, health: number): number => Math.max(Math.abs(strength), Math.abs(health));
 
@@ -157,8 +172,8 @@ export function recapBonuses(units: readonly UnitComparison[]): BonusesRecap {
       label: unit.label,
       tier: unit.tier,
       category: unit.category,
-      strength: { ...strength, gap: strength.report - strength.pyrrhic },
-      health: { ...health, gap: health.report - health.pyrrhic },
+      strength: { ...strength, gap: strength.report - strength.pyrrhic, share: shareOf(strength) },
+      health: { ...health, gap: health.report - health.pyrrhic, share: shareOf(health) },
       reportEpicStrength: unit.reportEpicStrength,
       epicStrength: unit.epicStrength,
       flat: false,
@@ -190,7 +205,17 @@ export function recapBonuses(units: readonly UnitComparison[]): BonusesRecap {
     );
     return {
       gap: mean(all.map((row) => row[metric].gap)),
-      worst: { label: worst.label, tier: worst.tier, category: worst.category, gap: worst[metric].gap },
+      share: shareOf({
+        report: mean(all.map((row) => row[metric].report)),
+        pyrrhic: mean(all.map((row) => row[metric].pyrrhic)),
+      }),
+      worst: {
+        label: worst.label,
+        tier: worst.tier,
+        category: worst.category,
+        gap: worst[metric].gap,
+        share: worst[metric].share,
+      },
     };
   };
   return {
@@ -199,5 +224,9 @@ export function recapBonuses(units: readonly UnitComparison[]): BonusesRecap {
   };
 }
 
-const NONE: RecapTotal = { gap: 0, worst: { label: '', tier: 0, category: '', gap: 0 } };
+const NONE: RecapTotal = {
+  gap: 0,
+  share: 100,
+  worst: { label: '', tier: 0, category: '', gap: 0, share: 100 },
+};
 const EMPTY = { strength: NONE, health: NONE };

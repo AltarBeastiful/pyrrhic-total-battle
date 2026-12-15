@@ -234,6 +234,37 @@ test('a Bonuses bar is Pyrrhic as a share of the report, so the gap can be read'
   expect(new Set(shares).size).toBeGreaterThan(1);
 });
 
+test('the Bonuses tab has no minus sign and every chip is a share with an arrow and a level', () => {
+  open(sample);
+  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
+  const panel = screen.getByRole('tabpanel');
+  expect(panel.textContent).not.toMatch(/[−-]\s?\d/);
+  const chips = [...panel.querySelectorAll('[data-share-text]')];
+  expect(chips.length).toBeGreaterThan(4);
+  for (const chip of chips) expect(chip.getAttribute('data-share-text')).toMatch(/^\d+(\.\d)? %$/);
+  // The group rows carry no raw figures (they wait in a tooltip); the legend appears once.
+  for (const row of panel.querySelectorAll('[data-group] button')) expect(row.textContent).not.toMatch(/→/);
+  expect(panel.querySelectorAll('[data-legend]')).toHaveLength(1);
+});
+
+test('the sample reads as shares: the tiles average 66 % strength and 55 % health, Guardsmen 63 % and 50 %', () => {
+  open(sample);
+  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
+  const panel = screen.getByRole('tabpanel');
+  const tiles = [...panel.querySelectorAll('[data-gap-level]')].filter(
+    (node) => node.tagName === 'DIV' && node.className.includes('Paper'),
+  );
+  expect(
+    tiles.map((tile) => tile.querySelector('[data-share-text]')!.getAttribute('data-share-text')),
+  ).toEqual(['66 %', '55 %']);
+  const guardsmen = panel.querySelector('[data-group="guardsmen"]')!;
+  expect(
+    [...guardsmen.querySelectorAll(':scope > button [data-share-text]')].map((chip) =>
+      chip.getAttribute('data-share-text'),
+    ),
+  ).toEqual(['63 %', '50 %']);
+});
+
 test('the Bonuses tab opens on two totals and a card per group', () => {
   open(sample);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));

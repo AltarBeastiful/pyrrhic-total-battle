@@ -1,7 +1,7 @@
 /** B-60: the Bonuses recap, per group, from hand-written comparisons. */
 import { expect, test } from 'vitest';
 
-import { gapLevel, recapBonuses } from './compare';
+import { gapLevel, recapBonuses, shareOf } from './compare';
 import type { UnitComparison } from './compare';
 
 const unit = (
@@ -62,3 +62,19 @@ test('a unit Pyrrhic has no sheet for is left out of the recap', () => {
   const orphan = { ...unit('Ghost', 'monsters', 0, [1, 1], [1, 1]), pyrrhic: null };
   expect(recapBonuses([orphan]).groups).toEqual([]);
 });
+
+test('every figure carries Pyrrhic as a share of the report, so no signed gap is needed', () => {
+  const { groups, totals } = recapBonuses(rows);
+  expect(groups[1]!.health.share).toBeCloseTo((98 / 112) * 100, 5);
+  expect(groups[1]!.rows[0]!.strength.share).toBeCloseTo((697 / 700) * 100, 5);
+  // The average is the share of the means, the worst is the worst unit's own share.
+  expect(totals.health.share).toBeCloseTo((mean([98, 98, 146, 161]) / mean([112, 112, 161, 161])) * 100, 5);
+  expect(totals.health.worst.share).toBeCloseTo((146 / 161) * 100, 5);
+});
+
+test('a share is above 100 when Pyrrhic gives more, and 100 when the report states nothing', () => {
+  expect(shareOf({ report: 100, pyrrhic: 110 })).toBeCloseTo(110, 5);
+  expect(shareOf({ report: 0, pyrrhic: 5 })).toBe(100);
+});
+
+const mean = (values: number[]): number => values.reduce((a, b) => a + b, 0) / values.length;

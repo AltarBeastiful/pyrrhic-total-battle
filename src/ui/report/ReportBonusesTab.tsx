@@ -1,7 +1,9 @@
 /**
- * B-47, B-59, B-60: the Bonuses check, report against Pyrrhic. Read only. Two totals tiles, then a card per unit
- * group, biggest gap first; a card opens onto its units. No sentence: the glyph names the stat, the colour, arrow
- * and sign carry the gap (design rules 20 and 21: one meaning per glyph, colour never alone).
+ * B-47, B-59, B-60, B-64: the Bonuses check, report against Pyrrhic. Read only. Two totals tiles, then a card per
+ * unit group, biggest gap first; a card opens onto its units. Every figure is Pyrrhic as a share of the report, so
+ * under 100 % means weaker: the arrow, the colour and the bar carry it, there is no minus sign. The raw figures sit
+ * in a tooltip and the unit rows, ordered by one Report -> Pyrrhic legend. No sentence: the glyph names the stat
+ * (design rules 20 and 21: one meaning per glyph, colour never alone; 24: compact lines).
  */
 import {
   Badge,
@@ -14,9 +16,10 @@ import {
   SimpleGrid,
   Stack,
   Text,
+  Tooltip,
   UnstyledButton,
 } from '@mantine/core';
-import { Check, ChevronDown, ChevronRight, ChevronUp } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, ChevronUp, FileText } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
@@ -24,7 +27,7 @@ import { aggregateBonuses } from '@/engine/bonuses';
 import type { ReportSection } from '@/report/apply';
 import { adaptScenario } from '@/report/apply';
 import { compareBonuses, gapLevel, recapBonuses } from '@/report/compare';
-import type { GapLevel, RecapGroup, RecapRow, RecapTotal } from '@/report/compare';
+import type { GapLevel, RecapFigure, RecapGroup, RecapRow, RecapTotal } from '@/report/compare';
 import type { BattleReport } from '@/report/parse';
 import { resolveSources } from '@/state/derive';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
@@ -33,30 +36,44 @@ import type { GlyphKind } from '../domain';
 
 /** The ramps the gap levels wear: within half a point, up to five, past five. */
 const LEVEL_COLOR: Record<GapLevel, string> = { same: 'guardsmen', near: 'brass', far: 'danger' };
-const MINUS = '−';
 
-/** Pyrrhic's figure as a share of the report's, 0 to 100: the bar's fill against its track. */
-export function shareOf(figure: { report: number; pyrrhic: number }): number {
-  if (figure.report <= 0) return 0;
-  return Math.max(0, Math.min(100, (figure.pyrrhic / figure.report) * 100));
+/** The bar's fill: Pyrrhic as a share of the report, capped at the track (the chip carries what is past it). */
+export function barOf(figure: { share: number }): number {
+  return Math.max(0, Math.min(100, figure.share));
 }
 
 const pct = (value: number): string => `${value.toFixed(1)}%`;
 
-/** Report minus Pyrrhic: positive means Pyrrhic gives less, so the arrow points down and the sign is minus. */
-function GapChip({ gap, size = 'lg' }: { gap: number; size?: 'md' | 'lg' }) {
-  const level = gapLevel(gap);
-  const Mark = level === 'same' ? Check : gap > 0 ? ChevronDown : ChevronUp;
-  const sign = level === 'same' ? '' : gap > 0 ? MINUS : '+';
+/** "63 %"; a share within a point of 100 keeps a decimal so a small gap never reads as none. */
+export function shareText(share: number): string {
+  const near = Math.abs(share - 100) < 1 && Math.round(share) === 100;
+  return `${near ? share.toFixed(1) : String(Math.round(share))} %`;
+}
+
+/** The raw figures for a tooltip and the unit rows; the order is Report then Pyrrhic (see the legend). */
+const raw = (figure: { report: number; pyrrhic: number }): string =>
+  `${pct(figure.report)} → ${pct(figure.pyrrhic)}`;
+
+/** The arrow: a tick when level, down when Pyrrhic is weaker, up when stronger. */
+function ShareMark({ level, share, size }: { level: GapLevel; share: number; size: number }) {
+  if (level === 'same') return <Check size={size} aria-hidden />;
+  return share < 100 ? <ChevronDown size={size} aria-hidden /> : <ChevronUp size={size} aria-hidden />;
+}
+
+/** Pyrrhic as a share of the report: arrow (down means weaker), figure, level colour; no sign (rules 20, 21). */
+function ShareChip({ figure, size = 'lg' }: { figure: { gap: number; share: number }; size?: 'md' | 'lg' }) {
+  const level = gapLevel(figure.gap);
   return (
     <Badge
       variant="light"
       color={LEVEL_COLOR[level]}
       size={size}
-      leftSection={<Mark size={14} aria-hidden />}
+      miw={size === 'lg' ? 72 : undefined}
+      leftSection={<ShareMark level={level} share={figure.share} size={14} />}
       data-gap-level={level}
+      data-share-text={shareText(figure.share)}
     >
-      {`${sign}${Math.abs(gap).toFixed(1)}`}
+      {shareText(figure.share)}
     </Badge>
   );
 }
@@ -84,22 +101,27 @@ function UnitPill({ row }: { row: Pick<RecapRow, 'category' | 'label' | 'tier'> 
   );
 }
 
-/** The big average gap: arrow, sign and figure in the level's ink (colour never alone, rule 20). */
-function GapFigure({ gap }: { gap: number }) {
-  const level = gapLevel(gap);
-  const Mark = level === 'same' ? Check : gap > 0 ? ChevronDown : ChevronUp;
-  const sign = level === 'same' ? '' : gap > 0 ? MINUS : '+';
+/** The big average share: arrow and figure in the level's ink (colour never alone, rule 20). */
+function ShareFigure({ total }: { total: RecapTotal }) {
+  const level = gapLevel(total.gap);
   return (
     <Group gap={2} wrap="nowrap" style={{ color: `var(--mantine-color-${LEVEL_COLOR[level]}-text)` }}>
-      <Mark size={24} aria-hidden />
-      <Text span fz="1.75rem" fw={700} lh={1}>
-        {`${sign}${Math.abs(gap).toFixed(1)}`}
+      <ShareMark level={level} share={total.share} size={24} />
+      <Text
+        span
+        fz="1.75rem"
+        fw={700}
+        lh={1}
+        style={{ whiteSpace: 'nowrap' }}
+        data-share-text={shareText(total.share)}
+      >
+        {shareText(total.share)}
       </Text>
     </Group>
   );
 }
 
-/** Glyph, the average gap, a divider, the worst unit with its own gap; one word of caption each. */
+/** Glyph, the average share, a divider, the worst unit with its own share; one word of caption each. */
 function TotalTile({ glyph, total }: { glyph: GlyphKind; total: RecapTotal }) {
   const level = gapLevel(total.gap);
   const color = LEVEL_COLOR[level];
@@ -120,7 +142,7 @@ function TotalTile({ glyph, total }: { glyph: GlyphKind; total: RecapTotal }) {
           <Text size="sm" c="dimmed" lh={1}>
             avg
           </Text>
-          <GapFigure gap={total.gap} />
+          <ShareFigure total={total} />
         </Stack>
         {total.worst.label !== '' && (
           <>
@@ -131,7 +153,7 @@ function TotalTile({ glyph, total }: { glyph: GlyphKind; total: RecapTotal }) {
               </Text>
               <Group gap={6} wrap="wrap">
                 <UnitPill row={total.worst} />
-                <GapChip gap={total.worst.gap} size="md" />
+                <ShareChip figure={total.worst} size="md" />
               </Group>
             </Stack>
           </>
@@ -141,26 +163,70 @@ function TotalTile({ glyph, total }: { glyph: GlyphKind; total: RecapTotal }) {
   );
 }
 
+/** The one legend: which side of an arrow is which, for every raw figure below (rule 21: icons over words). */
+function Legend() {
+  return (
+    <Group gap={6} wrap="nowrap" c="dimmed" fz="xs" role="img" aria-label="Report, then Pyrrhic" data-legend>
+      <FileText size={14} aria-hidden />
+      <Text span size="xs">
+        Report
+      </Text>
+      <ArrowRight size={14} aria-hidden />
+      <Text span size="xs">
+        Pyrrhic
+      </Text>
+    </Group>
+  );
+}
+
+/** Glyph, bar, share: the whole line; the raw figures wait in the tooltip. */
 function StatLine({ glyph, figure }: { glyph: GlyphKind; figure: RecapGroup['strength'] }) {
   const color = LEVEL_COLOR[gapLevel(figure.gap)];
   return (
-    <Group gap="sm" wrap="nowrap">
-      <Glyph kind={glyph} scale={1.2} />
-      <Text
-        size="sm"
-        c="dimmed"
-        w={{ base: 126, sm: 150 }}
-        style={{ whiteSpace: 'nowrap' }}
-      >{`${pct(figure.report)} → ${pct(figure.pyrrhic)}`}</Text>
-      <Progress
-        flex={1}
-        size="md"
-        color={color}
-        value={shareOf(figure)}
-        data-share={shareOf(figure).toFixed(1)}
-        aria-hidden
-      />
-      <GapChip gap={figure.gap} />
+    <Tooltip label={raw(figure)} events={{ hover: true, focus: true, touch: true }} position="top-start">
+      <Group gap="sm" wrap="nowrap" mih={28}>
+        <Glyph kind={glyph} scale={1.2} />
+        <Progress
+          flex={1}
+          size="md"
+          color={color}
+          value={barOf(figure)}
+          data-share={barOf(figure).toFixed(1)}
+          aria-hidden
+        />
+        <ShareChip figure={figure} />
+      </Group>
+    </Tooltip>
+  );
+}
+
+/** One metric of a unit: glyph, share chip, and the raw figures beside them (the legend orders them). */
+function UnitStat({ glyph, figure }: { glyph: GlyphKind; figure: RecapFigure }) {
+  return (
+    <Group gap={6} wrap="nowrap" mih={28} justify="flex-end">
+      <Glyph kind={glyph} scale={0.9} />
+      <ShareChip figure={figure} size="md" />
+      <Text size="xs" c="dimmed" w={118} style={{ whiteSpace: 'nowrap' }}>
+        {raw(figure)}
+      </Text>
+    </Group>
+  );
+}
+
+/** The epic-monster share: the 👹 mark on its own line under the strength, the report's figure then Pyrrhic's. */
+function EpicStat({ row }: { row: RecapRow }) {
+  return (
+    <Group
+      gap={6}
+      wrap="nowrap"
+      justify="flex-end"
+      role="img"
+      aria-label={`report ${pct(row.reportEpicStrength)}, Pyrrhic ${pct(row.epicStrength)} of it only against epic monsters`}
+    >
+      <Glyph kind="epicMonster" scale={0.85} />
+      <Text size="xs" c="dimmed" aria-hidden w={118} style={{ whiteSpace: 'nowrap' }}>
+        {raw({ report: row.reportEpicStrength, pyrrhic: row.epicStrength })}
+      </Text>
     </Group>
   );
 }
@@ -175,35 +241,14 @@ function UnitLine({ row }: { row: RecapRow }) {
       p={6}
       style={{ opacity: row.flat ? 0.5 : 1, listStyle: 'none', borderRadius: 8 }}
     >
-      <Group justify="space-between" wrap="nowrap">
+      <Group justify="space-between" gap="xs" align="center">
         <UnitPill row={row} />
-        <Group gap="sm" wrap="nowrap">
-          <Group gap={4} wrap="nowrap" title="Strength">
-            <Glyph kind="strength" scale={0.9} />
-            <GapChip gap={row.strength.gap} size="md" />
-          </Group>
-          <Group gap={4} wrap="nowrap" title="Health">
-            <Glyph kind="health" scale={0.9} />
-            <GapChip gap={row.health.gap} size="md" />
-          </Group>
-        </Group>
+        <Stack gap={0} ml="auto">
+          <UnitStat glyph="strength" figure={row.strength} />
+          {hasEpic && <EpicStat row={row} />}
+          <UnitStat glyph="health" figure={row.health} />
+        </Stack>
       </Group>
-      {hasEpic && (
-        <Group
-          gap={6}
-          mt={4}
-          wrap="nowrap"
-          role="img"
-          aria-label={`report ${pct(row.reportEpicStrength)}, Pyrrhic ${pct(row.epicStrength)} of it only against epic monsters`}
-        >
-          <Glyph kind="epicMonster" scale={0.85} />
-          <Text
-            size="xs"
-            c="dimmed"
-            aria-hidden
-          >{`${pct(row.reportEpicStrength)} → ${pct(row.epicStrength)}`}</Text>
-        </Group>
-      )}
     </Box>
   );
 }
@@ -233,9 +278,9 @@ function GroupCard({ group }: { group: RecapGroup }) {
           trailing={
             <Group gap="xs" wrap="nowrap">
               <Glyph kind="strength" scale={0.9} />
-              <GapChip gap={group.strength.gap} size="md" />
+              <ShareChip figure={group.strength} size="md" />
               <Glyph kind="health" scale={0.9} />
-              <GapChip gap={group.health.gap} size="md" />
+              <ShareChip figure={group.health} size="md" />
             </Group>
           }
         />
@@ -309,6 +354,7 @@ export function ReportBonusesTab({
         <TotalTile glyph="strength" total={recap.totals.strength} />
         <TotalTile glyph="health" total={recap.totals.health} />
       </SimpleGrid>
+      <Legend />
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" style={{ alignItems: 'start' }}>
         {recap.groups.map((group) => (
           <GroupCard key={group.family} group={group} />
