@@ -22,10 +22,11 @@
  * the first place.
  */
 import { Box } from '@mantine/core';
-import { useRef, type ReactNode } from 'react';
+import { useRef, type DragEvent, type ReactNode } from 'react';
 
 import { MarchSection } from '@/ui/sections/march';
 import { Panel } from '@/ui/kit';
+import { useUiStore } from '@/ui/uiStore';
 
 import classes from './shell.module.css';
 import { usePaneStick } from './usePaneStick';
@@ -38,6 +39,12 @@ export interface MarchPaneProps {
 export function MarchPane({ children }: MarchPaneProps = {}) {
   const pane = useRef<HTMLDivElement>(null);
   const stand = usePaneStick(pane);
+  const setPendingReport = useUiStore((state) => state.setPendingReport);
+
+  // B-52: a file dropped on the March opens the battle report dialog. Only the March takes it (the
+  // Prime Arena frame passes its own children); anything that is not a file is left to the browser.
+  const dropsFiles = children === undefined;
+  const hasFiles = (event: DragEvent<HTMLElement>): boolean => event.dataTransfer.types.includes('Files');
 
   return (
     // Unnamed on purpose: the March section inside carries the name, and two landmarks called
@@ -51,6 +58,19 @@ export function MarchPane({ children }: MarchPaneProps = {}) {
       ref={pane}
       className={stand.mode === 'flow' ? `${classes.pane} ${classes.paneFlowing}` : classes.pane}
       data-stand={stand.mode}
+      {...(dropsFiles
+        ? {
+            onDragOver: (event: DragEvent<HTMLElement>) => {
+              if (hasFiles(event)) event.preventDefault();
+            },
+            onDrop: (event: DragEvent<HTMLElement>) => {
+              const file = event.dataTransfer.files[0];
+              if (file === undefined) return;
+              event.preventDefault();
+              void file.text().then(setPendingReport);
+            },
+          }
+        : {})}
       {...(stand.mode === 'top' ? {} : { style: { top: stand.top } })}
     >
       {/* One surface for the whole pane, as the spike drew it (investigation 0009,

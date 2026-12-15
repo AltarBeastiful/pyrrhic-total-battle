@@ -27,6 +27,9 @@ export interface UiState {
   pendingShare: SharePayload | null;
   /** Why a share link could not be read (shown in the same dialog). */
   shareError: string | null;
+  /** A battle report's text waiting in the import dialog (B-52: dropped on the March, or picked from the menu). */
+  pendingReport: string | null;
+  setPendingReport: (text: string | null) => void;
   /** True between an edit and the debounced write that follows it. */
   dirty: boolean;
   lastSavedAt: number | null;
@@ -47,6 +50,10 @@ export const useUiStore = create<UiState>()((set) => ({
   },
   pendingShare: null,
   shareError: null,
+  pendingReport: null,
+  setPendingReport: (text) => {
+    set({ pendingReport: text });
+  },
   dirty: false,
   lastSavedAt: null,
   setPendingShare: (payload) => {

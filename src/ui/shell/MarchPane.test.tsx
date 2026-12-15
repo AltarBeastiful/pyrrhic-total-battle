@@ -200,3 +200,21 @@ test('the decision, walked as a table', () => {
   // Travelling up, head on its line: pin it.
   expect(nextStand({ mode: 'flow', top: 356 }, 'up', tall(20, -336), lines, 30)).toEqual(top);
 });
+
+test('B-52: a file dropped on the March opens the report dialog; a non-file drop does nothing', async () => {
+  const { useUiStore } = await import('../uiStore');
+  useUiStore.setState({ pendingReport: null });
+  const { container } = renderWithTheme(<MarchPane />);
+  const pane = container.querySelector('aside');
+  if (pane === null) throw new Error('the pane is not in the tree');
+
+  fireEvent.drop(pane, { dataTransfer: { types: ['text/plain'], files: [] } });
+  expect(useUiStore.getState().pendingReport).toBeNull();
+
+  const file = new File(['{"not":"a report"}'], 'report.json', { type: 'application/json' });
+  Object.defineProperty(file, 'text', { value: () => Promise.resolve('{"not":"a report"}') });
+  fireEvent.drop(pane, { dataTransfer: { types: ['Files'], files: [file] } });
+  await vi.waitFor(() => {
+    expect(useUiStore.getState().pendingReport).toBe('{"not":"a report"}');
+  });
+});
