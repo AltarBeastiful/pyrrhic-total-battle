@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { applyReport, artifactPlan, REPORT_SECTIONS } from '@/report/apply';
 import type { ReportSection } from '@/report/apply';
 import { parseReport } from '@/report/parse';
+import { selectActiveProfile, useStore } from '@/state/store';
 
 import { Dialog } from '../kit';
 
@@ -34,9 +35,11 @@ const SECTION_LABELS: Record<ReportSection, string> = {
   target: 'Target and march type',
   captains: 'Captains',
   artifacts: 'Artifacts',
+  dragon: 'Dragon',
 };
 
 export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
+  const profile = useStore(selectActiveProfile);
   const parsed = text === null ? null : parseReport(text);
   const [off, setOff] = useState<ReadonlySet<ReportSection>>(new Set());
   const ticked = new Set(REPORT_SECTIONS.filter((section) => !off.has(section)));
@@ -83,6 +86,12 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
               label="Captains"
               value={parsed.report.captains.map((c) => `${c.name} ${String(c.level)}`).join(', ')}
             />
+            {parsed.report.dragon !== null && profile !== undefined && (
+              <Row
+                label="Dragon"
+                value={`Army strength ${String(profile.sources.dragon.strength.army ?? 0)} → ${String(parsed.report.dragon.armyStrength)}, army health ${String(profile.sources.dragon.health.army ?? 0)} → ${String(parsed.report.dragon.armyHealth)}`}
+              />
+            )}
             {artifactPlan(parsed.report).unknown.map((name) => (
               <Text key={name} size="sm" c="dimmed">
                 {`${name}: not in Pyrrhic’s artifact table`}

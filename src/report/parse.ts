@@ -35,16 +35,33 @@ const effectSchema = z.object({
   values: z.array(z.object({ stat: z.string(), percent: z.number().optional() })).optional(),
 });
 
+const dragonLines = z.array(z.tuple([z.string(), z.number()]));
+
 const exportSchema = z.object({
   document: z.object({
     entry: z.object({
       TargetStaticId: z.number(),
       AttackerAllies: z
-        .array(z.object({ Atom: z.object({ Heroes: z.array(heroSchema) }), Artifacts: z.array(artifactSchema) }))
+        .array(
+          z.object({
+            Atom: z.object({
+              Heroes: z.array(heroSchema),
+              Dragons: z.record(z.string(), z.object({ Level: z.number(), Grade: z.number() })),
+            }),
+            Artifacts: z.array(artifactSchema),
+          }),
+        )
         .min(1),
     }),
     names: z.object({
       artifacts: z.record(z.string(), z.object({ name: z.string() })),
+      dragons: z.record(
+        z.string(),
+        z.object({
+          levels: z.record(z.string(), dragonLines),
+          grades: z.record(z.string(), dragonLines),
+        }),
+      ),
       effects: z.record(z.string(), effectSchema),
       captains: z.record(z.string(), z.object({ name: z.string() })),
       targets: z.record(z.string(), z.object({ name: z.string(), level: z.number() })),
@@ -79,6 +96,12 @@ export interface ReportArtifact {
   lines: { line: number; stats: ReportStat[] }[];
 }
 
+/** What the dragon gives the whole army: its level's line plus its grade's, as the report's own table says. */
+export interface ReportDragon {
+  armyStrength: number;
+  armyHealth: number;
+}
+
 export interface BattleReport {
   entryId: string;
   target: { name: string; level: number };
@@ -86,6 +109,8 @@ export interface BattleReport {
   captains: ReportCaptain[];
   /** In captain slot order. */
   artifacts: ReportArtifact[];
+  /** Null when the march had no dragon. */
+  dragon: ReportDragon | null;
   /** Things worth saying that do not stop the import. */
   warnings: string[];
 }
@@ -139,5 +164,15 @@ export function parseReport(text: string): ParsedReport {
       }))
       .sort((a, b) => a.line - b.line),
   })).sort((a, b) => a.slot - b.slot);
-  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, artifacts, warnings } };
+  const dragonEntry = Object.entries(entry.AttackerAllies[0]!.Atom.Dragons)[0];
+  let dragon: ReportDragon | null = null;
+  if (dragonEntry !== undefined) {
+    const [dragonId, { Level: level, Grade: grade }] = dragonEntry;
+    const table = names.dragons[dragonId];
+    const lines = [...(table?.levels[String(level)] ?? []), ...(table?.grades[String(grade)] ?? [])];
+    const total = (label: string): number =>
+      lines.filter(([name]) => name === label).reduce((sum, [, value]) => sum + value, 0);
+    dragon = { armyStrength: total('Army strength'), armyHealth: total('Army health') };
+  }
+  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, artifacts, dragon, warnings } };
 }

@@ -157,3 +157,17 @@ test('an artifact Pyrrhic has no table for is listed, not added', () => {
   apply();
   expect(profile().sources.artifacts).toHaveLength(2);
 });
+
+test('the dragon keeps its place and takes the army strength and health the report gives it', () => {
+  updateSources(profile().id, (sources) => ({
+    ...sources,
+    dragon: { ...sources.dragon, strength: { ...sources.dragon.strength, army: 40 } },
+  }));
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  expect(screen.getByText('Army strength 40 → 44, army health 0 → 44')).toBeTruthy();
+  apply();
+
+  expect(profile().sources.dragon.strength.army).toBe(44);
+  expect(profile().sources.dragon.health.army).toBe(44);
+  expect(setup().active.dragon).toBe(true);
+});
