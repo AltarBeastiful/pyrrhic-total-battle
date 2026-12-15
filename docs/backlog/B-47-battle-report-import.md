@@ -107,3 +107,4 @@ An "Import battle report" button in the March section, next to the existing impo
 - The sample is the 2026-12-15 Arachne's Swarm level 50 attack (a loss). Trim the fixture to the fields the parser reads.
 - Some report effects are only partly resolved (several carry no name). They are hidden by decision, so the Bonuses tab can look cleaner than the real gap until tba-analyze improves.
 - Open item: one example report URL, to settle URL import.
+- URL import (stories 37, 38) is deferred: file import and drop shipped first, pending the example report URL and a CORS check.

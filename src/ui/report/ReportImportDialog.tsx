@@ -145,7 +145,7 @@ function BonusesTab({ report, ticked }: { report: BattleReport; ticked: Readonly
                         {unit.pyrrhic === null ? '' : signed(gapOf(unit, metric))}
                       </Text>
                       {metric === 'strength' && unit.epicStrength > 0 && (
-                        <Text size="xs" c="dimmed">
+                        <Text size="sm" c="dimmed">
                           {`${pct(unit.epicStrength)} of it only against epic monsters`}
                         </Text>
                       )}
@@ -206,6 +206,7 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
   const parsed = text === null ? null : parseReport(text);
   const [off, setOff] = useState<ReadonlySet<ReportSection>>(new Set());
   const [applied, setApplied] = useState<ReportSection[]>([]);
+  const lastApplied = applied.at(-1);
   const changes =
     parsed?.ok === true && profile !== undefined && active !== undefined
       ? adaptLines(parsed.report, profile, active)
@@ -234,7 +235,7 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
               Apply to my account
             </Button>
           )}
-          {applied.length > 0 && (
+          {lastApplied !== undefined && (
             <Button
               variant="default"
               onClick={() => {
@@ -242,7 +243,7 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
                 setApplied(appliedSections());
               }}
             >
-              {`Undo ${SECTION_LABELS[applied[applied.length - 1] as ReportSection]}`}
+              {`Undo ${SECTION_LABELS[lastApplied]}`}
             </Button>
           )}
         </Group>

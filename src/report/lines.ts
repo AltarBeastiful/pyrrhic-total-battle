@@ -1,7 +1,4 @@
-/**
- * B-48: what each Adapt section holds now and what Apply would make it. Every section is worked out by
- * adapting the scenario with that section alone, so the lines are the same numbers Apply writes.
- */
+/** Every section is worked out by adapting the scenario with that section alone, so the lines are the numbers Apply writes. */
 import { artifacts as artifactTable, captains as captainTable, events as eventTable } from '@/data';
 import type { BattleSetup, Profile } from '@/state/schema';
 
@@ -21,9 +18,11 @@ const roman = (tier: number | null): string => ROMAN[tier ?? 0] ?? String(tier);
 const list = (names: readonly string[]): string => (names.length === 0 ? 'none' : names.join(', '));
 const plural = (count: number, one: string, many: string): string => `${String(count)} ${count === 1 ? one : many}`;
 
-const captainName = (captainId: string): string => captainTable.find((c) => c.id === captainId)?.name ?? captainId;
-const artifactName = (artifactId: string): string => artifactTable.find((a) => a.id === artifactId)?.name ?? artifactId;
-const eventName = (eventId: string): string => eventTable.find((e) => e.id === eventId)?.name ?? eventId;
+const nameIn = (table: readonly { id: string; name: string }[], id: string): string =>
+  table.find((row) => row.id === id)?.name ?? id;
+const captainName = (id: string): string => nameIn(captainTable, id);
+const artifactName = (id: string): string => nameIn(artifactTable, id);
+const eventName = (id: string): string => nameIn(eventTable, id);
 
 type Scenario = ReturnType<typeof adaptScenario>;
 
@@ -73,7 +72,6 @@ function artifactLines(profile: Profile, setup: BattleSetup, after: Scenario): S
   };
 }
 
-/** The lines for every section, from the account as it is now. Nothing is written. */
 export function adaptLines(
   report: BattleReport,
   profile: Profile,
@@ -122,4 +120,3 @@ export function adaptLines(
     },
   };
 }
-

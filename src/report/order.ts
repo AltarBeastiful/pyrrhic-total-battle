@@ -3,8 +3,8 @@
  * attacker's strikes until one type strikes a second time). Pyrrhic's order for the same army is the engine's own:
  * the types that marched, at the counts the report names, take the bonuses Pyrrhic gives them for the adapted
  * march; the enemy kills by total health, and our stacks strike by base damage (`attackOrder`). Mercenaries and
- * every other type with a sheet land where the engine puts them. A type Pyrrhic has no sheet for cannot be
- * ranked and keeps its report position.
+ * every other type with a sheet land where the engine puts them. A type Pyrrhic has no sheet for, or the
+ * report gives no count for, cannot be ranked and keeps its report position.
  */
 import { getUnits } from '@/data';
 import { attackOrder, effectiveUnit } from '@/engine';
@@ -38,7 +38,8 @@ function engineOrder(report: BattleReport, context: OrderContext): string[] {
   const sheets = getUnits();
   const ranked = report.unitBonuses.flatMap((bonus) => {
     const unit = unitNamed(bonus.name, sheets);
-    if (unit === undefined) return [];
+    // No sheet, or no count in the report: nothing to rank by, so it keeps its report position.
+    if (unit === undefined || bonus.count === 0) return [];
     const effective = effectiveUnit(unit, context.totals, context.enemy, context.activeEvents);
     const stack = { count: bonus.count, strengthPerUnit: effective.strengthPerUnit };
     return [{ name: bonus.name, stack, totalHp: bonus.count * effective.hpPerUnit }];

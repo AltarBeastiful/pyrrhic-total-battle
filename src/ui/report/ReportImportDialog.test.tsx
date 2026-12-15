@@ -294,6 +294,19 @@ describe.each(PATHS)('the Battle order tab, %s path', (_name, kernel) => {
     expect(screen.getByRole('row', { name: /^17 Epic Monster Hunter VI Archer III/ })).toBeTruthy();
     expect(screen.getByRole('row', { name: /^20 Knight Knight/ })).toBeTruthy();
   });
+
+  test('a unit the report gives no count for keeps its report position, like a type with no sheet', () => {
+    const uncounted = edited((report) => {
+      const atom = (report.document as { entry: { AttackerAllies: { Atom: { UnitsWithLifetime: { UnitId: number; Count?: number }[] } }[] } })
+        .entry.AttackerAllies[0]!.Atom;
+      // 181 is the Battle Boar, the report's first striker.
+      for (const unit of atom.UnitsWithLifetime) if (unit.UnitId === 181) delete unit.Count;
+    });
+    renderWithTheme(<ReportImportDialog text={uncounted} onClose={() => {}} />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));
+
+    expect(screen.getByRole('row', { name: /^1 Battle Boar Battle Boar/ })).toBeTruthy();
+  });
 });
 
 test('applying raises each row’s highest unlocked tier to the highest the report fought with', () => {
