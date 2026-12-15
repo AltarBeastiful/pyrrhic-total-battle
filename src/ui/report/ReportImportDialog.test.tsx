@@ -272,3 +272,39 @@ test('unticking the tier ranges leaves the troops alone', () => {
 
   expect(profile().troops.guardsmen).toEqual({ min: 1, max: 3 });
 });
+
+test('each Adapt section shows what it holds now and what Apply would make it, and writes nothing until Apply', () => {
+  updateSources(profile().id, (sources) => ({
+    ...sources,
+    captains: [
+      { id: 'a', captainId: 'leonidas', level: 30, star: 0 },
+      { id: 'b', captainId: 'cleopatra', level: 90, star: 0 },
+    ],
+  }));
+  const before = JSON.stringify([profile(), setup()]);
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+
+  expect(screen.getByText(/^March \w+ → epic, event none → Arachne/)).toBeTruthy();
+  expect(screen.getByText(/^Carrying none → Ifrit .*Belt 10, Ghostflame Lantern 23$/)).toBeTruthy();
+  expect(screen.getByText('0 pieces worn → 0 pieces')).toBeTruthy();
+  expect(screen.getByText('Army strength 0 → 44, army health 0 → 44')).toBeTruthy();
+  expect(JSON.stringify([profile(), setup()])).toBe(before);
+});
+
+test('captain changes fold into one expandable summary line', () => {
+  updateSources(profile().id, (sources) => ({
+    ...sources,
+    captains: [
+      { id: 'a', captainId: 'leonidas', level: 30, star: 0 },
+      { id: 'b', captainId: 'cleopatra', level: 90, star: 0 },
+    ],
+  }));
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+
+  const line = screen.getByRole('button', { name: /3 captains change; riding none → Leonidas 66, Cleopatra 100, Aurora 60/ });
+  expect(line.getAttribute('aria-expanded')).toBe('false');
+  fireEvent.click(line);
+  expect(screen.getByText('Leonidas: level 30 → 66, star 0 → 2')).toBeTruthy();
+  expect(screen.getByText('Cleopatra: level 90 → 100')).toBeTruthy();
+  expect(screen.getByText('Aurora: added at level 60')).toBeTruthy();
+});

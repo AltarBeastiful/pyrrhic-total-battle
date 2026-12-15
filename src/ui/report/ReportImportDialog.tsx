@@ -5,7 +5,8 @@
 import { Alert, Button, Checkbox, Group, Stack, Table, Tabs, Text } from '@mantine/core';
 import { useState } from 'react';
 
-import { adaptScenario, applyReport, artifactPlan, REPORT_SECTIONS, tierChanges } from '@/report/apply';
+import { adaptScenario, applyReport, artifactPlan, REPORT_SECTIONS } from '@/report/apply';
+import { adaptLines } from '@/report/lines';
 import { compareOrder } from '@/report/order';
 import { compareBonuses } from '@/report/compare';
 import type { UnitComparison } from '@/report/compare';
@@ -47,9 +48,6 @@ const SECTION_LABELS: Record<ReportSection, string> = {
   dragon: 'Dragon',
   tiers: 'Tier ranges',
 };
-
-const ROMAN = ['none', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-const romanOf = (tier: number | null): string => ROMAN[tier ?? 0] ?? String(tier);
 
 function equipmentLine(
   pieces: Parameters<typeof matchEquipment>[0],
@@ -173,6 +171,10 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
   const active = useStore(selectActiveSetup);
   const parsed = text === null ? null : parseReport(text);
   const [off, setOff] = useState<ReadonlySet<ReportSection>>(new Set());
+  const changes =
+    parsed?.ok === true && profile !== undefined && active !== undefined
+      ? adaptLines(parsed.report, profile, active)
+      : null;
   const ticked = new Set(REPORT_SECTIONS.filter((section) => !off.has(section)));
   return (
     <Dialog
@@ -224,46 +226,49 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
               label="Captains"
               value={parsed.report.captains.map((c) => `${c.name} ${String(c.level)}`).join(', ')}
             />
-            {parsed.report.dragon !== null && profile !== undefined && (
-              <Row
-                label="Dragon"
-                value={`Army strength ${String(profile.sources.dragon.strength.army ?? 0)} → ${String(parsed.report.dragon.armyStrength)}, army health ${String(profile.sources.dragon.health.army ?? 0)} → ${String(parsed.report.dragon.armyHealth)}`}
-              />
-            )}
-            {profile !== undefined && (
-              <Text size="sm" c="dimmed">
-                {equipmentLine(parsed.report.equipment, profile.sources.equipment, active?.active.equipment ?? [])}
-              </Text>
-            )}
-            {profile !== undefined && tierChanges(parsed.report, profile.troops).length > 0 && (
-              <Row
-                label="Tier ranges"
-                value={tierChanges(parsed.report, profile.troops)
-                  .map(({ row, from, to }, index) => {
-                    const name = index === 0 ? row.charAt(0).toUpperCase() + row.slice(1) : row;
-                    return `${name} ${romanOf(from)} → ${romanOf(to)}`;
-                  })
-                  .join(', ')}
-              />
-            )}
             {artifactPlan(parsed.report).unknown.map((name) => (
               <Text key={name} size="sm" c="dimmed">
                 {`${name}: not in Pyrrhic’s artifact table`}
               </Text>
             ))}
-            {REPORT_SECTIONS.map((section) => (
-              <Checkbox
-                key={section}
-                label={SECTION_LABELS[section]}
-                checked={ticked.has(section)}
-                onChange={(event) => {
-                  const next = new Set(off);
-                  if (event.currentTarget.checked) next.delete(section);
-                  else next.add(section);
-                  setOff(next);
-                }}
-              />
-            ))}
+            {REPORT_SECTIONS.map((section) => {
+              const lines = changes?.[section];
+              return (
+                <Stack key={section} gap={2}>
+                  <Checkbox
+                    label={SECTION_LABELS[section]}
+                    checked={ticked.has(section)}
+                    onChange={(event) => {
+                      const next = new Set(off);
+                      if (event.currentTarget.checked) next.delete(section);
+                      else next.add(section);
+                      setOff(next);
+                    }}
+                  />
+                  {lines?.summary != null &&
+                    (lines.details.length > 1 ? (
+                      <Disclosure title={<Text size="sm">{lines.summary}</Text>}>
+                        <Stack gap={2}>
+                          {lines.details.map((detail) => (
+                            <Text key={detail} size="sm" c="dimmed">
+                              {detail}
+                            </Text>
+                          ))}
+                        </Stack>
+                      </Disclosure>
+                    ) : (
+                      <Text size="sm" c={ticked.has(section) ? undefined : 'dimmed'} pl={28}>
+                        {lines.summary}
+                      </Text>
+                    ))}
+                  {section === 'equipment' && profile !== undefined && (
+                    <Text size="sm" c="dimmed" pl={28}>
+                      {equipmentLine(parsed.report.equipment, profile.sources.equipment, active?.active.equipment ?? [])}
+                    </Text>
+                  )}
+                </Stack>
+              );
+            })}
           </Stack>
             </Tabs.Panel>
             <Tabs.Panel value="bonuses" pt="sm">
