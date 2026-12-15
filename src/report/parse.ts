@@ -61,7 +61,7 @@ const exportSchema = z.object({
               BuffEffects: z.array(
                 z.object({ EffectId: z.number(), StartTs: z.number().optional(), FinishTs: z.number().optional() }),
               ),
-              UnitsWithLifetime: z.array(z.object({ UnitId: z.number() })),
+              UnitsWithLifetime: z.array(z.object({ UnitId: z.number(), Count: z.number().optional() })),
               Dragons: z.record(z.string(), z.object({ Level: z.number(), Grade: z.number() })),
             }),
             Artifacts: z.array(artifactSchema),
@@ -139,6 +139,8 @@ export interface ReportPiece {
 export interface ReportUnitBonus {
   unitId: number;
   name: string;
+  /** How many of this type marched; 0 when the report does not say. */
+  count: number;
   /** Army strength, plus the strength against epic monsters the artifacts give. */
   strength: number;
   health: number;
@@ -241,7 +243,7 @@ export function parseReport(text: string): ParsedReport {
         (buff.FinishTs === undefined || envelope.data.created <= buff.FinishTs),
     ).map(({ EffectId: id }) => ({ id, times: 1 })),
   ];
-  const unitBonuses = atom.UnitsWithLifetime.map(({ UnitId: unitId }) => {
+  const unitBonuses = atom.UnitsWithLifetime.map(({ UnitId: unitId, Count: count }) => {
     const sum = (stats: readonly string[]): number =>
       live.reduce(
         (total, { id, times }) =>
@@ -254,10 +256,11 @@ export function parseReport(text: string): ParsedReport {
       );
     const name = names.units[String(unitId)]?.name ?? `Unit ${String(unitId)}`;
     const ready = readyTable?.[String(unitId)];
-    if (ready !== undefined) return { unitId, name, ...ready };
+    if (ready !== undefined) return { unitId, name, count: count ?? 0, ...ready };
     return {
       unitId,
       name,
+      count: count ?? 0,
       strength: sum(['UNIT_POWER', 'UNIT_POWER_EPIC_MONSTERS']),
       health: sum(['UNIT_HEALTH']),
       crit: sum(['UNIT_CRIT']),
