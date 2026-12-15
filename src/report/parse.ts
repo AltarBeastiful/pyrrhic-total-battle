@@ -23,13 +23,29 @@ const envelopeSchema = z.object({
   game_data: z.string().nullable(),
 });
 
+const artifactSchema = z.object({
+  SlotId: z.object({ HeroId: z.number() }),
+  Id: z.object({ Id: z.number() }),
+  StarInfo: z.object({ UnlockedSegment: z.number() }),
+  LevelInfo: z.object({ CurLevel: z.number() }),
+  RandomEffects: z.record(z.string(), z.object({ EffectId: z.number() })),
+});
+
+const effectSchema = z.object({
+  values: z.array(z.object({ stat: z.string(), percent: z.number().optional() })).optional(),
+});
+
 const exportSchema = z.object({
   document: z.object({
     entry: z.object({
       TargetStaticId: z.number(),
-      AttackerAllies: z.array(z.object({ Atom: z.object({ Heroes: z.array(heroSchema) }) })).min(1),
+      AttackerAllies: z
+        .array(z.object({ Atom: z.object({ Heroes: z.array(heroSchema) }), Artifacts: z.array(artifactSchema) }))
+        .min(1),
     }),
     names: z.object({
+      artifacts: z.record(z.string(), z.object({ name: z.string() })),
+      effects: z.record(z.string(), effectSchema),
       captains: z.record(z.string(), z.object({ name: z.string() })),
       targets: z.record(z.string(), z.object({ name: z.string(), level: z.number() })),
     }),
@@ -46,11 +62,30 @@ export interface ReportCaptain {
   stars: number;
 }
 
+/** One stat a random line gives, as the report states it: the game's stat name and the percentage. */
+export interface ReportStat {
+  stat: string;
+  percent: number;
+}
+
+export interface ReportArtifact {
+  name: string;
+  /** The captain slot of the hero that carries it, so artifacts follow the captains' order. */
+  slot: number;
+  level: number;
+  /** Star segments unlocked, 1 for the first. */
+  segment: number;
+  /** Random line k (1 first) as the stats it gives. */
+  lines: { line: number; stats: ReportStat[] }[];
+}
+
 export interface BattleReport {
   entryId: string;
   target: { name: string; level: number };
   /** In march slot order. */
   captains: ReportCaptain[];
+  /** In captain slot order. */
+  artifacts: ReportArtifact[];
   /** Things worth saying that do not stop the import. */
   warnings: string[];
 }
@@ -89,5 +124,20 @@ export function parseReport(text: string): ParsedReport {
     level: hero.Level,
     stars: hero.BattlerStars,
   })).sort((a, b) => a.slot - b.slot);
-  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, warnings } };
+  const slotOf = new Map(captains.map((captain) => [captain.heroId, captain.slot]));
+  const artifacts = entry.AttackerAllies[0]!.Artifacts.map((artifact) => ({
+    name: names.artifacts[String(artifact.Id.Id)]?.name ?? `Artifact ${String(artifact.Id.Id)}`,
+    slot: slotOf.get(artifact.SlotId.HeroId) ?? 99,
+    level: artifact.LevelInfo.CurLevel,
+    segment: artifact.StarInfo.UnlockedSegment,
+    lines: Object.entries(artifact.RandomEffects)
+      .map(([line, random]) => ({
+        line: Number(line),
+        stats: (names.effects[String(random.EffectId)]?.values ?? []).flatMap((value) =>
+          value.percent === undefined ? [] : [{ stat: value.stat, percent: value.percent }],
+        ),
+      }))
+      .sort((a, b) => a.line - b.line),
+  })).sort((a, b) => a.slot - b.slot);
+  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, artifacts, warnings } };
 }

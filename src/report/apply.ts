@@ -7,9 +7,10 @@ import { mintSourceId, updateSources } from '@/state/actions/bonuses';
 import type { ProfileSources } from '@/state/schema';
 import { selectActiveProfile, useStore } from '@/state/store';
 
+import { artifactRecordOf, entryFields } from './artifacts';
 import type { BattleReport } from './parse';
 
-export const REPORT_SECTIONS = ['target', 'captains'] as const;
+export const REPORT_SECTIONS = ['target', 'captains', 'artifacts'] as const;
 export type ReportSection = (typeof REPORT_SECTIONS)[number];
 
 const plain = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -22,10 +23,40 @@ export const captainIdOf = (name: string): string | undefined =>
 export const eventIdOf = (targetName: string): string | undefined =>
   eventTable.find((event) => plain(targetName).includes(plain(event.name.split(/[ '’]/)[0] ?? '')))?.id;
 
+/** What the report's artifacts become: the ones Pyrrhic has a table for, and the names it has none for. */
+export function artifactPlan(report: BattleReport) {
+  const known = report.artifacts.flatMap((artifact) => {
+    const record = artifactRecordOf(artifact.name);
+    return record === undefined ? [] : [{ artifact, record }];
+  });
+  const unknown = report.artifacts.filter((a) => artifactRecordOf(a.name) === undefined).map((a) => a.name);
+  return { known, unknown };
+}
+
 export function applyReport(report: BattleReport, sections: ReadonlySet<ReportSection>): void {
   const profile = selectActiveProfile(useStore.getState());
   if (profile === undefined) return;
   const ridden: string[] = [];
+  const carried: string[] = [];
+  if (sections.has('artifacts')) {
+    updateSources(profile.id, (sources): ProfileSources => {
+      let roster = sources.artifacts;
+      for (const { artifact, record } of artifactPlan(report).known) {
+        const fields = entryFields(artifact, record);
+        const owned = roster.find((entry) => entry.artifactId === record.id);
+        if (owned === undefined) {
+          const id = mintSourceId();
+          roster = [...roster, { id, artifactId: record.id, ...fields }];
+          carried.push(id);
+        } else {
+          const { lines: _old, ...rest } = owned;
+          roster = roster.map((entry) => (entry === owned ? { ...rest, ...fields } : entry));
+          carried.push(owned.id);
+        }
+      }
+      return { ...sources, artifacts: roster };
+    });
+  }
   if (sections.has('captains')) {
     updateSources(profile.id, (sources): ProfileSources => {
       let roster = sources.captains;
@@ -55,6 +86,7 @@ export function applyReport(report: BattleReport, sections: ReadonlySet<ReportSe
       if (event !== undefined) active = { ...active, events: [event] };
     }
     if (sections.has('captains')) active = { ...active, captains: ridden.slice(0, 3) };
+    if (sections.has('artifacts')) active = { ...active, artifacts: carried.slice(0, 3) };
     return { marchType, active };
   });
 }

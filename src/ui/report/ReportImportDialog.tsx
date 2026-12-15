@@ -5,7 +5,7 @@
 import { Alert, Button, Checkbox, Group, Stack, Text } from '@mantine/core';
 import { useState } from 'react';
 
-import { applyReport, REPORT_SECTIONS } from '@/report/apply';
+import { applyReport, artifactPlan, REPORT_SECTIONS } from '@/report/apply';
 import type { ReportSection } from '@/report/apply';
 import { parseReport } from '@/report/parse';
 
@@ -33,6 +33,7 @@ function Row({ label, value }: { label: string; value: string }) {
 const SECTION_LABELS: Record<ReportSection, string> = {
   target: 'Target and march type',
   captains: 'Captains',
+  artifacts: 'Artifacts',
 };
 
 export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
@@ -82,6 +83,11 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
               label="Captains"
               value={parsed.report.captains.map((c) => `${c.name} ${String(c.level)}`).join(', ')}
             />
+            {artifactPlan(parsed.report).unknown.map((name) => (
+              <Text key={name} size="sm" c="dimmed">
+                {`${name}: not in Pyrrhic’s artifact table`}
+              </Text>
+            ))}
             {REPORT_SECTIONS.map((section) => (
               <Checkbox
                 key={section}

@@ -116,3 +116,44 @@ test('a section the owner unticks is left alone', () => {
   expect(setup().active.captains).toEqual([]);
   expect(profile().sources.captains).toEqual([]);
 });
+
+const artifactsOf = (entryIds: readonly string[]) =>
+  entryIds.map((id) => profile().sources.artifacts.find((entry) => entry.id === id)!);
+
+test('applying adds the artifacts Pyrrhic knows, with their level, star and random lines', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  apply();
+
+  expect(
+    artifactsOf(setup().active.artifacts).map(({ artifactId, level, star, lines }) => ({
+      artifactId,
+      level,
+      star,
+      lines,
+    })),
+  ).toEqual([
+    {
+      artifactId: 'ifrit-lords-belt',
+      level: 10,
+      star: '1.0',
+      lines: [{ option: 'armyStrengthAndHealth', rarity: 'rare' }],
+    },
+    {
+      artifactId: 'ghostflame-lantern',
+      level: 23,
+      star: '2.2',
+      lines: [
+        { option: 'marchSpeed', rarity: 'epic' },
+        { option: 'armyStrength', rarity: 'epic' },
+      ],
+    },
+  ]);
+});
+
+test('an artifact Pyrrhic has no table for is listed, not added', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  expect(screen.getByText('Chronoglyph: not in Pyrrhic’s artifact table')).toBeTruthy();
+
+  apply();
+  expect(profile().sources.artifacts).toHaveLength(2);
+});
