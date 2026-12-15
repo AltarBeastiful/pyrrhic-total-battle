@@ -2,16 +2,16 @@
  * B-47: writes the ticked sections of an imported report into the active profile and march. Captains the
  * account does not own are added, owned ones are adapted; nothing else about the account is touched.
  */
-import { captains as captainTable, events as eventTable } from '@/data';
+import { captains as captainTable, events as eventTable, getUnits } from '@/data';
 import { mintSourceId, updateSources } from '@/state/actions/bonuses';
-import type { BattleSetup, Profile, ProfileSources } from '@/state/schema';
+import type { BattleSetup, Profile, ProfileSources, ProfileTroops } from '@/state/schema';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
 
 import { artifactRecordOf, entryFields } from './artifacts';
 import { matchEquipment } from './equipment';
 import type { BattleReport } from './parse';
 
-export const REPORT_SECTIONS = ['target', 'captains', 'artifacts', 'equipment', 'dragon'] as const;
+export const REPORT_SECTIONS = ['target', 'captains', 'artifacts', 'equipment', 'dragon', 'tiers'] as const;
 export type ReportSection = (typeof REPORT_SECTIONS)[number];
 
 const plain = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -34,16 +34,45 @@ export function artifactPlan(report: BattleReport) {
   return { known, unknown };
 }
 
+const TIER_ROWS = { guardsmen: 'guardsmen', specialist: 'specialists', engineers: 'engineers', monster: 'monsters' } as const;
+export type TierRow = (typeof TIER_ROWS)[keyof typeof TIER_ROWS];
+export const TIER_ROW_ORDER: readonly TierRow[] = ['guardsmen', 'specialists', 'engineers', 'monsters'];
+
+/** The highest tier the report's army fought with, per Troops row; rows the army had no unit of are absent. */
+export function reportTiers(report: BattleReport): Partial<Record<TierRow, number>> {
+  const sheets = getUnits();
+  const highest: Partial<Record<TierRow, number>> = {};
+  for (const bonus of report.unitBonuses) {
+    const unit = sheets.find((candidate) => plain(candidate.name) === plain(bonus.name));
+    const row = unit?.group === undefined ? undefined : (TIER_ROWS as Record<string, TierRow | undefined>)[unit.group];
+    if (unit === undefined || row === undefined || unit.kind === 'mercenary') continue;
+    highest[row] = Math.max(highest[row] ?? 0, unit.tier);
+  }
+  return highest;
+}
+
+/** The rows whose highest unlocked tier the report would raise, with the range they would get. */
+export function tierChanges(report: BattleReport, troops: ProfileTroops): { row: TierRow; from: number | null; to: number }[] {
+  const wanted = reportTiers(report);
+  return TIER_ROW_ORDER.flatMap((row) => {
+    const to = wanted[row];
+    const range = troops[row];
+    if (to === undefined || (range !== null && range.max >= to)) return [];
+    return [{ row, from: range?.max ?? null, to }];
+  });
+}
+
 /** The account and march as they would be once the ticked sections are applied. Nothing is written. */
 export function adaptScenario(
   report: BattleReport,
   profile: Profile,
   setup: BattleSetup,
   sections: ReadonlySet<ReportSection>,
-): { sources: ProfileSources; marchType: BattleSetup['marchType']; active: BattleSetup['active'] } {
+): { sources: ProfileSources; troops: ProfileTroops; marchType: BattleSetup['marchType']; active: BattleSetup['active'] } {
   let sources = profile.sources;
   let active = setup.active;
   let marchType = setup.marchType;
+  let troops = profile.troops;
 
   if (sections.has('target')) {
     marchType = 'epic';
@@ -110,7 +139,13 @@ export function adaptScenario(
     active = { ...active, dragon: true };
   }
 
-  return { sources, marchType, active };
+  if (sections.has('tiers')) {
+    for (const { row, to } of tierChanges(report, troops)) {
+      troops = { ...troops, [row]: { min: Math.min(troops[row]?.min ?? 1, to), max: to } };
+    }
+  }
+
+  return { sources, troops, marchType, active };
 }
 
 export function applyReport(report: BattleReport, sections: ReadonlySet<ReportSection>): void {
@@ -120,5 +155,6 @@ export function applyReport(report: BattleReport, sections: ReadonlySet<ReportSe
   if (profile === undefined || setup === undefined) return;
   const adapted = adaptScenario(report, profile, setup, sections);
   updateSources(profile.id, () => adapted.sources);
+  if (adapted.troops !== profile.troops) state.updateProfile(profile.id, () => ({ troops: adapted.troops }));
   state.updateActiveSetup({ marchType: adapted.marchType, active: adapted.active });
 }

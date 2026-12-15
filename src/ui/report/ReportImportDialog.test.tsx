@@ -237,3 +237,38 @@ test('the Battle order tab shows where your units struck in a different order th
   const first = screen.getByRole('row', { name: /^1 Battle Boar Ice Phoenix/ });
   expect(first).toBeTruthy();
 });
+
+test('applying raises each row’s highest unlocked tier to the highest the report fought with', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  expect(screen.getByText('Guardsmen III → IV, specialists I → II, monsters none → IV')).toBeTruthy();
+  apply();
+
+  expect(profile().troops.guardsmen).toEqual({ min: 1, max: 4 });
+  expect(profile().troops.specialists).toEqual({ min: 1, max: 2 });
+  expect(profile().troops.monsters).toEqual({ min: 1, max: 4 });
+  expect(profile().troops.engineers).toBeNull();
+});
+
+test('a row already at or above the report’s tier is left alone, and the tier line stays quiet', () => {
+  useStore.getState().updateProfile(profile().id, () => ({
+    troops: {
+      ...profile().troops,
+      guardsmen: { min: 2, max: 5 },
+      specialists: { min: 1, max: 2 },
+      monsters: { min: 1, max: 4 },
+    },
+  }));
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  expect(screen.queryByText(/→ IV|→ II/)).toBeNull();
+  apply();
+
+  expect(profile().troops.guardsmen).toEqual({ min: 2, max: 5 });
+});
+
+test('unticking the tier ranges leaves the troops alone', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Tier ranges' }));
+  apply();
+
+  expect(profile().troops.guardsmen).toEqual({ min: 1, max: 3 });
+});

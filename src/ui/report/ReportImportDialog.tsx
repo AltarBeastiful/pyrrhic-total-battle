@@ -5,7 +5,7 @@
 import { Alert, Button, Checkbox, Group, Stack, Table, Tabs, Text } from '@mantine/core';
 import { useState } from 'react';
 
-import { adaptScenario, applyReport, artifactPlan, REPORT_SECTIONS } from '@/report/apply';
+import { adaptScenario, applyReport, artifactPlan, REPORT_SECTIONS, tierChanges } from '@/report/apply';
 import { compareOrder } from '@/report/order';
 import { compareBonuses } from '@/report/compare';
 import type { UnitComparison } from '@/report/compare';
@@ -45,7 +45,11 @@ const SECTION_LABELS: Record<ReportSection, string> = {
   artifacts: 'Artifacts',
   equipment: 'Equipment',
   dragon: 'Dragon',
+  tiers: 'Tier ranges',
 };
+
+const ROMAN = ['none', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const romanOf = (tier: number | null): string => ROMAN[tier ?? 0] ?? String(tier);
 
 function equipmentLine(
   pieces: Parameters<typeof matchEquipment>[0],
@@ -230,6 +234,17 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
               <Text size="sm" c="dimmed">
                 {equipmentLine(parsed.report.equipment, profile.sources.equipment, active?.active.equipment ?? [])}
               </Text>
+            )}
+            {profile !== undefined && tierChanges(parsed.report, profile.troops).length > 0 && (
+              <Row
+                label="Tier ranges"
+                value={tierChanges(parsed.report, profile.troops)
+                  .map(({ row, from, to }, index) => {
+                    const name = index === 0 ? row.charAt(0).toUpperCase() + row.slice(1) : row;
+                    return `${name} ${romanOf(from)} → ${romanOf(to)}`;
+                  })
+                  .join(', ')}
+              />
             )}
             {artifactPlan(parsed.report).unknown.map((name) => (
               <Text key={name} size="sm" c="dimmed">
