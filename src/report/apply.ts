@@ -5,12 +5,13 @@
 import { captains as captainTable, events as eventTable } from '@/data';
 import { mintSourceId, updateSources } from '@/state/actions/bonuses';
 import type { ProfileSources } from '@/state/schema';
-import { selectActiveProfile, useStore } from '@/state/store';
+import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
 
 import { artifactRecordOf, entryFields } from './artifacts';
+import { matchEquipment } from './equipment';
 import type { BattleReport } from './parse';
 
-export const REPORT_SECTIONS = ['target', 'captains', 'artifacts', 'dragon'] as const;
+export const REPORT_SECTIONS = ['target', 'captains', 'artifacts', 'equipment', 'dragon'] as const;
 export type ReportSection = (typeof REPORT_SECTIONS)[number];
 
 const plain = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -47,6 +48,13 @@ export function applyReport(report: BattleReport, sections: ReadonlySet<ReportSe
       },
     }));
   }
+  const worn = sections.has('equipment')
+    ? matchEquipment(
+        report.equipment,
+        profile.sources.equipment,
+        selectActiveSetup(useStore.getState())?.active.equipment ?? [],
+      ).entryIds
+    : [];
   const ridden: string[] = [];
   const carried: string[] = [];
   if (sections.has('artifacts')) {
@@ -98,6 +106,7 @@ export function applyReport(report: BattleReport, sections: ReadonlySet<ReportSe
     }
     if (sections.has('captains')) active = { ...active, captains: ridden.slice(0, 3) };
     if (sections.has('dragon') && report.dragon !== null) active = { ...active, dragon: true };
+    if (sections.has('equipment')) active = { ...active, equipment: worn };
     if (sections.has('artifacts')) active = { ...active, artifacts: carried.slice(0, 3) };
     return { marchType, active };
   });

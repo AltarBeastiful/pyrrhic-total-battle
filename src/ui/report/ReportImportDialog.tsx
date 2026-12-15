@@ -6,9 +6,10 @@ import { Alert, Button, Checkbox, Group, Stack, Text } from '@mantine/core';
 import { useState } from 'react';
 
 import { applyReport, artifactPlan, REPORT_SECTIONS } from '@/report/apply';
+import { matchEquipment } from '@/report/equipment';
 import type { ReportSection } from '@/report/apply';
 import { parseReport } from '@/report/parse';
-import { selectActiveProfile, useStore } from '@/state/store';
+import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
 
 import { Dialog } from '../kit';
 
@@ -35,11 +36,22 @@ const SECTION_LABELS: Record<ReportSection, string> = {
   target: 'Target and march type',
   captains: 'Captains',
   artifacts: 'Artifacts',
+  equipment: 'Equipment',
   dragon: 'Dragon',
 };
 
+function equipmentLine(
+  pieces: Parameters<typeof matchEquipment>[0],
+  roster: Parameters<typeof matchEquipment>[1],
+  on: readonly string[],
+): string {
+  const match = matchEquipment(pieces, roster, on);
+  return `${String(match.entryIds.length)} of ${String(match.worn)} pieces matched, ${String(match.missing)} not found in your equipment`;
+}
+
 export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
   const profile = useStore(selectActiveProfile);
+  const active = useStore(selectActiveSetup);
   const parsed = text === null ? null : parseReport(text);
   const [off, setOff] = useState<ReadonlySet<ReportSection>>(new Set());
   const ticked = new Set(REPORT_SECTIONS.filter((section) => !off.has(section)));
@@ -91,6 +103,11 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
                 label="Dragon"
                 value={`Army strength ${String(profile.sources.dragon.strength.army ?? 0)} → ${String(parsed.report.dragon.armyStrength)}, army health ${String(profile.sources.dragon.health.army ?? 0)} → ${String(parsed.report.dragon.armyHealth)}`}
               />
+            )}
+            {profile !== undefined && (
+              <Text size="sm" c="dimmed">
+                {equipmentLine(parsed.report.equipment, profile.sources.equipment, active?.active.equipment ?? [])}
+              </Text>
             )}
             {artifactPlan(parsed.report).unknown.map((name) => (
               <Text key={name} size="sm" c="dimmed">

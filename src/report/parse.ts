@@ -32,7 +32,15 @@ const artifactSchema = z.object({
 });
 
 const effectSchema = z.object({
-  values: z.array(z.object({ stat: z.string(), percent: z.number().optional() })).optional(),
+  values: z
+    .array(
+      z.object({
+        stat: z.string(),
+        percent: z.number().optional(),
+        applies_to: z.object({ total: z.number() }).optional(),
+      }),
+    )
+    .optional(),
 });
 
 const dragonLines = z.array(z.tuple([z.string(), z.number()]));
@@ -46,6 +54,7 @@ const exportSchema = z.object({
           z.object({
             Atom: z.object({
               Heroes: z.array(heroSchema),
+              Equipment: z.array(z.object({ EquipmentId: z.number() })),
               Dragons: z.record(z.string(), z.object({ Level: z.number(), Grade: z.number() })),
             }),
             Artifacts: z.array(artifactSchema),
@@ -55,6 +64,7 @@ const exportSchema = z.object({
     }),
     names: z.object({
       artifacts: z.record(z.string(), z.object({ name: z.string() })),
+      equipment: z.record(z.string(), z.object({ name: z.string(), tier: z.number(), effects: z.array(z.number()) })),
       dragons: z.record(
         z.string(),
         z.object({
@@ -102,6 +112,17 @@ export interface ReportDragon {
   armyHealth: number;
 }
 
+/** A stat of a piece of equipment; `total` is how many unit types it applies to, which tells the family. */
+export interface PieceStat extends ReportStat {
+  total: number | null;
+}
+
+export interface ReportPiece {
+  name: string;
+  tier: number;
+  stats: PieceStat[];
+}
+
 export interface BattleReport {
   entryId: string;
   target: { name: string; level: number };
@@ -109,6 +130,8 @@ export interface BattleReport {
   captains: ReportCaptain[];
   /** In captain slot order. */
   artifacts: ReportArtifact[];
+  /** Every piece worn, as often as it is worn. */
+  equipment: ReportPiece[];
   /** Null when the march had no dragon. */
   dragon: ReportDragon | null;
   /** Things worth saying that do not stop the import. */
@@ -164,6 +187,18 @@ export function parseReport(text: string): ParsedReport {
       }))
       .sort((a, b) => a.line - b.line),
   })).sort((a, b) => a.slot - b.slot);
+  const equipment = entry.AttackerAllies[0]!.Atom.Equipment.flatMap((worn) => {
+    const piece = names.equipment[String(worn.EquipmentId)];
+    if (piece === undefined) return [];
+    const stats = piece.effects.flatMap((effectId) =>
+      (names.effects[String(effectId)]?.values ?? []).flatMap((value) =>
+        value.percent === undefined
+          ? []
+          : [{ stat: value.stat, percent: value.percent, total: value.applies_to?.total ?? null }],
+      ),
+    );
+    return [{ name: piece.name, tier: piece.tier, stats }];
+  });
   const dragonEntry = Object.entries(entry.AttackerAllies[0]!.Atom.Dragons)[0];
   let dragon: ReportDragon | null = null;
   if (dragonEntry !== undefined) {
@@ -174,5 +209,5 @@ export function parseReport(text: string): ParsedReport {
       lines.filter(([name]) => name === label).reduce((sum, [, value]) => sum + value, 0);
     dragon = { armyStrength: total('Army strength'), armyHealth: total('Army health') };
   }
-  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, artifacts, dragon, warnings } };
+  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, artifacts, equipment, dragon, warnings } };
 }

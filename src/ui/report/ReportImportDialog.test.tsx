@@ -171,3 +171,46 @@ test('the dragon keeps its place and takes the army strength and health the repo
   expect(profile().sources.dragon.health.army).toBe(44);
   expect(setup().active.dragon).toBe(true);
 });
+
+const owned = (id: string, quality: 'poor' | 'uncommon' | 'rare') => ({
+  id,
+  equipmentId: 'guardsmens-courage',
+  quality,
+});
+
+test('equipment is matched by what a piece gives, from the sets the account already owns', () => {
+  updateSources(profile().id, (sources) => ({
+    ...sources,
+    equipment: [
+      owned('u1', 'uncommon'),
+      owned('u2', 'uncommon'),
+      owned('u3', 'uncommon'),
+      owned('u4', 'uncommon'),
+      owned('u5', 'uncommon'),
+      owned('r1', 'rare'),
+      owned('p1', 'poor'),
+      owned('p2', 'poor'),
+      owned('p3', 'poor'),
+    ],
+  }));
+  useStore.getState().updateActiveSetup((current) => ({ active: { ...current.active, equipment: ['u5'] } }));
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  expect(screen.getByText('7 of 8 pieces matched, 1 not found in your equipment')).toBeTruthy();
+  apply();
+
+  const on = setup().active.equipment;
+  // Four uncommon pieces, the one rare and two poor ones; the piece already on stays on.
+  expect(on.filter((id) => id.startsWith('u'))).toHaveLength(4);
+  expect(on).toContain('u5');
+  expect(on.filter((id) => id.startsWith('r'))).toEqual(['r1']);
+  expect(on.filter((id) => id.startsWith('p'))).toHaveLength(2);
+  expect(on).toHaveLength(7);
+});
+
+test('a piece the account has no entry for is never added', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  expect(screen.getByText('0 of 8 pieces matched, 8 not found in your equipment')).toBeTruthy();
+  apply();
+
+  expect(profile().sources.equipment).toEqual([]);
+});
