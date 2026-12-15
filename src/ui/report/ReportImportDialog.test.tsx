@@ -4,7 +4,7 @@
  * what the account holds once the owner presses Apply. The sample is the 2026-12-15 Arachne's Swarm level 50
  * attack (a loss), trimmed to the fields the importer reads.
  */
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 
 import { newRoot } from '@/state/defaults';
@@ -213,4 +213,16 @@ test('a piece the account has no entry for is never added', () => {
   apply();
 
   expect(profile().sources.equipment).toEqual([]);
+});
+
+test('the Bonuses tab sets what the report gave each unit against what Pyrrhic gives it', async () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
+  fireEvent.click(screen.getByRole('button', { name: /Ranged/ }));
+
+  // Worked out from the report's own effects (counts, buffs and the epic-monster artifact line included).
+  const row = await screen.findByRole('row', { name: /^Archer I / });
+  expect(within(row).getByText('808.3%')).toBeTruthy();
+  expect(within(row).getByText('174.0%')).toBeTruthy();
+  expect(within(row).getByText('4.8%')).toBeTruthy();
 });

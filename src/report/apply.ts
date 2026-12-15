@@ -4,7 +4,7 @@
  */
 import { captains as captainTable, events as eventTable } from '@/data';
 import { mintSourceId, updateSources } from '@/state/actions/bonuses';
-import type { ProfileSources } from '@/state/schema';
+import type { BattleSetup, Profile, ProfileSources } from '@/state/schema';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
 
 import { artifactRecordOf, entryFields } from './artifacts';
@@ -34,80 +34,91 @@ export function artifactPlan(report: BattleReport) {
   return { known, unknown };
 }
 
-export function applyReport(report: BattleReport, sections: ReadonlySet<ReportSection>): void {
-  const profile = selectActiveProfile(useStore.getState());
-  if (profile === undefined) return;
+/** The account and march as they would be once the ticked sections are applied. Nothing is written. */
+export function adaptScenario(
+  report: BattleReport,
+  profile: Profile,
+  setup: BattleSetup,
+  sections: ReadonlySet<ReportSection>,
+): { sources: ProfileSources; marchType: BattleSetup['marchType']; active: BattleSetup['active'] } {
+  let sources = profile.sources;
+  let active = setup.active;
+  let marchType = setup.marchType;
+
+  if (sections.has('target')) {
+    marchType = 'epic';
+    const event = eventIdOf(report.target.name);
+    if (event !== undefined) active = { ...active, events: [event] };
+  }
+
+  if (sections.has('captains')) {
+    let roster = sources.captains;
+    const ridden: string[] = [];
+    for (const captain of report.captains) {
+      const captainId = captainIdOf(captain.name);
+      if (captainId === undefined) continue;
+      const star = Math.max(0, Math.min(6, captain.stars - 1));
+      const owned = roster.find((entry) => entry.captainId === captainId);
+      if (owned === undefined) {
+        const id = mintSourceId();
+        roster = [...roster, { id, captainId, level: captain.level, star }];
+        ridden.push(id);
+      } else {
+        roster = roster.map((entry) => (entry === owned ? { ...entry, level: captain.level, star } : entry));
+        ridden.push(owned.id);
+      }
+    }
+    sources = { ...sources, captains: roster };
+    active = { ...active, captains: ridden.slice(0, 3) };
+  }
+
+  if (sections.has('artifacts')) {
+    let roster = sources.artifacts;
+    const carried: string[] = [];
+    for (const { artifact, record } of artifactPlan(report).known) {
+      const fields = entryFields(artifact, record);
+      const owned = roster.find((entry) => entry.artifactId === record.id);
+      if (owned === undefined) {
+        const id = mintSourceId();
+        roster = [...roster, { id, artifactId: record.id, ...fields }];
+        carried.push(id);
+      } else {
+        const { lines: _old, ...rest } = owned;
+        roster = roster.map((entry) => (entry === owned ? { ...rest, ...fields } : entry));
+        carried.push(owned.id);
+      }
+    }
+    sources = { ...sources, artifacts: roster };
+    active = { ...active, artifacts: carried.slice(0, 3) };
+  }
+
+  if (sections.has('equipment')) {
+    const { entryIds } = matchEquipment(report.equipment, sources.equipment, active.equipment);
+    active = { ...active, equipment: entryIds };
+  }
+
   if (sections.has('dragon') && report.dragon !== null) {
     const { armyStrength, armyHealth } = report.dragon;
-    updateSources(profile.id, (sources): ProfileSources => ({
+    sources = {
       ...sources,
       dragon: {
         ...sources.dragon,
         strength: { ...sources.dragon.strength, army: armyStrength },
         health: { ...sources.dragon.health, army: armyHealth },
       },
-    }));
+    };
+    active = { ...active, dragon: true };
   }
-  const worn = sections.has('equipment')
-    ? matchEquipment(
-        report.equipment,
-        profile.sources.equipment,
-        selectActiveSetup(useStore.getState())?.active.equipment ?? [],
-      ).entryIds
-    : [];
-  const ridden: string[] = [];
-  const carried: string[] = [];
-  if (sections.has('artifacts')) {
-    updateSources(profile.id, (sources): ProfileSources => {
-      let roster = sources.artifacts;
-      for (const { artifact, record } of artifactPlan(report).known) {
-        const fields = entryFields(artifact, record);
-        const owned = roster.find((entry) => entry.artifactId === record.id);
-        if (owned === undefined) {
-          const id = mintSourceId();
-          roster = [...roster, { id, artifactId: record.id, ...fields }];
-          carried.push(id);
-        } else {
-          const { lines: _old, ...rest } = owned;
-          roster = roster.map((entry) => (entry === owned ? { ...rest, ...fields } : entry));
-          carried.push(owned.id);
-        }
-      }
-      return { ...sources, artifacts: roster };
-    });
-  }
-  if (sections.has('captains')) {
-    updateSources(profile.id, (sources): ProfileSources => {
-      let roster = sources.captains;
-      for (const captain of report.captains) {
-        const captainId = captainIdOf(captain.name);
-        if (captainId === undefined) continue;
-        const star = Math.max(0, Math.min(6, captain.stars - 1));
-        const owned = roster.find((entry) => entry.captainId === captainId);
-        if (owned === undefined) {
-          const id = mintSourceId();
-          roster = [...roster, { id, captainId, level: captain.level, star }];
-          ridden.push(id);
-        } else {
-          roster = roster.map((entry) => (entry === owned ? { ...entry, level: captain.level, star } : entry));
-          ridden.push(owned.id);
-        }
-      }
-      return { ...sources, captains: roster };
-    });
-  }
-  useStore.getState().updateActiveSetup((setup) => {
-    let active = setup.active;
-    let marchType = setup.marchType;
-    if (sections.has('target')) {
-      marchType = 'epic';
-      const event = eventIdOf(report.target.name);
-      if (event !== undefined) active = { ...active, events: [event] };
-    }
-    if (sections.has('captains')) active = { ...active, captains: ridden.slice(0, 3) };
-    if (sections.has('dragon') && report.dragon !== null) active = { ...active, dragon: true };
-    if (sections.has('equipment')) active = { ...active, equipment: worn };
-    if (sections.has('artifacts')) active = { ...active, artifacts: carried.slice(0, 3) };
-    return { marchType, active };
-  });
+
+  return { sources, marchType, active };
+}
+
+export function applyReport(report: BattleReport, sections: ReadonlySet<ReportSection>): void {
+  const state = useStore.getState();
+  const profile = selectActiveProfile(state);
+  const setup = selectActiveSetup(state);
+  if (profile === undefined || setup === undefined) return;
+  const adapted = adaptScenario(report, profile, setup, sections);
+  updateSources(profile.id, () => adapted.sources);
+  state.updateActiveSetup({ marchType: adapted.marchType, active: adapted.active });
 }

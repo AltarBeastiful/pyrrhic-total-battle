@@ -19,6 +19,7 @@ const envelopeSchema = z.object({
   entry_id: z.string(),
   type: z.string(),
   state: z.string(),
+  created: z.number(),
   decoder_version: z.number().nullable(),
   game_data: z.string().nullable(),
 });
@@ -37,7 +38,7 @@ const effectSchema = z.object({
       z.object({
         stat: z.string(),
         percent: z.number().optional(),
-        applies_to: z.object({ total: z.number() }).optional(),
+        applies_to: z.object({ total: z.number(), units: z.array(z.number()).optional() }).optional(),
       }),
     )
     .optional(),
@@ -55,6 +56,11 @@ const exportSchema = z.object({
             Atom: z.object({
               Heroes: z.array(heroSchema),
               Equipment: z.array(z.object({ EquipmentId: z.number() })),
+              GeneratedEffects: z.array(z.object({ EffectId: z.number(), Count: z.number() })),
+              BuffEffects: z.array(
+                z.object({ EffectId: z.number(), StartTs: z.number().optional(), FinishTs: z.number().optional() }),
+              ),
+              UnitsWithLifetime: z.array(z.object({ UnitId: z.number() })),
               Dragons: z.record(z.string(), z.object({ Level: z.number(), Grade: z.number() })),
             }),
             Artifacts: z.array(artifactSchema),
@@ -63,6 +69,7 @@ const exportSchema = z.object({
         .min(1),
     }),
     names: z.object({
+      units: z.record(z.string(), z.object({ name: z.string() })),
       artifacts: z.record(z.string(), z.object({ name: z.string() })),
       equipment: z.record(z.string(), z.object({ name: z.string(), tier: z.number(), effects: z.array(z.number()) })),
       dragons: z.record(
@@ -123,6 +130,17 @@ export interface ReportPiece {
   stats: PieceStat[];
 }
 
+/** What the report's effects give one unit of the army, in percent as the game states them. */
+export interface ReportUnitBonus {
+  unitId: number;
+  name: string;
+  /** Army strength, plus the strength against epic monsters the artifacts give. */
+  strength: number;
+  health: number;
+  /** Chance to deal double damage, from effects alone (a unit's own base chance is not in it). */
+  crit: number;
+}
+
 export interface BattleReport {
   entryId: string;
   target: { name: string; level: number };
@@ -130,6 +148,8 @@ export interface BattleReport {
   captains: ReportCaptain[];
   /** In captain slot order. */
   artifacts: ReportArtifact[];
+  /** One per unit type of the army, in the report's order. */
+  unitBonuses: ReportUnitBonus[];
   /** Every piece worn, as often as it is worn. */
   equipment: ReportPiece[];
   /** Null when the march had no dragon. */
@@ -199,6 +219,35 @@ export function parseReport(text: string): ParsedReport {
     );
     return [{ name: piece.name, tier: piece.tier, stats }];
   });
+  const atom = entry.AttackerAllies[0]!.Atom;
+  // Generated effects count once per `Count`; the buffs that were running when the battle was fought count once.
+  const live = [
+    ...atom.GeneratedEffects.map(({ EffectId: id, Count: times }) => ({ id, times })),
+    ...atom.BuffEffects.filter(
+      (buff) =>
+        (buff.StartTs === undefined || buff.StartTs <= envelope.data.created) &&
+        (buff.FinishTs === undefined || envelope.data.created <= buff.FinishTs),
+    ).map(({ EffectId: id }) => ({ id, times: 1 })),
+  ];
+  const unitBonuses = atom.UnitsWithLifetime.map(({ UnitId: unitId }) => {
+    const sum = (stats: readonly string[]): number =>
+      live.reduce(
+        (total, { id, times }) =>
+          total +
+          times *
+            (names.effects[String(id)]?.values ?? [])
+              .filter((value) => stats.includes(value.stat) && value.applies_to?.units?.includes(unitId) === true)
+              .reduce((inner, value) => inner + (value.percent ?? 0), 0),
+        0,
+      );
+    return {
+      unitId,
+      name: names.units[String(unitId)]?.name ?? `Unit ${String(unitId)}`,
+      strength: sum(['UNIT_POWER', 'UNIT_POWER_EPIC_MONSTERS']),
+      health: sum(['UNIT_HEALTH']),
+      crit: sum(['UNIT_CRIT']),
+    };
+  });
   const dragonEntry = Object.entries(entry.AttackerAllies[0]!.Atom.Dragons)[0];
   let dragon: ReportDragon | null = null;
   if (dragonEntry !== undefined) {
@@ -209,5 +258,5 @@ export function parseReport(text: string): ParsedReport {
       lines.filter(([name]) => name === label).reduce((sum, [, value]) => sum + value, 0);
     dragon = { armyStrength: total('Army strength'), armyHealth: total('Army health') };
   }
-  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, artifacts, equipment, dragon, warnings } };
+  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, artifacts, unitBonuses, equipment, dragon, warnings } };
 }
