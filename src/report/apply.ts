@@ -7,7 +7,7 @@ import { mintSourceId, updateSources } from '@/state/actions/bonuses';
 import type { BattleSetup, Profile, ProfileSources, ProfileTroops } from '@/state/schema';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
 
-import { artifactRecordOf, entryFields } from './artifacts';
+import { artifactRecordOf, entryFields, unexpressedLines } from './artifacts';
 import { matchEquipment } from './equipment';
 import type { BattleReport } from './parse';
 import { plain, unitNamed } from './names';
@@ -31,7 +31,8 @@ export function artifactPlan(report: BattleReport) {
     return record === undefined ? [] : [{ artifact, record }];
   });
   const unknown = report.artifacts.filter((a) => artifactRecordOf(a.name) === undefined).map((a) => a.name);
-  return { known, unknown };
+  const unexpressed = known.flatMap(({ artifact, record }) => unexpressedLines(artifact, record));
+  return { known, unknown, unexpressed };
 }
 
 const TIER_ROWS = { guardsmen: 'guardsmen', specialist: 'specialists', engineers: 'engineers', monster: 'monsters' } as const;
