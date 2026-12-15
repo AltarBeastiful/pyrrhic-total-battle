@@ -361,3 +361,24 @@ test('the unmatched pieces are named with their tier and slot', () => {
   expect(screen.getByText('Not in your equipment: Scale Helm of Valor, tier 4 (helm)')).toBeTruthy();
   expect(screen.getByText('Not in your equipment: Shining Royal Shield, tier 1 (shield)')).toBeTruthy();
 });
+
+test('B-53: undo takes back one applied section at a time, last first, and reads the account in between', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  for (const name of ['Target and march type', 'Equipment', 'Dragon', 'Tier ranges']) {
+    fireEvent.click(screen.getByRole('checkbox', { name }));
+  }
+  apply();
+  expect(profile().sources.captains.length).toBe(3);
+  expect(profile().sources.artifacts.length).toBeGreaterThan(0);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Undo Artifacts' }));
+  expect(profile().sources.artifacts).toEqual([]);
+  expect(setup().active.artifacts).toEqual([]);
+  expect(profile().sources.captains.length).toBe(3);
+  expect(setup().active.captains.length).toBe(3);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Undo Captains' }));
+  expect(profile().sources.captains).toEqual([]);
+  expect(setup().active.captains).toEqual([]);
+  expect(screen.queryByRole('button', { name: /^Undo/ })).toBeNull();
+});
