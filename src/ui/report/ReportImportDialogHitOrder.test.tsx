@@ -44,15 +44,15 @@ describe.each(PATHS)('the Battle order tab, hit order, %s path', (_name, kernel)
     renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
     fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
 
-    expect(
-      screen.getByText(
-        'First difference at position 1: Rider I is hit first in the report, Swordsman I in Pyrrhic',
-      ),
-    ).toBeTruthy();
-    // Both tables: the hit order first, the strike order under it.
-    expect(screen.getByRole('row', { name: /^1 Rider I( wiped)? Swordsman I$/ })).toBeTruthy();
-    expect(screen.getByRole('row', { name: /^2 Battle Boar( wiped)? Swordsman II$/ })).toBeTruthy();
-    expect(screen.getByRole('row', { name: /^25 Arbalester( wiped)? Arbalester$/ })).toBeTruthy();
+    // The board: the report's place on the left, Pyrrhic's on the right, the shift as a badge.
+    const left = screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ });
+    expect(left.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByRole('button', { name: /^Pyrrhic place 1: Swordsman I/ })).toBeTruthy();
+    const moved = screen.getByRole('button', { name: /^Pyrrhic place \d+: Rider I(,|$)/ });
+    expect(within(moved).getByText(/^[▲▼] \d+$/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Report place 25: Arbalester/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Pyrrhic place 25: Arbalester/ })).toBeTruthy();
+    expect(screen.getAllByRole('img', { name: 'wiped' }).length).toBeGreaterThan(0);
     expect(
       screen.getByText('First difference at position 1: Battle Boar in the report, Swordsman I in Pyrrhic'),
     ).toBeTruthy();
@@ -90,7 +90,38 @@ test('a type is wiped when any hit on it left none, and the hit-order table says
 
   renderWithTheme(<ReportImportDialog text={JSON.stringify(report)} onClose={() => {}} />);
   fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
-  const row = screen.getByRole('row', { name: /^1 Rider I/ });
-  expect(within(row).getByText('wiped')).toBeTruthy();
-  expect(screen.getAllByText('wiped')).toHaveLength(parsed.report.hitOrder.filter((hit) => hit.wiped).length);
+  const left = screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ });
+  expect(within(left).getByRole('img', { name: 'wiped' })).toBeTruthy();
+  expect(screen.getAllByRole('img', { name: 'wiped' })).toHaveLength(
+    parsed.report.hitOrder.filter((hit) => hit.wiped).length,
+  );
+});
+
+test('hover and focus follow a stack across, a tap pins it, a second tap lets go', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
+  const left = screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ });
+  const right = screen.getByRole('button', { name: /^Pyrrhic place \d+: Rider I(,|$)/ });
+  const other = screen.getByRole('button', { name: /^Report place 2: Battle Boar/ });
+  expect(left.getAttribute('data-on')).toBeNull();
+
+  fireEvent.mouseEnter(left);
+  expect(right.getAttribute('data-on')).toBe('true');
+  expect(other.getAttribute('data-dim')).toBe('true');
+  expect(document.querySelector('[data-line="Rider I"]')?.getAttribute('data-on')).toBe('true');
+  fireEvent.mouseLeave(left);
+  expect(right.getAttribute('data-on')).toBeNull();
+
+  fireEvent.focus(right);
+  expect(left.getAttribute('data-on')).toBe('true');
+  fireEvent.blur(right);
+  expect(left.getAttribute('data-on')).toBeNull();
+
+  fireEvent.click(right);
+  fireEvent.mouseLeave(right);
+  expect(left.getAttribute('aria-pressed')).toBe('true');
+  expect(left.getAttribute('data-on')).toBe('true');
+  fireEvent.click(left);
+  expect(left.getAttribute('aria-pressed')).toBe('false');
+  expect(right.getAttribute('data-on')).toBeNull();
 });

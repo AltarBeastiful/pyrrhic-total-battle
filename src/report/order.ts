@@ -109,3 +109,23 @@ export function compareHitOrder(report: BattleReport, context: OrderContext): Or
     new Set(report.hitOrder.filter((hit) => hit.wiped).map((hit) => hit.name)),
   );
 }
+
+/** B-61: one stack's place in the report's order and in Pyrrhic's. */
+export interface Placement {
+  name: string;
+  /** 1-based place in the report. */
+  report: number;
+  /** 1-based place in Pyrrhic's order. */
+  pyrrhic: number;
+  /** Pyrrhic place minus report place: positive is later in Pyrrhic, negative earlier. */
+  shift: number;
+}
+
+/** Each reported stack, in report order, with where Pyrrhic puts it. */
+export function placements(comparison: OrderComparison): Placement[] {
+  return comparison.rows.map((row) => {
+    const at = comparison.rows.findIndex((other) => other.pyrrhic === row.report);
+    const pyrrhic = at < 0 ? row.position : at + 1;
+    return { name: row.report, report: row.position, pyrrhic, shift: pyrrhic - row.position };
+  });
+}
