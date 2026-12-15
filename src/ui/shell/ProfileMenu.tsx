@@ -23,6 +23,7 @@ import { LazySurface } from '../lazy';
 import { downloadJson } from '../profile/download';
 import { ImportDialog } from '../profile/ImportDialog';
 import { ReportImportDialog } from '../report/ReportImportDialog';
+import { ReportSourceDialog } from '../report/ReportSourceDialog';
 import { useUiStore } from '../uiStore';
 import { saveStatus } from './state';
 
@@ -116,7 +117,7 @@ export function ProfileMenu() {
   const [dialog, setDialog] = useState<DialogKind | null>(null);
   const [importState, setImportState] = useState<ImportState>(EMPTY_IMPORT);
   const fileInput = useRef<HTMLInputElement>(null);
-  const reportInput = useRef<HTMLInputElement>(null);
+  const [sourceOpen, setSourceOpen] = useState(false);
   const reportText = useUiStore((state) => state.pendingReport);
   const setReportText = useUiStore((state) => state.setPendingReport);
 
@@ -225,7 +226,7 @@ export function ProfileMenu() {
           label: 'Import battle report',
           icon: <Upload size={ICON} aria-hidden />,
           onSelect: () => {
-            reportInput.current?.click();
+            setSourceOpen(true);
           },
         },
       ],
@@ -323,16 +324,11 @@ export function ProfileMenu() {
         }}
       />
 
-      <input
-        ref={reportInput}
-        type="file"
-        accept="application/json,.json"
-        aria-label="Battle report file"
-        style={{ display: 'none' }}
-        onChange={(event) => {
-          const file = event.target.files?.[0];
-          event.target.value = '';
-          if (file) void file.text().then(setReportText);
+      <ReportSourceDialog
+        opened={sourceOpen}
+        onText={setReportText}
+        onClose={() => {
+          setSourceOpen(false);
         }}
       />
 
