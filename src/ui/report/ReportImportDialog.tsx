@@ -15,7 +15,8 @@ import {
   undoReportStep,
 } from '@/report/apply';
 import { adaptLines } from '@/report/lines';
-import { compareOrder } from '@/report/order';
+import { compareHitOrder, compareOrder } from '@/report/order';
+import type { OrderComparison } from '@/report/order';
 import { compareBonuses } from '@/report/compare';
 import type { UnitComparison } from '@/report/compare';
 import { matchEquipment } from '@/report/equipment';
@@ -169,41 +170,62 @@ function BonusesTab({ report, ticked }: { report: BattleReport; ticked: Readonly
   );
 }
 
+function OrderTable({ comparison }: { comparison: OrderComparison }) {
+  return (
+    <Table>
+      <Table.Thead>
+        <Table.Tr>
+          <Table.Th>#</Table.Th>
+          <Table.Th>Report</Table.Th>
+          <Table.Th>Pyrrhic</Table.Th>
+        </Table.Tr>
+      </Table.Thead>
+      <Table.Tbody>
+        {comparison.rows.map((row) => (
+          <Table.Tr key={row.position} {...(row.same ? {} : { bg: 'var(--mantine-color-warning-light)' })}>
+            <Table.Td>{row.position}</Table.Td>
+            <Table.Td>{row.report}</Table.Td>
+            <Table.Td>{row.pyrrhic}</Table.Td>
+          </Table.Tr>
+        ))}
+      </Table.Tbody>
+    </Table>
+  );
+}
+
 function OrderTab({ report, ticked }: { report: BattleReport; ticked: ReadonlySet<ReportSection> }) {
   const profile = useStore(selectActiveProfile);
   const setup = useStore(selectActiveSetup);
   if (profile === undefined || setup === undefined) return null;
   const adapted = adaptScenario(report, profile, setup, ticked);
-  const { totals, enemy, activeEvents } = buildStackRequest(
+  const request = buildStackRequest(
     { ...profile, sources: adapted.sources, troops: adapted.troops },
     { ...setup, marchType: adapted.marchType, active: adapted.active },
   );
-  const { rows, first } = compareOrder(report, { totals, enemy, activeEvents });
+  const hits = compareHitOrder(report, request);
+  const strikes = compareOrder(report, request);
   return (
-    <Stack gap="sm">
-      <Text size="sm">
-        {first === null
-          ? 'Your units struck in the order Pyrrhic expects.'
-          : `First difference at position ${String(first.position)}: ${first.report} in the report, ${first.pyrrhic} in Pyrrhic`}
-      </Text>
-      <Table>
-        <Table.Thead>
-          <Table.Tr>
-            <Table.Th>#</Table.Th>
-            <Table.Th>Report</Table.Th>
-            <Table.Th>Pyrrhic</Table.Th>
-          </Table.Tr>
-        </Table.Thead>
-        <Table.Tbody>
-          {rows.map((row) => (
-            <Table.Tr key={row.position} {...(row.same ? {} : { bg: 'var(--mantine-color-warning-light)' })}>
-              <Table.Td>{row.position}</Table.Td>
-              <Table.Td>{row.report}</Table.Td>
-              <Table.Td>{row.pyrrhic}</Table.Td>
-            </Table.Tr>
-          ))}
-        </Table.Tbody>
-      </Table>
+    <Stack gap="md">
+      {hits !== null && (
+        <Stack gap="sm">
+          <Text fw={600}>Who gets hit first</Text>
+          <Text size="sm">
+            {hits.first === null
+              ? 'Your stacks are hit in the order Pyrrhic expects.'
+              : `First difference at position ${String(hits.first.position)}: ${hits.first.report} is hit first in the report, ${hits.first.pyrrhic} in Pyrrhic`}
+          </Text>
+          <OrderTable comparison={hits} />
+        </Stack>
+      )}
+      <Stack gap="sm">
+        <Text fw={600}>Who strikes first</Text>
+        <Text size="sm">
+          {strikes.first === null
+            ? 'Your units struck in the order Pyrrhic expects.'
+            : `First difference at position ${String(strikes.first.position)}: ${strikes.first.report} in the report, ${strikes.first.pyrrhic} in Pyrrhic`}
+        </Text>
+        <OrderTable comparison={strikes} />
+      </Stack>
     </Stack>
   );
 }

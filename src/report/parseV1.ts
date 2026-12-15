@@ -6,7 +6,15 @@
  */
 import { z } from 'zod';
 
-import type { BattleReport, ParsedReport, PieceStat, ReportArtifact, ReportPiece, ReportStat } from './parse';
+import type {
+  BattleReport,
+  ParsedReport,
+  PieceStat,
+  ReportArtifact,
+  ReportHit,
+  ReportPiece,
+  ReportStat,
+} from './parse';
 import { NOT_A_REPORT, TESTED_DECODER_VERSIONS, TESTED_GAME_DATA } from './parse';
 
 const sourceSchema = z.object({ effect_id: z.number(), name: z.string(), stat: z.string(), pct: z.number() });
@@ -69,7 +77,14 @@ const v1Schema = z.object({
       sources: z.array(sourceSchema),
     }),
   ),
-  steps: z.array(z.object({ side: z.string(), striker_unit: z.number() })),
+  steps: z.array(
+    z.object({
+      side: z.string(),
+      striker_unit: z.number(),
+      target_unit: z.number().optional(),
+      target_count_after: z.number().optional(),
+    }),
+  ),
 });
 
 type V1 = z.infer<typeof v1Schema>;
@@ -202,6 +217,19 @@ export function parseV1(json: unknown): ParsedReport {
       name: nameOf.get(step.striker_unit) ?? `Unit ${String(step.striker_unit)}`,
     });
   }
+  // B-58: the defender's steps name which of our types each hit lands on; the first one on a type places it.
+  const hitOrder: ReportHit[] = [];
+  for (const step of data.steps) {
+    if (step.side !== 'D' || step.target_unit === undefined) continue;
+    const unitId = step.target_unit;
+    const name = nameOf.get(unitId);
+    if (name === undefined || hitOrder.some((hit) => hit.unitId === unitId)) continue;
+    hitOrder.push({ unitId, name, wiped: step.target_count_after === 0 });
+  }
+  for (const unit of attacker.units) {
+    if (!hitOrder.some((hit) => hit.unitId === unit.unit_id))
+      hitOrder.push({ unitId: unit.unit_id, name: unit.name, wiped: false });
+  }
   const unitBonuses = attacker.units.map((unit) => {
     const bonus = data.bonuses_by_unit[String(unit.unit_id)];
     const epicStrength = bonus?.strength_vs_epic_monsters_pct ?? 0;
@@ -232,6 +260,7 @@ export function parseV1(json: unknown): ParsedReport {
       captains,
       artifacts: artifactsOf(data),
       strikeOrder,
+      hitOrder,
       unitBonuses,
       equipment: piecesOf(data),
       // The format gives the dragon's level and grade, not what they give the army.
