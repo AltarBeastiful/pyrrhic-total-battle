@@ -5,7 +5,7 @@
 import { Alert, Button, Checkbox, Group, Stack, Table, Tabs, Text } from '@mantine/core';
 import { useState } from 'react';
 
-import { adaptScenario, applyReport, artifactPlan, REPORT_SECTIONS } from '@/report/apply';
+import { adaptScenario, appliedSections, applyReport, artifactPlan, clearReportSteps, REPORT_SECTIONS, undoReportStep } from '@/report/apply';
 import { adaptLines } from '@/report/lines';
 import { compareOrder } from '@/report/order';
 import { compareBonuses } from '@/report/compare';
@@ -171,6 +171,7 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
   const active = useStore(selectActiveSetup);
   const parsed = text === null ? null : parseReport(text);
   const [off, setOff] = useState<ReadonlySet<ReportSection>>(new Set());
+  const [applied, setApplied] = useState<ReportSection[]>([]);
   const changes =
     parsed?.ok === true && profile !== undefined && active !== undefined
       ? adaptLines(parsed.report, profile, active)
@@ -191,11 +192,23 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
           {parsed?.ok === true && (
             <Button
               onClick={() => {
+                clearReportSteps();
                 applyReport(parsed.report, ticked);
-                onClose();
+                setApplied(appliedSections());
               }}
             >
               Apply to my account
+            </Button>
+          )}
+          {applied.length > 0 && (
+            <Button
+              variant="default"
+              onClick={() => {
+                undoReportStep();
+                setApplied(appliedSections());
+              }}
+            >
+              {`Undo ${SECTION_LABELS[applied[applied.length - 1] as ReportSection]}`}
             </Button>
           )}
         </Group>
@@ -257,7 +270,7 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
                         </Stack>
                       </Disclosure>
                     ) : (
-                      <Text size="sm" c={ticked.has(section) ? undefined : 'dimmed'} pl={28}>
+                      <Text size="sm" {...(ticked.has(section) ? {} : { c: 'dimmed' as const })} pl={28}>
                         {lines.summary}
                       </Text>
                     ))}

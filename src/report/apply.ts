@@ -148,13 +148,75 @@ export function adaptScenario(
   return { sources, troops, marchType, active };
 }
 
+/**
+ * B-53: what one section writes, so it can be taken back alone. The store has no history, so the importer keeps
+ * its own stack for the session. Every section owns separate fields, so each is its own step; nothing needs to
+ * be bundled. Undo restores only that section's fields, leaving later edits to the rest of the account alone.
+ */
+interface Step {
+  section: ReportSection;
+  profileId: string;
+  restore: (sources: ProfileSources) => ProfileSources;
+  troops?: ProfileTroops;
+  setup: Partial<Pick<BattleSetup, 'marchType'>> & { active: Partial<BattleSetup['active']> };
+}
+
+const undoStack: Step[] = [];
+
+/** The sections applied so far and not yet undone, oldest first. */
+export const appliedSections = (): ReportSection[] => undoStack.map((step) => step.section);
+
+/** Forget the stack (a new import, a different profile). */
+export const clearReportSteps = (): void => {
+  undoStack.length = 0;
+};
+
+const stepFor = (section: ReportSection, profile: Profile, setup: BattleSetup): Step => {
+  const before = profile.sources;
+  switch (section) {
+    case 'target':
+      return { section, profileId: profile.id, restore: (s) => s, setup: { marchType: setup.marchType, active: { events: setup.active.events } } };
+    case 'captains':
+      return { section, profileId: profile.id, restore: (s) => ({ ...s, captains: before.captains }), setup: { active: { captains: setup.active.captains } } };
+    case 'artifacts':
+      return { section, profileId: profile.id, restore: (s) => ({ ...s, artifacts: before.artifacts }), setup: { active: { artifacts: setup.active.artifacts } } };
+    case 'equipment':
+      return { section, profileId: profile.id, restore: (s) => s, setup: { active: { equipment: setup.active.equipment } } };
+    case 'dragon':
+      return { section, profileId: profile.id, restore: (s) => ({ ...s, dragon: before.dragon }), setup: { active: { dragon: setup.active.dragon } } };
+    case 'tiers':
+      return { section, profileId: profile.id, restore: (s) => s, troops: profile.troops, setup: { active: {} } };
+  }
+};
+
+/** Applies the ticked sections one at a time, each as its own undoable step, in the table's order. */
 export function applyReport(report: BattleReport, sections: ReadonlySet<ReportSection>): void {
+  for (const section of REPORT_SECTIONS) {
+    if (!sections.has(section)) continue;
+    const state = useStore.getState();
+    const profile = selectActiveProfile(state);
+    const setup = selectActiveSetup(state);
+    if (profile === undefined || setup === undefined) return;
+    const adapted = adaptScenario(report, profile, setup, new Set([section]));
+    undoStack.push(stepFor(section, profile, setup));
+    updateSources(profile.id, () => adapted.sources);
+    if (adapted.troops !== profile.troops) state.updateProfile(profile.id, () => ({ troops: adapted.troops }));
+    state.updateActiveSetup({ marchType: adapted.marchType, active: adapted.active });
+  }
+}
+
+/** Takes back the last applied section; returns it, or undefined when nothing is left to undo. */
+export function undoReportStep(): ReportSection | undefined {
+  const step = undoStack.pop();
+  if (step === undefined) return undefined;
   const state = useStore.getState();
-  const profile = selectActiveProfile(state);
   const setup = selectActiveSetup(state);
-  if (profile === undefined || setup === undefined) return;
-  const adapted = adaptScenario(report, profile, setup, sections);
-  updateSources(profile.id, () => adapted.sources);
-  if (adapted.troops !== profile.troops) state.updateProfile(profile.id, () => ({ troops: adapted.troops }));
-  state.updateActiveSetup({ marchType: adapted.marchType, active: adapted.active });
+  if (setup === undefined || selectActiveProfile(state)?.id !== step.profileId) return step.section;
+  updateSources(step.profileId, step.restore);
+  if (step.troops !== undefined) {
+    const troops = step.troops;
+    state.updateProfile(step.profileId, () => ({ troops }));
+  }
+  state.updateActiveSetup((current) => ({ ...step.setup, active: { ...current.active, ...step.setup.active } }));
+  return step.section;
 }

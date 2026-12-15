@@ -327,3 +327,24 @@ test('captain changes fold into one expandable summary line', () => {
   expect(screen.getByText('Cleopatra: level 90 → 100')).toBeTruthy();
   expect(screen.getByText('Aurora: added at level 60')).toBeTruthy();
 });
+
+test('B-53: undo takes back one applied section at a time, last first, and reads the account in between', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  for (const name of ['Target and march type', 'Equipment', 'Dragon', 'Tier ranges']) {
+    fireEvent.click(screen.getByRole('checkbox', { name }));
+  }
+  apply();
+  expect(profile().sources.captains.length).toBe(3);
+  expect(profile().sources.artifacts.length).toBeGreaterThan(0);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Undo Artifacts' }));
+  expect(profile().sources.artifacts).toEqual([]);
+  expect(setup().active.artifacts).toEqual([]);
+  expect(profile().sources.captains.length).toBe(3);
+  expect(setup().active.captains.length).toBe(3);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Undo Captains' }));
+  expect(profile().sources.captains).toEqual([]);
+  expect(setup().active.captains).toEqual([]);
+  expect(screen.queryByRole('button', { name: /^Undo/ })).toBeNull();
+});
