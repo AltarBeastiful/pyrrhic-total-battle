@@ -1,0 +1,64 @@
+/** B-60: the Bonuses recap, per group, from hand-written comparisons. */
+import { expect, test } from 'vitest';
+
+import { gapLevel, recapBonuses } from './compare';
+import type { UnitComparison } from './compare';
+
+const unit = (
+  name: string,
+  family: UnitComparison['family'],
+  tier: number,
+  strength: [number, number],
+  health: [number, number],
+): UnitComparison => ({
+  unitId: 1,
+  name,
+  label: name.slice(0, 3).toUpperCase(),
+  family,
+  tier,
+  category: 'ranged',
+  report: { strength: strength[0], health: health[0], crit: 0 },
+  pyrrhic: { strength: strength[1], health: health[1], crit: 0 },
+  epicStrength: 0,
+  reportEpicStrength: 0,
+});
+
+test('a gap is within 0.5 points, up to 5, or above', () => {
+  expect([0, 0.49, -0.49].map(gapLevel)).toEqual(['same', 'same', 'same']);
+  expect([0.5, 5, -5].map(gapLevel)).toEqual(['near', 'near', 'near']);
+  expect([5.1, -20].map(gapLevel)).toEqual(['far', 'far']);
+});
+
+const rows = [
+  unit('Archer', 'guardsmen', 1, [700, 697], [112, 98]),
+  unit('Archer', 'guardsmen', 4, [700, 697], [112, 98]),
+  unit('Swordsman', 'specialists', 1, [670, 670], [161, 146]),
+  unit('Knight', 'mercenaries', 0, [670, 670], [161, 161]),
+];
+
+test('groups sort by the largest gap, and a group with no gap is flagged flat', () => {
+  const { groups } = recapBonuses(rows);
+  expect(groups.map((group) => group.family)).toEqual(['specialists', 'guardsmen', 'mercenaries']);
+  expect(groups.map((group) => group.flat)).toEqual([false, false, true]);
+  expect(groups[1]).toMatchObject({ units: 2, strength: { report: 700, pyrrhic: 697, gap: 3 } });
+  expect(groups[1]!.health).toMatchObject({ report: 112, pyrrhic: 98, gap: 14 });
+});
+
+test('the totals are the mean gap over every unit and name the worst unit', () => {
+  const { totals } = recapBonuses(rows);
+  expect(totals.strength.gap).toBeCloseTo(1.5, 5);
+  expect(totals.health.gap).toBeCloseTo(10.75, 5);
+  expect(totals.health.worst).toMatchObject({ label: 'SWO', tier: 1, gap: 15 });
+});
+
+test('units are listed biggest gap first and a unit with no gap is flagged flat', () => {
+  const { groups } = recapBonuses([...rows, unit('Archer', 'guardsmen', 2, [700, 700], [112, 112])]);
+  const guards = groups.find((group) => group.family === 'guardsmen')!;
+  expect(guards.rows.map((row) => row.tier)).toEqual([1, 4, 2]);
+  expect(guards.rows.map((row) => row.flat)).toEqual([false, false, true]);
+});
+
+test('a unit Pyrrhic has no sheet for is left out of the recap', () => {
+  const orphan = { ...unit('Ghost', 'monsters', 0, [1, 1], [1, 1]), pyrrhic: null };
+  expect(recapBonuses([orphan]).groups).toEqual([]);
+});
