@@ -1,0 +1,65 @@
+/**
+ * B-47: the dialog behind "Import battle report". A report builds a scenario; nothing reaches the account
+ * until the owner applies it.
+ */
+import { Alert, Button, Group, Stack, Text } from '@mantine/core';
+
+import { parseReport } from '@/report/parse';
+
+import { Dialog } from '../kit';
+
+export interface ReportImportDialogProps {
+  /** The file's text, or null while the dialog is closed. */
+  text: string | null;
+  onClose: () => void;
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <Text component="div" size="sm" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem' }}>
+      <Text span c="dimmed" inherit>
+        {label}
+      </Text>
+      <Text span fw={500} inherit>
+        {value}
+      </Text>
+    </Text>
+  );
+}
+
+export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
+  const parsed = text === null ? null : parseReport(text);
+  return (
+    <Dialog
+      opened={parsed !== null}
+      onClose={onClose}
+      title="Import battle report"
+      description="Check what the report fought with before anything reaches your account."
+      size="md"
+      footer={
+        <Group justify="flex-end" gap="sm">
+          <Button variant="default" onClick={onClose}>
+            Close
+          </Button>
+        </Group>
+      }
+    >
+      <Stack gap="sm">
+        {parsed?.ok === false && (
+          <Alert color="danger" variant="light">
+            {parsed.reason}
+          </Alert>
+        )}
+        {parsed?.ok === true && (
+          <Stack gap={6}>
+            <Row label="Target" value={`${parsed.report.target.name}, level ${String(parsed.report.target.level)}`} />
+            <Row
+              label="Captains"
+              value={parsed.report.captains.map((c) => `${c.name} ${String(c.level)}`).join(', ')}
+            />
+          </Stack>
+        )}
+      </Stack>
+    </Dialog>
+  );
+}
