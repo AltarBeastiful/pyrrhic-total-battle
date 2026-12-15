@@ -78,3 +78,35 @@ test('a share is above 100 when Pyrrhic gives more, and 100 when the report stat
 });
 
 const mean = (values: number[]): number => values.reduce((a, b) => a + b, 0) / values.length;
+
+test('B-65: units with identical figures merge into one line by tier range; a differing unit stays alone', () => {
+  const { groups } = recapBonuses([
+    unit('Archer', 'guardsmen', 1, [700, 697], [112, 98]),
+    unit('Archer', 'guardsmen', 2, [700, 697], [112, 98]),
+    unit('Archer', 'guardsmen', 3, [700, 697], [112, 98]),
+    unit('Archer', 'guardsmen', 4, [700, 697], [112, 90]),
+  ]);
+  const lines = groups[0]!.lines;
+  expect(lines.map((line) => [line.label, line.tiers])).toEqual([
+    ['ARC', [4]],
+    ['ARC', [1, 2, 3]],
+  ]);
+});
+
+test('B-65: the epic mark shows only when the epic part differs between report and Pyrrhic', () => {
+  const same = {
+    ...unit('Archer', 'guardsmen', 1, [700, 690], [112, 98]),
+    reportEpicStrength: 257,
+    epicStrength: 257,
+  };
+  const differs = {
+    ...unit('Swordsman', 'guardsmen', 1, [700, 690], [112, 98]),
+    reportEpicStrength: 257,
+    epicStrength: 200,
+  };
+  const lines = recapBonuses([same, differs]).groups[0]!.lines;
+  expect(lines.map((line) => [line.label, line.epic])).toEqual([
+    ['ARC', false],
+    ['SWO', true],
+  ]);
+});

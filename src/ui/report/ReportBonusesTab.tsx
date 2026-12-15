@@ -27,7 +27,7 @@ import { aggregateBonuses } from '@/engine/bonuses';
 import type { ReportSection } from '@/report/apply';
 import { adaptScenario } from '@/report/apply';
 import { compareBonuses, gapLevel, recapBonuses } from '@/report/compare';
-import type { GapLevel, RecapFigure, RecapGroup, RecapRow, RecapTotal } from '@/report/compare';
+import type { GapLevel, RecapFigure, RecapGroup, RecapLine, RecapRow, RecapTotal } from '@/report/compare';
 import type { BattleReport } from '@/report/parse';
 import { resolveSources } from '@/state/derive';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
@@ -200,54 +200,77 @@ function StatLine({ glyph, figure }: { glyph: GlyphKind; figure: RecapGroup['str
   );
 }
 
-/** One metric of a unit: glyph, share chip, and the raw figures beside them (the legend orders them). */
-function UnitStat({ glyph, figure }: { glyph: GlyphKind; figure: RecapFigure }) {
+/** B-65: one chip with its glyph; the raw figures wait in the tooltip. */
+function LineStat({ glyph, figure, epic }: { glyph: GlyphKind; figure: RecapFigure; epic?: boolean }) {
   return (
-    <Group gap={6} wrap="nowrap" mih={28} justify="flex-end">
-      <Glyph kind={glyph} scale={0.9} />
-      <ShareChip figure={figure} size="md" />
-      <Text size="xs" c="dimmed" w={118} style={{ whiteSpace: 'nowrap' }}>
-        {raw(figure)}
-      </Text>
-    </Group>
+    <Tooltip label={raw(figure)} events={{ hover: true, focus: true, touch: true }} position="top">
+      <Group gap={4} wrap="nowrap">
+        <Glyph kind={glyph} scale={0.9} />
+        <ShareChip figure={figure} size="md" />
+        {epic === true && (
+          <span role="img" aria-label="epic monsters differ" data-epic>
+            <Glyph kind="epicMonster" scale={0.85} />
+          </span>
+        )}
+      </Group>
+    </Tooltip>
   );
 }
 
-/** The epic-monster share: the 👹 mark on its own line under the strength, the report's figure then Pyrrhic's. */
-function EpicStat({ row }: { row: RecapRow }) {
+/** The tiers a line carries as numerals, each in its tier ink: "I-IV" when they run on, else a list. */
+function TierRange({ tiers }: { tiers: readonly number[] }) {
+  const first = tiers[0]!;
+  const last = tiers[tiers.length - 1]!;
+  const run = tiers.length > 2 && last - first === tiers.length - 1;
+  const shown = run ? [first, last] : tiers;
   return (
-    <Group
-      gap={6}
-      wrap="nowrap"
-      justify="flex-end"
-      role="img"
-      aria-label={`report ${pct(row.reportEpicStrength)}, Pyrrhic ${pct(row.epicStrength)} of it only against epic monsters`}
-    >
-      <Glyph kind="epicMonster" scale={0.85} />
-      <Text size="xs" c="dimmed" aria-hidden w={118} style={{ whiteSpace: 'nowrap' }}>
-        {raw({ report: row.reportEpicStrength, pyrrhic: row.epicStrength })}
-      </Text>
-    </Group>
+    <Text span fz="0.8125rem" fw={700} style={{ whiteSpace: 'nowrap' }}>
+      {shown.map((tier, index) => (
+        <Text key={tier} span inherit c={tierInk(tier)}>
+          {index > 0 && (
+            <Text span inherit c="dimmed">
+              {run ? '\u2013' : ' '}
+            </Text>
+          )}
+          {romanTier(tier)}
+        </Text>
+      ))}
+    </Text>
   );
 }
 
-function UnitLine({ row }: { row: RecapRow }) {
-  const hasEpic = row.reportEpicStrength > 0 && row.epicStrength > 0;
+/** One line of about 28 px: pill with the tier range, strength chip, health chip (rule 24). */
+function UnitLine({ line }: { line: RecapLine }) {
+  const kind: GlyphKind = line.category in GLYPHS ? (line.category as GlyphKind) : 'army';
+  const tiers = line.tiers.map(romanTier).join(' ');
   return (
     <Box
       component="li"
-      aria-label={`${row.name}, ${row.label} ${romanTier(row.tier)}`}
-      data-flat={row.flat}
-      p={6}
-      style={{ opacity: row.flat ? 0.5 : 1, listStyle: 'none', borderRadius: 8 }}
+      aria-label={`${line.label} ${tiers}`}
+      data-flat={line.flat}
+      data-tiers={line.tiers.join(',')}
+      px={6}
+      py={2}
+      style={{ opacity: line.flat ? 0.5 : 1, listStyle: 'none', borderRadius: 8 }}
     >
-      <Group justify="space-between" gap="xs" align="center">
-        <UnitPill row={row} />
-        <Stack gap={0} ml="auto">
-          <UnitStat glyph="strength" figure={row.strength} />
-          {hasEpic && <EpicStat row={row} />}
-          <UnitStat glyph="health" figure={row.health} />
-        </Stack>
+      <Group justify="space-between" gap="xs" wrap="nowrap" mih={28}>
+        <Group
+          gap={6}
+          wrap="nowrap"
+          px={8}
+          py={2}
+          style={{ borderRadius: 8, background: tierGround(line.tiers[0]!) }}
+        >
+          <Glyph kind={kind} scale={0.85} />
+          <Text span fz="0.8125rem" fw={600} c={tierInk(line.tiers[0]!)}>
+            {line.label}
+          </Text>
+          <TierRange tiers={line.tiers} />
+        </Group>
+        <Group gap="xs" wrap="nowrap">
+          <LineStat glyph="strength" figure={line.strength} epic={line.epic} />
+          <LineStat glyph="health" figure={line.health} />
+        </Group>
       </Group>
     </Box>
   );
@@ -321,8 +344,11 @@ function GroupCard({ group }: { group: RecapGroup }) {
           aria-label={`${GROUP_LABEL[group.family]} units`}
           style={{ borderTop: '1px solid var(--mantine-color-default-border)' }}
         >
-          {group.rows.map((row, index) => (
-            <UnitLine key={`${String(row.unitId)}-${String(index)}`} row={row} />
+          {group.lines.map((line) => (
+            <UnitLine
+              key={`${line.label}-${line.tiers.join('')}-${String(line.strength.report)}`}
+              line={line}
+            />
           ))}
         </Stack>
       </Collapse>

@@ -123,6 +123,61 @@ export interface RecapGroup {
   health: RecapFigure;
   flat: boolean;
   rows: RecapRow[];
+  /** B-65: the rows with identical figures merged, biggest gap first. */
+  lines: RecapLine[];
+}
+
+/** B-65: one or more units of a family and category that carry the same figures, shown as one line. */
+export interface RecapLine {
+  label: string;
+  category: string;
+  /** Ascending tiers merged into the line. */
+  tiers: number[];
+  strength: RecapFigure;
+  health: RecapFigure;
+  /** The epic part differs between report and Pyrrhic (only then is it worth a mark). */
+  epic: boolean;
+  flat: boolean;
+}
+
+const lineKey = (row: RecapRow): string =>
+  [
+    row.label,
+    row.category,
+    row.strength.report,
+    row.strength.pyrrhic,
+    row.health.report,
+    row.health.pyrrhic,
+    row.reportEpicStrength,
+    row.epicStrength,
+  ].join('|');
+
+/** B-65: merge rows that differ only by tier. */
+export function mergeRows(rows: readonly RecapRow[]): RecapLine[] {
+  const merged = new Map<string, RecapLine>();
+  for (const row of rows) {
+    const key = lineKey(row);
+    const line = merged.get(key);
+    if (line !== undefined) {
+      line.tiers.push(row.tier);
+      continue;
+    }
+    merged.set(key, {
+      label: row.label,
+      category: row.category,
+      tiers: [row.tier],
+      strength: row.strength,
+      health: row.health,
+      epic:
+        row.reportEpicStrength > 0 &&
+        row.epicStrength > 0 &&
+        gapLevel(row.reportEpicStrength - row.epicStrength) !== 'same',
+      flat: row.flat,
+    });
+  }
+  const lines = [...merged.values()];
+  for (const line of lines) line.tiers.sort((a, b) => a - b);
+  return lines.sort((a, b) => biggest(b.strength.gap, b.health.gap) - biggest(a.strength.gap, a.health.gap));
 }
 
 export interface RecapWorst {
@@ -194,6 +249,7 @@ export function recapBonuses(units: readonly UnitComparison[]): BonusesRecap {
         rows: [...members].sort(
           (a, b) => biggest(b.strength.gap, b.health.gap) - biggest(a.strength.gap, a.health.gap),
         ),
+        lines: mergeRows(members),
       };
     })
     .sort((a, b) => biggest(b.strength.gap, b.health.gap) - biggest(a.strength.gap, a.health.gap));

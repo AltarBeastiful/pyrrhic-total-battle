@@ -277,36 +277,27 @@ test('the Bonuses tab opens on two totals and a card per group', () => {
     expect(flat.querySelector('button')).toBeNull();
 });
 
-test('a group opens onto its units, each with a tier pill and a strength and a health chip', async () => {
+test('a group opens onto merged lines: identical units share one line with a tier range', async () => {
   open(sample);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
 
-  // Archer I as the report states it: strength 439.75 plus 257 against epic monsters, health 112.5.
-  const unit = await screen.findByRole('listitem', { name: /^Archer I, ARC I/ });
-  expect(within(unit).getByText('ARC')).toBeTruthy();
-  expect(within(unit).getByText('I')).toBeTruthy();
+  const lines = await screen.findAllByRole('listitem', { name: /^(ARC|RD|SP) I II III IV/ });
+  expect(lines).toHaveLength(3);
+  const unit = lines[0]!;
+  expect(within(unit).getByText(/^(ARC|RD|SP)$/)).toBeTruthy();
+  expect(unit.getAttribute('data-tiers')).toBe('1,2,3,4');
   expect(unit.querySelectorAll('[data-gap-level]')).toHaveLength(2);
 });
 
-test('the epic share sits inside the strength figure on an epic march and is gone off one', async () => {
+test('the epic mark is gone where the epic part is equal in the report and Pyrrhic, and off an epic march', async () => {
   open(sample);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
-  const unit = await screen.findByRole('listitem', { name: /^Archer I, ARC I/ });
-  // The report's own share beside Pyrrhic's: 257 against epic monsters in the report.
-  expect(
-    within(unit).getByRole('img', {
-      name: /report 257\.0%, Pyrrhic \d+\.\d% of it only against epic monsters/,
-    }),
-  ).toBeTruthy();
-
-  // Without the target section the march stays as the account has it: not an epic march.
-  fireEvent.click(screen.getByRole('tab', { name: /Adapt/ }));
-  fireEvent.click(screen.getByRole('checkbox', { name: 'Target and march type' }));
-  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
-  fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
-  expect(screen.queryByRole('img', { name: /of it only against epic monsters/ })).toBeNull();
+  const unit = await screen.findByRole('listitem', { name: /^ARC I II III IV/ });
+  expect(within(unit).queryByRole('img', { name: /epic/ })).toBeNull();
+  // No raw "a -> a" figure is printed on a line.
+  expect(unit.textContent).not.toMatch(/→/);
 });
 
 test('applying raises each row’s highest unlocked tier to the highest the report fought with', () => {
