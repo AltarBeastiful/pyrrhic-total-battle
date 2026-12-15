@@ -42,7 +42,7 @@ describe.each(PATHS)('the Battle order tab, hit order, %s path', (_name, kernel)
 
   test('sets the report hit order, from the defender steps, beside the engine kill order', () => {
     renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));
+    fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
 
     expect(
       screen.getByText(
@@ -89,7 +89,7 @@ test('a type is wiped when any hit on it left none, and the hit-order table says
   expect(parsed.report.hitOrder[0]?.wiped).toBe(true);
 
   renderWithTheme(<ReportImportDialog text={JSON.stringify(report)} onClose={() => {}} />);
-  fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));
+  fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
   const row = screen.getByRole('row', { name: /^1 Rider I/ });
   expect(within(row).getByText('wiped')).toBeTruthy();
   expect(screen.getAllByText('wiped')).toHaveLength(parsed.report.hitOrder.filter((hit) => hit.wiped).length);

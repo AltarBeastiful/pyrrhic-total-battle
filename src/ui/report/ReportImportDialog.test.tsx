@@ -100,7 +100,7 @@ describe('refusals and the stale-data banner', () => {
 const profile = () => selectActiveProfile(useStore.getState())!;
 const setup = () => selectActiveSetup(useStore.getState())!;
 const apply = () => {
-  fireEvent.click(screen.getByRole('button', { name: 'Apply to my account' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Apply \d+ sections?$/ }));
 };
 const rosterOf = (entryIds: readonly string[]) =>
   entryIds.map((id) => profile().sources.captains.find((entry) => entry.id === id)!);
@@ -243,7 +243,7 @@ test('a piece the account has no entry for is never added', () => {
 
 test('the Bonuses tab sets what the report gave each unit against what Pyrrhic gives it', async () => {
   open(sample);
-  fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
+  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
   fireEvent.click(screen.getByRole('button', { name: /Ranged/ }));
 
   // Archer I as the report states it: strength 439.75 plus 257 against epic monsters, health 112.5, double damage 4.8.
@@ -255,7 +255,7 @@ test('the Bonuses tab sets what the report gave each unit against what Pyrrhic g
 
 test('the Bonuses tab says how much strength only counts against an epic monster, and says nothing off an epic march', async () => {
   open(sample);
-  fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
+  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
   fireEvent.click(screen.getByRole('button', { name: /Ranged/ }));
   const row = await screen.findByRole('row', { name: /^Archer I / });
   // The report's own share beside Pyrrhic's: 257 against epic monsters in the report.
@@ -264,9 +264,9 @@ test('the Bonuses tab says how much strength only counts against an epic monster
   ).toBeTruthy();
 
   // Without the target section the march stays as the account has it: not an epic march.
-  fireEvent.click(screen.getByRole('tab', { name: 'Adapt' }));
+  fireEvent.click(screen.getByRole('tab', { name: /Adapt/ }));
   fireEvent.click(screen.getByRole('checkbox', { name: 'Target and march type' }));
-  fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
+  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
   expect(screen.queryByText(/of it only against epic monsters/)).toBeNull();
 });
 
@@ -280,7 +280,7 @@ describe.each(PATHS)('the Battle order tab, %s path', (_name, kernel) => {
 
   test('sets the report’s strike order beside the engine’s order for the adapted army, mercenaries in place', () => {
     open(sample);
-    fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));
+    fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
 
     // The report's first round opens with the Battle Boar; the engine ranks our stacks by base damage, where the
     // Swordsman I comes first. The march's mercenaries are ranked like every other unit: the Knight, absent from
@@ -300,7 +300,7 @@ describe.each(PATHS)('the Battle order tab, %s path', (_name, kernel) => {
       for (const unit of report.attacker!.units) if (unit.unit_id === 181) unit.count_start = 0;
     });
     open(uncounted);
-    fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));
+    fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
 
     expect(screen.getByRole('row', { name: /^1 Battle Boar Battle Boar/ })).toBeTruthy();
   });
@@ -454,4 +454,37 @@ test('B-53: undo takes back one applied section at a time, last first, and reads
   expect(profile().sources.captains).toEqual([]);
   expect(setup().active.captains).toEqual([]);
   expect(screen.queryByRole('button', { name: /^Undo/ })).toBeNull();
+});
+
+describe('B-59: only Adapt looks like an action', () => {
+  test('the footer button counts the ticked sections and goes quiet at none', () => {
+    open(sample);
+    expect(screen.getByRole('button', { name: 'Apply 5 sections' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Captains' }));
+    expect(screen.getByRole('button', { name: 'Apply 4 sections' })).toBeTruthy();
+    for (const name of ['Artifacts', 'Equipment', 'Target and march type']) {
+      fireEvent.click(screen.getByRole('checkbox', { name }));
+    }
+    expect(screen.getByRole('button', { name: 'Apply 1 section' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Tier ranges' }));
+    expect(screen.getByRole('button', { name: 'Apply 0 sections' }).hasAttribute('disabled')).toBe(true);
+  });
+
+  test('the two checks wear the read-only eye with an accessible name, Adapt does not', () => {
+    open(sample);
+    const eyes = (tab: string) =>
+      within(screen.getByRole('tab', { name: new RegExp(tab) })).queryAllByRole('img', { name: 'Read only' });
+    expect(eyes('Adapt')).toHaveLength(0);
+    expect(eyes('Bonuses')).toHaveLength(1);
+    expect(eyes('Battle order')).toHaveLength(1);
+  });
+
+  test('on a check the footer holds Back to Adapt only: no Apply, no sentence', () => {
+    open(sample);
+    fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
+    expect(screen.queryByRole('button', { name: /^Apply/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to Adapt' }));
+    expect(screen.getByRole('button', { name: 'Apply 5 sections' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Back to Adapt' })).toBeNull();
+  });
 });
