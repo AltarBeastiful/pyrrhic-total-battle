@@ -6,6 +6,7 @@ import { Alert, Button, Checkbox, Group, Stack, Table, Tabs, Text } from '@manti
 import { useState } from 'react';
 
 import { adaptScenario, applyReport, artifactPlan, REPORT_SECTIONS } from '@/report/apply';
+import { compareOrder } from '@/report/order';
 import { compareBonuses } from '@/report/compare';
 import type { UnitComparison } from '@/report/compare';
 import { matchEquipment } from '@/report/equipment';
@@ -132,6 +133,37 @@ function BonusesTab({ report, ticked }: { report: BattleReport; ticked: Readonly
   );
 }
 
+function OrderTab({ report }: { report: BattleReport }) {
+  const { rows, first } = compareOrder(report.strikeOrder);
+  return (
+    <Stack gap="sm">
+      <Text size="sm">
+        {first === null
+          ? 'Your units struck in the order Pyrrhic expects.'
+          : `First difference at position ${String(first.position)}: ${first.report} in the report, ${first.pyrrhic} in Pyrrhic`}
+      </Text>
+      <Table>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>#</Table.Th>
+            <Table.Th>Report</Table.Th>
+            <Table.Th>Pyrrhic</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {rows.map((row) => (
+            <Table.Tr key={row.position} {...(row.same ? {} : { bg: 'var(--mantine-color-warning-light)' })}>
+              <Table.Td>{row.position}</Table.Td>
+              <Table.Td>{row.report}</Table.Td>
+              <Table.Td>{row.pyrrhic}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+    </Stack>
+  );
+}
+
 export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
   const profile = useStore(selectActiveProfile);
   const active = useStore(selectActiveSetup);
@@ -174,6 +206,7 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
             <Tabs.List>
               <Tabs.Tab value="adapt">Adapt</Tabs.Tab>
               <Tabs.Tab value="bonuses">Bonuses</Tabs.Tab>
+              <Tabs.Tab value="order">Battle order</Tabs.Tab>
             </Tabs.List>
             <Tabs.Panel value="adapt" pt="sm">
           <Stack gap={6}>
@@ -220,6 +253,9 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
             </Tabs.Panel>
             <Tabs.Panel value="bonuses" pt="sm">
               <BonusesTab report={parsed.report} ticked={ticked} />
+            </Tabs.Panel>
+            <Tabs.Panel value="order" pt="sm">
+              <OrderTab report={parsed.report} />
             </Tabs.Panel>
           </Tabs>
         )}

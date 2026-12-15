@@ -226,3 +226,14 @@ test('the Bonuses tab sets what the report gave each unit against what Pyrrhic g
   expect(within(row).getByText('174.0%')).toBeTruthy();
   expect(within(row).getByText('4.8%')).toBeTruthy();
 });
+
+test('the Battle order tab shows where your units struck in a different order than Pyrrhic expects', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));
+
+  // The report's first round opens with the Battle Boar; the battle selection table lists the Ice Phoenix first
+  // of the monsters that marched.
+  expect(screen.getByText('First difference at position 1: Battle Boar in the report, Ice Phoenix in Pyrrhic')).toBeTruthy();
+  const first = screen.getByRole('row', { name: /^1 Battle Boar Ice Phoenix/ });
+  expect(first).toBeTruthy();
+});

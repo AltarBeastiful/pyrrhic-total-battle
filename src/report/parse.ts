@@ -50,6 +50,7 @@ const exportSchema = z.object({
   document: z.object({
     entry: z.object({
       TargetStaticId: z.number(),
+      BattleSteps: z.array(z.object({ IsAttacker: z.string(), StrikerUnitId: z.number() })),
       AttackerAllies: z
         .array(
           z.object({
@@ -141,6 +142,11 @@ export interface ReportUnitBonus {
   crit: number;
 }
 
+export interface ReportStriker {
+  unitId: number;
+  name: string;
+}
+
 export interface BattleReport {
   entryId: string;
   target: { name: string; level: number };
@@ -148,6 +154,8 @@ export interface BattleReport {
   captains: ReportCaptain[];
   /** In captain slot order. */
   artifacts: ReportArtifact[];
+  /** Your unit types in the order they struck in the first round, until one struck a second time. */
+  strikeOrder: ReportStriker[];
   /** One per unit type of the army, in the report's order. */
   unitBonuses: ReportUnitBonus[];
   /** Every piece worn, as often as it is worn. */
@@ -248,6 +256,15 @@ export function parseReport(text: string): ParsedReport {
       crit: sum(['UNIT_CRIT']),
     };
   });
+  const strikeOrder: ReportStriker[] = [];
+  for (const step of entry.BattleSteps) {
+    if (step.IsAttacker !== 'true') continue;
+    if (strikeOrder.some((striker) => striker.unitId === step.StrikerUnitId)) break;
+    strikeOrder.push({
+      unitId: step.StrikerUnitId,
+      name: names.units[String(step.StrikerUnitId)]?.name ?? `Unit ${String(step.StrikerUnitId)}`,
+    });
+  }
   const dragonEntry = Object.entries(entry.AttackerAllies[0]!.Atom.Dragons)[0];
   let dragon: ReportDragon | null = null;
   if (dragonEntry !== undefined) {
@@ -258,5 +275,5 @@ export function parseReport(text: string): ParsedReport {
       lines.filter(([name]) => name === label).reduce((sum, [, value]) => sum + value, 0);
     dragon = { armyStrength: total('Army strength'), armyHealth: total('Army health') };
   }
-  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, artifacts, unitBonuses, equipment, dragon, warnings } };
+  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, artifacts, strikeOrder, unitBonuses, equipment, dragon, warnings } };
 }
