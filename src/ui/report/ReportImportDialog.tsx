@@ -123,6 +123,11 @@ function BonusesTab({ report, ticked }: { report: BattleReport; ticked: Readonly
                       <Text span size="sm" fw={500}>
                         {unit.pyrrhic === null ? '' : signed(gapOf(unit, metric))}
                       </Text>
+                      {metric === 'strength' && unit.epicStrength > 0 && (
+                        <Text size="xs" c="dimmed">
+                          {`${pct(unit.epicStrength)} of it only against epic monsters`}
+                        </Text>
+                      )}
                     </Table.Td>
                   ))}
                 </Table.Tr>

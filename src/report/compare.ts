@@ -24,6 +24,8 @@ export interface UnitComparison {
   report: Triple;
   /** Null when Pyrrhic has no unit of this name. */
   pyrrhic: Triple | null;
+  /** The part of Pyrrhic's strength that only counts against an epic monster; 0 on any other march. */
+  epicStrength: number;
 }
 
 const CRIT_KEY = {
@@ -58,6 +60,7 @@ export function compareBonuses(
       category: unit?.category ?? 'other',
       report: { strength: bonus.strength, health: bonus.health, crit: bonus.crit },
       pyrrhic: unit === undefined ? null : pyrrhicTriple(unit, totals, epic),
+      epicStrength: unit === undefined || !epic ? 0 : totals.special.armyStrengthAgainstEpicMonsters,
     };
   });
 }

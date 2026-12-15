@@ -246,6 +246,20 @@ test('a ready per-unit table in the export gives the Bonuses tab its exact value
   expect(within(other).queryByText('900.5%')).toBeNull();
 });
 
+test('the Bonuses tab says how much strength only counts against an epic monster, and says nothing off an epic march', async () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
+  fireEvent.click(screen.getByRole('button', { name: /Ranged/ }));
+  const row = await screen.findByRole('row', { name: /^Archer I / });
+  expect(within(row).getByText(/of it only against epic monsters/)).toBeTruthy();
+
+  // Without the target section the march stays as the account has it: not an epic march.
+  fireEvent.click(screen.getByRole('tab', { name: 'Adapt' }));
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Target and march type' }));
+  fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
+  expect(screen.queryByText(/of it only against epic monsters/)).toBeNull();
+});
+
 test('the Battle order tab shows where your units struck in a different order than Pyrrhic expects', () => {
   renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
   fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));
