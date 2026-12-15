@@ -117,7 +117,8 @@ export function ProfileMenu() {
   const [importState, setImportState] = useState<ImportState>(EMPTY_IMPORT);
   const fileInput = useRef<HTMLInputElement>(null);
   const reportInput = useRef<HTMLInputElement>(null);
-  const [reportText, setReportText] = useState<string | null>(null);
+  const reportText = useUiStore((state) => state.pendingReport);
+  const setReportText = useUiStore((state) => state.setPendingReport);
 
   if (profile === undefined) return null;
 

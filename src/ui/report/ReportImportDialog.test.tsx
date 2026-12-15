@@ -239,6 +239,39 @@ test('the Bonuses tab sets what the report gave each unit against what Pyrrhic g
   expect(within(row).getByText('4.8%')).toBeTruthy();
 });
 
+test('a ready per-unit table in the export gives the Bonuses tab its exact values', async () => {
+  const withTable = edited((report) => {
+    (report.document as Record<string, unknown>).unit_stats = {
+      '1': { strength: 900.5, health: 200.25, crit: 7.5 },
+    };
+  });
+  renderWithTheme(<ReportImportDialog text={withTable} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
+  fireEvent.click(screen.getByRole('button', { name: /Ranged/ }));
+
+  const row = await screen.findByRole('row', { name: /^Archer I / });
+  expect(within(row).getByText('900.5%')).toBeTruthy();
+  expect(within(row).getByText('200.3%')).toBeTruthy();
+  expect(within(row).getByText('7.5%')).toBeTruthy();
+  // A unit the table leaves out keeps the values worked out from the effects.
+  const other = await screen.findByRole('row', { name: /^Archer II / });
+  expect(within(other).queryByText('900.5%')).toBeNull();
+});
+
+test('the Bonuses tab says how much strength only counts against an epic monster, and says nothing off an epic march', async () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
+  fireEvent.click(screen.getByRole('button', { name: /Ranged/ }));
+  const row = await screen.findByRole('row', { name: /^Archer I / });
+  expect(within(row).getByText(/of it only against epic monsters/)).toBeTruthy();
+
+  // Without the target section the march stays as the account has it: not an epic march.
+  fireEvent.click(screen.getByRole('tab', { name: 'Adapt' }));
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Target and march type' }));
+  fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
+  expect(screen.queryByText(/of it only against epic monsters/)).toBeNull();
+});
+
 describe.each(PATHS)('the Battle order tab, %s path', (_name, kernel) => {
   beforeAll(() => {
     setKernel(kernel);
@@ -295,4 +328,40 @@ test('unticking the tier ranges leaves the troops alone', () => {
   apply();
 
   expect(profile().troops.guardsmen).toEqual({ min: 1, max: 3 });
+});
+
+test('each Adapt section shows what it holds now and what Apply would make it, and writes nothing until Apply', () => {
+  updateSources(profile().id, (sources) => ({
+    ...sources,
+    captains: [
+      { id: 'a', captainId: 'leonidas', level: 30, star: 0 },
+      { id: 'b', captainId: 'cleopatra', level: 90, star: 0 },
+    ],
+  }));
+  const before = JSON.stringify([profile(), setup()]);
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+
+  expect(screen.getByText(/^March \w+ → epic, event none → Arachne/)).toBeTruthy();
+  expect(screen.getByText(/^Carrying none → Ifrit .*Belt 10, Ghostflame Lantern 23$/)).toBeTruthy();
+  expect(screen.getByText('0 pieces worn → 0 pieces')).toBeTruthy();
+  expect(screen.getByText('Army strength 0 → 44, army health 0 → 44')).toBeTruthy();
+  expect(JSON.stringify([profile(), setup()])).toBe(before);
+});
+
+test('captain changes fold into one expandable summary line', () => {
+  updateSources(profile().id, (sources) => ({
+    ...sources,
+    captains: [
+      { id: 'a', captainId: 'leonidas', level: 30, star: 0 },
+      { id: 'b', captainId: 'cleopatra', level: 90, star: 0 },
+    ],
+  }));
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+
+  const line = screen.getByRole('button', { name: /3 captains change; riding none → Leonidas 66, Cleopatra 100, Aurora 60/ });
+  expect(line.getAttribute('aria-expanded')).toBe('false');
+  fireEvent.click(line);
+  expect(screen.getByText('Leonidas: level 30 → 66, star 0 → 2')).toBeTruthy();
+  expect(screen.getByText('Cleopatra: level 90 → 100')).toBeTruthy();
+  expect(screen.getByText('Aurora: added at level 60')).toBeTruthy();
 });
