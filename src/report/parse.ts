@@ -11,12 +11,19 @@ const heroSchema = z.object({
   BattlerStars: z.number(),
 });
 
-const exportSchema = z.object({
+/** The tba-analyze `game_data` hashes and decoder versions this importer was tested against. */
+export const TESTED_GAME_DATA: readonly string[] = ['88ab83f65253a51e'];
+export const TESTED_DECODER_VERSIONS: readonly number[] = [3];
+
+const envelopeSchema = z.object({
   entry_id: z.string(),
   type: z.string(),
-  entry_type: z.string(),
   state: z.string(),
-  result: z.string(),
+  decoder_version: z.number().nullable(),
+  game_data: z.string().nullable(),
+});
+
+const exportSchema = z.object({
   document: z.object({
     entry: z.object({
       TargetStaticId: z.number(),
@@ -44,6 +51,8 @@ export interface BattleReport {
   target: { name: string; level: number };
   /** In march slot order. */
   captains: ReportCaptain[];
+  /** Things worth saying that do not stop the import. */
+  warnings: string[];
 }
 
 export type ParsedReport = { ok: true; report: BattleReport } | { ok: false; reason: string };
@@ -55,9 +64,22 @@ export function parseReport(text: string): ParsedReport {
   } catch {
     return { ok: false, reason: 'This file is not a tba-analyze battle report.' };
   }
+  const envelope = envelopeSchema.safeParse(json);
+  if (!envelope.success) return { ok: false, reason: 'This file is not a tba-analyze battle report.' };
+  if (envelope.data.type !== 'attack') {
+    return { ok: false, reason: 'Only monster attack reports can be imported for now.' };
+  }
+  if (envelope.data.state !== 'complete') {
+    return { ok: false, reason: 'This report has no complete battle yet. Try again later.' };
+  }
   const parsed = exportSchema.safeParse(json);
   if (!parsed.success) return { ok: false, reason: 'This file is not a tba-analyze battle report.' };
   const { entry, names } = parsed.data.document;
+  const { game_data: gameData, decoder_version: decoder } = envelope.data;
+  const warnings =
+    gameData !== null && TESTED_GAME_DATA.includes(gameData) && decoder !== null && TESTED_DECODER_VERSIONS.includes(decoder)
+      ? []
+      : ['The game data of this report is newer than the one this importer was tested on: unit data may be out of date.'];
   const target = names.targets[String(entry.TargetStaticId)];
   if (target === undefined) return { ok: false, reason: 'The report does not name its target.' };
   const captains = entry.AttackerAllies[0]!.Atom.Heroes.map((hero) => ({
@@ -67,5 +89,5 @@ export function parseReport(text: string): ParsedReport {
     level: hero.Level,
     stars: hero.BattlerStars,
   })).sort((a, b) => a.slot - b.slot);
-  return { ok: true, report: { entryId: parsed.data.entry_id, target, captains } };
+  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, warnings } };
 }

@@ -52,6 +52,11 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
         )}
         {parsed?.ok === true && (
           <Stack gap={6}>
+            {parsed.report.warnings.map((warning) => (
+              <Alert key={warning} color="warning" variant="light">
+                {warning}
+              </Alert>
+            ))}
             <Row label="Target" value={`${parsed.report.target.name}, level ${String(parsed.report.target.level)}`} />
             <Row
               label="Captains"

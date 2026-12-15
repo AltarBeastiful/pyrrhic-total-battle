@@ -28,3 +28,44 @@ test('the Adapt tab names the target and the captains the report fought with', (
   expect(screen.getByText("Arachne's Swarm Epic squad, level 50")).toBeTruthy();
   expect(screen.getByText('Leonidas 66, Cleopatra 100, Aurora 60')).toBeTruthy();
 });
+
+const edited = (change: (report: Record<string, unknown>) => void): string => {
+  const report = JSON.parse(sample) as Record<string, unknown>;
+  change(report);
+  return JSON.stringify(report);
+};
+
+test('a file that is not a tba-analyze export is refused', () => {
+  renderWithTheme(<ReportImportDialog text={'{"hello":"world"}'} onClose={() => {}} />);
+
+  expect(screen.getByText('This file is not a tba-analyze battle report.')).toBeTruthy();
+});
+
+test('an arena report is refused: only monster attacks are imported', () => {
+  const arena = edited((report) => {
+    report.type = 'arena';
+    report.document = null;
+  });
+  renderWithTheme(<ReportImportDialog text={arena} onClose={() => {}} />);
+
+  expect(screen.getByText('Only monster attack reports can be imported for now.')).toBeTruthy();
+});
+
+test('a report whose battle is not complete is refused', () => {
+  const partial = edited((report) => {
+    report.state = 'partial';
+  });
+  renderWithTheme(<ReportImportDialog text={partial} onClose={() => {}} />);
+
+  expect(screen.getByText('This report has no complete battle yet. Try again later.')).toBeTruthy();
+});
+
+test('an unknown game data version still imports, with a banner', () => {
+  const stale = edited((report) => {
+    report.game_data = 'ffffffffffffffff';
+  });
+  renderWithTheme(<ReportImportDialog text={stale} onClose={() => {}} />);
+
+  expect(screen.getByText('Leonidas 66, Cleopatra 100, Aurora 60')).toBeTruthy();
+  expect(screen.getByText(/unit data may be out of date/i)).toBeTruthy();
+});
