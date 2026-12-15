@@ -4,6 +4,8 @@
  */
 import { z } from 'zod';
 
+import { parseV1 } from './parseV1';
+
 const heroSchema = z.object({
   HeroId: z.number(),
   SlotId: z.number(),
@@ -59,7 +61,11 @@ const exportSchema = z.object({
               Equipment: z.array(z.object({ EquipmentId: z.number() })),
               GeneratedEffects: z.array(z.object({ EffectId: z.number(), Count: z.number() })),
               BuffEffects: z.array(
-                z.object({ EffectId: z.number(), StartTs: z.number().optional(), FinishTs: z.number().optional() }),
+                z.object({
+                  EffectId: z.number(),
+                  StartTs: z.number().optional(),
+                  FinishTs: z.number().optional(),
+                }),
               ),
               UnitsWithLifetime: z.array(z.object({ UnitId: z.number(), Count: z.number().optional() })),
               Dragons: z.record(z.string(), z.object({ Level: z.number(), Grade: z.number() })),
@@ -76,7 +82,10 @@ const exportSchema = z.object({
     names: z.object({
       units: z.record(z.string(), z.object({ name: z.string() })),
       artifacts: z.record(z.string(), z.object({ name: z.string() })),
-      equipment: z.record(z.string(), z.object({ name: z.string(), tier: z.number(), effects: z.array(z.number()) })),
+      equipment: z.record(
+        z.string(),
+        z.object({ name: z.string(), tier: z.number(), effects: z.array(z.number()) }),
+      ),
       dragons: z.record(
         z.string(),
         z.object({
@@ -127,12 +136,16 @@ export interface ReportDragon {
 /** A stat of a piece of equipment; `total` is how many unit types it applies to, which tells the family. */
 export interface PieceStat extends ReportStat {
   total: number | null;
+  /** The family when the report names it outright (pyrrhic-v1 derives it from the units); wins over `total`. */
+  family?: string;
 }
 
 export interface ReportPiece {
   name: string;
   tier: number;
   stats: PieceStat[];
+  /** Where it is worn, when the report says (pyrrhic-v1: the wearer and the report's slot id). */
+  slot?: string;
 }
 
 /** What the report's effects give one unit of the army, in percent as the game states them. */
@@ -146,6 +159,8 @@ export interface ReportUnitBonus {
   health: number;
   /** Chance to deal double damage, from effects alone (a unit's own base chance is not in it). */
   crit: number;
+  /** The part of `strength` that only counts against an epic monster (pyrrhic-v1 states it apart). */
+  epicStrength?: number;
 }
 
 export interface ReportStriker {
@@ -181,6 +196,7 @@ export function parseReport(text: string): ParsedReport {
   } catch {
     return { ok: false, reason: 'This file is not a tba-analyze battle report.' };
   }
+  if ((json as { format?: unknown } | null)?.format === 'pyrrhic-v1') return parseV1(json);
   const envelope = envelopeSchema.safeParse(json);
   if (!envelope.success) return { ok: false, reason: 'This file is not a tba-analyze battle report.' };
   if (envelope.data.type !== 'attack') {
@@ -194,9 +210,14 @@ export function parseReport(text: string): ParsedReport {
   const { entry, names, unit_stats: readyTable } = parsed.data.document;
   const { game_data: gameData, decoder_version: decoder } = envelope.data;
   const warnings =
-    gameData !== null && TESTED_GAME_DATA.includes(gameData) && decoder !== null && TESTED_DECODER_VERSIONS.includes(decoder)
+    gameData !== null &&
+    TESTED_GAME_DATA.includes(gameData) &&
+    decoder !== null &&
+    TESTED_DECODER_VERSIONS.includes(decoder)
       ? []
-      : ['The game data of this report is newer than the one this importer was tested on: unit data may be out of date.'];
+      : [
+          'The game data of this report is newer than the one this importer was tested on: unit data may be out of date.',
+        ];
   const target = names.targets[String(entry.TargetStaticId)];
   if (target === undefined) return { ok: false, reason: 'The report does not name its target.' };
   const captains = entry.AttackerAllies[0]!.Atom.Heroes.map((hero) => ({
@@ -250,7 +271,9 @@ export function parseReport(text: string): ParsedReport {
           total +
           times *
             (names.effects[String(id)]?.values ?? [])
-              .filter((value) => stats.includes(value.stat) && value.applies_to?.units?.includes(unitId) === true)
+              .filter(
+                (value) => stats.includes(value.stat) && value.applies_to?.units?.includes(unitId) === true,
+              )
               .reduce((inner, value) => inner + (value.percent ?? 0), 0),
         0,
       );
@@ -285,5 +308,18 @@ export function parseReport(text: string): ParsedReport {
       lines.filter(([name]) => name === label).reduce((sum, [, value]) => sum + value, 0);
     dragon = { armyStrength: total('Army strength'), armyHealth: total('Army health') };
   }
-  return { ok: true, report: { entryId: envelope.data.entry_id, target, captains, artifacts, strikeOrder, unitBonuses, equipment, dragon, warnings } };
+  return {
+    ok: true,
+    report: {
+      entryId: envelope.data.entry_id,
+      target,
+      captains,
+      artifacts,
+      strikeOrder,
+      unitBonuses,
+      equipment,
+      dragon,
+      warnings,
+    },
+  };
 }

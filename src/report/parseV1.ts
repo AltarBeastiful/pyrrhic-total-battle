@@ -1,0 +1,244 @@
+/**
+ * B-55: reads a `pyrrhic-v1` battle report. Pure: parsed JSON in, the same BattleReport the old export gave out.
+ * The format states per-unit bonuses outright (`bonuses_by_unit`), so nothing is summed from effects: strength,
+ * health, crit and the epic-monster strength are read as given. Equipment and artifact lines are the `sources`
+ * of those bonuses, found by the wearer's name or the effect id.
+ */
+import { z } from 'zod';
+
+import type { BattleReport, ParsedReport, PieceStat, ReportArtifact, ReportPiece, ReportStat } from './parse';
+import { TESTED_DECODER_VERSIONS, TESTED_GAME_DATA } from './parse';
+
+const NOT_A_REPORT = 'This file is not a pyrrhic-v1 battle report.';
+
+const sourceSchema = z.object({ effect_id: z.number(), name: z.string(), stat: z.string(), pct: z.number() });
+
+const v1Schema = z.object({
+  format: z.literal('pyrrhic-v1'),
+  meta: z.object({
+    entry_id: z.string(),
+    type: z.string(),
+    state: z.string(),
+    decoder_version: z.number().nullable().optional(),
+    game_data: z.string().nullable().optional(),
+    target: z.object({ id: z.number(), name: z.string(), level: z.number() }),
+  }),
+  attacker: z.object({
+    captains: z.array(
+      z.object({
+        hero_id: z.number(),
+        name: z.string(),
+        slot: z.number(),
+        level: z.number(),
+        stars: z.number(),
+      }),
+    ),
+    artifacts: z.array(
+      z.object({
+        id: z.number(),
+        name: z.string(),
+        hero_id: z.number(),
+        level: z.number(),
+        star_segment: z.number(),
+        random_effect_ids: z.array(z.number()),
+      }),
+    ),
+    equipment: z.array(
+      z.object({
+        equipment_id: z.number(),
+        name: z.string(),
+        tier: z.number(),
+        slot_type: z.number(),
+        hero_id: z.number(),
+      }),
+    ),
+    units: z.array(
+      z.object({
+        unit_id: z.number(),
+        name: z.string(),
+        traits: z.array(z.string()),
+        count_start: z.number(),
+      }),
+    ),
+  }),
+  bonuses_by_unit: z.record(
+    z.string(),
+    z.object({
+      strength_pct: z.number(),
+      health_pct: z.number(),
+      crit_pct: z.number(),
+      strength_vs_epic_monsters_pct: z.number(),
+      sources: z.array(sourceSchema),
+    }),
+  ),
+  steps: z.array(z.object({ side: z.string(), striker_unit: z.number() })),
+});
+
+type V1 = z.infer<typeof v1Schema>;
+
+/** The unit traits that name a family of equipment, in the order they are tried. */
+const FAMILY_TRAITS: readonly [string, string][] = [
+  ['GUARDSMEN', 'guardsmen'],
+  ['SPECIALIST', 'specialist'],
+  ['MELEE', 'melee'],
+  ['RANGED', 'ranged'],
+  ['MOUNTED', 'mounted'],
+  ['FLYING', 'flying'],
+];
+
+/** The report's stat names, as the matchers of the old export spell them. */
+const STAT: Record<string, string> = {
+  strength: 'UNIT_POWER',
+  health: 'UNIT_HEALTH',
+  crit: 'UNIT_CRIT',
+  strength_vs_epic_monsters: 'UNIT_POWER_EPIC_MONSTERS',
+};
+
+const stats = (lines: readonly { stat: string; pct: number }[]): ReportStat[] =>
+  lines.flatMap(({ stat, pct }) => (STAT[stat] === undefined ? [] : [{ stat: STAT[stat], percent: pct }]));
+
+/** The units each effect id reaches, and its lines (the same in every unit it reaches). */
+function effectsOf(data: V1) {
+  const effects = new Map<
+    number,
+    { name: string; unitIds: Set<number>; lines: { stat: string; pct: number }[] }
+  >();
+  for (const [unitKey, bonus] of Object.entries(data.bonuses_by_unit)) {
+    for (const source of bonus.sources) {
+      let effect = effects.get(source.effect_id);
+      if (effect === undefined) {
+        effect = { name: source.name, unitIds: new Set(), lines: [] };
+        effects.set(source.effect_id, effect);
+      }
+      if (!effect.unitIds.has(Number(unitKey))) effect.unitIds.add(Number(unitKey));
+      if (!effect.lines.some((line) => line.stat === source.stat))
+        effect.lines.push({ stat: source.stat, pct: source.pct });
+    }
+  }
+  return effects;
+}
+
+/** The family whose units are exactly the ones an effect reaches, among the units of the army. */
+function familyOf(unitIds: ReadonlySet<number>, units: V1['attacker']['units']): string | undefined {
+  return FAMILY_TRAITS.find(([trait]) => {
+    const holders = units.filter((unit) => unit.traits.includes(trait));
+    return holders.length === unitIds.size && holders.every((unit) => unitIds.has(unit.unit_id));
+  })?.[1];
+}
+
+function piecesOf(data: V1): ReportPiece[] {
+  const effects = effectsOf(data);
+  const captainName = new Map(data.attacker.captains.map((captain) => [captain.hero_id, captain.name]));
+  const worn = data.attacker.equipment;
+  return worn.map((piece) => {
+    // A name's effects, lowest id first, are its tiers lowest first; one effect serves every piece of the name.
+    const ids = [...effects]
+      .filter(([, effect]) => effect.name === piece.name)
+      .map(([id]) => id)
+      .sort((a, b) => a - b);
+    const tiers = [
+      ...new Set(worn.filter((other) => other.name === piece.name).map((other) => other.tier)),
+    ].sort((a, b) => a - b);
+    const id =
+      ids.length === 1 ? ids[0] : ids.length === tiers.length ? ids[tiers.indexOf(piece.tier)] : undefined;
+    const effect = id === undefined ? undefined : effects.get(id);
+    const family = effect === undefined ? undefined : familyOf(effect.unitIds, data.attacker.units);
+    const lines: PieceStat[] =
+      effect === undefined || family === undefined
+        ? []
+        : stats(effect.lines).map((line) => ({ ...line, total: null, family }));
+    const wearer = captainName.get(piece.hero_id) ?? `hero ${String(piece.hero_id)}`;
+    return {
+      name: piece.name,
+      tier: piece.tier,
+      stats: lines,
+      slot: `${wearer}, slot ${String(piece.slot_type)}`,
+    };
+  });
+}
+
+function artifactsOf(data: V1): ReportArtifact[] {
+  const effects = effectsOf(data);
+  const slotOf = new Map(data.attacker.captains.map((captain) => [captain.hero_id, captain.slot]));
+  return data.attacker.artifacts
+    .map((artifact) => ({
+      name: artifact.name,
+      slot: slotOf.get(artifact.hero_id) ?? 99,
+      level: artifact.level,
+      segment: artifact.star_segment,
+      lines: artifact.random_effect_ids.map((id, index) => ({
+        line: index + 1,
+        stats: stats(effects.get(id)?.lines ?? []),
+      })),
+    }))
+    .sort((a, b) => a.slot - b.slot);
+}
+
+export function parseV1(json: unknown): ParsedReport {
+  const parsed = v1Schema.safeParse(json);
+  if (!parsed.success) return { ok: false, reason: NOT_A_REPORT };
+  const data = parsed.data;
+  const { meta, attacker } = data;
+  if (meta.type !== 'attack')
+    return { ok: false, reason: 'Only monster attack reports can be imported for now.' };
+  if (meta.state !== 'complete' || !data.steps.some((step) => step.side === 'A')) {
+    return { ok: false, reason: 'This report has no complete battle yet. Try again later.' };
+  }
+  const known =
+    meta.game_data != null &&
+    TESTED_GAME_DATA.includes(meta.game_data) &&
+    meta.decoder_version != null &&
+    TESTED_DECODER_VERSIONS.includes(meta.decoder_version);
+  const warnings = known
+    ? []
+    : [
+        'The game data of this report is newer than the one this importer was tested on: unit data may be out of date.',
+      ];
+  const nameOf = new Map(attacker.units.map((unit) => [unit.unit_id, unit.name]));
+  const strikeOrder: BattleReport['strikeOrder'] = [];
+  for (const step of data.steps) {
+    if (step.side !== 'A') continue;
+    if (strikeOrder.some((striker) => striker.unitId === step.striker_unit)) break;
+    strikeOrder.push({
+      unitId: step.striker_unit,
+      name: nameOf.get(step.striker_unit) ?? `Unit ${String(step.striker_unit)}`,
+    });
+  }
+  const unitBonuses = attacker.units.map((unit) => {
+    const bonus = data.bonuses_by_unit[String(unit.unit_id)];
+    const epicStrength = bonus?.strength_vs_epic_monsters_pct ?? 0;
+    return {
+      unitId: unit.unit_id,
+      name: unit.name,
+      count: unit.count_start,
+      strength: (bonus?.strength_pct ?? 0) + epicStrength,
+      health: bonus?.health_pct ?? 0,
+      crit: bonus?.crit_pct ?? 0,
+      epicStrength,
+    };
+  });
+  const captains = attacker.captains
+    .map((captain) => ({
+      heroId: captain.hero_id,
+      name: captain.name,
+      slot: captain.slot,
+      level: captain.level,
+      stars: captain.stars,
+    }))
+    .sort((a, b) => a.slot - b.slot);
+  return {
+    ok: true,
+    report: {
+      entryId: meta.entry_id,
+      target: { name: meta.target.name, level: meta.target.level },
+      captains,
+      artifacts: artifactsOf(data),
+      strikeOrder,
+      unitBonuses,
+      equipment: piecesOf(data),
+      // The format gives the dragon's level and grade, not what they give the army.
+      dragon: null,
+      warnings,
+    },
+  };
+}
