@@ -6,15 +6,7 @@
  */
 import { z } from 'zod';
 
-import type {
-  BattleReport,
-  ParsedReport,
-  PieceStat,
-  ReportArtifact,
-  ReportHit,
-  ReportPiece,
-  ReportStat,
-} from './parse';
+import type { ParsedReport, PieceStat, ReportArtifact, ReportHit, ReportPiece, ReportStat } from './parse';
 import { NOT_A_REPORT, TESTED_DECODER_VERSIONS, TESTED_GAME_DATA } from './constants';
 
 const sourceSchema = z.object({ effect_id: z.number(), name: z.string(), stat: z.string(), pct: z.number() });
@@ -208,15 +200,6 @@ export function parseV1(json: unknown): ParsedReport {
         'The game data of this report is newer than the one this importer was tested on: unit data may be out of date.',
       ];
   const nameOf = new Map(attacker.units.map((unit) => [unit.unit_id, unit.name]));
-  const strikeOrder: BattleReport['strikeOrder'] = [];
-  for (const step of data.steps) {
-    if (step.side !== 'A') continue;
-    if (strikeOrder.some((striker) => striker.unitId === step.striker_unit)) break;
-    strikeOrder.push({
-      unitId: step.striker_unit,
-      name: nameOf.get(step.striker_unit) ?? `Unit ${String(step.striker_unit)}`,
-    });
-  }
   // B-58: the defender's steps name which of our types each hit lands on; the first one on a type places it.
   const hitOrder: ReportHit[] = [];
   for (const step of data.steps) {
@@ -262,7 +245,6 @@ export function parseV1(json: unknown): ParsedReport {
       target: { name: meta.target.name, level: meta.target.level },
       captains,
       artifacts: artifactsOf(data),
-      strikeOrder,
       hitOrder,
       unitBonuses,
       equipment: piecesOf(data),

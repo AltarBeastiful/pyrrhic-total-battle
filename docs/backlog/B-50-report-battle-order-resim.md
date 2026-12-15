@@ -18,3 +18,7 @@ Status: `ready-for-agent`. Slice of [[B-47-battle-report-import]]; cite [[design
 - [ ] Mercenary and unlisted units appear in their real position.
 - [ ] The assertion is written once and runs on both the TS and the kernel path.
 - [ ] The benchmark rating does not regress.
+
+## Dropped 2026-12-15
+
+The strike-order table and `compareOrder` were removed (B-63): redundant with the hit board. Only the hit-order comparison (B-58) remains.

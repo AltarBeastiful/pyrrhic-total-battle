@@ -87,6 +87,7 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
       onClose={onClose}
       title="Import battle report"
       size="xl"
+      fixed
       footer={
         <Group justify="flex-end" gap="sm">
           {parsed?.ok === true && !adapting && (

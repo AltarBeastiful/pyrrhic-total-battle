@@ -66,12 +66,9 @@ export interface ReportUnitBonus {
   epicStrength: number;
 }
 
-export interface ReportStriker {
+export interface ReportHit {
   unitId: number;
   name: string;
-}
-
-export interface ReportHit extends ReportStriker {
   /** Some hit on this type left no unit of it standing. */
   wiped: boolean;
 }
@@ -83,8 +80,6 @@ export interface BattleReport {
   captains: ReportCaptain[];
   /** In captain slot order. */
   artifacts: ReportArtifact[];
-  /** Your unit types in the order they struck in the first round, until one struck a second time. */
-  strikeOrder: ReportStriker[];
   /** B-58: your unit types in the order the enemy first targeted them, never-targeted ones after. */
   hitOrder: ReportHit[];
   /** One per unit type of the army, in the report's order. */

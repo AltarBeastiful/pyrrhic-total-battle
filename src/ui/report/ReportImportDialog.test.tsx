@@ -5,14 +5,10 @@
  * attack (a loss), trimmed to the fields the importer reads.
  */
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
 import { signatureOf } from '@/report/equipment';
 import { parseReport } from '@/report/parse';
-import type { PlanKernel } from '@/engine/fast';
-import { setKernel } from '@/engine/fast';
-import { createPlanKernel } from '@/kernel/plan';
-
 import { newRoot } from '@/state/defaults';
 import { updateSources } from '@/state/actions/bonuses';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
@@ -20,14 +16,6 @@ import { renderWithTheme } from '@/ui/kit/testRender';
 
 import sample from '../../report/fixtures/pyrrhic-v1-arachne-loss.json?raw';
 import { ReportImportDialog } from './ReportImportDialog';
-import { decliningKernel } from '../../../tests/kernel/declining';
-import { loadKernelModule } from '../../../tests/kernel/load';
-
-const KERNEL = createPlanKernel(loadKernelModule());
-const PATHS: [string, PlanKernel][] = [
-  ['kernel', KERNEL],
-  ['TypeScript', decliningKernel(KERNEL)],
-];
 
 beforeEach(() => {
   useStore.getState().replaceDocument(newRoot());
@@ -288,42 +276,6 @@ test('the epic share sits inside the strength figure on an epic march and is gon
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
   expect(screen.queryByRole('img', { name: /of it only against epic monsters/ })).toBeNull();
-});
-
-describe.each(PATHS)('the Battle order tab, %s path', (_name, kernel) => {
-  beforeAll(() => {
-    setKernel(kernel);
-  });
-  afterAll(() => {
-    setKernel(KERNEL);
-  });
-
-  test('sets the report’s strike order beside the engine’s order for the adapted army, mercenaries in place', () => {
-    open(sample);
-    fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
-
-    // The report's first round opens with the Battle Boar; the engine ranks our stacks by base damage, where the
-    // Swordsman I comes first. The march's mercenaries are ranked like every other unit: the Knight, absent from
-    // the battle selection table, sits at the engine's position 20 and not past the rest.
-    expect(
-      screen.getByText('First difference at position 1: Battle Boar in the report, Swordsman I in Pyrrhic'),
-    ).toBeTruthy();
-    expect(screen.getByRole('row', { name: /^1 Battle Boar Swordsman I/ })).toBeTruthy();
-    expect(screen.getByRole('row', { name: /^5 Emerald Dragon Emerald Dragon/ })).toBeTruthy();
-    expect(screen.getByRole('row', { name: /^17 Epic Monster Hunter VI Archer III/ })).toBeTruthy();
-    expect(screen.getByRole('row', { name: /^20 Knight Knight/ })).toBeTruthy();
-  });
-
-  test('a unit the report gives no count for keeps its report position, like a type with no sheet', () => {
-    // 181 is the Battle Boar, the report's first striker.
-    const uncounted = edited((report) => {
-      for (const unit of report.attacker!.units) if (unit.unit_id === 181) unit.count_start = 0;
-    });
-    open(uncounted);
-    fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
-
-    expect(screen.getByRole('row', { name: /^1 Battle Boar Battle Boar/ })).toBeTruthy();
-  });
 });
 
 test('applying raises each row’s highest unlocked tier to the highest the report fought with', () => {

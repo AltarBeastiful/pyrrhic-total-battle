@@ -18,3 +18,7 @@ Status: `ready-for-agent`. Owner review of B-61/B-62, 2026-12-15: the "Who gets 
 - [ ] Rows use the app's own tier colour and glyph vocabulary and read like the troop detail in the battle summary.
 - [ ] 10 stacks visible by default; the rest behind a disclosure; the hover line and badges still work across the fold.
 - [ ] Screenshots at 1400x900 and 390x844 show the tab at roughly a third of its former height on the 25-stack sample.
+
+## Done 2026-12-15
+
+Hit board rebuilt as 28 px rows in the app's troop vocabulary (glyph, code and tier in the tier ink, dim count), first 10 stacks plus an "All N stacks" disclosure, no heading, no skull. **The strike-order table (B-50) was dropped entirely, not folded**: it was redundant with the hit board. `compareOrder`, `ReportStriker`/`strikeOrder` in the parser and their tests are deleted. The import dialog is one fixed box (`Dialog fixed`: width of its size, height `min(46rem, 100dvh - 3rem)`), content scrolling inside, so it does not move between tabs. Rule from the owner: do not display redundant data; if two things say the same, keep one.

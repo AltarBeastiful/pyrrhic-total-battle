@@ -29,7 +29,15 @@ export interface DialogProps {
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
   /** `alertdialog` is the variant that interrupts: no overlay dismissal, no Escape. */
   role?: 'dialog' | 'alertdialog';
+  /**
+   * One fixed box: the same width and height whatever the content (a dialog with tabs must not jump
+   * when the tab changes). The height is capped to the viewport and the content scrolls inside it,
+   * the footer staying put (rules 3, 22).
+   */
+  fixed?: boolean;
 }
+
+const FIXED_HEIGHT = 'min(46rem, calc(100dvh - 3rem))';
 
 const SIZE = { sm: '22rem', md: '30rem', lg: '40rem', xl: '64rem', full: '100%' } as const;
 
@@ -47,6 +55,7 @@ export function Dialog({
   footer,
   size = 'md',
   role = 'dialog',
+  fixed = false,
 }: DialogProps) {
   const body = useCallback(
     (node: HTMLDivElement | null) => {
@@ -76,16 +85,33 @@ export function Dialog({
       closeOnEscape={!alert}
       withCloseButton={!alert}
       closeButtonProps={{ 'aria-label': 'Close' }}
+      {...(fixed
+        ? {
+            styles: {
+              content: { height: FIXED_HEIGHT, display: 'flex', flexDirection: 'column' as const },
+              body: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' as const },
+            },
+          }
+        : {})}
     >
-      <Box ref={body}>
+      <Box
+        ref={body}
+        {...(fixed ? { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' } } : {})}
+      >
         {description !== undefined && (
           <Text size="sm" c="dimmed" mb="sm">
             {description}
           </Text>
         )}
-        {children}
+        {fixed ? (
+          <Box data-dialog-scroll style={{ flex: 1, minHeight: 0, overflowY: 'auto', paddingInline: 2 }}>
+            {children}
+          </Box>
+        ) : (
+          children
+        )}
         {footer !== undefined && (
-          <Box mt="lg">
+          <Box mt={fixed ? 'sm' : 'lg'}>
             <Divider mb="sm" />
             {footer}
           </Box>

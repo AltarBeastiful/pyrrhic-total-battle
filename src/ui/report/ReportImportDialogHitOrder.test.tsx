@@ -32,6 +32,11 @@ afterEach(() => {
   cleanup();
 });
 
+const openOrder = (all = false) => {
+  fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
+  if (all) fireEvent.click(screen.getByRole('button', { name: /^All 25 stacks$/ }));
+};
+
 describe.each(PATHS)('the Battle order tab, hit order, %s path', (_name, kernel) => {
   beforeAll(() => {
     setKernel(kernel);
@@ -42,7 +47,13 @@ describe.each(PATHS)('the Battle order tab, hit order, %s path', (_name, kernel)
 
   test('sets the report hit order, from the defender steps, beside the engine kill order', () => {
     renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
-    fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
+    openOrder();
+
+    // The first ten places show; the rest sit behind one disclosure.
+    expect(screen.getAllByRole('button', { name: /^Report place \d+:/ })).toHaveLength(10);
+    expect(screen.queryByRole('button', { name: /^Report place 25:/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /^All 25 stacks$/ }));
+    expect(screen.getAllByRole('button', { name: /^Report place \d+:/ })).toHaveLength(25);
 
     // The board: the report's place on the left, Pyrrhic's on the right, the shift as a badge.
     const left = screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ });
@@ -52,14 +63,13 @@ describe.each(PATHS)('the Battle order tab, hit order, %s path', (_name, kernel)
     expect(within(moved).getByText(/^[▲▼] \d+$/)).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Report place 25: Arbalester/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Pyrrhic place 25: Arbalester/ })).toBeTruthy();
-    // A loss: every stack is wiped, so no row carries the skull.
+    // No skull anywhere: the wiped state is not drawn on this tab.
     expect(screen.queryAllByRole('img', { name: 'wiped' })).toHaveLength(0);
-    expect(
-      screen.getByText('First difference at position 1: Battle Boar in the report, Swordsman I in Pyrrhic'),
-    ).toBeTruthy();
-    expect(screen.getByRole('row', { name: /^20 Knight Knight$/ })).toBeTruthy();
-    const headings = screen.getAllByText(/^Who (gets hit|strikes) first$/).map((node) => node.textContent);
-    expect(headings).toEqual(['Who gets hit first', 'Who strikes first']);
+    // No section heading above the board.
+    expect(screen.queryByText('Who gets hit first')).toBeNull();
+    // The strike-order comparison is gone (2026-12-15): the hit board says it all.
+    expect(screen.queryByText(/Who strikes first/)).toBeNull();
+    expect(screen.queryByRole('table')).toBeNull();
   });
 });
 
@@ -76,7 +86,7 @@ test('a stack the enemy never targets keeps its place after the targeted ones', 
   expect(parsed.report.hitOrder?.[0]?.wiped).toBe(true);
 });
 
-test('a type is wiped when any hit on it left none, and the hit-order table says so', () => {
+test('a type is wiped when any hit on it left none, and the tab draws no skull', () => {
   const report = JSON.parse(sample) as {
     steps: { side: string; target_unit?: number; target_count_after?: number }[];
   };
@@ -91,20 +101,16 @@ test('a type is wiped when any hit on it left none, and the hit-order table says
   if (!parsed.ok) throw new Error(parsed.reason);
   expect(parsed.report.hitOrder[0]?.wiped).toBe(true);
 
-  // Some stack survives (the never-hit stack), so the skull tells the two apart.
+  // Some stack survives (the never-hit stack), and the tab still draws no skull.
   expect(parsed.report.hitOrder.some((hit) => !hit.wiped)).toBe(true);
   renderWithTheme(<ReportImportDialog text={JSON.stringify(report)} onClose={() => {}} />);
-  fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
-  const left = screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ });
-  expect(within(left).getByRole('img', { name: 'wiped' })).toBeTruthy();
-  expect(screen.getAllByRole('img', { name: 'wiped' })).toHaveLength(
-    parsed.report.hitOrder.filter((hit) => hit.wiped).length,
-  );
+  openOrder();
+  expect(screen.queryAllByRole('img', { name: 'wiped' })).toHaveLength(0);
 });
 
 test('hover and focus follow a stack across, a tap pins it, a second tap lets go', () => {
   renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
-  fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
+  openOrder(true);
   const left = screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ });
   const right = screen.getByRole('button', { name: /^Pyrrhic place \d+: Rider I(,|$)/ });
   const other = screen.getByRole('button', { name: /^Report place 2: Battle Boar/ });
@@ -133,7 +139,7 @@ test('hover and focus follow a stack across, a tap pins it, a second tap lets go
 
 test('a hovered stack shows where its counterpart sits, on the pill under the pointer', () => {
   renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
-  fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
+  openOrder(true);
   const left = screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ });
   const right = screen.getByRole('button', { name: /^Pyrrhic place (\d+): Rider I(,|$)/ });
   const place = /Pyrrhic place (\d+)/.exec(right.getAttribute('aria-label') ?? '')?.[1];
@@ -153,10 +159,24 @@ test('a pinned stack scrolls its counterpart into view', () => {
   };
   try {
     renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
-    fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
+    openOrder(true);
     fireEvent.click(screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ }));
     expect(scrolled.some((label) => /^Pyrrhic place \d+: Rider I/.test(label))).toBe(true);
   } finally {
     Element.prototype.scrollIntoView = original;
   }
+});
+
+test('the dialog keeps one fixed box on every tab, the content scrolling inside it', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  const box = () => {
+    const dialog = screen.getByRole('dialog');
+    return `${dialog.style.height}|${dialog.style.width}|${dialog.closest('[class*="content"]')?.getAttribute('style') ?? ''}`;
+  };
+  const sizes = ['Adapt', 'Bonuses', 'Battle order'].map((name) => {
+    fireEvent.click(screen.getByRole('tab', { name: new RegExp(name) }));
+    expect(document.querySelector('[data-dialog-scroll]')).not.toBeNull();
+    return box();
+  });
+  expect(new Set(sizes).size).toBe(1);
 });

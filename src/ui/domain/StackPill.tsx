@@ -65,7 +65,7 @@ import { romanTier, tierGround, tierInk, unitGroupOf } from './unitGroup';
 const MAX_COUNT = 10_000_000;
 
 /** Engineers show their catapult, monsters their race, everyone else their category. */
-function glyphFor(unit: UnitDef): GlyphKind {
+export function glyphFor(unit: UnitDef): GlyphKind {
   const group = unitGroupOf(unit);
   if (group === 'engineers') return 'engineers';
   if (group === 'monsters' && unit.race) return unit.race satisfies Race as GlyphKind;
@@ -74,7 +74,7 @@ function glyphFor(unit: UnitDef): GlyphKind {
 }
 
 /** The short code without its tier digits: "ARC1" is drawn as "ARC" beside a big "I". */
-function shortCode(label: string): string {
+export function shortCode(label: string): string {
   return label.replace(/\d+$/, '') || label;
 }
 
