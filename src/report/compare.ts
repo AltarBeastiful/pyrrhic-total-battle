@@ -121,6 +121,8 @@ export interface RecapGroup {
 export interface RecapWorst {
   label: string;
   tier: number;
+  /** The unit's own category, so its pill carries its own glyph. */
+  category: string;
   gap: number;
 }
 
@@ -188,7 +190,7 @@ export function recapBonuses(units: readonly UnitComparison[]): BonusesRecap {
     );
     return {
       gap: mean(all.map((row) => row[metric].gap)),
-      worst: { label: worst.label, tier: worst.tier, gap: worst[metric].gap },
+      worst: { label: worst.label, tier: worst.tier, category: worst.category, gap: worst[metric].gap },
     };
   };
   return {
@@ -197,5 +199,5 @@ export function recapBonuses(units: readonly UnitComparison[]): BonusesRecap {
   };
 }
 
-const NONE: RecapTotal = { gap: 0, worst: { label: '', tier: 0, gap: 0 } };
+const NONE: RecapTotal = { gap: 0, worst: { label: '', tier: 0, category: '', gap: 0 } };
 const EMPTY = { strength: NONE, health: NONE };

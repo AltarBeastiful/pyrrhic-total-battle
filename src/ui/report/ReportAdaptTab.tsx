@@ -1,5 +1,7 @@
 /** B-47, B-59: the Adapt step, the only one that writes. Each section is a row with room and 14 px type (rule 19). */
-import { Alert, Checkbox, Paper, Stack, Text } from '@mantine/core';
+import { Alert, Badge, Checkbox, Group, Paper, Stack, Text } from '@mantine/core';
+import type { LucideIcon } from 'lucide-react';
+import { Gem, Shirt } from 'lucide-react';
 
 import type { ReportSection } from '@/report/apply';
 import { artifactPlan, REPORT_SECTIONS } from '@/report/apply';
@@ -8,19 +10,63 @@ import { matchEquipment } from '@/report/equipment';
 import type { BattleReport } from '@/report/parse';
 import type { selectActiveProfile, selectActiveSetup } from '@/state/store';
 
+import { romanTier } from '../domain';
 import { Disclosure } from '../kit';
 import { SECTION_LABELS } from './sectionLabels';
 
-function Row({ label, value }: { label: string; value: string }) {
+interface PillItem {
+  key: string;
+  /** What the pill shows. */
+  text: string;
+  /** What a screen reader hears; the sentence the old line said. */
+  label: string;
+  icon: LucideIcon;
+}
+
+/** A count chip that opens onto icon pills; the words live in the accessible names (rules 19, 20). */
+function PillFold({
+  chip,
+  chipLabel,
+  icon: Icon,
+  color,
+  pills,
+}: {
+  chip: string;
+  chipLabel: string;
+  icon: LucideIcon;
+  color: string;
+  pills: PillItem[];
+}) {
+  const badge = (
+    <Badge
+      size="lg"
+      variant="light"
+      color={color}
+      leftSection={<Icon size={14} aria-hidden />}
+      aria-label={chipLabel}
+    >
+      {chip}
+    </Badge>
+  );
+  if (pills.length === 0) return badge;
   return (
-    <Text component="div" size="sm" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem' }}>
-      <Text span c="dimmed" inherit>
-        {label}
-      </Text>
-      <Text span fw={500} inherit>
-        {value}
-      </Text>
-    </Text>
+    <Disclosure title={badge}>
+      <Group gap={6}>
+        {pills.map(({ key, text, label, icon: PillIcon }) => (
+          <Badge
+            key={key}
+            size="lg"
+            variant="outline"
+            color="gray"
+            tt="none"
+            leftSection={<PillIcon size={14} aria-hidden />}
+            aria-label={label}
+          >
+            {text}
+          </Badge>
+        ))}
+      </Group>
+    </Disclosure>
   );
 }
 
@@ -35,16 +81,18 @@ function EquipmentCoverage({
 }) {
   const match = matchEquipment(pieces, roster, on);
   return (
-    <>
-      <Text size="sm" c="dimmed">
-        {`${String(match.entryIds.length)} of ${String(match.worn)} pieces matched, ${String(match.missing)} missing`}
-      </Text>
-      {match.unmatched.map((piece, index) => (
-        <Text key={`${piece.name}-${String(piece.tier)}-${String(index)}`} size="sm" c="dimmed">
-          {`Not in your equipment: ${piece.name}, tier ${String(piece.tier)} (${piece.slot})`}
-        </Text>
-      ))}
-    </>
+    <PillFold
+      chip={`${String(match.entryIds.length)}/${String(match.worn)}`}
+      chipLabel={`${String(match.entryIds.length)} of ${String(match.worn)} pieces matched, ${String(match.missing)} missing`}
+      icon={Shirt}
+      color={match.missing === 0 ? 'success' : 'warning'}
+      pills={match.unmatched.map((piece, index) => ({
+        key: `${piece.name}-${String(piece.tier)}-${String(index)}`,
+        text: `${piece.slot.replace(/, slot /, ' ')} ${romanTier(piece.tier)}`,
+        label: `Not in your equipment: ${piece.name}, tier ${String(piece.tier)} (${piece.slot})`,
+        icon: Shirt,
+      }))}
+    />
   );
 }
 
@@ -73,6 +121,21 @@ export function ReportAdaptTab({
   active,
   onToggle,
 }: ReportAdaptTabProps) {
+  const plan = artifactPlan(report);
+  const unlisted: PillItem[] = [
+    ...plan.unknown.map((name) => ({
+      key: name,
+      text: name,
+      label: `${name}: not in Pyrrhic’s artifact table`,
+      icon: Gem,
+    })),
+    ...plan.unexpressed.map(({ artifact, line, stats }) => ({
+      key: `${artifact}-${String(line)}`,
+      text: `${artifact} ${String(line)}`,
+      label: `${artifact}, random line ${String(line)}: ${statText(stats)} has no matching option`,
+      icon: Gem,
+    })),
+  ];
   return (
     <Stack gap="sm">
       {report.warnings.map((warning) => (
@@ -80,18 +143,15 @@ export function ReportAdaptTab({
           {warning}
         </Alert>
       ))}
-      <Row label="Target" value={`${report.target.name}, level ${String(report.target.level)}`} />
-      <Row label="Captains" value={report.captains.map((c) => `${c.name} ${String(c.level)}`).join(', ')} />
-      {artifactPlan(report).unknown.map((name) => (
-        <Text key={name} size="sm" c="dimmed">
-          {`${name}: not in Pyrrhic’s artifact table`}
-        </Text>
-      ))}
-      {artifactPlan(report).unexpressed.map(({ artifact, line, stats }) => (
-        <Text key={`${artifact}-${String(line)}`} size="sm" c="dimmed">
-          {`${artifact}, random line ${String(line)}: ${statText(stats)} has no matching option`}
-        </Text>
-      ))}
+      {unlisted.length > 0 && (
+        <PillFold
+          chip={String(unlisted.length)}
+          chipLabel={`${String(unlisted.length)} artifact lines Pyrrhic cannot take`}
+          icon={Gem}
+          color="warning"
+          pills={unlisted}
+        />
+      )}
       {REPORT_SECTIONS.map((section) => {
         if (!stated(section)) return null;
         const lines = changes?.[section];

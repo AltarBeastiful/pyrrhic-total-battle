@@ -52,7 +52,8 @@ describe.each(PATHS)('the Battle order tab, hit order, %s path', (_name, kernel)
     expect(within(moved).getByText(/^[▲▼] \d+$/)).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Report place 25: Arbalester/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Pyrrhic place 25: Arbalester/ })).toBeTruthy();
-    expect(screen.getAllByRole('img', { name: 'wiped' }).length).toBeGreaterThan(0);
+    // A loss: every stack is wiped, so no row carries the skull.
+    expect(screen.queryAllByRole('img', { name: 'wiped' })).toHaveLength(0);
     expect(
       screen.getByText('First difference at position 1: Battle Boar in the report, Swordsman I in Pyrrhic'),
     ).toBeTruthy();
@@ -79,6 +80,8 @@ test('a type is wiped when any hit on it left none, and the hit-order table says
   const report = JSON.parse(sample) as {
     steps: { side: string; target_unit?: number; target_count_after?: number }[];
   };
+  // A stack the enemy never hits stands at the end, so this is not a loss and the skull means something.
+  report.steps = report.steps.filter((step) => !(step.side === 'D' && step.target_unit === 1));
   // Rider I (unit 11): the first hit leaves some standing, a later one wipes it.
   const first = report.steps.findIndex((step) => step.side === 'D' && step.target_unit === 11);
   const wipe = { ...report.steps[first]! };
@@ -88,6 +91,8 @@ test('a type is wiped when any hit on it left none, and the hit-order table says
   if (!parsed.ok) throw new Error(parsed.reason);
   expect(parsed.report.hitOrder[0]?.wiped).toBe(true);
 
+  // Some stack survives (the never-hit stack), so the skull tells the two apart.
+  expect(parsed.report.hitOrder.some((hit) => !hit.wiped)).toBe(true);
   renderWithTheme(<ReportImportDialog text={JSON.stringify(report)} onClose={() => {}} />);
   fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
   const left = screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ });
@@ -124,4 +129,34 @@ test('hover and focus follow a stack across, a tap pins it, a second tap lets go
   fireEvent.click(left);
   expect(left.getAttribute('aria-pressed')).toBe('false');
   expect(right.getAttribute('data-on')).toBeNull();
+});
+
+test('a hovered stack shows where its counterpart sits, on the pill under the pointer', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
+  const left = screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ });
+  const right = screen.getByRole('button', { name: /^Pyrrhic place (\d+): Rider I(,|$)/ });
+  const place = /Pyrrhic place (\d+)/.exec(right.getAttribute('aria-label') ?? '')?.[1];
+  expect(within(left).queryByLabelText(/^Pyrrhic place/)).toBeNull();
+  fireEvent.mouseEnter(left);
+  expect(within(left).getByLabelText(`Pyrrhic place ${place ?? ''}`)).toBeTruthy();
+  expect(within(right).getByLabelText('Report place 1')).toBeTruthy();
+  fireEvent.mouseLeave(left);
+  expect(within(left).queryByLabelText(/^Pyrrhic place/)).toBeNull();
+});
+
+test('a pinned stack scrolls its counterpart into view', () => {
+  const scrolled: string[] = [];
+  const original = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (this: Element) {
+    scrolled.push(this.getAttribute('aria-label') ?? '');
+  };
+  try {
+    renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+    fireEvent.click(screen.getByRole('tab', { name: /Battle order/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ }));
+    expect(scrolled.some((label) => /^Pyrrhic place \d+: Rider I/.test(label))).toBe(true);
+  } finally {
+    Element.prototype.scrollIntoView = original;
+  }
 });

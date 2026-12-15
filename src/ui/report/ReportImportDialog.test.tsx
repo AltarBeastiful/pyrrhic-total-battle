@@ -37,13 +37,6 @@ afterEach(() => {
   cleanup();
 });
 
-test('the Adapt tab names the target and the captains the report fought with', () => {
-  open(sample);
-
-  expect(screen.getByText("Arachne's Swarm Epic squad, level 50")).toBeTruthy();
-  expect(screen.getByText('Leonidas 66, Cleopatra 100, Aurora 60')).toBeTruthy();
-});
-
 interface Doc {
   meta: Record<string, unknown>;
   attacker?: { units: { unit_id: number; count_start: number }[] } | undefined;
@@ -92,7 +85,7 @@ describe('refusals and the stale-data banner', () => {
 
   test('an unknown game data version still imports, with a banner', () => {
     open(edited((report) => (report.meta.game_data = 'ffffffffffffffff')));
-    expect(screen.getByText('Leonidas 66, Cleopatra 100, Aurora 60')).toBeTruthy();
+    expect(screen.getByRole('checkbox', { name: 'Captains' })).toBeTruthy();
     expect(screen.getByText(/unit data may be out of date/i)).toBeTruthy();
   });
 });
@@ -179,7 +172,7 @@ test('applying adds the artifacts Pyrrhic knows, with their level, star and rand
 
 test('an artifact Pyrrhic has no table for is listed, not added', () => {
   open(sample);
-  expect(screen.getByText('Chronoglyph: not in Pyrrhic’s artifact table')).toBeTruthy();
+  expect(screen.getByLabelText('Chronoglyph: not in Pyrrhic’s artifact table')).toBeTruthy();
 
   apply();
   expect(profile().sources.artifacts).toHaveLength(2);
@@ -220,8 +213,10 @@ test('equipment is matched by what a piece gives, from the sets the account alre
   useStore.getState().updateActiveSetup((current) => ({ active: { ...current.active, equipment: ['u5'] } }));
   open(sample);
   // The two hammers and the arbalest are in no set the account owns.
-  expect(screen.getByText('5 of 8 pieces matched, 3 missing')).toBeTruthy();
-  expect(screen.getAllByText(/^Not in your equipment: /)).toHaveLength(3);
+  expect(screen.getByText('5/8')).toBeTruthy();
+  expect(screen.getByLabelText('5 of 8 pieces matched, 3 missing')).toBeTruthy();
+  expect(screen.getAllByLabelText(/^Not in your equipment: /)).toHaveLength(3);
+  expect(screen.queryByText(/pieces matched/)).toBeNull();
   apply();
 
   const on = setup().active.equipment;
@@ -235,7 +230,7 @@ test('equipment is matched by what a piece gives, from the sets the account alre
 
 test('a piece the account has no entry for is never added', () => {
   open(sample);
-  expect(screen.getByText('0 of 8 pieces matched, 8 missing')).toBeTruthy();
+  expect(screen.getByLabelText('0 of 8 pieces matched, 8 missing')).toBeTruthy();
   apply();
 
   expect(profile().sources.equipment).toEqual([]);
@@ -411,7 +406,7 @@ test('a random line that maps to no option is listed with its stats and its arti
   open(odd);
 
   expect(
-    screen.getByText('Ghostflame Lantern, random line 2: unit power +77% has no matching option'),
+    screen.getByLabelText('Ghostflame Lantern, random line 2: unit power +77% has no matching option'),
   ).toBeTruthy();
   expect(screen.queryByText(/Ifrit Lord's Belt, random line/)).toBeNull();
 });
@@ -419,16 +414,26 @@ test('a random line that maps to no option is listed with its stats and its arti
 test('the pieces that match nothing are listed with the report slot', () => {
   open(sample);
 
-  expect(screen.getByText('0 of 8 pieces matched, 8 missing')).toBeTruthy();
+  expect(screen.getByText('0/8')).toBeTruthy();
+  expect(screen.getByLabelText('0 of 8 pieces matched, 8 missing')).toBeTruthy();
+  expect(screen.getAllByLabelText(/^Not in your equipment: /)).toHaveLength(8);
   expect(
-    screen.getByText('Not in your equipment: Valiant Light Cuirass, tier 3 (Aurora, slot 260)'),
+    screen.getByLabelText('Not in your equipment: Valiant Light Cuirass, tier 3 (Aurora, slot 260)'),
   ).toBeTruthy();
   expect(
-    screen.getByText('Not in your equipment: Scale Helm of Valor, tier 4 (Cleopatra, slot 324)'),
+    screen.getByLabelText('Not in your equipment: Scale Helm of Valor, tier 4 (Cleopatra, slot 324)'),
   ).toBeTruthy();
   expect(
-    screen.getByText('Not in your equipment: Roaring Light Manuscript, tier 1 (Leonidas, slot 421)'),
+    screen.getByLabelText('Not in your equipment: Roaring Light Manuscript, tier 1 (Leonidas, slot 421)'),
   ).toBeTruthy();
+  expect(screen.queryByText(/^Not in your equipment/)).toBeNull();
+});
+
+test('Adapt does not repeat the target and captains the section cards already show', () => {
+  open(sample);
+  expect(screen.queryByText('Target')).toBeNull();
+  expect(screen.queryByText('Captains', { selector: 'span' })).toBeNull();
+  expect(screen.getByRole('checkbox', { name: 'Captains' })).toBeTruthy();
 });
 
 test('a piece takes its lines and family from the units its effect reaches, each tier of a name its own effect', () => {

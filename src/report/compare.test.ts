@@ -48,7 +48,7 @@ test('the totals are the mean gap over every unit and name the worst unit', () =
   const { totals } = recapBonuses(rows);
   expect(totals.strength.gap).toBeCloseTo(1.5, 5);
   expect(totals.health.gap).toBeCloseTo(10.75, 5);
-  expect(totals.health.worst).toMatchObject({ label: 'SWO', tier: 1, gap: 15 });
+  expect(totals.health.worst).toMatchObject({ label: 'SWO', tier: 1, gap: 15, category: 'ranged' });
 });
 
 test('units are listed biggest gap first and a unit with no gap is flagged flat', () => {

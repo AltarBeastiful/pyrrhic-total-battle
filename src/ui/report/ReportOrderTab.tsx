@@ -1,7 +1,7 @@
 /** B-47, B-58, B-59: the Battle order check, who gets hit first and who strikes first. Read only. */
 import { Badge, Box, Group, Stack, Table, Text, UnstyledButton } from '@mantine/core';
 import { ArrowRight, Check } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { ReportSection } from '@/report/apply';
 import { adaptScenario } from '@/report/apply';
@@ -96,7 +96,18 @@ function HitBoard({ report, comparison }: { report: BattleReport; comparison: Or
   const focus = pinned ?? hover;
   const places = placements(comparison);
   const byPyrrhic = [...places].sort((a, b) => a.pyrrhic - b.pyrrhic);
-  const wiped = new Set(comparison.rows.filter((row) => row.wiped === true).map((row) => row.report));
+  // B-62: a skull on every row of a loss says nothing; it only tells the dead from the survivors.
+  const someStand = comparison.rows.some((row) => row.wiped !== true);
+  const wiped = new Set(
+    someStand ? comparison.rows.filter((row) => row.wiped === true).map((row) => row.report) : [],
+  );
+  const board = useRef<HTMLDivElement>(null);
+  // A tap pins a stack; its far end may be 25 rows away, so bring the Pyrrhic side's pill into view.
+  useEffect(() => {
+    if (pinned === null) return;
+    const target = board.current?.querySelector(`[data-side="pyrrhic"][data-stack="${CSS.escape(pinned)}"]`);
+    target?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [pinned]);
   const stackOf = (name: string): Stackable => ({
     name,
     count: report.unitBonuses.find((bonus) => bonus.name === name)?.count ?? 0,
@@ -120,6 +131,8 @@ function HitBoard({ report, comparison }: { report: BattleReport; comparison: Or
         key={place.name}
         aria-label={`${word} place ${String(at)}: ${place.name}${side === 'pyrrhic' ? `, ${shiftWord}` : ''}`}
         aria-pressed={pinned === place.name}
+        data-side={side}
+        data-stack={place.name}
         {...(on ? { 'data-on': 'true' } : {})}
         {...(dim ? { 'data-dim': 'true' } : {})}
         onMouseEnter={() => setHover(place.name)}
@@ -145,6 +158,17 @@ function HitBoard({ report, comparison }: { report: BattleReport; comparison: Or
           <Pill stack={stackOf(place.name)} tier={unit} />
         </Box>
         {side === 'report' && wiped.has(place.name) && <Glyph kind="monsters" label="wiped" />}
+        {on && (
+          <Badge
+            size="md"
+            variant="filled"
+            color="dark"
+            aria-label={`${side === 'report' ? 'Pyrrhic' : 'Report'} place ${String(side === 'report' ? place.pyrrhic : place.report)}`}
+            style={{ flex: '0 0 auto', paddingInline: phone ? 6 : undefined }}
+          >
+            {`${side === 'report' ? '→' : '←'} ${String(side === 'report' ? place.pyrrhic : place.report)}`}
+          </Badge>
+        )}
         {side === 'pyrrhic' && (
           <Badge
             size="md"
@@ -165,6 +189,7 @@ function HitBoard({ report, comparison }: { report: BattleReport; comparison: Or
 
   return (
     <Box
+      ref={board}
       style={{
         display: 'grid',
         gridTemplateColumns: `minmax(0, 1fr) ${phone ? '1.5rem' : '3.5rem'} minmax(0, 1fr)`,

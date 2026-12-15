@@ -130,7 +130,7 @@ function TotalTile({ glyph, total }: { glyph: GlyphKind; total: RecapTotal }) {
                 worst
               </Text>
               <Group gap={6} wrap="wrap">
-                <UnitPill row={{ category: '', ...total.worst }} />
+                <UnitPill row={total.worst} />
                 <GapChip gap={total.worst.gap} size="md" />
               </Group>
             </Stack>
