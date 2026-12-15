@@ -13,6 +13,9 @@ import type { BattleReport } from '@/report/parse';
 import { buildStackRequest } from '@/state/derive';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
 import { Glyph, StackPill, tierInk } from '@/ui/domain';
+import { useMediaQuery } from '@/ui/shell/useMediaQuery';
+
+const PHONE = '(max-width: 520px)';
 
 function OrderTable({ comparison }: { comparison: OrderComparison }) {
   return (
@@ -77,7 +80,7 @@ function Pill({ stack, tier }: { stack: Stackable; tier: ReturnType<typeof unitN
         </Text>
       </Box>
     );
-  return <StackPill unit={tier} count={stack.count} readOnly />;
+  return <StackPill unit={tier} count={stack.count} readOnly large />;
 }
 
 /**
@@ -87,6 +90,7 @@ function Pill({ stack, tier }: { stack: Stackable; tier: ReturnType<typeof unitN
  * same shift), 23 (the app's own pill, no hand-drawn card).
  */
 function HitBoard({ report, comparison }: { report: BattleReport; comparison: OrderComparison }) {
+  const phone = useMediaQuery(PHONE);
   const [hover, setHover] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
   const focus = pinned ?? hover;
@@ -126,16 +130,15 @@ function HitBoard({ report, comparison }: { report: BattleReport; comparison: Or
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 8,
+          gap: phone ? 4 : 8,
           height: ROW,
           borderRadius: '0.75rem',
-          opacity: dim ? 0.45 : 1,
           outlineOffset: 2,
           outline: on ? `2px solid ${ink}` : 'none',
-          boxShadow: moved && !on ? '0 0 0 3px var(--mantine-color-warning-light)' : 'none',
+          boxShadow: moved && !on && !dim ? '0 0 0 3px var(--mantine-color-warning-light)' : 'none',
         }}
       >
-        <Text span size="sm" fw={700} c="dimmed" w="1.5rem" ta="right">
+        <Text span size="sm" fw={700} c="dimmed" w={phone ? '1rem' : '1.5rem'} ta="right">
           {at}
         </Text>
         <Box style={{ display: 'grid', flex: 1, minWidth: 0, gridTemplateColumns: 'minmax(0, 1fr)' }}>
@@ -147,7 +150,11 @@ function HitBoard({ report, comparison }: { report: BattleReport; comparison: Or
             size="md"
             variant="light"
             color={moved ? 'warning' : 'gray'}
-            style={{ flex: '0 0 auto', minWidth: '3.25rem' }}
+            style={{
+              flex: '0 0 auto',
+              minWidth: phone ? 0 : '3.25rem',
+              paddingInline: phone ? 6 : undefined,
+            }}
           >
             {moved ? `${place.shift > 0 ? '▼' : '▲'} ${String(Math.abs(place.shift))}` : '='}
           </Badge>
@@ -157,7 +164,13 @@ function HitBoard({ report, comparison }: { report: BattleReport; comparison: Or
   };
 
   return (
-    <Box style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 3.5rem minmax(0, 1fr)', rowGap: 8 }}>
+    <Box
+      style={{
+        display: 'grid',
+        gridTemplateColumns: `minmax(0, 1fr) ${phone ? '1.5rem' : '3.5rem'} minmax(0, 1fr)`,
+        rowGap: 8,
+      }}
+    >
       <Text size="sm" fw={600} c="dimmed">
         Report
       </Text>

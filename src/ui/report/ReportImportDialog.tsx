@@ -21,6 +21,7 @@ import { parseReport } from '@/report/parse';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
 
 import { Dialog } from '../kit';
+import { useMediaQuery } from '../shell/useMediaQuery';
 import { ReportAdaptTab } from './ReportAdaptTab';
 import { ReportBonusesTab } from './ReportBonusesTab';
 import { ReportOrderTab } from './ReportOrderTab';
@@ -36,6 +37,10 @@ export interface ReportImportDialogProps {
 type Step = 'adapt' | 'bonuses' | 'order';
 
 // Four rows of one line each on a phone: the tabs share the width and never wrap.
+const PHONE = '(max-width: 520px)';
+// On a phone the three tabs keep a margin inside the dialog: smaller type and padding, the label may shrink.
+const PHONE_TAB: CSSProperties = { fontSize: 14, paddingInline: 6, gap: 4, overflow: 'hidden' };
+const PHONE_ACTION: CSSProperties = { flex: '0 0 auto' };
 const TAB_BASE: CSSProperties = {
   flex: '1 1 0',
   minWidth: 0,
@@ -74,6 +79,8 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
   const ticked = new Set(REPORT_SECTIONS.filter((section) => !off.has(section) && stated(section)));
   const count = ticked.size;
   const adapting = step === 'adapt';
+  const phone = useMediaQuery(PHONE);
+  const tabStyle = (base: CSSProperties): CSSProperties => (phone ? { ...base, ...PHONE_TAB } : base);
   return (
     <Dialog
       opened={parsed !== null}
@@ -140,18 +147,26 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
             }}
             variant="unstyled"
           >
-            <Tabs.List grow style={{ flexWrap: 'nowrap', gap: 8 }}>
-              <Tabs.Tab value="adapt" style={ACTION_TAB} leftSection={<Pencil size={16} aria-hidden />}>
+            <Tabs.List grow style={{ flexWrap: 'nowrap', gap: phone ? 6 : 8, paddingInline: phone ? 2 : 0 }}>
+              <Tabs.Tab
+                value="adapt"
+                style={phone ? { ...tabStyle(ACTION_TAB), ...PHONE_ACTION } : ACTION_TAB}
+                leftSection={<Pencil size={16} aria-hidden />}
+              >
                 Adapt
               </Tabs.Tab>
               <Tabs.Tab
                 value="bonuses"
-                style={checkTab(step === 'bonuses')}
+                style={tabStyle(checkTab(step === 'bonuses'))}
                 leftSection={<ReportReadOnlyEye />}
               >
                 Bonuses
               </Tabs.Tab>
-              <Tabs.Tab value="order" style={checkTab(step === 'order')} leftSection={<ReportReadOnlyEye />}>
+              <Tabs.Tab
+                value="order"
+                style={tabStyle(checkTab(step === 'order'))}
+                leftSection={<ReportReadOnlyEye />}
+              >
                 Battle order
               </Tabs.Tab>
             </Tabs.List>

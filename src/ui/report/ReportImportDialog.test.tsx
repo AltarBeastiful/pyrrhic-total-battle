@@ -241,6 +241,16 @@ test('a piece the account has no entry for is never added', () => {
   expect(profile().sources.equipment).toEqual([]);
 });
 
+test('a Bonuses bar is Pyrrhic as a share of the report, so the gap can be read', () => {
+  open(sample);
+  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
+  const bars = [...document.querySelectorAll('[data-share]')];
+  expect(bars.length).toBeGreaterThan(0);
+  const shares = bars.map((bar) => Number(bar.getAttribute('data-share')));
+  for (const share of shares) expect(share).toBeLessThanOrEqual(100);
+  expect(new Set(shares).size).toBeGreaterThan(1);
+});
+
 test('the Bonuses tab opens on two totals and a card per group', () => {
   open(sample);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));

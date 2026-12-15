@@ -7,6 +7,7 @@ import {
   Badge,
   Box,
   Collapse,
+  Divider,
   Group,
   Paper,
   Progress,
@@ -33,8 +34,12 @@ import type { GlyphKind } from '../domain';
 /** The ramps the gap levels wear: within half a point, up to five, past five. */
 const LEVEL_COLOR: Record<GapLevel, string> = { same: 'guardsmen', near: 'brass', far: 'danger' };
 const MINUS = '−';
-/** A bar is full at this many points. */
-const BAR_FULL = 12.5;
+
+/** Pyrrhic's figure as a share of the report's, 0 to 100: the bar's fill against its track. */
+export function shareOf(figure: { report: number; pyrrhic: number }): number {
+  if (figure.report <= 0) return 0;
+  return Math.max(0, Math.min(100, (figure.pyrrhic / figure.report) * 100));
+}
 
 const pct = (value: number): string => `${value.toFixed(1)}%`;
 
@@ -69,16 +74,32 @@ function UnitPill({ row }: { row: Pick<RecapRow, 'category' | 'label' | 'tier'> 
       style={{ borderRadius: 8, background: tierGround(row.tier) }}
     >
       <Glyph kind={kind} scale={0.85} />
-      <Text span fz="0.75rem" fw={600} c={tierInk(row.tier)}>
+      <Text span fz="0.8125rem" fw={600} c={tierInk(row.tier)}>
         {row.label}
       </Text>
-      <Text span fz="0.75rem" fw={700} c={tierInk(row.tier)}>
+      <Text span fz="0.8125rem" fw={700} c={tierInk(row.tier)}>
         {romanTier(row.tier)}
       </Text>
     </Group>
   );
 }
 
+/** The big average gap: arrow, sign and figure in the level's ink (colour never alone, rule 20). */
+function GapFigure({ gap }: { gap: number }) {
+  const level = gapLevel(gap);
+  const Mark = level === 'same' ? Check : gap > 0 ? ChevronDown : ChevronUp;
+  const sign = level === 'same' ? '' : gap > 0 ? MINUS : '+';
+  return (
+    <Group gap={2} wrap="nowrap" style={{ color: `var(--mantine-color-${LEVEL_COLOR[level]}-text)` }}>
+      <Mark size={24} aria-hidden />
+      <Text span fz="1.75rem" fw={700} lh={1}>
+        {`${sign}${Math.abs(gap).toFixed(1)}`}
+      </Text>
+    </Group>
+  );
+}
+
+/** Glyph, the average gap, a divider, the worst unit with its own gap; one word of caption each. */
 function TotalTile({ glyph, total }: { glyph: GlyphKind; total: RecapTotal }) {
   const level = gapLevel(total.gap);
   const color = LEVEL_COLOR[level];
@@ -93,18 +114,28 @@ function TotalTile({ glyph, total }: { glyph: GlyphKind; total: RecapTotal }) {
         background: `var(--mantine-color-${color}-light)`,
       }}
     >
-      <Group gap="md" wrap="nowrap">
+      <Group gap="md" wrap="nowrap" align="center">
         <Glyph kind={glyph} scale={2} />
         <Stack gap={4}>
-          <GapChip gap={total.gap} />
-          {total.worst.label !== '' && (
-            <Group gap={6} wrap="nowrap">
-              <Glyph kind="warning" scale={0.85} />
-              <UnitPill row={{ category: '', ...total.worst }} />
-              <GapChip gap={total.worst.gap} size="md" />
-            </Group>
-          )}
+          <Text size="sm" c="dimmed" lh={1}>
+            avg
+          </Text>
+          <GapFigure gap={total.gap} />
         </Stack>
+        {total.worst.label !== '' && (
+          <>
+            <Divider orientation="vertical" />
+            <Stack gap={4} style={{ minWidth: 0 }}>
+              <Text size="sm" c="dimmed" lh={1}>
+                worst
+              </Text>
+              <Group gap={6} wrap="wrap">
+                <UnitPill row={{ category: '', ...total.worst }} />
+                <GapChip gap={total.worst.gap} size="md" />
+              </Group>
+            </Stack>
+          </>
+        )}
       </Group>
     </Paper>
   );
@@ -115,12 +146,18 @@ function StatLine({ glyph, figure }: { glyph: GlyphKind; figure: RecapGroup['str
   return (
     <Group gap="sm" wrap="nowrap">
       <Glyph kind={glyph} scale={1.2} />
-      <Text size="sm" c="dimmed" w={150}>{`${pct(figure.report)} → ${pct(figure.pyrrhic)}`}</Text>
+      <Text
+        size="sm"
+        c="dimmed"
+        w={{ base: 126, sm: 150 }}
+        style={{ whiteSpace: 'nowrap' }}
+      >{`${pct(figure.report)} → ${pct(figure.pyrrhic)}`}</Text>
       <Progress
         flex={1}
-        size="sm"
+        size="md"
         color={color}
-        value={Math.min(100, (Math.abs(figure.gap) / BAR_FULL) * 100)}
+        value={shareOf(figure)}
+        data-share={shareOf(figure).toFixed(1)}
         aria-hidden
       />
       <GapChip gap={figure.gap} />

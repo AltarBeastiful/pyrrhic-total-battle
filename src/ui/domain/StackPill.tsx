@@ -92,6 +92,8 @@ export interface StackPillProps {
   onDetails?: () => void;
   /** The pill only shows the stack (the Prime Arena's result): no press, no leave-out toggle. */
   readOnly?: boolean;
+  /** Information text at the 13 px floor (design rule 19), for the places that are read and not tapped. */
+  large?: boolean;
   /**
    * **What this march's bonuses give the type**, as the corner mark's tooltip — one line each, already
    * written ("Health: +43.5%", "Strength: +12%"), because the words and the notation are the March's
@@ -111,6 +113,7 @@ export function StackPill({
   onLeaveOut,
   onDetails,
   readOnly = false,
+  large = false,
   bonus,
 }: StackPillProps) {
   const ink = tierInk(unit.tier);
@@ -128,12 +131,12 @@ export function StackPill({
   // from its end, so a narrow track drew "ARC III" as "ARC I" — a different unit and a wrong count
   // to copy into the game. Only the code may be cut now; the tier never shrinks.
   const label = (
-    <span className={classes.pillTop}>
+    <span className={classes.pillTop} {...(large ? { style: { fontSize: '0.8125rem' } } : {})}>
       <Glyph kind={glyphFor(unit)} scale={0.85} />
-      <Text span fz="0.75rem" fw={600} c={ink} className={classes.pillLabel}>
+      <Text span fz={large ? '0.8125rem' : '0.75rem'} fw={600} c={ink} className={classes.pillLabel}>
         {shortCode(unit.label)}
       </Text>
-      <Text span fz="0.75rem" fw={600} c={ink} className={classes.pillTier}>
+      <Text span fz={large ? '0.8125rem' : '0.75rem'} fw={600} c={ink} className={classes.pillTier}>
         {roman}
       </Text>
     </span>
