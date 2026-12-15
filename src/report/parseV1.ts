@@ -1,5 +1,5 @@
 /**
- * B-55: reads a `pyrrhic-v1` battle report. Pure: parsed JSON in, the same BattleReport the old export gave out.
+ * B-55: reads a `pyrrhic-v1` battle report. Pure: parsed JSON in, the BattleReport the importer works from.
  * The format states per-unit bonuses outright (`bonuses_by_unit`), so nothing is summed from effects: strength,
  * health, crit and the epic-monster strength are read as given. Equipment and artifact lines are the `sources`
  * of those bonuses, found by the wearer's name or the effect id.
@@ -7,9 +7,7 @@
 import { z } from 'zod';
 
 import type { BattleReport, ParsedReport, PieceStat, ReportArtifact, ReportPiece, ReportStat } from './parse';
-import { TESTED_DECODER_VERSIONS, TESTED_GAME_DATA } from './parse';
-
-const NOT_A_REPORT = 'This file is not a pyrrhic-v1 battle report.';
+import { NOT_A_REPORT, TESTED_DECODER_VERSIONS, TESTED_GAME_DATA } from './parse';
 
 const sourceSchema = z.object({ effect_id: z.number(), name: z.string(), stat: z.string(), pct: z.number() });
 
@@ -86,7 +84,7 @@ const FAMILY_TRAITS: readonly [string, string][] = [
   ['FLYING', 'flying'],
 ];
 
-/** The report's stat names, as the matchers of the old export spell them. */
+/** The report's stat names, as the equipment and artifact matchers spell them. */
 const STAT: Record<string, string> = {
   strength: 'UNIT_POWER',
   health: 'UNIT_HEALTH',
@@ -146,7 +144,7 @@ function piecesOf(data: V1): ReportPiece[] {
     const lines: PieceStat[] =
       effect === undefined || family === undefined
         ? []
-        : stats(effect.lines).map((line) => ({ ...line, total: null, family }));
+        : stats(effect.lines).map((line) => ({ ...line, family }));
     const wearer = captainName.get(piece.hero_id) ?? `hero ${String(piece.hero_id)}`;
     return {
       name: piece.name,

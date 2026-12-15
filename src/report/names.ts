@@ -11,7 +11,10 @@ export function unitNamed(name: string, sheets: readonly UnitDef[] = getUnits())
 }
 
 /** Two flat stat maps that hold exactly the same values. */
-export const sameFlat = (a: Readonly<Record<string, number>>, b: Readonly<Record<string, number>>): boolean => {
+export const sameFlat = (
+  a: Readonly<Record<string, number>>,
+  b: Readonly<Record<string, number>>,
+): boolean => {
   const keys = Object.keys(a);
   return keys.length === Object.keys(b).length && keys.every((key) => a[key] === b[key]);
 };

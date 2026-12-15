@@ -15,7 +15,6 @@ import { plain, unitNamed } from './names';
 export const REPORT_SECTIONS = ['target', 'captains', 'artifacts', 'equipment', 'dragon', 'tiers'] as const;
 export type ReportSection = (typeof REPORT_SECTIONS)[number];
 
-
 /** The captain table's id for a name as the report spells it. */
 export const captainIdOf = (name: string): string | undefined =>
   captainTable.find((record) => plain(record.name) === plain(name))?.id;
@@ -35,7 +34,12 @@ export function artifactPlan(report: BattleReport) {
   return { known, unknown, unexpressed };
 }
 
-const TIER_ROWS = { guardsmen: 'guardsmen', specialist: 'specialists', engineers: 'engineers', monster: 'monsters' } as const;
+const TIER_ROWS = {
+  guardsmen: 'guardsmen',
+  specialist: 'specialists',
+  engineers: 'engineers',
+  monster: 'monsters',
+} as const;
 export type TierRow = (typeof TIER_ROWS)[keyof typeof TIER_ROWS];
 export const TIER_ROW_ORDER: readonly TierRow[] = ['guardsmen', 'specialists', 'engineers', 'monsters'];
 
@@ -45,7 +49,8 @@ export function reportTiers(report: BattleReport): Partial<Record<TierRow, numbe
   const highest: Partial<Record<TierRow, number>> = {};
   for (const bonus of report.unitBonuses) {
     const unit = unitNamed(bonus.name, sheets);
-    const row = unit?.group === undefined ? undefined : (TIER_ROWS as Record<string, TierRow | undefined>)[unit.group];
+    const row =
+      unit?.group === undefined ? undefined : (TIER_ROWS as Record<string, TierRow | undefined>)[unit.group];
     if (unit === undefined || row === undefined || unit.kind === 'mercenary') continue;
     highest[row] = Math.max(highest[row] ?? 0, unit.tier);
   }
@@ -53,7 +58,10 @@ export function reportTiers(report: BattleReport): Partial<Record<TierRow, numbe
 }
 
 /** The rows whose highest unlocked tier the report would raise, with the range they would get. */
-export function tierChanges(report: BattleReport, troops: ProfileTroops): { row: TierRow; from: number | null; to: number }[] {
+export function tierChanges(
+  report: BattleReport,
+  troops: ProfileTroops,
+): { row: TierRow; from: number | null; to: number }[] {
   const wanted = reportTiers(report);
   return TIER_ROW_ORDER.flatMap((row) => {
     const to = wanted[row];
@@ -69,7 +77,12 @@ export function adaptScenario(
   profile: Profile,
   setup: BattleSetup,
   sections: ReadonlySet<ReportSection>,
-): { sources: ProfileSources; troops: ProfileTroops; marchType: BattleSetup['marchType']; active: BattleSetup['active'] } {
+): {
+  sources: ProfileSources;
+  troops: ProfileTroops;
+  marchType: BattleSetup['marchType'];
+  active: BattleSetup['active'];
+} {
   let sources = profile.sources;
   let active = setup.active;
   let marchType = setup.marchType;
@@ -176,17 +189,48 @@ const stepFor = (section: ReportSection, profile: Profile, setup: BattleSetup): 
   const before = profile.sources;
   switch (section) {
     case 'target':
-      return { section, profileId: profile.id, restore: (s) => s, setup: { marchType: setup.marchType, active: { events: setup.active.events } } };
+      return {
+        section,
+        profileId: profile.id,
+        restore: (s) => s,
+        setup: { marchType: setup.marchType, active: { events: setup.active.events } },
+      };
     case 'captains':
-      return { section, profileId: profile.id, restore: (s) => ({ ...s, captains: before.captains }), setup: { active: { captains: setup.active.captains } } };
+      return {
+        section,
+        profileId: profile.id,
+        restore: (s) => ({ ...s, captains: before.captains }),
+        setup: { active: { captains: setup.active.captains } },
+      };
     case 'artifacts':
-      return { section, profileId: profile.id, restore: (s) => ({ ...s, artifacts: before.artifacts }), setup: { active: { artifacts: setup.active.artifacts } } };
+      return {
+        section,
+        profileId: profile.id,
+        restore: (s) => ({ ...s, artifacts: before.artifacts }),
+        setup: { active: { artifacts: setup.active.artifacts } },
+      };
     case 'equipment':
-      return { section, profileId: profile.id, restore: (s) => s, setup: { active: { equipment: setup.active.equipment } } };
+      return {
+        section,
+        profileId: profile.id,
+        restore: (s) => s,
+        setup: { active: { equipment: setup.active.equipment } },
+      };
     case 'dragon':
-      return { section, profileId: profile.id, restore: (s) => ({ ...s, dragon: before.dragon }), setup: { active: { dragon: setup.active.dragon } } };
+      return {
+        section,
+        profileId: profile.id,
+        restore: (s) => ({ ...s, dragon: before.dragon }),
+        setup: { active: { dragon: setup.active.dragon } },
+      };
     case 'tiers':
-      return { section, profileId: profile.id, restore: (s) => s, troops: profile.troops, setup: { active: {} } };
+      return {
+        section,
+        profileId: profile.id,
+        restore: (s) => s,
+        troops: profile.troops,
+        setup: { active: {} },
+      };
   }
 };
 
@@ -201,7 +245,8 @@ export function applyReport(report: BattleReport, sections: ReadonlySet<ReportSe
     const adapted = adaptScenario(report, profile, setup, new Set([section]));
     undoStack.push(stepFor(section, profile, setup));
     updateSources(profile.id, () => adapted.sources);
-    if (adapted.troops !== profile.troops) state.updateProfile(profile.id, () => ({ troops: adapted.troops }));
+    if (adapted.troops !== profile.troops)
+      state.updateProfile(profile.id, () => ({ troops: adapted.troops }));
     state.updateActiveSetup({ marchType: adapted.marchType, active: adapted.active });
   }
 }
@@ -218,6 +263,9 @@ export function undoReportStep(): ReportSection | undefined {
     const troops = step.troops;
     state.updateProfile(step.profileId, () => ({ troops }));
   }
-  state.updateActiveSetup((current) => ({ ...step.setup, active: { ...current.active, ...step.setup.active } }));
+  state.updateActiveSetup((current) => ({
+    ...step.setup,
+    active: { ...current.active, ...step.setup.active },
+  }));
   return step.section;
 }

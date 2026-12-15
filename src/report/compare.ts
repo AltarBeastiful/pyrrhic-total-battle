@@ -35,9 +35,9 @@ const CRIT_KEY = {
   monster: 'monstersDoubleDamageChance',
 } as const;
 
-
 function pyrrhicTriple(unit: UnitDef, totals: BonusTotals, epic: boolean): Triple {
-  const groupKey = unit.group === undefined ? undefined : (CRIT_KEY as Record<string, string | undefined>)[unit.group];
+  const groupKey =
+    unit.group === undefined ? undefined : (CRIT_KEY as Record<string, string | undefined>)[unit.group];
   const special = totals.special as Record<string, number>;
   return {
     strength: strengthPercent(unit, totals) + (epic ? totals.special.armyStrengthAgainstEpicMonsters : 0),

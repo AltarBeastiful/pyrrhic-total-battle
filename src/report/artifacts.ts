@@ -20,7 +20,6 @@ const STAT_PATH: Record<string, string> = {
   MARCH_SPEED_PVE: 'unused.marchSpeed',
 };
 
-
 function flatten(value: unknown, path = ''): Record<string, number> {
   if (typeof value === 'number') return { [path]: value };
   if (typeof value !== 'object' || value === null) return {};
@@ -55,12 +54,17 @@ export function lineOf(record: ArtifactRecord, stats: readonly ReportStat[]): Ar
 export const starOf = (record: ArtifactRecord, segment: number): string | undefined =>
   Object.keys(record.stars)[Math.max(0, segment - 1)];
 
-export function entryFields(report: ReportArtifact, record: ArtifactRecord): { level: number; star: string; lines?: ArtifactLine[] } {
+export function entryFields(
+  report: ReportArtifact,
+  record: ArtifactRecord,
+): { level: number; star: string; lines?: ArtifactLine[] } {
   const star = starOf(record, report.segment) ?? '0.1';
   const lines: ArtifactLine[] = [];
   for (const { line, stats } of report.lines) lines[line - 1] = lineOf(record, stats);
   const filled = Array.from(lines, (roll) => roll ?? null);
-  return filled.some((roll) => roll !== null) ? { level: report.level, star, lines: filled } : { level: report.level, star };
+  return filled.some((roll) => roll !== null)
+    ? { level: report.level, star, lines: filled }
+    : { level: report.level, star };
 }
 
 /** The random lines of an artifact that map to no option here: which artifact, which line, and what it gives. */

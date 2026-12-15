@@ -11,16 +11,6 @@ import type { ProfileSources } from '@/state/schema';
 import type { ReportPiece } from './parse';
 import { sameFlat as same } from './names';
 
-/** How many unit types an effect applies to, and so which family it is. */
-const FAMILY: Record<number, string> = {
-  135: 'guardsmen',
-  61: 'specialist',
-  260: 'melee',
-  176: 'ranged',
-  171: 'mounted',
-  124: 'flying',
-};
-
 /** The double damage chance key of the families that have one. */
 const CRIT: Record<string, string> = {
   guardsmen: 'guardsmenDoubleDamageChance',
@@ -32,9 +22,7 @@ type Flat = Record<string, number>;
 /** A piece as the data tables would write it, or null when a stat of it has no home there. */
 export function signatureOf(piece: ReportPiece): Flat | null {
   const flat: Flat = {};
-  for (const { stat, percent, total, family: named } of piece.stats) {
-    const family = named ?? (total === null ? undefined : FAMILY[total]);
-    if (family === undefined) return null;
+  for (const { stat, percent, family } of piece.stats) {
     if (stat === 'UNIT_POWER') flat[`strength.${family}`] = percent;
     else if (stat === 'UNIT_HEALTH') flat[`health.${family}`] = percent;
     else if (stat === 'UNIT_CRIT' && CRIT[family] !== undefined) flat[`special.${CRIT[family]}`] = percent;
@@ -72,19 +60,6 @@ export interface EquipmentMatch {
   /** Those pieces themselves, for the owner to see which ones. */
   unmatched: ReportPiece[];
 }
-
-/** The slot a piece sits in: the report's own when it states one (pyrrhic-v1), else read from the name. */
-const SLOT_WORDS: [RegExp, string][] = [
-  [/helm/i, 'helm'],
-  [/cuirass|armou?r|plate|mail/i, 'armour'],
-  [/shield/i, 'shield'],
-  [/hammer|sword|axe|spear|mace|blade|dagger/i, 'weapon'],
-  [/arbalest|bow|crossbow/i, 'ranged weapon'],
-  [/manuscript|tome|book/i, 'manuscript'],
-];
-
-export const slotOf = (piece: ReportPiece): string | undefined =>
-  piece.slot ?? SLOT_WORDS.find(([word]) => word.test(piece.name))?.[1];
 
 /** Prefer an entry already switched on, then one in a set the choice already uses. */
 export function matchEquipment(

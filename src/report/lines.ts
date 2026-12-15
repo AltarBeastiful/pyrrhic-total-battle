@@ -16,7 +16,8 @@ export interface SectionLines {
 const ROMAN = ['none', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const roman = (tier: number | null): string => ROMAN[tier ?? 0] ?? String(tier);
 const list = (names: readonly string[]): string => (names.length === 0 ? 'none' : names.join(', '));
-const plural = (count: number, one: string, many: string): string => `${String(count)} ${count === 1 ? one : many}`;
+const plural = (count: number, one: string, many: string): string =>
+  `${String(count)} ${count === 1 ? one : many}`;
 
 const nameIn = (table: readonly { id: string; name: string }[], id: string): string =>
   table.find((row) => row.id === id)?.name ?? id;
@@ -35,7 +36,8 @@ function captainLines(profile: Profile, setup: BattleSetup, after: Scenario): Se
   const details: string[] = [];
   for (const entry of after.sources.captains) {
     const was = profile.sources.captains.find((e) => e.id === entry.id);
-    if (was === undefined) details.push(`${captainName(entry.captainId)}: added at level ${String(entry.level)}`);
+    if (was === undefined)
+      details.push(`${captainName(entry.captainId)}: added at level ${String(entry.level)}`);
     else if (was.level !== entry.level || was.star !== entry.star) {
       const parts = [
         was.level !== entry.level ? `level ${String(was.level)} → ${String(entry.level)}` : '',
@@ -46,7 +48,8 @@ function captainLines(profile: Profile, setup: BattleSetup, after: Scenario): Se
   }
   const before = list(rode(profile.sources.captains, setup.active.captains));
   const next = list(rode(after.sources.captains, after.active.captains));
-  const changed = details.length > 0 ? `${plural(details.length, 'captain changes', 'captains change')}; ` : '';
+  const changed =
+    details.length > 0 ? `${plural(details.length, 'captain changes', 'captains change')}; ` : '';
   return { summary: `${changed}riding ${before} → ${next}`, details };
 }
 
@@ -59,7 +62,8 @@ function artifactLines(profile: Profile, setup: BattleSetup, after: Scenario): S
   const details: string[] = [];
   for (const entry of after.sources.artifacts) {
     const was = profile.sources.artifacts.find((e) => e.id === entry.id);
-    if (was === undefined) details.push(`${artifactName(entry.artifactId)}: added at level ${String(entry.level)}`);
+    if (was === undefined)
+      details.push(`${artifactName(entry.artifactId)}: added at level ${String(entry.level)}`);
     else if (was.level !== entry.level || was.star !== entry.star) {
       details.push(
         `${artifactName(entry.artifactId)}: level ${String(was.level)} → ${String(entry.level)}, star ${String(was.star)} → ${String(entry.star)}`,
@@ -77,7 +81,8 @@ export function adaptLines(
   profile: Profile,
   setup: BattleSetup,
 ): Record<ReportSection, SectionLines> {
-  const alone = (section: ReportSection): Scenario => adaptScenario(report, profile, setup, new Set([section]));
+  const alone = (section: ReportSection): Scenario =>
+    adaptScenario(report, profile, setup, new Set([section]));
   const events = (s: BattleSetup['active']): string => list(s.events.map(eventName));
 
   const target = alone('target');
@@ -114,7 +119,10 @@ export function adaptLines(
         tierParts.length === 0
           ? null
           : tierParts
-              .map(({ row, text }, index) => `${index === 0 ? row.charAt(0).toUpperCase() + row.slice(1) : row} ${text}`)
+              .map(
+                ({ row, text }, index) =>
+                  `${index === 0 ? row.charAt(0).toUpperCase() + row.slice(1) : row} ${text}`,
+              )
               .join(', '),
       details: [],
     },
