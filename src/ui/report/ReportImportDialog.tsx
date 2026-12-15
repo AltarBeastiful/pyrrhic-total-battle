@@ -2,8 +2,11 @@
  * B-47: the dialog behind "Import battle report". A report builds a scenario; nothing reaches the account
  * until the owner applies it.
  */
-import { Alert, Button, Group, Stack, Text } from '@mantine/core';
+import { Alert, Button, Checkbox, Group, Stack, Text } from '@mantine/core';
+import { useState } from 'react';
 
+import { applyReport, REPORT_SECTIONS } from '@/report/apply';
+import type { ReportSection } from '@/report/apply';
 import { parseReport } from '@/report/parse';
 
 import { Dialog } from '../kit';
@@ -27,8 +30,15 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
+const SECTION_LABELS: Record<ReportSection, string> = {
+  target: 'Target and march type',
+  captains: 'Captains',
+};
+
 export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
   const parsed = text === null ? null : parseReport(text);
+  const [off, setOff] = useState<ReadonlySet<ReportSection>>(new Set());
+  const ticked = new Set(REPORT_SECTIONS.filter((section) => !off.has(section)));
   return (
     <Dialog
       opened={parsed !== null}
@@ -41,6 +51,16 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
           <Button variant="default" onClick={onClose}>
             Close
           </Button>
+          {parsed?.ok === true && (
+            <Button
+              onClick={() => {
+                applyReport(parsed.report, ticked);
+                onClose();
+              }}
+            >
+              Apply to my account
+            </Button>
+          )}
         </Group>
       }
     >
@@ -62,6 +82,19 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
               label="Captains"
               value={parsed.report.captains.map((c) => `${c.name} ${String(c.level)}`).join(', ')}
             />
+            {REPORT_SECTIONS.map((section) => (
+              <Checkbox
+                key={section}
+                label={SECTION_LABELS[section]}
+                checked={ticked.has(section)}
+                onChange={(event) => {
+                  const next = new Set(off);
+                  if (event.currentTarget.checked) next.delete(section);
+                  else next.add(section);
+                  setOff(next);
+                }}
+              />
+            ))}
           </Stack>
         )}
       </Stack>

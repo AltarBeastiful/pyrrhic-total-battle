@@ -4,11 +4,12 @@
  * what the account holds once the owner presses Apply. The sample is the 2026-12-15 Arachne's Swarm level 50
  * attack (a loss), trimmed to the fields the importer reads.
  */
-import { cleanup, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 
 import { newRoot } from '@/state/defaults';
-import { useStore } from '@/state/store';
+import { updateSources } from '@/state/actions/bonuses';
+import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
 import { renderWithTheme } from '@/ui/kit/testRender';
 
 import sample from '../../report/fixtures/arachne-loss.json?raw';
@@ -68,4 +69,50 @@ test('an unknown game data version still imports, with a banner', () => {
 
   expect(screen.getByText('Leonidas 66, Cleopatra 100, Aurora 60')).toBeTruthy();
   expect(screen.getByText(/unit data may be out of date/i)).toBeTruthy();
+});
+
+const profile = () => selectActiveProfile(useStore.getState())!;
+const setup = () => selectActiveSetup(useStore.getState())!;
+const apply = () => {
+  fireEvent.click(screen.getByRole('button', { name: 'Apply to my account' }));
+};
+const rosterOf = (entryIds: readonly string[]) =>
+  entryIds.map((id) => profile().sources.captains.find((entry) => entry.id === id)!);
+
+test('applying sets the target and an epic march, and rides the report captains in slot order', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  apply();
+
+  expect(setup().marchType).toBe('epic');
+  expect(setup().active.events).toEqual(['arachnes']);
+  expect(
+    rosterOf(setup().active.captains).map(({ captainId, level, star }) => ({ captainId, level, star })),
+  ).toEqual([
+    { captainId: 'leonidas', level: 66, star: 2 },
+    { captainId: 'cleopatra', level: 100, star: 0 },
+    { captainId: 'aurora', level: 60, star: 3 },
+  ]);
+});
+
+test('a captain the account already owns is adapted, not added again', () => {
+  updateSources(profile().id, (sources) => ({
+    ...sources,
+    captains: [{ id: 'mine', captainId: 'leonidas', level: 30, star: 0 }],
+  }));
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  apply();
+
+  const leonidas = profile().sources.captains.filter((entry) => entry.captainId === 'leonidas');
+  expect(leonidas).toEqual([{ id: 'mine', captainId: 'leonidas', level: 66, star: 2 }]);
+  expect(setup().active.captains[0]).toBe('mine');
+});
+
+test('a section the owner unticks is left alone', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Captains' }));
+  apply();
+
+  expect(setup().marchType).toBe('epic');
+  expect(setup().active.captains).toEqual([]);
+  expect(profile().sources.captains).toEqual([]);
 });
