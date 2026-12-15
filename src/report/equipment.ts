@@ -69,7 +69,21 @@ export interface EquipmentMatch {
   worn: number;
   /** Pieces with no entry in the account. */
   missing: number;
+  /** Those pieces themselves, for the owner to see which ones. */
+  unmatched: ReportPiece[];
 }
+
+/** The slot a piece sits in, read from its name; the report states none. */
+const SLOT_WORDS: [RegExp, string][] = [
+  [/helm/i, 'helm'],
+  [/cuirass|armou?r|plate|mail/i, 'armour'],
+  [/shield/i, 'shield'],
+  [/hammer|sword|axe|spear|mace|blade|dagger/i, 'weapon'],
+  [/arbalest|bow|crossbow/i, 'ranged weapon'],
+  [/manuscript|tome|book/i, 'manuscript'],
+];
+
+export const slotOf = (piece: ReportPiece): string | undefined => SLOT_WORDS.find(([word]) => word.test(piece.name))?.[1];
 
 /** Prefer an entry already switched on, then one in a set the choice already uses. */
 export function matchEquipment(
@@ -79,6 +93,7 @@ export function matchEquipment(
 ): EquipmentMatch {
   const taken = new Set<string>();
   const sets = new Set<string>();
+  const unmatched: ReportPiece[] = [];
   for (const piece of pieces) {
     const wanted = candidates(piece);
     const free = roster.filter(
@@ -89,9 +104,12 @@ export function matchEquipment(
     const rank = (entry: (typeof roster)[number]): number =>
       (switchedOn.includes(entry.id) ? 2 : 0) + (entry.setId !== undefined && sets.has(entry.setId) ? 1 : 0);
     const best = [...free].sort((a, b) => rank(b) - rank(a))[0];
-    if (best === undefined) continue;
+    if (best === undefined) {
+      unmatched.push(piece);
+      continue;
+    }
     taken.add(best.id);
     if (best.setId !== undefined) sets.add(best.setId);
   }
-  return { entryIds: [...taken], worn: pieces.length, missing: pieces.length - taken.size };
+  return { entryIds: [...taken], worn: pieces.length, missing: pieces.length - taken.size, unmatched };
 }

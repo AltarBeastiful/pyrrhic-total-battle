@@ -195,7 +195,8 @@ test('equipment is matched by what a piece gives, from the sets the account alre
   }));
   useStore.getState().updateActiveSetup((current) => ({ active: { ...current.active, equipment: ['u5'] } }));
   renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
-  expect(screen.getByText('7 of 8 pieces matched, 1 not found in your equipment')).toBeTruthy();
+  expect(screen.getByText('7 of 8 pieces matched, 1 missing')).toBeTruthy();
+  expect(screen.getAllByText(/^Not in your equipment: /)).toHaveLength(1);
   apply();
 
   const on = setup().active.equipment;
@@ -209,7 +210,7 @@ test('equipment is matched by what a piece gives, from the sets the account alre
 
 test('a piece the account has no entry for is never added', () => {
   renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
-  expect(screen.getByText('0 of 8 pieces matched, 8 not found in your equipment')).toBeTruthy();
+  expect(screen.getByText('0 of 8 pieces matched, 8 missing')).toBeTruthy();
   apply();
 
   expect(profile().sources.equipment).toEqual([]);
@@ -271,4 +272,23 @@ test('unticking the tier ranges leaves the troops alone', () => {
   apply();
 
   expect(profile().troops.guardsmen).toEqual({ min: 1, max: 3 });
+});
+
+test('a random line that maps to no option is listed with its stats and its artifact', () => {
+  const odd = edited((report) => {
+    const names = (report.document as { names: { effects: Record<string, { values: { percent: number }[] }> } }).names;
+    names.effects['509505']!.values[0]!.percent = 77;
+  });
+  renderWithTheme(<ReportImportDialog text={odd} onClose={() => {}} />);
+
+  expect(screen.getByText('Ghostflame Lantern, random line 2: unit power +77% has no matching option')).toBeTruthy();
+  expect(screen.queryByText(/Ifrit Lord's Belt, random line/)).toBeNull();
+});
+
+test('the unmatched pieces are named with their tier and slot', () => {
+  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+
+  expect(screen.getByText('0 of 8 pieces matched, 8 missing')).toBeTruthy();
+  expect(screen.getByText('Not in your equipment: Scale Helm of Valor, tier 4 (helm)')).toBeTruthy();
+  expect(screen.getByText('Not in your equipment: Shining Royal Shield, tier 1 (shield)')).toBeTruthy();
 });

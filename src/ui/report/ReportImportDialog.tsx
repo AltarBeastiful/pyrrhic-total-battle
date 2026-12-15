@@ -9,7 +9,7 @@ import { adaptScenario, applyReport, artifactPlan, REPORT_SECTIONS, tierChanges 
 import { compareOrder } from '@/report/order';
 import { compareBonuses } from '@/report/compare';
 import type { UnitComparison } from '@/report/compare';
-import { matchEquipment } from '@/report/equipment';
+import { matchEquipment, slotOf } from '@/report/equipment';
 import type { ReportSection } from '@/report/apply';
 import { parseReport } from '@/report/parse';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
@@ -51,14 +51,35 @@ const SECTION_LABELS: Record<ReportSection, string> = {
 const ROMAN = ['none', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const romanOf = (tier: number | null): string => ROMAN[tier ?? 0] ?? String(tier);
 
-function equipmentLine(
-  pieces: Parameters<typeof matchEquipment>[0],
-  roster: Parameters<typeof matchEquipment>[1],
-  on: readonly string[],
-): string {
+function EquipmentCoverage({
+  pieces,
+  roster,
+  on,
+}: {
+  pieces: Parameters<typeof matchEquipment>[0];
+  roster: Parameters<typeof matchEquipment>[1];
+  on: readonly string[];
+}) {
   const match = matchEquipment(pieces, roster, on);
-  return `${String(match.entryIds.length)} of ${String(match.worn)} pieces matched, ${String(match.missing)} not found in your equipment`;
+  return (
+    <>
+      <Text size="sm" c="dimmed">
+        {`${String(match.entryIds.length)} of ${String(match.worn)} pieces matched, ${String(match.missing)} missing`}
+      </Text>
+      {match.unmatched.map((piece, index) => {
+        const slot = slotOf(piece);
+        return (
+          <Text key={`${piece.name}-${String(piece.tier)}-${String(index)}`} size="sm" c="dimmed">
+            {`Not in your equipment: ${piece.name}, tier ${String(piece.tier)}${slot === undefined ? '' : ` (${slot})`}`}
+          </Text>
+        );
+      })}
+    </>
+  );
 }
+
+const statText = (stats: readonly { stat: string; percent: number }[]): string =>
+  stats.map(({ stat, percent }) => `${stat.toLowerCase().replace(/_/g, ' ')} +${String(percent)}%`).join(', ');
 
 const pct = (value: number): string => `${value.toFixed(1)}%`;
 const signed = (value: number): string => `${value >= 0 ? '+' : '−'}${Math.abs(value).toFixed(1)}`;
@@ -231,9 +252,11 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
               />
             )}
             {profile !== undefined && (
-              <Text size="sm" c="dimmed">
-                {equipmentLine(parsed.report.equipment, profile.sources.equipment, active?.active.equipment ?? [])}
-              </Text>
+              <EquipmentCoverage
+                pieces={parsed.report.equipment}
+                roster={profile.sources.equipment}
+                on={active?.active.equipment ?? []}
+              />
             )}
             {profile !== undefined && tierChanges(parsed.report, profile.troops).length > 0 && (
               <Row
@@ -249,6 +272,11 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
             {artifactPlan(parsed.report).unknown.map((name) => (
               <Text key={name} size="sm" c="dimmed">
                 {`${name}: not in Pyrrhic’s artifact table`}
+              </Text>
+            ))}
+            {artifactPlan(parsed.report).unexpressed.map(({ artifact, line, stats }) => (
+              <Text key={`${artifact}-${String(line)}`} size="sm" c="dimmed">
+                {`${artifact}, random line ${String(line)}: ${statText(stats)} has no matching option`}
               </Text>
             ))}
             {REPORT_SECTIONS.map((section) => (

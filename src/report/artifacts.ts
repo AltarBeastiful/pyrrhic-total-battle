@@ -62,3 +62,16 @@ export function entryFields(report: ReportArtifact, record: ArtifactRecord): { l
   const filled = Array.from(lines, (roll) => roll ?? null);
   return filled.some((roll) => roll !== null) ? { level: report.level, star, lines: filled } : { level: report.level, star };
 }
+
+/** The random lines of an artifact that map to no option here: which artifact, which line, and what it gives. */
+export interface UnexpressedLine {
+  artifact: string;
+  line: number;
+  stats: ReportStat[];
+}
+
+export function unexpressedLines(report: ReportArtifact, record: ArtifactRecord): UnexpressedLine[] {
+  return report.lines
+    .filter(({ stats }) => stats.length > 0 && lineOf(record, stats) === null)
+    .map(({ line, stats }) => ({ artifact: report.name, line, stats }));
+}
