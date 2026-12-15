@@ -32,8 +32,8 @@ type Flat = Record<string, number>;
 /** A piece as the data tables would write it, or null when a stat of it has no home there. */
 export function signatureOf(piece: ReportPiece): Flat | null {
   const flat: Flat = {};
-  for (const { stat, percent, total } of piece.stats) {
-    const family = total === null ? undefined : FAMILY[total];
+  for (const { stat, percent, total, family: named } of piece.stats) {
+    const family = named ?? (total === null ? undefined : FAMILY[total]);
     if (family === undefined) return null;
     if (stat === 'UNIT_POWER') flat[`strength.${family}`] = percent;
     else if (stat === 'UNIT_HEALTH') flat[`health.${family}`] = percent;
@@ -73,7 +73,7 @@ export interface EquipmentMatch {
   unmatched: ReportPiece[];
 }
 
-/** The slot a piece sits in, read from its name; the report states none. */
+/** The slot a piece sits in: the report's own when it states one (pyrrhic-v1), else read from the name. */
 const SLOT_WORDS: [RegExp, string][] = [
   [/helm/i, 'helm'],
   [/cuirass|armou?r|plate|mail/i, 'armour'],
@@ -83,7 +83,8 @@ const SLOT_WORDS: [RegExp, string][] = [
   [/manuscript|tome|book/i, 'manuscript'],
 ];
 
-export const slotOf = (piece: ReportPiece): string | undefined => SLOT_WORDS.find(([word]) => word.test(piece.name))?.[1];
+export const slotOf = (piece: ReportPiece): string | undefined =>
+  piece.slot ?? SLOT_WORDS.find(([word]) => word.test(piece.name))?.[1];
 
 /** Prefer an entry already switched on, then one in a set the choice already uses. */
 export function matchEquipment(

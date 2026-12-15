@@ -1,0 +1,2958 @@
+{
+  "format": "pyrrhic-v1",
+  "meta": {
+    "entry_id": "46afaba5-62ab-42cd-9a6e-07bdf2643513",
+    "type": "attack",
+    "result": "loss",
+    "created": 1797325453.0,
+    "decoder_version": 3,
+    "game_data": "88ab83f65253a51e",
+    "state": "complete",
+    "target": {
+      "id": 4010,
+      "name": "Arachne's Swarm Epic squad",
+      "level": 50
+    }
+  },
+  "attacker": {
+    "captains": [
+      {
+        "hero_id": 26,
+        "name": "Leonidas",
+        "slot": 1,
+        "level": 66,
+        "stars": 3
+      },
+      {
+        "hero_id": 20,
+        "name": "Cleopatra",
+        "slot": 2,
+        "level": 100,
+        "stars": 1
+      },
+      {
+        "hero_id": 16,
+        "name": "Aurora",
+        "slot": 3,
+        "level": 60,
+        "stars": 4
+      }
+    ],
+    "dragon": {
+      "level": 96,
+      "grade": 3
+    },
+    "artifacts": [
+      {
+        "id": 20,
+        "name": "Chronoglyph",
+        "hero_id": 16,
+        "level": 10,
+        "star_segment": 5,
+        "random_effect_ids": [509514]
+      },
+      {
+        "id": 19,
+        "name": "Ghostflame Lantern",
+        "hero_id": 20,
+        "level": 23,
+        "star_segment": 12,
+        "random_effect_ids": [509504, 509505]
+      },
+      {
+        "id": 11,
+        "name": "Ifrit Lord's Belt",
+        "hero_id": 26,
+        "level": 10,
+        "star_segment": 5,
+        "random_effect_ids": [309628]
+      }
+    ],
+    "equipment": [
+      {
+        "equipment_id": 4018,
+        "name": "Valiant Light Cuirass",
+        "tier": 3,
+        "slot_type": 260,
+        "hero_id": 16
+      },
+      {
+        "equipment_id": 4002,
+        "name": "Glorious Hammer of the Gladiator",
+        "tier": 3,
+        "slot_type": 261,
+        "hero_id": 16
+      },
+      {
+        "equipment_id": 4300,
+        "name": "Light Bone Arbalest",
+        "tier": 1,
+        "slot_type": 262,
+        "hero_id": 16
+      },
+      {
+        "equipment_id": 4011,
+        "name": "Scale Helm of Valor",
+        "tier": 4,
+        "slot_type": 324,
+        "hero_id": 20
+      },
+      {
+        "equipment_id": 4010,
+        "name": "Scale Helm of Valor",
+        "tier": 3,
+        "slot_type": 325,
+        "hero_id": 20
+      },
+      {
+        "equipment_id": 4002,
+        "name": "Glorious Hammer of the Gladiator",
+        "tier": 3,
+        "slot_type": 326,
+        "hero_id": 20
+      },
+      {
+        "equipment_id": 4032,
+        "name": "Shining Royal Shield",
+        "tier": 1,
+        "slot_type": 420,
+        "hero_id": 26
+      },
+      {
+        "equipment_id": 4040,
+        "name": "Roaring Light Manuscript",
+        "tier": 1,
+        "slot_type": 421,
+        "hero_id": 26
+      }
+    ],
+    "units": [
+      {
+        "unit_id": 1,
+        "name": "Archer I",
+        "tier": 1,
+        "traits": ["RANGED", "GUARDSMEN", "HUMAN"],
+        "count_start": 1999,
+        "count_lost": 1999,
+        "strength": 50,
+        "health": 150
+      },
+      {
+        "unit_id": 2,
+        "name": "Archer II",
+        "tier": 2,
+        "traits": ["RANGED", "GUARDSMEN", "HUMAN"],
+        "count_start": 1103,
+        "count_lost": 1103,
+        "strength": 90,
+        "health": 270
+      },
+      {
+        "unit_id": 3,
+        "name": "Archer III",
+        "tier": 3,
+        "traits": ["RANGED", "GUARDSMEN", "HUMAN"],
+        "count_start": 617,
+        "count_lost": 617,
+        "strength": 160,
+        "health": 480
+      },
+      {
+        "unit_id": 4,
+        "name": "Archer IV",
+        "tier": 4,
+        "traits": ["RANGED", "GUARDSMEN", "HUMAN"],
+        "count_start": 338,
+        "count_lost": 338,
+        "strength": 290,
+        "health": 870
+      },
+      {
+        "unit_id": 6,
+        "name": "Spearman I",
+        "tier": 1,
+        "traits": ["MELEE", "GUARDSMEN", "HUMAN"],
+        "count_start": 1309,
+        "count_lost": 1309,
+        "strength": 50,
+        "health": 150
+      },
+      {
+        "unit_id": 7,
+        "name": "Spearman II",
+        "tier": 2,
+        "traits": ["MELEE", "GUARDSMEN", "HUMAN"],
+        "count_start": 722,
+        "count_lost": 722,
+        "strength": 90,
+        "health": 270
+      },
+      {
+        "unit_id": 8,
+        "name": "Spearman III",
+        "tier": 3,
+        "traits": ["MELEE", "GUARDSMEN", "HUMAN"],
+        "count_start": 403,
+        "count_lost": 403,
+        "strength": 160,
+        "health": 480
+      },
+      {
+        "unit_id": 9,
+        "name": "Spearman IV",
+        "tier": 4,
+        "traits": ["MELEE", "GUARDSMEN", "HUMAN"],
+        "count_start": 221,
+        "count_lost": 221,
+        "strength": 290,
+        "health": 870
+      },
+      {
+        "unit_id": 11,
+        "name": "Rider I",
+        "tier": 1,
+        "traits": ["MOUNTED", "GUARDSMEN", "HUMAN"],
+        "count_start": 996,
+        "count_lost": 996,
+        "strength": 100,
+        "health": 300
+      },
+      {
+        "unit_id": 12,
+        "name": "Rider II",
+        "tier": 2,
+        "traits": ["MOUNTED", "GUARDSMEN", "HUMAN"],
+        "count_start": 549,
+        "count_lost": 549,
+        "strength": 180,
+        "health": 540
+      },
+      {
+        "unit_id": 13,
+        "name": "Rider III",
+        "tier": 3,
+        "traits": ["MOUNTED", "GUARDSMEN", "HUMAN"],
+        "count_start": 307,
+        "count_lost": 307,
+        "strength": 320,
+        "health": 960
+      },
+      {
+        "unit_id": 14,
+        "name": "Rider IV",
+        "tier": 4,
+        "traits": ["MOUNTED", "GUARDSMEN", "HUMAN"],
+        "count_start": 168,
+        "count_lost": 168,
+        "strength": 580,
+        "health": 1740
+      },
+      {
+        "unit_id": 21,
+        "name": "Swordsman I",
+        "tier": 1,
+        "traits": ["MELEE", "SPECIALIST", "HUMAN"],
+        "count_start": 1449,
+        "count_lost": 1449,
+        "strength": 50,
+        "health": 150
+      },
+      {
+        "unit_id": 22,
+        "name": "Swordsman II",
+        "tier": 2,
+        "traits": ["MELEE", "SPECIALIST", "HUMAN"],
+        "count_start": 799,
+        "count_lost": 799,
+        "strength": 90,
+        "health": 270
+      },
+      {
+        "unit_id": 149,
+        "name": "Emerald Dragon",
+        "tier": null,
+        "traits": ["FLYING", "DRAGON"],
+        "count_start": 25,
+        "count_lost": 25,
+        "strength": 4500,
+        "health": 13500
+      },
+      {
+        "unit_id": 150,
+        "name": "Magic Dragon",
+        "tier": null,
+        "traits": ["RANGED", "DRAGON"],
+        "count_start": 7,
+        "count_lost": 7,
+        "strength": 15000,
+        "health": 45000
+      },
+      {
+        "unit_id": 160,
+        "name": "Stone Gargoyle",
+        "tier": null,
+        "traits": ["FLYING", "GIANT"],
+        "count_start": 22,
+        "count_lost": 22,
+        "strength": 5200,
+        "health": 15600
+      },
+      {
+        "unit_id": 161,
+        "name": "Many-Armed Guardian",
+        "tier": null,
+        "traits": ["MELEE", "GIANT"],
+        "count_start": 5,
+        "count_lost": 5,
+        "strength": 13000,
+        "health": 39000
+      },
+      {
+        "unit_id": 170,
+        "name": "Water Elemental",
+        "tier": null,
+        "traits": ["RANGED", "ELEMENTAL"],
+        "count_start": 59,
+        "count_lost": 59,
+        "strength": 1900,
+        "health": 5700
+      },
+      {
+        "unit_id": 171,
+        "name": "Ice Phoenix",
+        "tier": null,
+        "traits": ["FLYING", "ELEMENTAL"],
+        "count_start": 6,
+        "count_lost": 6,
+        "strength": 17000,
+        "health": 51000
+      },
+      {
+        "unit_id": 181,
+        "name": "Battle Boar",
+        "tier": null,
+        "traits": ["MOUNTED", "BEAST"],
+        "count_start": 29,
+        "count_lost": 29,
+        "strength": 3900,
+        "health": 11700
+      },
+      {
+        "unit_id": 182,
+        "name": "Gorgon Medusa",
+        "tier": null,
+        "traits": ["RANGED", "BEAST"],
+        "count_start": 9,
+        "count_lost": 9,
+        "strength": 12000,
+        "health": 36000
+      },
+      {
+        "unit_id": 3031,
+        "name": "Arbalester",
+        "tier": null,
+        "traits": ["RANGED", "GUARDSMEN", "HUMAN"],
+        "count_start": 40,
+        "count_lost": 40,
+        "strength": 1900,
+        "health": 5700
+      },
+      {
+        "unit_id": 3036,
+        "name": "Knight",
+        "tier": null,
+        "traits": ["MELEE", "SPECIALIST", "HUMAN"],
+        "count_start": 32,
+        "count_lost": 32,
+        "strength": 1900,
+        "health": 5700
+      },
+      {
+        "unit_id": 171213,
+        "name": "Epic Monster Hunter VI",
+        "tier": 6,
+        "traits": ["GUARDSMEN", "EPICMONSTERHUNTER"],
+        "count_start": 40,
+        "count_lost": 40,
+        "strength": 2030,
+        "health": 6090
+      }
+    ]
+  },
+  "bonuses_by_unit": {
+    "1": {
+      "strength_pct": 439.75,
+      "health_pct": 112.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "2": {
+      "strength_pct": 439.75,
+      "health_pct": 112.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "3": {
+      "strength_pct": 439.75,
+      "health_pct": 112.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "4": {
+      "strength_pct": 439.75,
+      "health_pct": 112.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "6": {
+      "strength_pct": 572.75,
+      "health_pct": 193.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "7": {
+      "strength_pct": 572.75,
+      "health_pct": 193.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "8": {
+      "strength_pct": 572.75,
+      "health_pct": 193.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "9": {
+      "strength_pct": 572.75,
+      "health_pct": 193.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "11": {
+      "strength_pct": 439.75,
+      "health_pct": 112.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "12": {
+      "strength_pct": 439.75,
+      "health_pct": 112.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "13": {
+      "strength_pct": 439.75,
+      "health_pct": 112.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "14": {
+      "strength_pct": 439.75,
+      "health_pct": 112.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "21": {
+      "strength_pct": 412.75,
+      "health_pct": 161.0,
+      "crit_pct": 0.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "22": {
+      "strength_pct": 412.75,
+      "health_pct": 161.0,
+      "crit_pct": 0.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "149": {
+      "strength_pct": 350.75,
+      "health_pct": 76.5,
+      "crit_pct": 3.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "150": {
+      "strength_pct": 408.75,
+      "health_pct": 80.0,
+      "crit_pct": 3.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "160": {
+      "strength_pct": 350.75,
+      "health_pct": 76.5,
+      "crit_pct": 3.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "161": {
+      "strength_pct": 541.75,
+      "health_pct": 161.0,
+      "crit_pct": 3.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "170": {
+      "strength_pct": 408.75,
+      "health_pct": 80.0,
+      "crit_pct": 3.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "171": {
+      "strength_pct": 350.75,
+      "health_pct": 76.5,
+      "crit_pct": 3.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "181": {
+      "strength_pct": 412.75,
+      "health_pct": 80.0,
+      "crit_pct": 3.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "182": {
+      "strength_pct": 412.75,
+      "health_pct": 80.0,
+      "crit_pct": 3.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "3031": {
+      "strength_pct": 439.75,
+      "health_pct": 112.5,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "3036": {
+      "strength_pct": 412.75,
+      "health_pct": 161.0,
+      "crit_pct": 0.0,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    },
+    "171213": {
+      "strength_pct": 361.75,
+      "health_pct": 109.0,
+      "crit_pct": 4.8,
+      "strength_vs_epic_monsters_pct": 257.0,
+      "sources": [
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "strength",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "health",
+          "pct": 10.0
+        },
+        {
+          "effect_id": 6002,
+          "name": "Glorious Hammer of the Gladiator",
+          "stat": "crit",
+          "pct": 0.6
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6012,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "strength",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "health",
+          "pct": 8.0
+        },
+        {
+          "effect_id": 6013,
+          "name": "Scale Helm of Valor",
+          "stat": "crit",
+          "pct": 0.4
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 6022,
+          "name": "Valiant Light Cuirass",
+          "stat": "crit",
+          "pct": 0.3
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6040,
+          "name": "Shining Royal Shield",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "strength",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "health",
+          "pct": 1.5
+        },
+        {
+          "effect_id": 6050,
+          "name": "Roaring Light Manuscript",
+          "stat": "crit",
+          "pct": 0.1
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "strength",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 309628,
+          "name": "Ifrit Lord's Belt, random bonus",
+          "stat": "health",
+          "pct": 5.0
+        },
+        {
+          "effect_id": 509505,
+          "name": "Ghostflame Lantern, random bonus",
+          "stat": "strength",
+          "pct": 20.0
+        }
+      ]
+    }
+  },
+  "defender": [
+    {
+      "unit_id": 7532,
+      "name": "Merciless Arachne",
+      "traits": ["RANGED", "EPICMONSTER", "SWARM"],
+      "count_start": 15748847,
+      "strength": 50000,
+      "health": 150000
+    }
+  ],
+  "steps": [
+    {
+      "side": "A",
+      "striker_unit": 181,
+      "target_unit": 7538,
+      "striker_count": 29,
+      "damage": 1152771,
+      "bonus_damage": 162864,
+      "crit_damage": 0,
+      "target_count_after": 70805861
+    },
+    {
+      "side": "A",
+      "striker_unit": 170,
+      "target_unit": 7535,
+      "striker_count": 59,
+      "damage": 1138095,
+      "bonus_damage": 161424,
+      "crit_damage": 0,
+      "target_count_after": 71903240
+    },
+    {
+      "side": "A",
+      "striker_unit": 182,
+      "target_unit": 7537,
+      "striker_count": 9,
+      "damage": 1244430,
+      "bonus_damage": 299160,
+      "crit_damage": 0,
+      "target_count_after": 72161084
+    },
+    {
+      "side": "A",
+      "striker_unit": 160,
+      "target_unit": 7537,
+      "striker_count": 22,
+      "damage": 1141998,
+      "bonus_damage": 211640,
+      "crit_damage": 0,
+      "target_count_after": 72161049
+    },
+    {
+      "side": "A",
+      "striker_unit": 149,
+      "target_unit": 7534,
+      "striker_count": 25,
+      "damage": 1123031,
+      "bonus_damage": 208125,
+      "crit_damage": 0,
+      "target_count_after": 70805841
+    },
+    {
+      "side": "A",
+      "striker_unit": 150,
+      "target_unit": 7532,
+      "striker_count": 7,
+      "damage": 1141612,
+      "bonus_damage": 226800,
+      "crit_damage": 0,
+      "target_count_after": 15748840
+    },
+    {
+      "side": "A",
+      "striker_unit": 2,
+      "target_unit": 7535,
+      "striker_count": 1103,
+      "damage": 995926,
+      "bonus_damage": 100263,
+      "crit_damage": 0,
+      "target_count_after": 71903210
+    },
+    {
+      "side": "A",
+      "striker_unit": 3,
+      "target_unit": 7539,
+      "striker_count": 617,
+      "damage": 2079536,
+      "bonus_damage": 298134,
+      "crit_damage": 1039768,
+      "target_count_after": 71903166
+    },
+    {
+      "side": "A",
+      "striker_unit": 4,
+      "target_unit": 7535,
+      "striker_count": 338,
+      "damage": 1105910,
+      "bonus_damage": 221525,
+      "crit_damage": 0,
+      "target_count_after": 71903176
+    },
+    {
+      "side": "A",
+      "striker_unit": 171,
+      "target_unit": 7535,
+      "striker_count": 6,
+      "damage": 1056975,
+      "bonus_damage": 227460,
+      "crit_damage": 0,
+      "target_count_after": 71903144
+    },
+    {
+      "side": "A",
+      "striker_unit": 6,
+      "target_unit": 7538,
+      "striker_count": 1309,
+      "damage": 729276,
+      "bonus_damage": 25524,
+      "crit_damage": 0,
+      "target_count_after": 70805838
+    },
+    {
+      "side": "A",
+      "striker_unit": 7,
+      "target_unit": 7534,
+      "striker_count": 722,
+      "damage": 737035,
+      "bonus_damage": 38338,
+      "crit_damage": 0,
+      "target_count_after": 70805819
+    },
+    {
+      "side": "A",
+      "striker_unit": 8,
+      "target_unit": 7538,
+      "striker_count": 403,
+      "damage": 750063,
+      "bonus_damage": 56742,
+      "crit_damage": 0,
+      "target_count_after": 70805816
+    },
+    {
+      "side": "A",
+      "striker_unit": 9,
+      "target_unit": 7534,
+      "striker_count": 221,
+      "damage": 773726,
+      "bonus_damage": 84599,
+      "crit_damage": 0,
+      "target_count_after": 70805796
+    },
+    {
+      "side": "A",
+      "striker_unit": 3031,
+      "target_unit": 7539,
+      "striker_count": 40,
+      "damage": 1072550,
+      "bonus_damage": 386840,
+      "crit_damage": 0,
+      "target_count_after": 71903134
+    },
+    {
+      "side": "A",
+      "striker_unit": 161,
+      "target_unit": 7538,
+      "striker_count": 5,
+      "damage": 753512,
+      "bonus_damage": 74750,
+      "crit_damage": 0,
+      "target_count_after": 70805793
+    },
+    {
+      "side": "A",
+      "striker_unit": 171213,
+      "target_unit": 7537,
+      "striker_count": 40,
+      "damage": 1163799,
+      "bonus_damage": 494508,
+      "crit_damage": 0,
+      "target_count_after": 72161014
+    },
+    {
+      "side": "A",
+      "striker_unit": 21,
+      "target_unit": 7534,
+      "striker_count": 1449,
+      "damage": 677588,
+      "bonus_damage": 14489,
+      "crit_damage": 0,
+      "target_count_after": 70805775
+    },
+    {
+      "side": "A",
+      "striker_unit": 22,
+      "target_unit": 7538,
+      "striker_count": 799,
+      "damage": 679010,
+      "bonus_damage": 20854,
+      "crit_damage": 0,
+      "target_count_after": 70805772
+    },
+    {
+      "side": "A",
+      "striker_unit": 3036,
+      "target_unit": 7534,
+      "striker_count": 32,
+      "damage": 646456,
+      "bonus_damage": 89984,
+      "crit_damage": 0,
+      "target_count_after": 70805756
+    },
+    {
+      "side": "A",
+      "striker_unit": 170,
+      "target_unit": 7535,
+      "striker_count": 59,
+      "damage": 1138095,
+      "bonus_damage": 161424,
+      "crit_damage": 0,
+      "target_count_after": 71903110
+    },
+    {
+      "side": "A",
+      "striker_unit": 182,
+      "target_unit": 7533,
+      "striker_count": 9,
+      "damage": 1244430,
+      "bonus_damage": 299160,
+      "crit_damage": 0,
+      "target_count_after": 72160989
+    },
+    {
+      "side": "A",
+      "striker_unit": 149,
+      "target_unit": 7538,
+      "striker_count": 25,
+      "damage": 1123031,
+      "bonus_damage": 208125,
+      "crit_damage": 0,
+      "target_count_after": 70805738
+    },
+    {
+      "side": "A",
+      "striker_unit": 150,
+      "target_unit": 7532,
+      "striker_count": 7,
+      "damage": 1141612,
+      "bonus_damage": 226800,
+      "crit_damage": 0,
+      "target_count_after": 15748832
+    },
+    {
+      "side": "A",
+      "striker_unit": 171,
+      "target_unit": 7539,
+      "striker_count": 6,
+      "damage": 1056975,
+      "bonus_damage": 227460,
+      "crit_damage": 0,
+      "target_count_after": 71903102
+    },
+    {
+      "side": "A",
+      "striker_unit": 6,
+      "target_unit": 7534,
+      "striker_count": 1309,
+      "damage": 729276,
+      "bonus_damage": 25524,
+      "crit_damage": 0,
+      "target_count_after": 70805733
+    },
+    {
+      "side": "A",
+      "striker_unit": 7,
+      "target_unit": 7538,
+      "striker_count": 722,
+      "damage": 737035,
+      "bonus_damage": 38338,
+      "crit_damage": 0,
+      "target_count_after": 70805716
+    },
+    {
+      "side": "A",
+      "striker_unit": 8,
+      "target_unit": 7534,
+      "striker_count": 403,
+      "damage": 750063,
+      "bonus_damage": 56742,
+      "crit_damage": 0,
+      "target_count_after": 70805711
+    },
+    {
+      "side": "A",
+      "striker_unit": 9,
+      "target_unit": 7538,
+      "striker_count": 221,
+      "damage": 773726,
+      "bonus_damage": 84599,
+      "crit_damage": 0,
+      "target_count_after": 70805693
+    },
+    {
+      "side": "A",
+      "striker_unit": 3031,
+      "target_unit": 7535,
+      "striker_count": 40,
+      "damage": 2145100,
+      "bonus_damage": 773680,
+      "crit_damage": 1072550,
+      "target_count_after": 71903045
+    },
+    {
+      "side": "A",
+      "striker_unit": 161,
+      "target_unit": 7534,
+      "striker_count": 5,
+      "damage": 753512,
+      "bonus_damage": 74750,
+      "crit_damage": 0,
+      "target_count_after": 70805688
+    },
+    {
+      "side": "A",
+      "striker_unit": 171213,
+      "target_unit": 7537,
+      "striker_count": 40,
+      "damage": 1163799,
+      "bonus_damage": 494508,
+      "crit_damage": 0,
+      "target_count_after": 72160979
+    },
+    {
+      "side": "A",
+      "striker_unit": 3036,
+      "target_unit": 7538,
+      "striker_count": 32,
+      "damage": 646456,
+      "bonus_damage": 89984,
+      "crit_damage": 0,
+      "target_count_after": 70805673
+    },
+    {
+      "side": "A",
+      "striker_unit": 150,
+      "target_unit": 7532,
+      "striker_count": 7,
+      "damage": 1141612,
+      "bonus_damage": 226800,
+      "crit_damage": 0,
+      "target_count_after": 15748825
+    },
+    {
+      "side": "A",
+      "striker_unit": 171,
+      "target_unit": 7539,
+      "striker_count": 6,
+      "damage": 1056975,
+      "bonus_damage": 227460,
+      "crit_damage": 0,
+      "target_count_after": 71903070
+    },
+    {
+      "side": "A",
+      "striker_unit": 3031,
+      "target_unit": 7539,
+      "striker_count": 40,
+      "damage": 1072550,
+      "bonus_damage": 386840,
+      "crit_damage": 0,
+      "target_count_after": 71903037
+    },
+    {
+      "side": "A",
+      "striker_unit": 161,
+      "target_unit": 7534,
+      "striker_count": 5,
+      "damage": 753512,
+      "bonus_damage": 74750,
+      "crit_damage": 0,
+      "target_count_after": 70805665
+    },
+    {
+      "side": "A",
+      "striker_unit": 171213,
+      "target_unit": 7533,
+      "striker_count": 40,
+      "damage": 1163799,
+      "bonus_damage": 494508,
+      "crit_damage": 0,
+      "target_count_after": 72160954
+    },
+    {
+      "side": "A",
+      "striker_unit": 3036,
+      "target_unit": 7538,
+      "striker_count": 32,
+      "damage": 646456,
+      "bonus_damage": 89984,
+      "crit_damage": 0,
+      "target_count_after": 70805653
+    },
+    {
+      "side": "A",
+      "striker_unit": 3031,
+      "target_unit": 7535,
+      "striker_count": 40,
+      "damage": 1072550,
+      "bonus_damage": 386840,
+      "crit_damage": 0,
+      "target_count_after": 71903012
+    }
+  ]
+}
