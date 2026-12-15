@@ -8,6 +8,7 @@ import { healthPercent, strengthPercent } from '@/engine';
 import type { BonusTotals, UnitDef } from '@/engine/types';
 
 import type { ReportUnitBonus } from './parse';
+import { unitNamed } from './names';
 
 export interface Triple {
   strength: number;
@@ -32,7 +33,6 @@ const CRIT_KEY = {
   monster: 'monstersDoubleDamageChance',
 } as const;
 
-const plain = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
 
 function pyrrhicTriple(unit: UnitDef, totals: BonusTotals, epic: boolean): Triple {
   const groupKey = unit.group === undefined ? undefined : (CRIT_KEY as Record<string, string | undefined>)[unit.group];
@@ -51,7 +51,7 @@ export function compareBonuses(
 ): UnitComparison[] {
   const sheets = getUnits();
   return units.map((bonus) => {
-    const unit = sheets.find((candidate) => plain(candidate.name) === plain(bonus.name));
+    const unit = unitNamed(bonus.name, sheets);
     return {
       unitId: bonus.unitId,
       name: bonus.name,

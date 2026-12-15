@@ -7,6 +7,7 @@
 import { battleSelection, getUnits } from '@/data';
 
 import type { ReportStriker } from './parse';
+import { unitNamed } from './names';
 
 export interface OrderRow {
   position: number;
@@ -21,13 +22,12 @@ export interface OrderComparison {
   first: OrderRow | null;
 }
 
-const plain = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const RANK = new Map([...battleSelection.monsters, ...battleSelection.troops].map((id, index) => [id, index]));
 
 export function compareOrder(strikers: readonly ReportStriker[]): OrderComparison {
   const sheets = getUnits();
   const ranked = strikers.map((striker, index) => {
-    const unit = sheets.find((candidate) => plain(candidate.name) === plain(striker.name));
+    const unit = unitNamed(striker.name, sheets);
     return { name: striker.name, rank: (unit === undefined ? undefined : RANK.get(unit.id)) ?? RANK.size + index };
   });
   const expected = [...ranked].sort((a, b) => a.rank - b.rank);

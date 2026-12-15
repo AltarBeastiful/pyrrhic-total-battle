@@ -8,6 +8,7 @@ import type { ArtifactRecord } from '@/data';
 import type { ArtifactLine } from '@/state/schema';
 
 import type { ReportArtifact, ReportStat } from './parse';
+import { plain, sameFlat } from './names';
 
 /** The report's stat names in the key path the data tables use. */
 const STAT_PATH: Record<string, string> = {
@@ -19,7 +20,6 @@ const STAT_PATH: Record<string, string> = {
   MARCH_SPEED_PVE: 'unused.marchSpeed',
 };
 
-const plain = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
 
 function flatten(value: unknown, path = ''): Record<string, number> {
   if (typeof value === 'number') return { [path]: value };
@@ -29,11 +29,6 @@ function flatten(value: unknown, path = ''): Record<string, number> {
     {},
   );
 }
-
-const sameFlat = (a: Record<string, number>, b: Record<string, number>): boolean => {
-  const keys = Object.keys(a);
-  return keys.length === Object.keys(b).length && keys.every((key) => a[key] === b[key]);
-};
 
 export const artifactRecordOf = (name: string): ArtifactRecord | undefined =>
   artifactTable.find((record) => plain(record.name) === plain(name));

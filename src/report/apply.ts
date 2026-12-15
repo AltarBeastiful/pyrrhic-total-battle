@@ -10,11 +10,11 @@ import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store'
 import { artifactRecordOf, entryFields } from './artifacts';
 import { matchEquipment } from './equipment';
 import type { BattleReport } from './parse';
+import { plain, unitNamed } from './names';
 
 export const REPORT_SECTIONS = ['target', 'captains', 'artifacts', 'equipment', 'dragon', 'tiers'] as const;
 export type ReportSection = (typeof REPORT_SECTIONS)[number];
 
-const plain = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
 
 /** The captain table's id for a name as the report spells it. */
 export const captainIdOf = (name: string): string | undefined =>
@@ -43,7 +43,7 @@ export function reportTiers(report: BattleReport): Partial<Record<TierRow, numbe
   const sheets = getUnits();
   const highest: Partial<Record<TierRow, number>> = {};
   for (const bonus of report.unitBonuses) {
-    const unit = sheets.find((candidate) => plain(candidate.name) === plain(bonus.name));
+    const unit = unitNamed(bonus.name, sheets);
     const row = unit?.group === undefined ? undefined : (TIER_ROWS as Record<string, TierRow | undefined>)[unit.group];
     if (unit === undefined || row === undefined || unit.kind === 'mercenary') continue;
     highest[row] = Math.max(highest[row] ?? 0, unit.tier);

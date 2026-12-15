@@ -9,6 +9,7 @@ import type { EquipmentRecord, Quality } from '@/data';
 import type { ProfileSources } from '@/state/schema';
 
 import type { ReportPiece } from './parse';
+import { sameFlat as same } from './names';
 
 /** How many unit types an effect applies to, and so which family it is. */
 const FAMILY: Record<number, string> = {
@@ -49,11 +50,6 @@ function recordFlat(contribution: EquipmentRecord['byQuality'][Quality]): Flat {
   }
   return flat;
 }
-
-const same = (a: Flat, b: Flat): boolean => {
-  const keys = Object.keys(a);
-  return keys.length === Object.keys(b).length && keys.every((key) => a[key] === b[key]);
-};
 
 /** The (set, quality) pairs a piece can be, by value. */
 function candidates(piece: ReportPiece): { equipmentId: string; quality: string }[] {
