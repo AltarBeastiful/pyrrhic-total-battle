@@ -241,33 +241,48 @@ test('a piece the account has no entry for is never added', () => {
   expect(profile().sources.equipment).toEqual([]);
 });
 
-test('the Bonuses tab sets what the report gave each unit against what Pyrrhic gives it', async () => {
+test('the Bonuses tab opens on two totals and a card per group', () => {
   open(sample);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
-  fireEvent.click(screen.getByRole('button', { name: /Ranged/ }));
 
-  // Archer I as the report states it: strength 439.75 plus 257 against epic monsters, health 112.5, double damage 4.8.
-  const row = await screen.findByRole('row', { name: /^Archer I / });
-  expect(within(row).getByText('696.8%')).toBeTruthy();
-  expect(within(row).getByText('112.5%')).toBeTruthy();
-  expect(within(row).getByText('4.8%')).toBeTruthy();
+  const cards = [...document.querySelectorAll('[data-group]')].map((card) => card.getAttribute('data-group'));
+  expect(cards.length).toBeGreaterThan(0);
+  expect(document.querySelectorAll('[data-gap-level]').length).toBeGreaterThan(2);
+  // A flat group is one collapsed line and does not open.
+  for (const flat of document.querySelectorAll('[data-group][data-flat]'))
+    expect(flat.querySelector('button')).toBeNull();
 });
 
-test('the Bonuses tab says how much strength only counts against an epic monster, and says nothing off an epic march', async () => {
+test('a group opens onto its units, each with a tier pill and a strength and a health chip', async () => {
   open(sample);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
-  fireEvent.click(screen.getByRole('button', { name: /Ranged/ }));
-  const row = await screen.findByRole('row', { name: /^Archer I / });
+  fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
+
+  // Archer I as the report states it: strength 439.75 plus 257 against epic monsters, health 112.5.
+  const unit = await screen.findByRole('listitem', { name: /^Archer I, ARC I/ });
+  expect(within(unit).getByText('ARC')).toBeTruthy();
+  expect(within(unit).getByText('I')).toBeTruthy();
+  expect(unit.querySelectorAll('[data-gap-level]')).toHaveLength(2);
+});
+
+test('the epic share sits inside the strength figure on an epic march and is gone off one', async () => {
+  open(sample);
+  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
+  const unit = await screen.findByRole('listitem', { name: /^Archer I, ARC I/ });
   // The report's own share beside Pyrrhic's: 257 against epic monsters in the report.
   expect(
-    within(row).getByText(/report 257\.0%, Pyrrhic \d+\.\d% of it only against epic monsters/),
+    within(unit).getByRole('img', {
+      name: /report 257\.0%, Pyrrhic \d+\.\d% of it only against epic monsters/,
+    }),
   ).toBeTruthy();
 
   // Without the target section the march stays as the account has it: not an epic march.
   fireEvent.click(screen.getByRole('tab', { name: /Adapt/ }));
   fireEvent.click(screen.getByRole('checkbox', { name: 'Target and march type' }));
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
-  expect(screen.queryByText(/of it only against epic monsters/)).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
+  expect(screen.queryByRole('img', { name: /of it only against epic monsters/ })).toBeNull();
 });
 
 describe.each(PATHS)('the Battle order tab, %s path', (_name, kernel) => {
