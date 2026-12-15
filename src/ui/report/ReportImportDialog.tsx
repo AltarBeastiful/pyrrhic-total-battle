@@ -15,7 +15,7 @@ import { parseReport } from '@/report/parse';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
 
 import { aggregateBonuses } from '@/engine/bonuses';
-import { resolveSources } from '@/state/derive';
+import { buildStackRequest, resolveSources } from '@/state/derive';
 import type { BattleReport } from '@/report/parse';
 
 import { Dialog, Disclosure } from '../kit';
@@ -137,8 +137,16 @@ function BonusesTab({ report, ticked }: { report: BattleReport; ticked: Readonly
   );
 }
 
-function OrderTab({ report }: { report: BattleReport }) {
-  const { rows, first } = compareOrder(report.strikeOrder);
+function OrderTab({ report, ticked }: { report: BattleReport; ticked: ReadonlySet<ReportSection> }) {
+  const profile = useStore(selectActiveProfile);
+  const setup = useStore(selectActiveSetup);
+  if (profile === undefined || setup === undefined) return null;
+  const adapted = adaptScenario(report, profile, setup, ticked);
+  const { totals, enemy, activeEvents } = buildStackRequest(
+    { ...profile, sources: adapted.sources, troops: adapted.troops },
+    { ...setup, marchType: adapted.marchType, active: adapted.active },
+  );
+  const { rows, first } = compareOrder(report, { totals, enemy, activeEvents });
   return (
     <Stack gap="sm">
       <Text size="sm">
@@ -270,7 +278,7 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
               <BonusesTab report={parsed.report} ticked={ticked} />
             </Tabs.Panel>
             <Tabs.Panel value="order" pt="sm">
-              <OrderTab report={parsed.report} />
+              <OrderTab report={parsed.report} ticked={ticked} />
             </Tabs.Panel>
           </Tabs>
         )}

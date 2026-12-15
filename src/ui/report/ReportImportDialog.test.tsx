@@ -5,7 +5,11 @@
  * attack (a loss), trimmed to the fields the importer reads.
  */
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, expect, test } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'vitest';
+
+import type { PlanKernel } from '@/engine/fast';
+import { setKernel } from '@/engine/fast';
+import { createPlanKernel } from '@/kernel/plan';
 
 import { newRoot } from '@/state/defaults';
 import { updateSources } from '@/state/actions/bonuses';
@@ -14,6 +18,14 @@ import { renderWithTheme } from '@/ui/kit/testRender';
 
 import sample from '../../report/fixtures/arachne-loss.json?raw';
 import { ReportImportDialog } from './ReportImportDialog';
+import { decliningKernel } from '../../../tests/kernel/declining';
+import { loadKernelModule } from '../../../tests/kernel/load';
+
+const KERNEL = createPlanKernel(loadKernelModule());
+const PATHS: [string, PlanKernel][] = [
+  ['kernel', KERNEL],
+  ['TypeScript', decliningKernel(KERNEL)],
+];
 
 beforeEach(() => {
   useStore.getState().replaceDocument(newRoot());
@@ -227,15 +239,27 @@ test('the Bonuses tab sets what the report gave each unit against what Pyrrhic g
   expect(within(row).getByText('4.8%')).toBeTruthy();
 });
 
-test('the Battle order tab shows where your units struck in a different order than Pyrrhic expects', () => {
-  renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
-  fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));
+describe.each(PATHS)('the Battle order tab, %s path', (_name, kernel) => {
+  beforeAll(() => {
+    setKernel(kernel);
+  });
+  afterAll(() => {
+    setKernel(KERNEL);
+  });
 
-  // The report's first round opens with the Battle Boar; the battle selection table lists the Ice Phoenix first
-  // of the monsters that marched.
-  expect(screen.getByText('First difference at position 1: Battle Boar in the report, Ice Phoenix in Pyrrhic')).toBeTruthy();
-  const first = screen.getByRole('row', { name: /^1 Battle Boar Ice Phoenix/ });
-  expect(first).toBeTruthy();
+  test('sets the report’s strike order beside the engine’s order for the adapted army, mercenaries in place', () => {
+    renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));
+
+    // The report's first round opens with the Battle Boar; the engine ranks our stacks by base damage, where the
+    // Stone Gargoyle (22 marched) comes first. The march's mercenaries are ranked like every other unit: the
+    // Knight, absent from the battle selection table, sits at the engine's position 20 and not past the rest.
+    expect(screen.getByText('First difference at position 1: Battle Boar in the report, Stone Gargoyle in Pyrrhic')).toBeTruthy();
+    expect(screen.getByRole('row', { name: /^1 Battle Boar Stone Gargoyle/ })).toBeTruthy();
+    expect(screen.getByRole('row', { name: /^5 Emerald Dragon Emerald Dragon/ })).toBeTruthy();
+    expect(screen.getByRole('row', { name: /^17 Epic Monster Hunter VI Archer III/ })).toBeTruthy();
+    expect(screen.getByRole('row', { name: /^20 Knight Knight/ })).toBeTruthy();
+  });
 });
 
 test('applying raises each row’s highest unlocked tier to the highest the report fought with', () => {
