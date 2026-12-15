@@ -227,6 +227,25 @@ test('the Bonuses tab sets what the report gave each unit against what Pyrrhic g
   expect(within(row).getByText('4.8%')).toBeTruthy();
 });
 
+test('a ready per-unit table in the export gives the Bonuses tab its exact values', async () => {
+  const withTable = edited((report) => {
+    (report.document as Record<string, unknown>).unit_stats = {
+      '1': { strength: 900.5, health: 200.25, crit: 7.5 },
+    };
+  });
+  renderWithTheme(<ReportImportDialog text={withTable} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
+  fireEvent.click(screen.getByRole('button', { name: /Ranged/ }));
+
+  const row = await screen.findByRole('row', { name: /^Archer I / });
+  expect(within(row).getByText('900.5%')).toBeTruthy();
+  expect(within(row).getByText('200.3%')).toBeTruthy();
+  expect(within(row).getByText('7.5%')).toBeTruthy();
+  // A unit the table leaves out keeps the values worked out from the effects.
+  const other = await screen.findByRole('row', { name: /^Archer II / });
+  expect(within(other).queryByText('900.5%')).toBeNull();
+});
+
 test('the Battle order tab shows where your units struck in a different order than Pyrrhic expects', () => {
   renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
   fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));

@@ -69,6 +69,10 @@ const exportSchema = z.object({
         )
         .min(1),
     }),
+    /** Optional ready table (unit id to percent), when tba-analyze computes it: preferred to summing effects. */
+    unit_stats: z
+      .record(z.string(), z.object({ strength: z.number(), health: z.number(), crit: z.number() }))
+      .optional(),
     names: z.object({
       units: z.record(z.string(), z.object({ name: z.string() })),
       artifacts: z.record(z.string(), z.object({ name: z.string() })),
@@ -185,7 +189,7 @@ export function parseReport(text: string): ParsedReport {
   }
   const parsed = exportSchema.safeParse(json);
   if (!parsed.success) return { ok: false, reason: 'This file is not a tba-analyze battle report.' };
-  const { entry, names } = parsed.data.document;
+  const { entry, names, unit_stats: readyTable } = parsed.data.document;
   const { game_data: gameData, decoder_version: decoder } = envelope.data;
   const warnings =
     gameData !== null && TESTED_GAME_DATA.includes(gameData) && decoder !== null && TESTED_DECODER_VERSIONS.includes(decoder)
@@ -248,9 +252,12 @@ export function parseReport(text: string): ParsedReport {
               .reduce((inner, value) => inner + (value.percent ?? 0), 0),
         0,
       );
+    const name = names.units[String(unitId)]?.name ?? `Unit ${String(unitId)}`;
+    const ready = readyTable?.[String(unitId)];
+    if (ready !== undefined) return { unitId, name, ...ready };
     return {
       unitId,
-      name: names.units[String(unitId)]?.name ?? `Unit ${String(unitId)}`,
+      name,
       strength: sum(['UNIT_POWER', 'UNIT_POWER_EPIC_MONSTERS']),
       health: sum(['UNIT_HEALTH']),
       crit: sum(['UNIT_CRIT']),
