@@ -1,14 +1,23 @@
 /**
- * B-50: the Battle order tab's numbers. The report gives the order your unit types struck in the first round (the
- * attacker's strikes until one type strikes a second time). Pyrrhic's order for the same army is the engine's own:
- * the types that marched, at the counts the report names, take the bonuses Pyrrhic gives them for the adapted
- * march; the enemy kills by total health, and our stacks strike by base damage (`attackOrder`). Mercenaries and
- * every other type with a sheet land where the engine puts them. A type Pyrrhic has no sheet for, or the
- * report gives no count for, cannot be ranked and keeps its report position.
+ * B-50 / B-58: the Battle order tab's numbers. Two comparisons, both against the engine's own reading of the
+ * same army.
+ *
+ * The **hit order** (B-58) is which of your stacks the enemy targets first: the report's defender steps name
+ * them, and Pyrrhic's counterpart is its kill order, the enemy wiping the highest total health first. The
+ * **strike order** (B-50) is the order your unit types struck in the first round, against the engine's attack
+ * order (base damage descending).
+ *
+ * Pyrrhic's order is the engine's, not a sort written here: the types that marched, at the counts the report
+ * names, take the bonuses Pyrrhic gives them for the adapted march, and `marchOf` returns the stacks in the
+ * order the enemy destroys them (the search's own reading, on the kernel and on the TypeScript path);
+ * `attackOrder` ranks those for striking. Mercenaries and every other type with a sheet land where the engine
+ * puts them. A type Pyrrhic has no sheet for, or the report gives no count for, cannot be ranked and keeps its
+ * report position.
  */
 import { getUnits } from '@/data';
-import { attackOrder, effectiveUnit } from '@/engine';
-import type { BonusTotals, EnemyFormation, Stack } from '@/engine/types';
+import { attackOrder, enemySquadCount } from '@/engine';
+import { effectiveTable, marchOf } from '@/engine/plan';
+import type { StackRequest } from '@/engine/types';
 
 import type { BattleReport } from './parse';
 import { unitNamed } from './names';
@@ -26,40 +35,65 @@ export interface OrderComparison {
   first: OrderRow | null;
 }
 
-/** What Pyrrhic's engine needs to rank the army: the adapted march's bonuses, enemy formation and events. */
-export interface OrderContext {
-  totals: BonusTotals;
-  enemy: EnemyFormation;
-  activeEvents: readonly string[];
+/** What Pyrrhic's engine needs to rank the army: the adapted march's request (bonuses, enemy, events). */
+export type OrderContext = StackRequest;
+
+interface EngineOrders {
+  /** Unit names, first to fall first. */
+  kill: string[];
+  /** Unit names, first to strike first. */
+  attack: string[];
 }
 
-/** The unit names of the report's army in the order Pyrrhic's engine has them strike. */
-function engineOrder(report: BattleReport, context: OrderContext): string[] {
+function engineOrders(report: BattleReport, context: OrderContext): EngineOrders {
   const sheets = getUnits();
-  const ranked = report.unitBonuses.flatMap((bonus) => {
+  const named = report.unitBonuses.flatMap((bonus) => {
     const unit = unitNamed(bonus.name, sheets);
     // No sheet, or no count in the report: nothing to rank by, so it keeps its report position.
-    if (unit === undefined || bonus.count === 0) return [];
-    const effective = effectiveUnit(unit, context.totals, context.enemy, context.activeEvents);
-    const stack = { count: bonus.count, strengthPerUnit: effective.strengthPerUnit };
-    return [{ name: bonus.name, stack, totalHp: bonus.count * effective.hpPerUnit }];
+    return unit === undefined || bonus.count === 0 ? [] : [{ name: bonus.name, unit, count: bonus.count }];
   });
-  // The engine's stacks are in kill order (total health, highest first); ties keep the report's order.
-  const killOrdered = [...ranked].sort((a, b) => b.totalHp - a.totalHp);
-  const stacks = killOrdered.map((entry) => entry.stack) as Pick<Stack, 'count' | 'strengthPerUnit'>[];
-  return attackOrder(stacks).map((index) => killOrdered[index]!.name);
+  if (named.length === 0) return { kill: [], attack: [] };
+  const request: StackRequest = { ...context, units: named.map((entry) => entry.unit) };
+  const table = effectiveTable(request);
+  const entryOf = new Map(table.map((entry) => [entry.id, entry]));
+  const nameOfUnit = new Map(named.map((entry) => [entry.unit.id, entry.name]));
+  const march = marchOf(
+    named.map((entry) => ({ entry: entryOf.get(entry.unit.id)!, count: entry.count })),
+    enemySquadCount(context.enemy),
+  );
+  // `march.stacks` is the engine's kill order: total health descending, rank breaking a tie.
+  const killOrdered = march.stacks;
+  return {
+    kill: killOrdered.map((stack) => nameOfUnit.get(stack.unitId)!),
+    attack: attackOrder(killOrdered).map((index) => nameOfUnit.get(killOrdered[index]!.unitId)!),
+  };
 }
 
-export function compareOrder(report: BattleReport, context: OrderContext): OrderComparison {
-  const order = engineOrder(report, context);
-  const known = new Set(order);
-  const struck = report.strikeOrder.map((striker) => striker.name);
-  // The first-round strikers Pyrrhic can rank, in its order; the ones it cannot stay where the report has them.
-  const ranked = order.filter((name) => struck.includes(name));
+/** Line the report's names up with the engine's order: the ones the engine can rank take its order, the rest stay put. */
+function compare(reported: readonly string[], engine: readonly string[]): OrderComparison {
+  const known = new Set(engine);
+  // The reported names Pyrrhic can rank, in its order; the ones it cannot stay where the report has them.
+  const ranked = engine.filter((name) => reported.includes(name));
   let next = 0;
-  const rows = struck.map((name, index) => {
+  const rows = reported.map((name, index) => {
     const pyrrhic = known.has(name) ? (ranked[next++] ?? '') : name;
     return { position: index + 1, report: name, pyrrhic, same: name === pyrrhic };
   });
   return { rows, first: rows.find((row) => !row.same) ?? null };
+}
+
+export function compareOrder(report: BattleReport, context: OrderContext): OrderComparison {
+  return compare(
+    report.strikeOrder.map((striker) => striker.name),
+    engineOrders(report, context).attack,
+  );
+}
+
+/** B-58: the order your stacks are first targeted in the report, against the engine's kill order. */
+export function compareHitOrder(report: BattleReport, context: OrderContext): OrderComparison | null {
+  if (report.hitOrder === undefined) return null;
+  return compare(
+    report.hitOrder.map((hit) => hit.name),
+    engineOrders(report, context).kill,
+  );
 }

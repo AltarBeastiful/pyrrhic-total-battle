@@ -168,6 +168,11 @@ export interface ReportStriker {
   name: string;
 }
 
+export interface ReportHit extends ReportStriker {
+  /** The first hit on this type left no unit of it standing. */
+  wiped: boolean;
+}
+
 export interface BattleReport {
   entryId: string;
   target: { name: string; level: number };
@@ -177,6 +182,8 @@ export interface BattleReport {
   artifacts: ReportArtifact[];
   /** Your unit types in the order they struck in the first round, until one struck a second time. */
   strikeOrder: ReportStriker[];
+  /** B-58: your unit types in the order the enemy first targeted them, never-targeted ones after. Absent in the old format. */
+  hitOrder?: ReportHit[];
   /** One per unit type of the army, in the report's order. */
   unitBonuses: ReportUnitBonus[];
   /** Every piece worn, as often as it is worn. */

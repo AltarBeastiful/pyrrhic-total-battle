@@ -5,9 +5,18 @@
 import { Alert, Button, Checkbox, Group, Stack, Table, Tabs, Text } from '@mantine/core';
 import { useState } from 'react';
 
-import { adaptScenario, appliedSections, applyReport, artifactPlan, clearReportSteps, REPORT_SECTIONS, undoReportStep } from '@/report/apply';
+import {
+  adaptScenario,
+  appliedSections,
+  applyReport,
+  artifactPlan,
+  clearReportSteps,
+  REPORT_SECTIONS,
+  undoReportStep,
+} from '@/report/apply';
 import { adaptLines } from '@/report/lines';
-import { compareOrder } from '@/report/order';
+import { compareHitOrder, compareOrder } from '@/report/order';
+import type { OrderComparison } from '@/report/order';
 import { compareBonuses } from '@/report/compare';
 import type { UnitComparison } from '@/report/compare';
 import { matchEquipment, slotOf } from '@/report/equipment';
@@ -77,7 +86,9 @@ function EquipmentCoverage({
 }
 
 const statText = (stats: readonly { stat: string; percent: number }[]): string =>
-  stats.map(({ stat, percent }) => `${stat.toLowerCase().replace(/_/g, ' ')} +${String(percent)}%`).join(', ');
+  stats
+    .map(({ stat, percent }) => `${stat.toLowerCase().replace(/_/g, ' ')} +${String(percent)}%`)
+    .join(', ');
 
 const pct = (value: number): string => `${value.toFixed(1)}%`;
 const signed = (value: number): string => `${value >= 0 ? '+' : '−'}${Math.abs(value).toFixed(1)}`;
@@ -88,7 +99,8 @@ const SAME = 0.05;
 
 const gapOf = (unit: UnitComparison, metric: (typeof METRICS)[number]): number =>
   unit.pyrrhic === null ? 0 : unit.report[metric] - unit.pyrrhic[metric];
-const biggestGap = (unit: UnitComparison): number => Math.max(...METRICS.map((metric) => Math.abs(gapOf(unit, metric))));
+const biggestGap = (unit: UnitComparison): number =>
+  Math.max(...METRICS.map((metric) => Math.abs(gapOf(unit, metric))));
 
 function BonusesTab({ report, ticked }: { report: BattleReport; ticked: ReadonlySet<ReportSection> }) {
   const profile = useStore(selectActiveProfile);
@@ -161,41 +173,62 @@ function BonusesTab({ report, ticked }: { report: BattleReport; ticked: Readonly
   );
 }
 
+function OrderTable({ comparison }: { comparison: OrderComparison }) {
+  return (
+    <Table>
+      <Table.Thead>
+        <Table.Tr>
+          <Table.Th>#</Table.Th>
+          <Table.Th>Report</Table.Th>
+          <Table.Th>Pyrrhic</Table.Th>
+        </Table.Tr>
+      </Table.Thead>
+      <Table.Tbody>
+        {comparison.rows.map((row) => (
+          <Table.Tr key={row.position} {...(row.same ? {} : { bg: 'var(--mantine-color-warning-light)' })}>
+            <Table.Td>{row.position}</Table.Td>
+            <Table.Td>{row.report}</Table.Td>
+            <Table.Td>{row.pyrrhic}</Table.Td>
+          </Table.Tr>
+        ))}
+      </Table.Tbody>
+    </Table>
+  );
+}
+
 function OrderTab({ report, ticked }: { report: BattleReport; ticked: ReadonlySet<ReportSection> }) {
   const profile = useStore(selectActiveProfile);
   const setup = useStore(selectActiveSetup);
   if (profile === undefined || setup === undefined) return null;
   const adapted = adaptScenario(report, profile, setup, ticked);
-  const { totals, enemy, activeEvents } = buildStackRequest(
+  const request = buildStackRequest(
     { ...profile, sources: adapted.sources, troops: adapted.troops },
     { ...setup, marchType: adapted.marchType, active: adapted.active },
   );
-  const { rows, first } = compareOrder(report, { totals, enemy, activeEvents });
+  const hits = compareHitOrder(report, request);
+  const strikes = compareOrder(report, request);
   return (
-    <Stack gap="sm">
-      <Text size="sm">
-        {first === null
-          ? 'Your units struck in the order Pyrrhic expects.'
-          : `First difference at position ${String(first.position)}: ${first.report} in the report, ${first.pyrrhic} in Pyrrhic`}
-      </Text>
-      <Table>
-        <Table.Thead>
-          <Table.Tr>
-            <Table.Th>#</Table.Th>
-            <Table.Th>Report</Table.Th>
-            <Table.Th>Pyrrhic</Table.Th>
-          </Table.Tr>
-        </Table.Thead>
-        <Table.Tbody>
-          {rows.map((row) => (
-            <Table.Tr key={row.position} {...(row.same ? {} : { bg: 'var(--mantine-color-warning-light)' })}>
-              <Table.Td>{row.position}</Table.Td>
-              <Table.Td>{row.report}</Table.Td>
-              <Table.Td>{row.pyrrhic}</Table.Td>
-            </Table.Tr>
-          ))}
-        </Table.Tbody>
-      </Table>
+    <Stack gap="md">
+      {hits !== null && (
+        <Stack gap="sm">
+          <Text fw={600}>Who gets hit first</Text>
+          <Text size="sm">
+            {hits.first === null
+              ? 'Your stacks are hit in the order Pyrrhic expects.'
+              : `First difference at position ${String(hits.first.position)}: ${hits.first.report} is hit first in the report, ${hits.first.pyrrhic} in Pyrrhic`}
+          </Text>
+          <OrderTable comparison={hits} />
+        </Stack>
+      )}
+      <Stack gap="sm">
+        <Text fw={600}>Who strikes first</Text>
+        <Text size="sm">
+          {strikes.first === null
+            ? 'Your units struck in the order Pyrrhic expects.'
+            : `First difference at position ${String(strikes.first.position)}: ${strikes.first.report} in the report, ${strikes.first.pyrrhic} in Pyrrhic`}
+        </Text>
+        <OrderTable comparison={strikes} />
+      </Stack>
     </Stack>
   );
 }
@@ -263,70 +296,73 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
               <Tabs.Tab value="order">Battle order</Tabs.Tab>
             </Tabs.List>
             <Tabs.Panel value="adapt" pt="sm">
-          <Stack gap={6}>
-            {parsed.report.warnings.map((warning) => (
-              <Alert key={warning} color="warning" variant="light">
-                {warning}
-              </Alert>
-            ))}
-            <Row label="Target" value={`${parsed.report.target.name}, level ${String(parsed.report.target.level)}`} />
-            <Row
-              label="Captains"
-              value={parsed.report.captains.map((c) => `${c.name} ${String(c.level)}`).join(', ')}
-            />
-            {artifactPlan(parsed.report).unknown.map((name) => (
-              <Text key={name} size="sm" c="dimmed">
-                {`${name}: not in Pyrrhic’s artifact table`}
-              </Text>
-            ))}
-            {artifactPlan(parsed.report).unexpressed.map(({ artifact, line, stats }) => (
-              <Text key={`${artifact}-${String(line)}`} size="sm" c="dimmed">
-                {`${artifact}, random line ${String(line)}: ${statText(stats)} has no matching option`}
-              </Text>
-            ))}
-            {REPORT_SECTIONS.map((section) => {
-              const lines = changes?.[section];
-              return (
-                <Stack key={section} gap={2}>
-                  <Checkbox
-                    label={SECTION_LABELS[section]}
-                    checked={ticked.has(section)}
-                    onChange={(event) => {
-                      const next = new Set(off);
-                      if (event.currentTarget.checked) next.delete(section);
-                      else next.add(section);
-                      setOff(next);
-                    }}
-                  />
-                  {lines?.summary != null &&
-                    (lines.details.length > 1 ? (
-                      <Disclosure title={<Text size="sm">{lines.summary}</Text>}>
-                        <Stack gap={2}>
-                          {lines.details.map((detail) => (
-                            <Text key={detail} size="sm" c="dimmed">
-                              {detail}
-                            </Text>
-                          ))}
-                        </Stack>
-                      </Disclosure>
-                    ) : (
-                      <Text size="sm" {...(ticked.has(section) ? {} : { c: 'dimmed' as const })} pl={28}>
-                        {lines.summary}
-                      </Text>
-                    ))}
-                  {section === 'equipment' && profile !== undefined && (
-                    <Stack gap={2} pl={28}>
-                      <EquipmentCoverage
-                        pieces={parsed.report.equipment}
-                        roster={profile.sources.equipment}
-                        on={active?.active.equipment ?? []}
+              <Stack gap={6}>
+                {parsed.report.warnings.map((warning) => (
+                  <Alert key={warning} color="warning" variant="light">
+                    {warning}
+                  </Alert>
+                ))}
+                <Row
+                  label="Target"
+                  value={`${parsed.report.target.name}, level ${String(parsed.report.target.level)}`}
+                />
+                <Row
+                  label="Captains"
+                  value={parsed.report.captains.map((c) => `${c.name} ${String(c.level)}`).join(', ')}
+                />
+                {artifactPlan(parsed.report).unknown.map((name) => (
+                  <Text key={name} size="sm" c="dimmed">
+                    {`${name}: not in Pyrrhic’s artifact table`}
+                  </Text>
+                ))}
+                {artifactPlan(parsed.report).unexpressed.map(({ artifact, line, stats }) => (
+                  <Text key={`${artifact}-${String(line)}`} size="sm" c="dimmed">
+                    {`${artifact}, random line ${String(line)}: ${statText(stats)} has no matching option`}
+                  </Text>
+                ))}
+                {REPORT_SECTIONS.map((section) => {
+                  const lines = changes?.[section];
+                  return (
+                    <Stack key={section} gap={2}>
+                      <Checkbox
+                        label={SECTION_LABELS[section]}
+                        checked={ticked.has(section)}
+                        onChange={(event) => {
+                          const next = new Set(off);
+                          if (event.currentTarget.checked) next.delete(section);
+                          else next.add(section);
+                          setOff(next);
+                        }}
                       />
+                      {lines?.summary != null &&
+                        (lines.details.length > 1 ? (
+                          <Disclosure title={<Text size="sm">{lines.summary}</Text>}>
+                            <Stack gap={2}>
+                              {lines.details.map((detail) => (
+                                <Text key={detail} size="sm" c="dimmed">
+                                  {detail}
+                                </Text>
+                              ))}
+                            </Stack>
+                          </Disclosure>
+                        ) : (
+                          <Text size="sm" {...(ticked.has(section) ? {} : { c: 'dimmed' as const })} pl={28}>
+                            {lines.summary}
+                          </Text>
+                        ))}
+                      {section === 'equipment' && profile !== undefined && (
+                        <Stack gap={2} pl={28}>
+                          <EquipmentCoverage
+                            pieces={parsed.report.equipment}
+                            roster={profile.sources.equipment}
+                            on={active?.active.equipment ?? []}
+                          />
+                        </Stack>
+                      )}
                     </Stack>
-                  )}
-                </Stack>
-              );
-            })}
-          </Stack>
+                  );
+                })}
+              </Stack>
             </Tabs.Panel>
             <Tabs.Panel value="bonuses" pt="sm">
               <BonusesTab report={parsed.report} ticked={ticked} />
