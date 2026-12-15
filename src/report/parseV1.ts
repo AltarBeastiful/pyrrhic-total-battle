@@ -15,7 +15,7 @@ import type {
   ReportPiece,
   ReportStat,
 } from './parse';
-import { NOT_A_REPORT, TESTED_DECODER_VERSIONS, TESTED_GAME_DATA } from './parse';
+import { NOT_A_REPORT, TESTED_DECODER_VERSIONS, TESTED_GAME_DATA } from './constants';
 
 const sourceSchema = z.object({ effect_id: z.number(), name: z.string(), stat: z.string(), pct: z.number() });
 
@@ -223,8 +223,11 @@ export function parseV1(json: unknown): ParsedReport {
     if (step.side !== 'D' || step.target_unit === undefined) continue;
     const unitId = step.target_unit;
     const name = nameOf.get(unitId);
-    if (name === undefined || hitOrder.some((hit) => hit.unitId === unitId)) continue;
-    hitOrder.push({ unitId, name, wiped: step.target_count_after === 0 });
+    if (name === undefined) continue;
+    const wiped = step.target_count_after === 0;
+    const seen = hitOrder.find((hit) => hit.unitId === unitId);
+    if (seen === undefined) hitOrder.push({ unitId, name, wiped });
+    else if (wiped) seen.wiped = true;
   }
   for (const unit of attacker.units) {
     if (!hitOrder.some((hit) => hit.unitId === unit.unit_id))

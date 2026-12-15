@@ -3,7 +3,7 @@
  * B-58: the Battle order tab leads with who gets hit first. The sample is the full 2026-12-15 Arachne's Swarm
  * level 50 attack (a loss), with its defender steps; the assertion is written once and runs on both paths.
  */
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 
 import { parseReport } from '@/report/parse';
@@ -50,9 +50,9 @@ describe.each(PATHS)('the Battle order tab, hit order, %s path', (_name, kernel)
       ),
     ).toBeTruthy();
     // Both tables: the hit order first, the strike order under it.
-    expect(screen.getByRole('row', { name: /^1 Rider I Swordsman I$/ })).toBeTruthy();
-    expect(screen.getByRole('row', { name: /^2 Battle Boar Swordsman II$/ })).toBeTruthy();
-    expect(screen.getByRole('row', { name: /^25 Arbalester Arbalester$/ })).toBeTruthy();
+    expect(screen.getByRole('row', { name: /^1 Rider I( wiped)? Swordsman I$/ })).toBeTruthy();
+    expect(screen.getByRole('row', { name: /^2 Battle Boar( wiped)? Swordsman II$/ })).toBeTruthy();
+    expect(screen.getByRole('row', { name: /^25 Arbalester( wiped)? Arbalester$/ })).toBeTruthy();
     expect(
       screen.getByText('First difference at position 1: Battle Boar in the report, Swordsman I in Pyrrhic'),
     ).toBeTruthy();
@@ -73,4 +73,24 @@ test('a stack the enemy never targets keeps its place after the targeted ones', 
   expect(names.at(-1)).toBe('Archer I');
   expect(parsed.report.hitOrder?.at(-1)?.wiped).toBe(false);
   expect(parsed.report.hitOrder?.[0]?.wiped).toBe(true);
+});
+
+test('a type is wiped when any hit on it left none, and the hit-order table says so', () => {
+  const report = JSON.parse(sample) as {
+    steps: { side: string; target_unit?: number; target_count_after?: number }[];
+  };
+  // Rider I (unit 11): the first hit leaves some standing, a later one wipes it.
+  const first = report.steps.findIndex((step) => step.side === 'D' && step.target_unit === 11);
+  const wipe = { ...report.steps[first]! };
+  report.steps[first] = { ...wipe, target_count_after: 7 };
+  report.steps.splice(first + 1, 0, wipe);
+  const parsed = parseReport(JSON.stringify(report));
+  if (!parsed.ok) throw new Error(parsed.reason);
+  expect(parsed.report.hitOrder[0]?.wiped).toBe(true);
+
+  renderWithTheme(<ReportImportDialog text={JSON.stringify(report)} onClose={() => {}} />);
+  fireEvent.click(screen.getByRole('tab', { name: 'Battle order' }));
+  const row = screen.getByRole('row', { name: /^1 Rider I/ });
+  expect(within(row).getByText('wiped')).toBeTruthy();
+  expect(screen.getAllByText('wiped')).toHaveLength(parsed.report.hitOrder.filter((hit) => hit.wiped).length);
 });

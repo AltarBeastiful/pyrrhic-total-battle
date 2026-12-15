@@ -2,11 +2,8 @@
  * B-47, B-57: reads a battle report. Pure: text in, the few facts the importer needs out. The one format read is
  * `pyrrhic-v1` (parseV1.ts); everything else in the file is ignored on purpose.
  */
+import { NOT_A_REPORT } from './constants';
 import { parseV1 } from './parseV1';
-
-/** The `game_data` hashes and decoder versions this importer was tested against. */
-export const TESTED_GAME_DATA: readonly string[] = ['88ab83f65253a51e'];
-export const TESTED_DECODER_VERSIONS: readonly number[] = [3];
 
 export interface ReportCaptain {
   heroId: number;
@@ -75,7 +72,7 @@ export interface ReportStriker {
 }
 
 export interface ReportHit extends ReportStriker {
-  /** The first hit on this type left no unit of it standing. */
+  /** Some hit on this type left no unit of it standing. */
   wiped: boolean;
 }
 
@@ -88,8 +85,8 @@ export interface BattleReport {
   artifacts: ReportArtifact[];
   /** Your unit types in the order they struck in the first round, until one struck a second time. */
   strikeOrder: ReportStriker[];
-  /** B-58: your unit types in the order the enemy first targeted them, never-targeted ones after. Absent in the old format. */
-  hitOrder?: ReportHit[];
+  /** B-58: your unit types in the order the enemy first targeted them, never-targeted ones after. */
+  hitOrder: ReportHit[];
   /** One per unit type of the army, in the report's order. */
   unitBonuses: ReportUnitBonus[];
   /** Every piece worn, as often as it is worn. */
@@ -101,9 +98,6 @@ export interface BattleReport {
 }
 
 export type ParsedReport = { ok: true; report: BattleReport } | { ok: false; reason: string };
-
-/** The refusal for anything that is not a report in the format this importer reads. */
-export const NOT_A_REPORT = 'This file is not a battle report Pyrrhic reads.';
 
 export function parseReport(text: string): ParsedReport {
   let json: unknown;

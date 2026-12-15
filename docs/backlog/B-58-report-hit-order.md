@@ -8,7 +8,7 @@ related: ['[[B-47-battle-report-import]]', '[[B-50-report-battle-order-resim]]',
 
 # B-58 Import report: Battle order compares who gets hit and killed first
 
-Status: `ready-for-agent`. Slice of [[B-47-battle-report-import]]; cite [[design-rules]] in any UI brief. Standing criteria: the benchmark rating does not regress, and the assertion is written once and runs on the TS and the kernel path. `pnpm format:check` clean on every file you touch.
+Status: `done`. Slice of [[B-47-battle-report-import]]; cite [[design-rules]] in any UI brief. Standing criteria: the benchmark rating does not regress, and the assertion is written once and runs on the TS and the kernel path. `pnpm format:check` clean on every file you touch.
 
 Owner, 2026-12-15: the hitter matters less than the hitee. Which of your stacks gets hit, and so killed, first is what the plan sizes against; the strike order is secondary.
 
@@ -16,7 +16,7 @@ Owner, 2026-12-15: the hitter matters less than the hitee. Which of your stacks 
 
 **Blocked by:** B-55 (the v1 parser carries `steps`).
 
-- [ ] The report's hit order is read from the defender steps; stacks never targeted keep their place after the targeted ones.
-- [ ] Pyrrhic's column is the engine's kill order (total HP descending, ties as the engine breaks them), not a table sort.
-- [ ] A dialog test on the sample asserts both tables and the first divergence of each, written once and run on the TS and kernel paths.
-- [ ] The benchmark rating does not regress.
+- [x] The report's hit order is read from the defender steps; stacks never targeted keep their place after the targeted ones.
+- [x] Pyrrhic's column is the engine's kill order (total HP descending, ties as the engine breaks them), not a table sort.
+- [x] A dialog test on the sample asserts both tables and the first divergence of each, written once and run on the TS and kernel paths.
+- [x] The benchmark rating does not regress.

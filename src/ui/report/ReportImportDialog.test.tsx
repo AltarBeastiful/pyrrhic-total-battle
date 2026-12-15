@@ -258,7 +258,10 @@ test('the Bonuses tab says how much strength only counts against an epic monster
   fireEvent.click(screen.getByRole('tab', { name: 'Bonuses' }));
   fireEvent.click(screen.getByRole('button', { name: /Ranged/ }));
   const row = await screen.findByRole('row', { name: /^Archer I / });
-  expect(within(row).getByText(/of it only against epic monsters/)).toBeTruthy();
+  // The report's own share beside Pyrrhic's: 257 against epic monsters in the report.
+  expect(
+    within(row).getByText(/report 257\.0%, Pyrrhic \d+\.\d% of it only against epic monsters/),
+  ).toBeTruthy();
 
   // Without the target section the march stays as the account has it: not an epic march.
   fireEvent.click(screen.getByRole('tab', { name: 'Adapt' }));

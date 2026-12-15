@@ -2,7 +2,7 @@
  * B-47: the dialog behind "Import battle report". A report builds a scenario; nothing reaches the account
  * until the owner applies it.
  */
-import { Alert, Button, Checkbox, Group, Stack, Table, Tabs, Text } from '@mantine/core';
+import { Alert, Badge, Button, Checkbox, Group, Stack, Table, Tabs, Text } from '@mantine/core';
 import { useState } from 'react';
 
 import {
@@ -155,7 +155,7 @@ function BonusesTab({ report, ticked }: { report: BattleReport; ticked: Readonly
                       </Text>
                       {metric === 'strength' && unit.epicStrength > 0 && (
                         <Text size="sm" c="dimmed">
-                          {`${pct(unit.epicStrength)} of it only against epic monsters`}
+                          {`report ${pct(unit.reportEpicStrength)}, Pyrrhic ${pct(unit.epicStrength)} of it only against epic monsters`}
                         </Text>
                       )}
                     </Table.Td>
@@ -184,7 +184,17 @@ function OrderTable({ comparison }: { comparison: OrderComparison }) {
         {comparison.rows.map((row) => (
           <Table.Tr key={row.position} {...(row.same ? {} : { bg: 'var(--mantine-color-warning-light)' })}>
             <Table.Td>{row.position}</Table.Td>
-            <Table.Td>{row.report}</Table.Td>
+            <Table.Td>
+              {row.report}
+              {row.wiped === true && (
+                <>
+                  {' '}
+                  <Badge size="xs" variant="light" color="gray">
+                    wiped
+                  </Badge>
+                </>
+              )}
+            </Table.Td>
             <Table.Td>{row.pyrrhic}</Table.Td>
           </Table.Tr>
         ))}
@@ -206,17 +216,15 @@ function OrderTab({ report, ticked }: { report: BattleReport; ticked: ReadonlySe
   const strikes = compareOrder(report, request);
   return (
     <Stack gap="md">
-      {hits !== null && (
-        <Stack gap="sm">
-          <Text fw={600}>Who gets hit first</Text>
-          <Text size="sm">
-            {hits.first === null
-              ? 'Your stacks are hit in the order Pyrrhic expects.'
-              : `First difference at position ${String(hits.first.position)}: ${hits.first.report} is hit first in the report, ${hits.first.pyrrhic} in Pyrrhic`}
-          </Text>
-          <OrderTable comparison={hits} />
-        </Stack>
-      )}
+      <Stack gap="sm">
+        <Text fw={600}>Who gets hit first</Text>
+        <Text size="sm">
+          {hits.first === null
+            ? 'Your stacks are hit in the order Pyrrhic expects.'
+            : `First difference at position ${String(hits.first.position)}: ${hits.first.report} is hit first in the report, ${hits.first.pyrrhic} in Pyrrhic`}
+        </Text>
+        <OrderTable comparison={hits} />
+      </Stack>
       <Stack gap="sm">
         <Text fw={600}>Who strikes first</Text>
         <Text size="sm">

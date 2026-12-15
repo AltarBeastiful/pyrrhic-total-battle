@@ -20,7 +20,7 @@ An "Import battle report" button in the March section, next to the existing impo
 
 - **Adapt**: a per-section apply step (all ticked by default, before and after shown) for target and march type, captains, equipment, artifacts, dragon and tier ranges.
 - **Bonuses**: the report's strength, health and crit per unit against Pyrrhic's, for the adapted scenario.
-- **Battle order**: the report's strike sequence beside Pyrrhic's re-simulation, with the first divergence highlighted.
+- **Battle order**: the report's hit order (which of your stacks the enemy targets first) and strike sequence, each beside Pyrrhic's, with the first divergence highlighted.
 
 ## User Stories
 
@@ -71,11 +71,11 @@ An "Import battle report" button in the March section, next to the existing impo
 - **Scenario, then apply.** Import produces a scenario object. Applying writes the ticked sections to the account through the existing store actions, as one undoable step per section where the store allows.
 - **Adapted fields.** Target (event plus level) and march type; captains with order and levels; dragon level and grade; artifacts with level, star segment and random lines; equipment switched on from owned pieces; tier ranges. Troop counts and every other bonus source are never touched.
 - **Additions.** Captains and artifacts may be created when missing. Equipment is never created.
-- **Dragon (decided 2026-12-15).** Pyrrhic's dragon is a free strength and health bonus map with no level or grade. The importer fills its army strength and health lines from the report's own dragon table and skips the "against players" lines. The apply step shows before and after for those lines.
+- **Dragon (decided 2026-12-15).** Pyrrhic's dragon is a free strength and health bonus map with no level or grade. The pyrrhic-v1 format gives no dragon values (only level and grade), so v1 reads no dragon and the Dragon section does nothing. Were a format to state the army strength and health the dragon gives, the importer would fill those lines and skip the "against players" lines.
 - **Equipment matching (decided 2026-12-15).** Pyrrhic stores equipment as named sets at a quality, not as pieces with a tier. A report piece is matched by effect: the same stat family and the same value as one quality of an owned set entry. Prefer one already switched on, then one in the same player-made set. No match leaves the piece listed as unmatched. Never cross qualities. Report equipment ids and names are not used for matching.
 - **Tier ranges.** Set per row from the highest tier in the report; offered only when it differs.
 - **Bonus comparison.** Source: the pyrrhic-v1 `bonuses_by_unit` table, read as given per unit (strength, health, crit); nothing is summed from effects. The strength against epic monsters is folded into strength and labelled. The comparison runs on the adapted scenario whether or not it is applied. Rows aggregate by troop type, expand to units, sort by largest gap, and collapse at no gap.
-- **Battle order (decided 2026-12-15).** Pyrrhic has no swarm defender units, so the tab compares the attacker side only: the order your own stacks strike in, in the report, against Pyrrhic's battle order for the same army. It highlights the first divergence. There are no defender or per-step damage columns, and no defender banner.
+- **Battle order (decided 2026-12-15, widened by B-58).** Pyrrhic has no swarm defender units, so the tab compares your own stacks only, in two tables: the order they are hit in (the report's defender steps name which of our units each hit lands on; Pyrrhic's counterpart is its kill order; a stack the report shows wiped is tagged) and the order they strike in, each against Pyrrhic's order for the same army. It highlights the first divergence of each. There are no defender stat or per-step damage columns, and no defender banner.
 - **Failure modes.** Refuse: not a tba-analyze export, not a monster attack, no battle steps yet. Warn and continue: unknown game data or decoder version.
 - **Persistence.** The report lives for the session only; only applied changes persist as part of the account. No schema change is needed for the report itself; adding captains, dragon and artifacts uses the existing account shapes.
 - **UI.** One dialog from the March section, three tabs, apply step on the Adapt tab.
@@ -98,7 +98,7 @@ An "Import battle report" button in the March section, next to the existing impo
 - Adding equipment the player does not own.
 - Persisting reports, or a report history.
 - Explaining why a divergence happens; the tab only shows where.
-- Defender stacks, per-step damage and a defender-mismatch banner (no swarm defender data exists).
+- Defender stacks as units, per-step damage and a defender-mismatch banner (no swarm defender data exists). The defender's steps are read only to say which of our stacks each hit lands on (B-58).
 - Changing the battle model itself. A finding from this tool becomes its own story.
 - A proxy or server for URL import.
 

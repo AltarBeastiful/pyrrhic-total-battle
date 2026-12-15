@@ -27,6 +27,8 @@ export interface OrderRow {
   report: string;
   pyrrhic: string;
   same: boolean;
+  /** Hit order only: the report says every unit of this type fell. */
+  wiped?: boolean;
 }
 
 export interface OrderComparison {
@@ -70,14 +72,24 @@ function engineOrders(report: BattleReport, context: OrderContext): EngineOrders
 }
 
 /** Line the report's names up with the engine's order: the ones the engine can rank take its order, the rest stay put. */
-function compare(reported: readonly string[], engine: readonly string[]): OrderComparison {
+function compare(
+  reported: readonly string[],
+  engine: readonly string[],
+  wiped: ReadonlySet<string> = new Set(),
+): OrderComparison {
   const known = new Set(engine);
   // The reported names Pyrrhic can rank, in its order; the ones it cannot stay where the report has them.
   const ranked = engine.filter((name) => reported.includes(name));
   let next = 0;
   const rows = reported.map((name, index) => {
     const pyrrhic = known.has(name) ? (ranked[next++] ?? '') : name;
-    return { position: index + 1, report: name, pyrrhic, same: name === pyrrhic };
+    return {
+      position: index + 1,
+      report: name,
+      pyrrhic,
+      same: name === pyrrhic,
+      ...(wiped.has(name) ? { wiped: true } : {}),
+    };
   });
   return { rows, first: rows.find((row) => !row.same) ?? null };
 }
@@ -90,10 +102,10 @@ export function compareOrder(report: BattleReport, context: OrderContext): Order
 }
 
 /** B-58: the order your stacks are first targeted in the report, against the engine's kill order. */
-export function compareHitOrder(report: BattleReport, context: OrderContext): OrderComparison | null {
-  if (report.hitOrder === undefined) return null;
+export function compareHitOrder(report: BattleReport, context: OrderContext): OrderComparison {
   return compare(
     report.hitOrder.map((hit) => hit.name),
     engineOrders(report, context).kill,
+    new Set(report.hitOrder.filter((hit) => hit.wiped).map((hit) => hit.name)),
   );
 }
