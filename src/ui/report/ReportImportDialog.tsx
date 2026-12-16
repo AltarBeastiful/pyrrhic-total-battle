@@ -191,7 +191,7 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
               <ReportBonusesTab report={parsed.report} ticked={ticked} />
             </Tabs.Panel>
             <Tabs.Panel value="order" pt="md">
-              <ReportOrderTab report={parsed.report} ticked={ticked} />
+              <ReportOrderTab report={parsed.report} />
             </Tabs.Panel>
           </Tabs>
         )}
