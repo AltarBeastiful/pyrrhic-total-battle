@@ -302,7 +302,6 @@ test('the epic mark is gone where the epic part is equal in the report and Pyrrh
 
 test('applying raises each row’s highest unlocked tier to the highest the report fought with', () => {
   open(sample);
-  expect(screen.getByText('Guardsmen III → IV, specialists I → II, monsters none → IV')).toBeTruthy();
   apply();
 
   expect(profile().troops.guardsmen).toEqual({ min: 1, max: 4 });
@@ -321,7 +320,7 @@ test('a row already at or above the report’s tier is left alone, and the tier 
     },
   }));
   open(sample);
-  expect(screen.queryByText(/→ IV|→ II/)).toBeNull();
+  expect(within(row('Tier ranges')).getByRole('img', { name: 'Nothing to change' })).toBeTruthy();
   apply();
 
   expect(profile().troops.guardsmen).toEqual({ min: 2, max: 5 });
@@ -335,41 +334,77 @@ test('unticking the tier ranges leaves the troops alone', () => {
   expect(profile().troops.guardsmen).toEqual({ min: 1, max: 3 });
 });
 
-test('each Adapt section shows what it holds now and what Apply would make it, and writes nothing until Apply', () => {
-  updateSources(profile().id, (sources) => ({
-    ...sources,
-    captains: [
-      { id: 'a', captainId: 'leonidas', level: 30, star: 0 },
-      { id: 'b', captainId: 'cleopatra', level: 90, star: 0 },
-    ],
-  }));
+const row = (name: string): HTMLElement => screen.getByRole('group', { name });
+const changeRows = (name: string) => within(row(name)).queryAllByRole('listitem');
+
+test('B-67: on a fresh profile the sections that change carry a count chip and a checkbox, the one that matches is a check row', () => {
   const before = JSON.stringify([profile(), setup()]);
   open(sample);
 
-  expect(screen.getByText(/^March \w+ → epic, event none → Arachne/)).toBeTruthy();
-  expect(screen.getByText(/^Carrying none → Ifrit .*Belt 10, Ghostflame Lantern 23$/)).toBeTruthy();
-  expect(screen.getByText('0 pieces worn → 0 pieces')).toBeTruthy();
+  for (const name of ['Target and march type', 'Captains', 'Artifacts', 'Tier ranges'])
+    expect(screen.getByRole('checkbox', { name })).toBeTruthy();
+  expect(within(row('Captains')).getByLabelText('3 changes')).toBeTruthy();
+  expect(within(row('Target and march type')).getByLabelText('2 changes')).toBeTruthy();
+  expect(within(row('Tier ranges')).getByLabelText('3 changes')).toBeTruthy();
+  // Equipment: nothing in the sample matches the empty account, so nothing changes there.
+  expect(screen.queryByRole('checkbox', { name: 'Equipment' })).toBeNull();
+  expect(within(row('Equipment')).getByRole('img', { name: 'Nothing to change' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Apply 4 sections' })).toBeTruthy();
   expect(JSON.stringify([profile(), setup()])).toBe(before);
 });
 
-test('captain changes fold into one expandable summary line', () => {
+test('B-67: sections with changes come first, the check rows after', () => {
+  open(sample);
+  const names = screen.getAllByRole('group').map((group) => group.getAttribute('aria-label'));
+  expect(names).toEqual(['Target and march type', 'Captains', 'Artifacts', 'Tier ranges', 'Equipment']);
+});
+
+test('B-67: a changed section lists only the items that change, as now and after', () => {
   updateSources(profile().id, (sources) => ({
     ...sources,
     captains: [
-      { id: 'a', captainId: 'leonidas', level: 30, star: 0 },
+      { id: 'a', captainId: 'leonidas', level: 66, star: 2 },
       { id: 'b', captainId: 'cleopatra', level: 90, star: 0 },
     ],
   }));
   open(sample);
 
-  const line = screen.getByRole('button', {
-    name: /3 captains change; riding none → Leonidas 66, Cleopatra 100, Aurora 60/,
-  });
-  expect(line.getAttribute('aria-expanded')).toBe('false');
-  fireEvent.click(line);
-  expect(screen.getByText('Leonidas: level 30 → 66, star 0 → 2')).toBeTruthy();
-  expect(screen.getByText('Cleopatra: level 90 → 100')).toBeTruthy();
-  expect(screen.getByText('Aurora: added at level 60')).toBeTruthy();
+  // Leonidas already matches: not listed, and not counted.
+  expect(within(row('Captains')).getByLabelText('3 changes')).toBeTruthy();
+  const items = changeRows('Captains');
+  expect(items.map((item) => item.getAttribute('aria-label'))).toEqual([
+    'Cleopatra: level 90 to level 100',
+    'Aurora: none to level 60, star 3',
+    'Riding: none to Leonidas, Cleopatra, Aurora',
+  ]);
+  expect(within(items[0]!).getByText('Lv 90')).toBeTruthy();
+  expect(within(items[0]!).getByText('Lv 100')).toBeTruthy();
+  expect(screen.queryByLabelText(/^Leonidas: /)).toBeNull();
+
+  const tiers = changeRows('Tier ranges').map((item) => item.getAttribute('aria-label'));
+  expect(tiers).toEqual([
+    'Guardsmen: tier III to tier IV',
+    'Specialists: tier I to tier II',
+    'Monsters: none to tier IV',
+  ]);
+});
+
+test('B-67: after Apply every section matches: check rows, no checkbox, one check state, Apply disabled', () => {
+  open(sample);
+  apply();
+
+  expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
+  expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+  expect(screen.queryByText(/→/)).toBeNull();
+  expect(screen.getAllByRole('img', { name: 'Nothing to change' }).length).toBeGreaterThanOrEqual(5);
+  expect(screen.getByRole('status', { name: 'Nothing to change' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Apply 0 sections' }).hasAttribute('disabled')).toBe(true);
+});
+
+test('B-67: an unticked section is not counted, and a section with no change is never counted', () => {
+  open(sample);
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Captains' }));
+  expect(screen.getByRole('button', { name: 'Apply 3 sections' })).toBeTruthy();
 });
 
 test('a random line that maps to no option is listed with its stats and its artifact', () => {
@@ -441,7 +476,7 @@ test('artifact random lines come from the report effects', () => {
 
 test('B-53: undo takes back one applied section at a time, last first, and reads the account in between', () => {
   open(sample);
-  for (const name of ['Target and march type', 'Equipment', 'Tier ranges']) {
+  for (const name of ['Target and march type', 'Tier ranges']) {
     fireEvent.click(screen.getByRole('checkbox', { name }));
   }
   apply();
@@ -463,10 +498,10 @@ test('B-53: undo takes back one applied section at a time, last first, and reads
 describe('B-59: only Adapt looks like an action', () => {
   test('the footer button counts the ticked sections and goes quiet at none', () => {
     open(sample);
-    expect(screen.getByRole('button', { name: 'Apply 5 sections' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Captains' }));
     expect(screen.getByRole('button', { name: 'Apply 4 sections' })).toBeTruthy();
-    for (const name of ['Artifacts', 'Equipment', 'Target and march type']) {
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Captains' }));
+    expect(screen.getByRole('button', { name: 'Apply 3 sections' })).toBeTruthy();
+    for (const name of ['Artifacts', 'Target and march type']) {
       fireEvent.click(screen.getByRole('checkbox', { name }));
     }
     expect(screen.getByRole('button', { name: 'Apply 1 section' })).toBeTruthy();
@@ -488,7 +523,7 @@ describe('B-59: only Adapt looks like an action', () => {
     fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
     expect(screen.queryByRole('button', { name: /^Apply/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Back to Adapt' }));
-    expect(screen.getByRole('button', { name: 'Apply 5 sections' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Apply 4 sections' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Back to Adapt' })).toBeNull();
   });
 });

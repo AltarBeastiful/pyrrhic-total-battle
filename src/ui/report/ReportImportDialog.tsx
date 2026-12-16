@@ -73,10 +73,14 @@ export function ReportImportDialog({ text, onClose }: ReportImportDialogProps) {
     parsed?.ok === true && profile !== undefined && active !== undefined
       ? adaptLines(parsed.report, profile, active)
       : null;
-  // A report that does not state the dragon has nothing to adapt there, so that section is never ticked.
+  // A report that does not state the dragon has nothing to adapt there, so that section is never ticked; nor
+  // is a section the account already matches (B-67): only changes are counted.
   const stated = (section: ReportSection): boolean =>
     section !== 'dragon' || (parsed?.ok === true && parsed.report.dragon !== null);
-  const ticked = new Set(REPORT_SECTIONS.filter((section) => !off.has(section) && stated(section)));
+  const differs = (section: ReportSection): boolean => (changes?.[section].items.length ?? 0) > 0;
+  const ticked = new Set(
+    REPORT_SECTIONS.filter((section) => !off.has(section) && stated(section) && differs(section)),
+  );
   const count = ticked.size;
   const adapting = step === 'adapt';
   const phone = useMediaQuery(PHONE);
