@@ -346,9 +346,11 @@ test('B-67: on a fresh profile the sections that change carry a count chip and a
   expect(within(row('Captains')).getByLabelText('3 changes')).toBeTruthy();
   expect(within(row('Target and march type')).getByLabelText('2 changes')).toBeTruthy();
   expect(within(row('Tier ranges')).getByLabelText('3 changes')).toBeTruthy();
-  // Equipment: nothing in the sample matches the empty account, so nothing changes there.
+  // Equipment: nothing in the sample matches the empty account, so it cannot match (B-68), not a check.
   expect(screen.queryByRole('checkbox', { name: 'Equipment' })).toBeNull();
-  expect(within(row('Equipment')).getByRole('img', { name: 'Nothing to change' })).toBeTruthy();
+  expect(within(row('Equipment')).queryByRole('img', { name: 'Nothing to change' })).toBeNull();
+  expect(within(row('Equipment')).getByRole('img', { name: 'Cannot match' })).toBeTruthy();
+  expect(within(row('Equipment')).getByText('0/8')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Apply 4 sections' })).toBeTruthy();
   expect(JSON.stringify([profile(), setup()])).toBe(before);
 });
@@ -396,8 +398,10 @@ test('B-67: after Apply every section matches: check rows, no checkbox, one chec
   expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
   expect(screen.queryAllByRole('listitem')).toHaveLength(0);
   expect(screen.queryByText(/→/)).toBeNull();
-  expect(screen.getAllByRole('img', { name: 'Nothing to change' }).length).toBeGreaterThanOrEqual(5);
-  expect(screen.getByRole('status', { name: 'Nothing to change' })).toBeTruthy();
+  expect(screen.getAllByRole('img', { name: 'Nothing to change' }).length).toBeGreaterThanOrEqual(3);
+  // Equipment is still short of the report: the top state is the warning, never the check.
+  expect(screen.queryByRole('status', { name: 'Nothing to change' })).toBeNull();
+  expect(screen.getByRole('status', { name: 'Some items cannot match' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Apply 0 sections' }).hasAttribute('disabled')).toBe(true);
 });
 
@@ -526,4 +530,34 @@ describe('B-59: only Adapt looks like an action', () => {
     expect(screen.getByRole('button', { name: 'Apply 4 sections' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Back to Adapt' })).toBeNull();
   });
+});
+
+test('B-68: three states: changes, matches and cannot match are drawn apart', () => {
+  open(sample);
+  // Cannot match: warning icon, no checkbox, the n/m chip and its pills, not counted by Apply.
+  const equipment = row('Equipment');
+  expect(within(equipment).getByRole('img', { name: 'Cannot match' })).toBeTruthy();
+  expect(within(equipment).queryByRole('checkbox')).toBeNull();
+  expect(within(equipment).getByLabelText('0 of 8 pieces matched, 8 missing')).toBeTruthy();
+  expect(within(equipment).getAllByLabelText(/^Not in your equipment: /)).toHaveLength(8);
+  expect(screen.getByRole('button', { name: 'Apply 4 sections' })).toBeTruthy();
+  // Changes keep their checkbox; matches are the check rows.
+  expect(screen.getByRole('checkbox', { name: 'Captains' })).toBeTruthy();
+  apply();
+  expect(within(row('Captains')).getByRole('img', { name: 'Nothing to change' })).toBeTruthy();
+  expect(within(row('Equipment')).getByRole('img', { name: 'Cannot match' })).toBeTruthy();
+});
+
+test('B-68: the artifact lines Pyrrhic cannot take sit on the Artifacts row, never free-floating', () => {
+  const odd = edited((report) => {
+    for (const bonus of Object.values(report.bonuses_by_unit))
+      for (const source of bonus.sources) if (source.effect_id === 509505) source.pct = 77;
+  });
+  open(odd);
+  const lines = screen.getByLabelText(/^\d+ artifact lines Pyrrhic cannot take$/);
+  expect(within(row('Artifacts')).getByLabelText(/^\d+ artifact lines Pyrrhic cannot take$/)).toBe(lines);
+  // After Apply the section matches except for that line: it is a cannot-match row that keeps the chip.
+  apply();
+  expect(within(row('Artifacts')).getByLabelText(/^\d+ artifact lines Pyrrhic cannot take$/)).toBeTruthy();
+  expect(within(row('Artifacts')).getByRole('img', { name: 'Cannot match' })).toBeTruthy();
 });

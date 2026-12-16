@@ -1,7 +1,8 @@
 /**
- * B-47, B-59, B-67: the Adapt step, the only one that writes. A section is in one of two states, drawn apart
- * (rules 3, 19, 20): a quiet check row when the account already matches the report, or a full row with its
- * checkbox, a count chip and the items that change as now and after. Changed sections come first.
+ * B-47, B-59, B-67, B-68: the Adapt step, the only one that writes. A section is in one of three states, drawn
+ * apart (rules 3, 19, 20): a quiet check row when the account already matches the report, a full row with its
+ * checkbox, a count chip and the items that change as now and after, or a warning row when the report wants
+ * something the account lacks and Adapt cannot add it. Changed sections come first, then checks, then warnings.
  */
 import {
   Alert,
@@ -16,7 +17,17 @@ import {
   UnstyledButton,
 } from '@mantine/core';
 import type { LucideIcon } from 'lucide-react';
-import { ArrowRight, Check, ChevronDown, Flag, Gem, Shirt, Swords, UserRound } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Flag,
+  Gem,
+  Shirt,
+  Swords,
+  TriangleAlert,
+  UserRound,
+} from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
@@ -192,18 +203,43 @@ function CheckRow({ label, children }: { label: string; children?: ReactNode }) 
   );
 }
 
+/** A section the account cannot match: a warning, no checkbox, and the chip with the items that are missing. */
+function CannotRow({ label, children }: { label: string; children?: ReactNode }) {
+  return (
+    <Paper role="group" aria-label={label} withBorder radius="md" px="sm" py={8}>
+      <Stack gap={4}>
+        <Group gap={8} wrap="nowrap">
+          <TriangleAlert
+            size={16}
+            role="img"
+            aria-label="Cannot match"
+            style={{ color: 'var(--mantine-color-warning-filled)' }}
+          />
+          <Text size="sm" fw={600}>
+            {label}
+          </Text>
+        </Group>
+        {children}
+      </Stack>
+    </Paper>
+  );
+}
+
 function ChangedRow({
   label,
   items,
   checked,
   onToggle,
   phone,
+  children,
 }: {
   label: string;
   items: readonly ChangeItem[];
   checked: boolean;
   onToggle: (on: boolean) => void;
   phone: boolean;
+  /** What is missing for the part that cannot change, listed under the changes. */
+  children?: ReactNode;
 }) {
   const [open, setOpen] = useState(true);
   const chip = `${String(items.length)} ${items.length === 1 ? 'change' : 'changes'}`;
@@ -246,6 +282,7 @@ function ChangedRow({
             ))}
           </Stack>
         </Collapse>
+        {children}
       </Stack>
     </Paper>
   );
@@ -275,8 +312,6 @@ export function ReportAdaptTab({
   const plan = artifactPlan(report);
   const shown = REPORT_SECTIONS.filter((section) => stated(section));
   const changed = (section: ReportSection): boolean => (changes?.[section].items.length ?? 0) > 0;
-  const ordered = [...shown.filter(changed), ...shown.filter((section) => !changed(section))];
-  const allMatch = changes !== null && ordered.length > 0 && !ordered.some(changed);
   const unlisted: PillItem[] = [
     ...plan.unknown.map((name) => ({
       key: name,
@@ -291,6 +326,20 @@ export function ReportAdaptTab({
       icon: Gem,
     })),
   ];
+  const roster = profile?.sources.equipment;
+  const unmatchedPieces =
+    roster === undefined
+      ? []
+      : matchEquipment(report.equipment, roster, active?.active.equipment ?? []).unmatched;
+  // What the report wants and the account lacks, by section (B-68).
+  const missing = (section: ReportSection): number =>
+    section === 'equipment' ? unmatchedPieces.length : section === 'artifacts' ? unlisted.length : 0;
+  const state = (section: ReportSection): 'changes' | 'matches' | 'cannot' =>
+    changed(section) ? 'changes' : missing(section) > 0 ? 'cannot' : 'matches';
+  const order = { changes: 0, matches: 1, cannot: 2 } as const;
+  const ordered = [...shown].sort((a, b) => order[state(a)] - order[state(b)]);
+  const anyMissing = ordered.some((section) => missing(section) > 0);
+  const allMatch = changes !== null && ordered.length > 0 && !ordered.some(changed);
   return (
     <Stack gap="sm">
       {report.warnings.map((warning) => (
@@ -298,51 +347,60 @@ export function ReportAdaptTab({
           {warning}
         </Alert>
       ))}
-      {unlisted.length > 0 && (
-        <PillFold
-          chip={String(unlisted.length)}
-          chipLabel={`${String(unlisted.length)} artifact lines Pyrrhic cannot take`}
-          icon={Gem}
-          color="warning"
-          pills={unlisted}
-        />
-      )}
       {allMatch && (
-        <Group gap={8} role="status" aria-label="Nothing to change" wrap="nowrap">
-          <Check size={20} aria-hidden />
-          <Text fw={600}>Nothing to change</Text>
+        <Group
+          gap={8}
+          role="status"
+          aria-label={anyMissing ? 'Some items cannot match' : 'Nothing to change'}
+          wrap="nowrap"
+        >
+          {anyMissing ? <TriangleAlert size={20} aria-hidden /> : <Check size={20} aria-hidden />}
+          <Text fw={600}>{anyMissing ? 'Some items cannot match' : 'Nothing to change'}</Text>
         </Group>
       )}
       {ordered.map((section) => {
-        const items = changes?.[section].items ?? [];
-        const coverage = section === 'equipment' && profile !== undefined && (
-          <Stack gap={2} pl={items.length === 0 ? 24 : 0}>
+        const fold =
+          section === 'equipment' && profile !== undefined ? (
             <EquipmentCoverage
               pieces={report.equipment}
               roster={profile.sources.equipment}
               on={active?.active.equipment ?? []}
             />
-          </Stack>
-        );
-        if (items.length === 0)
+          ) : section === 'artifacts' && unlisted.length > 0 ? (
+            <PillFold
+              chip={String(unlisted.length)}
+              chipLabel={`${String(unlisted.length)} artifact lines Pyrrhic cannot take`}
+              icon={Gem}
+              color="warning"
+              pills={unlisted}
+            />
+          ) : null;
+        const kind = state(section);
+        if (kind === 'matches')
           return (
             <CheckRow key={section} label={SECTION_LABELS[section]}>
-              {coverage}
+              {fold !== null && <Box pl={24}>{fold}</Box>}
             </CheckRow>
           );
+        if (kind === 'cannot')
+          return (
+            <CannotRow key={section} label={SECTION_LABELS[section]}>
+              {fold !== null && <Box pl={24}>{fold}</Box>}
+            </CannotRow>
+          );
         return (
-          <Stack key={section} gap={4}>
-            <ChangedRow
-              label={SECTION_LABELS[section]}
-              items={items}
-              checked={ticked.has(section)}
-              phone={phone}
-              onToggle={(on) => {
-                onToggle(section, on);
-              }}
-            />
-            {coverage}
-          </Stack>
+          <ChangedRow
+            key={section}
+            label={SECTION_LABELS[section]}
+            items={changes?.[section].items ?? []}
+            checked={ticked.has(section)}
+            phone={phone}
+            onToggle={(on) => {
+              onToggle(section, on);
+            }}
+          >
+            {fold !== null && <Box pl={32}>{fold}</Box>}
+          </ChangedRow>
         );
       })}
     </Stack>
