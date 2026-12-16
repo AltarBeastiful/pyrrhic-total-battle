@@ -227,6 +227,9 @@ export const sourcesSchema = z.object({
   /** Typed by hand when the VIP table does not cover the account's level. */
   vipManual: z.object({ health: z.number(), strength: z.number() }).optional(),
   dragon: z.object({
+    /** The dragon's level and grade: what the game table gives for them is added to the typed lines below. */
+    level: z.int().min(1).max(300).optional(),
+    grade: z.int().min(1).max(8).optional(),
     health: bonusMapSchema,
     strength: bonusMapSchema,
     special: specialMapSchema.optional(),

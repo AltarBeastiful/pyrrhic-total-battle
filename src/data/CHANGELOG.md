@@ -8,6 +8,22 @@ How to read a line: **what changed** — how it was verified.
 
 ## v2 — 2026-11-27
 
+- **Four artifacts: Horn of Silence, Spectral Censer, Whispering Pearl, Celestial Scales** — added to
+  `artifacts.json` (20 artifacts) from the game-data service's `heroes_artifacts` dataset (build 2026-12-15), same
+  decoder as the other sixteen. Their experience and valor bonuses are carried as `unused` (`experienceBonus`,
+  `valorBonus`), like march speed: no total uses them. The sixteen older rows are unchanged: the new data gives
+  Mars' Twin Blades' bonuses against players as 30.5 % at level 1 where the table has 42 %, so those 120 values
+  wait for the owner (which source is right). Not added: Shadow Dagger (the Scouts set is not a bonus key) and the
+  six economy artifacts (speed, production, capacity, crypts), which change no battle. Verified by
+  `artifactsConvert.test.ts` and `data.test.ts`.
+
+- **Dragon table** — `dragons.json` carries what each of the 300 levels and 8 grades of the Red dragon gives in the
+  game's own percentages: army strength and health, the same against players (Prime Arena only), the capacity
+  lines and the experience and Dragon Orbs each rung costs. A profile's dragon takes a level and a grade and adds
+  the two rows to the typed lines, so the importer no longer needs the army figures typed. No existing value or id
+  changed, so no bump; saved profiles are unchanged (the two fields are optional). Built by `pnpm data:dragons`
+  from the game-data service's dragon dataset (build 2026-12-15, schema 2); verified by `dragonsConvert.test.ts`.
+
 - **Zeus' Lightning raises Prime Arena capacity (B-44)** — its level rows now carry `capacity` (the same percentage
   for Leadership and Dominance, 2.5 at level 1 to 25 at level 60). In Prime Arena it and the open Leadership and
   Dominance lines are added to the other capacity bonus %, each pool taking its own, when Zeus is in the squad;

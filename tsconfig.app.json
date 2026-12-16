@@ -20,6 +20,7 @@
     "scripts/talents-convert.ts",
     "scripts/artifacts-convert.ts",
     "scripts/capacities-convert.ts",
+    "scripts/dragons-convert.ts",
     "scripts/data-tables.ts"
   ]
 }

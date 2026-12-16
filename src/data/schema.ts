@@ -34,6 +34,10 @@ import type {
   CaptainProgression,
   CaptainRecord,
   DataVersion,
+  DragonGrade,
+  DragonLevel,
+  DragonRecord,
+  DragonRow,
   EquipmentRecord,
   EventRecord,
   HeroRecord,
@@ -206,7 +210,14 @@ const artifactRowSchema = z.strictObject({
 }) satisfies z.ZodType<Loose<ArtifactRow>>;
 
 const artifactOptionValueSchema = artifactRowSchema.extend({
-  unused: z.strictObject({ authority: percent.optional(), marchSpeed: percent.optional() }).optional(),
+  unused: z
+    .strictObject({
+      authority: percent.optional(),
+      marchSpeed: percent.optional(),
+      experienceBonus: percent.optional(),
+      valorBonus: percent.optional(),
+    })
+    .optional(),
 }) satisfies z.ZodType<Loose<ArtifactOptionValue>>;
 
 const artifactOptionSchema = z.strictObject({
@@ -326,6 +337,35 @@ export const monstersTableSchema = z.array(monsterSchema);
 export const mercenariesTableSchema = z.array(mercenarySchema);
 export const captainsTableSchema = z.array(captainSchema);
 export const equipmentTableSchema = z.array(equipmentSchema);
+const dragonRowSchema = z.strictObject({
+  health: bonusMapSchema.optional(),
+  strength: bonusMapSchema.optional(),
+  againstPlayers: z
+    .strictObject({ health: bonusMapSchema.optional(), strength: bonusMapSchema.optional() })
+    .optional(),
+  capacity: z
+    .strictObject({
+      leadership: percent.optional(),
+      authority: percent.optional(),
+      dominance: percent.optional(),
+    })
+    .optional(),
+}) satisfies z.ZodType<Loose<DragonRow>>;
+const rungKey = z.string().regex(/^\d+$/, 'level and grade keys are whole numbers, e.g. "37"');
+export const dragonSchema = z.strictObject({
+  id,
+  name,
+  levels: z.record(
+    rungKey,
+    dragonRowSchema.extend({ experience: z.int().nonnegative() }),
+  ) satisfies z.ZodType<Record<string, Loose<DragonLevel>>>,
+  grades: z.record(
+    rungKey,
+    dragonRowSchema.extend({ requiredLevel: z.int().positive(), orbs: z.int().nonnegative() }),
+  ) satisfies z.ZodType<Record<string, Loose<DragonGrade>>>,
+}) satisfies z.ZodType<Loose<DragonRecord>>;
+export const dragonsTableSchema = z.array(dragonSchema);
+
 export const artifactsTableSchema = z.array(artifactSchema);
 export const titlesTableSchema = z.array(titleSchema);
 export const heroesTableSchema = z.array(heroSchema);
@@ -344,6 +384,7 @@ export const TABLE_SCHEMAS = {
   'battleSelection.json': battleSelectionSchema,
   'capacities.json': capacitiesSchema,
   'captains.json': captainsTableSchema,
+  'dragons.json': dragonsTableSchema,
   'equipment.json': equipmentTableSchema,
   'events.json': eventsTableSchema,
   'heroes.json': heroesTableSchema,

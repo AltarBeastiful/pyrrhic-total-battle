@@ -1,0 +1,6300 @@
+[
+  {
+    "id": "red-dragon",
+    "name": "Red dragon",
+    "levels": {
+      "1": {
+        "experience": 0,
+        "health": {
+          "army": 5
+        },
+        "strength": {
+          "army": 5
+        }
+      },
+      "2": {
+        "experience": 70000,
+        "health": {
+          "army": 5.5
+        },
+        "strength": {
+          "army": 5.5
+        }
+      },
+      "3": {
+        "experience": 145100,
+        "health": {
+          "army": 6
+        },
+        "strength": {
+          "army": 6
+        }
+      },
+      "4": {
+        "experience": 225600,
+        "health": {
+          "army": 6.5
+        },
+        "strength": {
+          "army": 6.5
+        }
+      },
+      "5": {
+        "experience": 312000,
+        "health": {
+          "army": 7
+        },
+        "strength": {
+          "army": 7
+        }
+      },
+      "6": {
+        "experience": 404600,
+        "health": {
+          "army": 7.5
+        },
+        "strength": {
+          "army": 7.5
+        }
+      },
+      "7": {
+        "experience": 503900,
+        "health": {
+          "army": 8
+        },
+        "strength": {
+          "army": 8
+        }
+      },
+      "8": {
+        "experience": 610900,
+        "health": {
+          "army": 8.5
+        },
+        "strength": {
+          "army": 8.5
+        }
+      },
+      "9": {
+        "experience": 724900,
+        "health": {
+          "army": 9
+        },
+        "strength": {
+          "army": 9
+        }
+      },
+      "10": {
+        "experience": 847900,
+        "health": {
+          "army": 9.5
+        },
+        "strength": {
+          "army": 9.5
+        }
+      },
+      "11": {
+        "experience": 978900,
+        "health": {
+          "army": 10
+        },
+        "strength": {
+          "army": 10
+        }
+      },
+      "12": {
+        "experience": 1119900,
+        "health": {
+          "army": 10.5
+        },
+        "strength": {
+          "army": 10.5
+        }
+      },
+      "13": {
+        "experience": 1270900,
+        "health": {
+          "army": 11
+        },
+        "strength": {
+          "army": 11
+        }
+      },
+      "14": {
+        "experience": 1432900,
+        "health": {
+          "army": 11.5
+        },
+        "strength": {
+          "army": 11.5
+        }
+      },
+      "15": {
+        "experience": 1606900,
+        "health": {
+          "army": 12
+        },
+        "strength": {
+          "army": 12
+        }
+      },
+      "16": {
+        "experience": 1792900,
+        "health": {
+          "army": 12.5
+        },
+        "strength": {
+          "army": 12.5
+        }
+      },
+      "17": {
+        "experience": 1992900,
+        "health": {
+          "army": 13
+        },
+        "strength": {
+          "army": 13
+        }
+      },
+      "18": {
+        "experience": 2207900,
+        "health": {
+          "army": 13.5
+        },
+        "strength": {
+          "army": 13.5
+        }
+      },
+      "19": {
+        "experience": 2437900,
+        "health": {
+          "army": 14
+        },
+        "strength": {
+          "army": 14
+        }
+      },
+      "20": {
+        "experience": 2684900,
+        "health": {
+          "army": 15
+        },
+        "strength": {
+          "army": 15
+        }
+      },
+      "21": {
+        "experience": 3014900,
+        "health": {
+          "army": 16
+        },
+        "strength": {
+          "army": 16
+        }
+      },
+      "22": {
+        "experience": 3376900,
+        "health": {
+          "army": 16
+        },
+        "strength": {
+          "army": 16
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 1
+          },
+          "strength": {
+            "army": 1
+          }
+        }
+      },
+      "23": {
+        "experience": 3774900,
+        "health": {
+          "army": 17
+        },
+        "strength": {
+          "army": 17
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 1
+          },
+          "strength": {
+            "army": 1
+          }
+        }
+      },
+      "24": {
+        "experience": 4211900,
+        "health": {
+          "army": 17
+        },
+        "strength": {
+          "army": 17
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 2
+          },
+          "strength": {
+            "army": 2
+          }
+        }
+      },
+      "25": {
+        "experience": 4691900,
+        "health": {
+          "army": 18
+        },
+        "strength": {
+          "army": 18
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 2
+          },
+          "strength": {
+            "army": 2
+          }
+        }
+      },
+      "26": {
+        "experience": 5219900,
+        "health": {
+          "army": 18
+        },
+        "strength": {
+          "army": 18
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 3
+          },
+          "strength": {
+            "army": 3
+          }
+        }
+      },
+      "27": {
+        "experience": 5799900,
+        "health": {
+          "army": 19
+        },
+        "strength": {
+          "army": 19
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 3
+          },
+          "strength": {
+            "army": 3
+          }
+        }
+      },
+      "28": {
+        "experience": 6436900,
+        "health": {
+          "army": 19
+        },
+        "strength": {
+          "army": 19
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 4
+          },
+          "strength": {
+            "army": 4
+          }
+        }
+      },
+      "29": {
+        "experience": 7135900,
+        "health": {
+          "army": 20
+        },
+        "strength": {
+          "army": 20
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 4
+          },
+          "strength": {
+            "army": 4
+          }
+        }
+      },
+      "30": {
+        "experience": 7903900,
+        "health": {
+          "army": 20
+        },
+        "strength": {
+          "army": 20
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 5
+          },
+          "strength": {
+            "army": 5
+          }
+        }
+      },
+      "31": {
+        "experience": 8747900,
+        "health": {
+          "army": 21
+        },
+        "strength": {
+          "army": 21
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 5
+          },
+          "strength": {
+            "army": 5
+          }
+        }
+      },
+      "32": {
+        "experience": 9674900,
+        "health": {
+          "army": 21
+        },
+        "strength": {
+          "army": 21
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 6
+          },
+          "strength": {
+            "army": 6
+          }
+        }
+      },
+      "33": {
+        "experience": 10694900,
+        "health": {
+          "army": 22
+        },
+        "strength": {
+          "army": 22
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 6
+          },
+          "strength": {
+            "army": 6
+          }
+        }
+      },
+      "34": {
+        "experience": 11814900,
+        "health": {
+          "army": 22
+        },
+        "strength": {
+          "army": 22
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 7
+          },
+          "strength": {
+            "army": 7
+          }
+        }
+      },
+      "35": {
+        "experience": 13044900,
+        "health": {
+          "army": 23
+        },
+        "strength": {
+          "army": 23
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 7
+          },
+          "strength": {
+            "army": 7
+          }
+        }
+      },
+      "36": {
+        "experience": 14394900,
+        "health": {
+          "army": 23
+        },
+        "strength": {
+          "army": 23
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 8
+          },
+          "strength": {
+            "army": 8
+          }
+        }
+      },
+      "37": {
+        "experience": 15874900,
+        "health": {
+          "army": 24
+        },
+        "strength": {
+          "army": 24
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 8
+          },
+          "strength": {
+            "army": 8
+          }
+        }
+      },
+      "38": {
+        "experience": 17504900,
+        "health": {
+          "army": 24
+        },
+        "strength": {
+          "army": 24
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 9
+          },
+          "strength": {
+            "army": 9
+          }
+        }
+      },
+      "39": {
+        "experience": 19294900,
+        "health": {
+          "army": 25
+        },
+        "strength": {
+          "army": 25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 9
+          },
+          "strength": {
+            "army": 9
+          }
+        }
+      },
+      "40": {
+        "experience": 21254900,
+        "health": {
+          "army": 25
+        },
+        "strength": {
+          "army": 25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 10
+          },
+          "strength": {
+            "army": 10
+          }
+        }
+      },
+      "41": {
+        "experience": 23414900,
+        "health": {
+          "army": 26
+        },
+        "strength": {
+          "army": 26
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 10
+          },
+          "strength": {
+            "army": 10
+          }
+        }
+      },
+      "42": {
+        "experience": 25784900,
+        "health": {
+          "army": 26
+        },
+        "strength": {
+          "army": 26
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 11
+          },
+          "strength": {
+            "army": 11
+          }
+        }
+      },
+      "43": {
+        "experience": 28384900,
+        "health": {
+          "army": 27
+        },
+        "strength": {
+          "army": 27
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 11
+          },
+          "strength": {
+            "army": 11
+          }
+        }
+      },
+      "44": {
+        "experience": 31244900,
+        "health": {
+          "army": 27
+        },
+        "strength": {
+          "army": 27
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 12
+          },
+          "strength": {
+            "army": 12
+          }
+        }
+      },
+      "45": {
+        "experience": 34384900,
+        "health": {
+          "army": 28
+        },
+        "strength": {
+          "army": 28
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 12
+          },
+          "strength": {
+            "army": 12
+          }
+        }
+      },
+      "46": {
+        "experience": 37834900,
+        "health": {
+          "army": 28
+        },
+        "strength": {
+          "army": 28
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 13
+          },
+          "strength": {
+            "army": 13
+          }
+        }
+      },
+      "47": {
+        "experience": 41634900,
+        "health": {
+          "army": 29
+        },
+        "strength": {
+          "army": 29
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 13
+          },
+          "strength": {
+            "army": 13
+          }
+        }
+      },
+      "48": {
+        "experience": 45814900,
+        "health": {
+          "army": 29
+        },
+        "strength": {
+          "army": 29
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 14
+          },
+          "strength": {
+            "army": 14
+          }
+        }
+      },
+      "49": {
+        "experience": 50414900,
+        "health": {
+          "army": 30
+        },
+        "strength": {
+          "army": 30
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 14
+          },
+          "strength": {
+            "army": 14
+          }
+        }
+      },
+      "50": {
+        "experience": 55474900,
+        "health": {
+          "army": 30
+        },
+        "strength": {
+          "army": 30
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 15
+          },
+          "strength": {
+            "army": 15
+          }
+        }
+      },
+      "51": {
+        "experience": 63074900,
+        "health": {
+          "army": 31
+        },
+        "strength": {
+          "army": 31
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 15
+          },
+          "strength": {
+            "army": 15
+          }
+        }
+      },
+      "52": {
+        "experience": 71014900,
+        "health": {
+          "army": 31
+        },
+        "strength": {
+          "army": 31
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 16
+          },
+          "strength": {
+            "army": 16
+          }
+        }
+      },
+      "53": {
+        "experience": 79314900,
+        "health": {
+          "army": 31
+        },
+        "strength": {
+          "army": 31
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 16
+          },
+          "strength": {
+            "army": 16
+          }
+        },
+        "capacity": {
+          "leadership": 0.2,
+          "authority": 0.2,
+          "dominance": 0.2
+        }
+      },
+      "54": {
+        "experience": 87984900,
+        "health": {
+          "army": 31
+        },
+        "strength": {
+          "army": 31
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 16
+          },
+          "strength": {
+            "army": 16
+          }
+        },
+        "capacity": {
+          "leadership": 0.4,
+          "authority": 0.4,
+          "dominance": 0.4
+        }
+      },
+      "55": {
+        "experience": 97044900,
+        "health": {
+          "army": 32
+        },
+        "strength": {
+          "army": 32
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 16
+          },
+          "strength": {
+            "army": 16
+          }
+        },
+        "capacity": {
+          "leadership": 0.4,
+          "authority": 0.4,
+          "dominance": 0.4
+        }
+      },
+      "56": {
+        "experience": 106504900,
+        "health": {
+          "army": 32
+        },
+        "strength": {
+          "army": 32
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 17
+          },
+          "strength": {
+            "army": 17
+          }
+        },
+        "capacity": {
+          "leadership": 0.4,
+          "authority": 0.4,
+          "dominance": 0.4
+        }
+      },
+      "57": {
+        "experience": 116394900,
+        "health": {
+          "army": 32
+        },
+        "strength": {
+          "army": 32
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 17
+          },
+          "strength": {
+            "army": 17
+          }
+        },
+        "capacity": {
+          "leadership": 0.6,
+          "authority": 0.6,
+          "dominance": 0.6
+        }
+      },
+      "58": {
+        "experience": 126694900,
+        "health": {
+          "army": 33
+        },
+        "strength": {
+          "army": 33
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 17
+          },
+          "strength": {
+            "army": 17
+          }
+        },
+        "capacity": {
+          "leadership": 0.6,
+          "authority": 0.6,
+          "dominance": 0.6
+        }
+      },
+      "59": {
+        "experience": 137494900,
+        "health": {
+          "army": 33
+        },
+        "strength": {
+          "army": 33
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 18
+          },
+          "strength": {
+            "army": 18
+          }
+        },
+        "capacity": {
+          "leadership": 0.6,
+          "authority": 0.6,
+          "dominance": 0.6
+        }
+      },
+      "60": {
+        "experience": 148794900,
+        "health": {
+          "army": 33
+        },
+        "strength": {
+          "army": 33
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 18
+          },
+          "strength": {
+            "army": 18
+          }
+        },
+        "capacity": {
+          "leadership": 0.8,
+          "authority": 0.8,
+          "dominance": 0.8
+        }
+      },
+      "61": {
+        "experience": 160594900,
+        "health": {
+          "army": 34
+        },
+        "strength": {
+          "army": 34
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 18
+          },
+          "strength": {
+            "army": 18
+          }
+        },
+        "capacity": {
+          "leadership": 0.8,
+          "authority": 0.8,
+          "dominance": 0.8
+        }
+      },
+      "62": {
+        "experience": 172894900,
+        "health": {
+          "army": 34
+        },
+        "strength": {
+          "army": 34
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 19
+          },
+          "strength": {
+            "army": 19
+          }
+        },
+        "capacity": {
+          "leadership": 0.8,
+          "authority": 0.8,
+          "dominance": 0.8
+        }
+      },
+      "63": {
+        "experience": 185794900,
+        "health": {
+          "army": 34
+        },
+        "strength": {
+          "army": 34
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 19
+          },
+          "strength": {
+            "army": 19
+          }
+        },
+        "capacity": {
+          "leadership": 1,
+          "authority": 1,
+          "dominance": 1
+        }
+      },
+      "64": {
+        "experience": 199194900,
+        "health": {
+          "army": 34
+        },
+        "strength": {
+          "army": 34
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 19
+          },
+          "strength": {
+            "army": 19
+          }
+        },
+        "capacity": {
+          "leadership": 1.2,
+          "authority": 1.2,
+          "dominance": 1.2
+        }
+      },
+      "65": {
+        "experience": 213194900,
+        "health": {
+          "army": 35
+        },
+        "strength": {
+          "army": 35
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 19
+          },
+          "strength": {
+            "army": 19
+          }
+        },
+        "capacity": {
+          "leadership": 1.2,
+          "authority": 1.2,
+          "dominance": 1.2
+        }
+      },
+      "66": {
+        "experience": 227894900,
+        "health": {
+          "army": 35
+        },
+        "strength": {
+          "army": 35
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 20
+          },
+          "strength": {
+            "army": 20
+          }
+        },
+        "capacity": {
+          "leadership": 1.2,
+          "authority": 1.2,
+          "dominance": 1.2
+        }
+      },
+      "67": {
+        "experience": 243194900,
+        "health": {
+          "army": 35
+        },
+        "strength": {
+          "army": 35
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 20
+          },
+          "strength": {
+            "army": 20
+          }
+        },
+        "capacity": {
+          "leadership": 1.4,
+          "authority": 1.4,
+          "dominance": 1.4
+        }
+      },
+      "68": {
+        "experience": 259194900,
+        "health": {
+          "army": 36
+        },
+        "strength": {
+          "army": 36
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 20
+          },
+          "strength": {
+            "army": 20
+          }
+        },
+        "capacity": {
+          "leadership": 1.4,
+          "authority": 1.4,
+          "dominance": 1.4
+        }
+      },
+      "69": {
+        "experience": 275894900,
+        "health": {
+          "army": 36
+        },
+        "strength": {
+          "army": 36
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 21
+          },
+          "strength": {
+            "army": 21
+          }
+        },
+        "capacity": {
+          "leadership": 1.4,
+          "authority": 1.4,
+          "dominance": 1.4
+        }
+      },
+      "70": {
+        "experience": 293394900,
+        "health": {
+          "army": 36
+        },
+        "strength": {
+          "army": 36
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 21
+          },
+          "strength": {
+            "army": 21
+          }
+        },
+        "capacity": {
+          "leadership": 1.6,
+          "authority": 1.6,
+          "dominance": 1.6
+        }
+      },
+      "71": {
+        "experience": 311694900,
+        "health": {
+          "army": 37
+        },
+        "strength": {
+          "army": 37
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 21
+          },
+          "strength": {
+            "army": 21
+          }
+        },
+        "capacity": {
+          "leadership": 1.6,
+          "authority": 1.6,
+          "dominance": 1.6
+        }
+      },
+      "72": {
+        "experience": 330794900,
+        "health": {
+          "army": 37
+        },
+        "strength": {
+          "army": 37
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 22
+          },
+          "strength": {
+            "army": 22
+          }
+        },
+        "capacity": {
+          "leadership": 1.6,
+          "authority": 1.6,
+          "dominance": 1.6
+        }
+      },
+      "73": {
+        "experience": 350694900,
+        "health": {
+          "army": 37
+        },
+        "strength": {
+          "army": 37
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 22
+          },
+          "strength": {
+            "army": 22
+          }
+        },
+        "capacity": {
+          "leadership": 1.8,
+          "authority": 1.8,
+          "dominance": 1.8
+        }
+      },
+      "74": {
+        "experience": 371494900,
+        "health": {
+          "army": 37
+        },
+        "strength": {
+          "army": 37
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 22
+          },
+          "strength": {
+            "army": 22
+          }
+        },
+        "capacity": {
+          "leadership": 2,
+          "authority": 2,
+          "dominance": 2
+        }
+      },
+      "75": {
+        "experience": 393294900,
+        "health": {
+          "army": 38
+        },
+        "strength": {
+          "army": 38
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 22
+          },
+          "strength": {
+            "army": 22
+          }
+        },
+        "capacity": {
+          "leadership": 2,
+          "authority": 2,
+          "dominance": 2
+        }
+      },
+      "76": {
+        "experience": 415994900,
+        "health": {
+          "army": 38
+        },
+        "strength": {
+          "army": 38
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 23
+          },
+          "strength": {
+            "army": 23
+          }
+        },
+        "capacity": {
+          "leadership": 2,
+          "authority": 2,
+          "dominance": 2
+        }
+      },
+      "77": {
+        "experience": 439794900,
+        "health": {
+          "army": 38
+        },
+        "strength": {
+          "army": 38
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 23
+          },
+          "strength": {
+            "army": 23
+          }
+        },
+        "capacity": {
+          "leadership": 2.2,
+          "authority": 2.2,
+          "dominance": 2.2
+        }
+      },
+      "78": {
+        "experience": 464594900,
+        "health": {
+          "army": 39
+        },
+        "strength": {
+          "army": 39
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 23
+          },
+          "strength": {
+            "army": 23
+          }
+        },
+        "capacity": {
+          "leadership": 2.2,
+          "authority": 2.2,
+          "dominance": 2.2
+        }
+      },
+      "79": {
+        "experience": 490494900,
+        "health": {
+          "army": 39
+        },
+        "strength": {
+          "army": 39
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 24
+          },
+          "strength": {
+            "army": 24
+          }
+        },
+        "capacity": {
+          "leadership": 2.2,
+          "authority": 2.2,
+          "dominance": 2.2
+        }
+      },
+      "80": {
+        "experience": 517594900,
+        "health": {
+          "army": 39
+        },
+        "strength": {
+          "army": 39
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 24
+          },
+          "strength": {
+            "army": 24
+          }
+        },
+        "capacity": {
+          "leadership": 2.4,
+          "authority": 2.4,
+          "dominance": 2.4
+        }
+      },
+      "81": {
+        "experience": 545894900,
+        "health": {
+          "army": 40
+        },
+        "strength": {
+          "army": 40
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 24
+          },
+          "strength": {
+            "army": 24
+          }
+        },
+        "capacity": {
+          "leadership": 2.4,
+          "authority": 2.4,
+          "dominance": 2.4
+        }
+      },
+      "82": {
+        "experience": 575494900,
+        "health": {
+          "army": 40
+        },
+        "strength": {
+          "army": 40
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 25
+          },
+          "strength": {
+            "army": 25
+          }
+        },
+        "capacity": {
+          "leadership": 2.4,
+          "authority": 2.4,
+          "dominance": 2.4
+        }
+      },
+      "83": {
+        "experience": 606394900,
+        "health": {
+          "army": 40
+        },
+        "strength": {
+          "army": 40
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 25
+          },
+          "strength": {
+            "army": 25
+          }
+        },
+        "capacity": {
+          "leadership": 2.6,
+          "authority": 2.6,
+          "dominance": 2.6
+        }
+      },
+      "84": {
+        "experience": 638694900,
+        "health": {
+          "army": 40
+        },
+        "strength": {
+          "army": 40
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 25
+          },
+          "strength": {
+            "army": 25
+          }
+        },
+        "capacity": {
+          "leadership": 2.8,
+          "authority": 2.8,
+          "dominance": 2.8
+        }
+      },
+      "85": {
+        "experience": 672394900,
+        "health": {
+          "army": 41
+        },
+        "strength": {
+          "army": 41
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 25
+          },
+          "strength": {
+            "army": 25
+          }
+        },
+        "capacity": {
+          "leadership": 2.8,
+          "authority": 2.8,
+          "dominance": 2.8
+        }
+      },
+      "86": {
+        "experience": 707594900,
+        "health": {
+          "army": 41
+        },
+        "strength": {
+          "army": 41
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 26
+          },
+          "strength": {
+            "army": 26
+          }
+        },
+        "capacity": {
+          "leadership": 2.8,
+          "authority": 2.8,
+          "dominance": 2.8
+        }
+      },
+      "87": {
+        "experience": 744394900,
+        "health": {
+          "army": 41
+        },
+        "strength": {
+          "army": 41
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 26
+          },
+          "strength": {
+            "army": 26
+          }
+        },
+        "capacity": {
+          "leadership": 3,
+          "authority": 3,
+          "dominance": 3
+        }
+      },
+      "88": {
+        "experience": 782894900,
+        "health": {
+          "army": 42
+        },
+        "strength": {
+          "army": 42
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 26
+          },
+          "strength": {
+            "army": 26
+          }
+        },
+        "capacity": {
+          "leadership": 3,
+          "authority": 3,
+          "dominance": 3
+        }
+      },
+      "89": {
+        "experience": 823094900,
+        "health": {
+          "army": 42
+        },
+        "strength": {
+          "army": 42
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 27
+          },
+          "strength": {
+            "army": 27
+          }
+        },
+        "capacity": {
+          "leadership": 3,
+          "authority": 3,
+          "dominance": 3
+        }
+      },
+      "90": {
+        "experience": 865094900,
+        "health": {
+          "army": 42
+        },
+        "strength": {
+          "army": 42
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 27
+          },
+          "strength": {
+            "army": 27
+          }
+        },
+        "capacity": {
+          "leadership": 3.2,
+          "authority": 3.2,
+          "dominance": 3.2
+        }
+      },
+      "91": {
+        "experience": 908994900,
+        "health": {
+          "army": 43
+        },
+        "strength": {
+          "army": 43
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 27
+          },
+          "strength": {
+            "army": 27
+          }
+        },
+        "capacity": {
+          "leadership": 3.2,
+          "authority": 3.2,
+          "dominance": 3.2
+        }
+      },
+      "92": {
+        "experience": 954894900,
+        "health": {
+          "army": 43
+        },
+        "strength": {
+          "army": 43
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 28
+          },
+          "strength": {
+            "army": 28
+          }
+        },
+        "capacity": {
+          "leadership": 3.2,
+          "authority": 3.2,
+          "dominance": 3.2
+        }
+      },
+      "93": {
+        "experience": 1002794900,
+        "health": {
+          "army": 43
+        },
+        "strength": {
+          "army": 43
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 28
+          },
+          "strength": {
+            "army": 28
+          }
+        },
+        "capacity": {
+          "leadership": 3.4,
+          "authority": 3.4,
+          "dominance": 3.4
+        }
+      },
+      "94": {
+        "experience": 1052894900,
+        "health": {
+          "army": 43
+        },
+        "strength": {
+          "army": 43
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 28
+          },
+          "strength": {
+            "army": 28
+          }
+        },
+        "capacity": {
+          "leadership": 3.6,
+          "authority": 3.6,
+          "dominance": 3.6
+        }
+      },
+      "95": {
+        "experience": 1105194900,
+        "health": {
+          "army": 44
+        },
+        "strength": {
+          "army": 44
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 28
+          },
+          "strength": {
+            "army": 28
+          }
+        },
+        "capacity": {
+          "leadership": 3.6,
+          "authority": 3.6,
+          "dominance": 3.6
+        }
+      },
+      "96": {
+        "experience": 1159894900,
+        "health": {
+          "army": 44
+        },
+        "strength": {
+          "army": 44
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 29
+          },
+          "strength": {
+            "army": 29
+          }
+        },
+        "capacity": {
+          "leadership": 3.6,
+          "authority": 3.6,
+          "dominance": 3.6
+        }
+      },
+      "97": {
+        "experience": 1216994900,
+        "health": {
+          "army": 44
+        },
+        "strength": {
+          "army": 44
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 29
+          },
+          "strength": {
+            "army": 29
+          }
+        },
+        "capacity": {
+          "leadership": 3.8,
+          "authority": 3.8,
+          "dominance": 3.8
+        }
+      },
+      "98": {
+        "experience": 1276694900,
+        "health": {
+          "army": 45
+        },
+        "strength": {
+          "army": 45
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 29
+          },
+          "strength": {
+            "army": 29
+          }
+        },
+        "capacity": {
+          "leadership": 3.8,
+          "authority": 3.8,
+          "dominance": 3.8
+        }
+      },
+      "99": {
+        "experience": 1339094900,
+        "health": {
+          "army": 45
+        },
+        "strength": {
+          "army": 45
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 30
+          },
+          "strength": {
+            "army": 30
+          }
+        },
+        "capacity": {
+          "leadership": 3.8,
+          "authority": 3.8,
+          "dominance": 3.8
+        }
+      },
+      "100": {
+        "experience": 1404294900,
+        "health": {
+          "army": 45
+        },
+        "strength": {
+          "army": 45
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 30
+          },
+          "strength": {
+            "army": 30
+          }
+        },
+        "capacity": {
+          "leadership": 4,
+          "authority": 4,
+          "dominance": 4
+        }
+      },
+      "101": {
+        "experience": 1492294900,
+        "health": {
+          "army": 46
+        },
+        "strength": {
+          "army": 46
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 30
+          },
+          "strength": {
+            "army": 30
+          }
+        },
+        "capacity": {
+          "leadership": 4,
+          "authority": 4,
+          "dominance": 4
+        }
+      },
+      "102": {
+        "experience": 1584194900,
+        "health": {
+          "army": 46
+        },
+        "strength": {
+          "army": 46
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 31
+          },
+          "strength": {
+            "army": 31
+          }
+        },
+        "capacity": {
+          "leadership": 4,
+          "authority": 4,
+          "dominance": 4
+        }
+      },
+      "103": {
+        "experience": 1680294900,
+        "health": {
+          "army": 47
+        },
+        "strength": {
+          "army": 47
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 31
+          },
+          "strength": {
+            "army": 31
+          }
+        },
+        "capacity": {
+          "leadership": 4,
+          "authority": 4,
+          "dominance": 4
+        }
+      },
+      "104": {
+        "experience": 1780294900,
+        "health": {
+          "army": 47
+        },
+        "strength": {
+          "army": 47
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 32
+          },
+          "strength": {
+            "army": 32
+          }
+        },
+        "capacity": {
+          "leadership": 4,
+          "authority": 4,
+          "dominance": 4
+        }
+      },
+      "105": {
+        "experience": 1885294900,
+        "health": {
+          "army": 47
+        },
+        "strength": {
+          "army": 47
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 32
+          },
+          "strength": {
+            "army": 32
+          }
+        },
+        "capacity": {
+          "leadership": 4.4,
+          "authority": 4.4,
+          "dominance": 4.4
+        }
+      },
+      "106": {
+        "experience": 1995294900,
+        "health": {
+          "army": 47
+        },
+        "strength": {
+          "army": 47
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 32
+          },
+          "strength": {
+            "army": 32
+          }
+        },
+        "capacity": {
+          "leadership": 4.4,
+          "authority": 4.4,
+          "dominance": 4.4
+        }
+      },
+      "107": {
+        "experience": 2109294900,
+        "health": {
+          "army": 48
+        },
+        "strength": {
+          "army": 48
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 32
+          },
+          "strength": {
+            "army": 32
+          }
+        },
+        "capacity": {
+          "leadership": 4.4,
+          "authority": 4.4,
+          "dominance": 4.4
+        }
+      },
+      "108": {
+        "experience": 2229294900,
+        "health": {
+          "army": 48
+        },
+        "strength": {
+          "army": 48
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 33
+          },
+          "strength": {
+            "army": 33
+          }
+        },
+        "capacity": {
+          "leadership": 4.4,
+          "authority": 4.4,
+          "dominance": 4.4
+        }
+      },
+      "109": {
+        "experience": 2354294900,
+        "health": {
+          "army": 48
+        },
+        "strength": {
+          "army": 48
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 33
+          },
+          "strength": {
+            "army": 33
+          }
+        },
+        "capacity": {
+          "leadership": 4.8,
+          "authority": 4.8,
+          "dominance": 4.8
+        }
+      },
+      "110": {
+        "experience": 2485294900,
+        "health": {
+          "army": 48
+        },
+        "strength": {
+          "army": 48
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 33
+          },
+          "strength": {
+            "army": 33
+          }
+        },
+        "capacity": {
+          "leadership": 4.8,
+          "authority": 4.8,
+          "dominance": 4.8
+        }
+      },
+      "111": {
+        "experience": 2621294900,
+        "health": {
+          "army": 49
+        },
+        "strength": {
+          "army": 49
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 33
+          },
+          "strength": {
+            "army": 33
+          }
+        },
+        "capacity": {
+          "leadership": 4.8,
+          "authority": 4.8,
+          "dominance": 4.8
+        }
+      },
+      "112": {
+        "experience": 2763294900,
+        "health": {
+          "army": 49
+        },
+        "strength": {
+          "army": 49
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 34
+          },
+          "strength": {
+            "army": 34
+          }
+        },
+        "capacity": {
+          "leadership": 4.8,
+          "authority": 4.8,
+          "dominance": 4.8
+        }
+      },
+      "113": {
+        "experience": 2912294900,
+        "health": {
+          "army": 50
+        },
+        "strength": {
+          "army": 50
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 34
+          },
+          "strength": {
+            "army": 34
+          }
+        },
+        "capacity": {
+          "leadership": 4.8,
+          "authority": 4.8,
+          "dominance": 4.8
+        }
+      },
+      "114": {
+        "experience": 3068294900,
+        "health": {
+          "army": 50
+        },
+        "strength": {
+          "army": 50
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 35
+          },
+          "strength": {
+            "army": 35
+          }
+        },
+        "capacity": {
+          "leadership": 4.8,
+          "authority": 4.8,
+          "dominance": 4.8
+        }
+      },
+      "115": {
+        "experience": 3230294900,
+        "health": {
+          "army": 50
+        },
+        "strength": {
+          "army": 50
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 35
+          },
+          "strength": {
+            "army": 35
+          }
+        },
+        "capacity": {
+          "leadership": 5.2,
+          "authority": 5.2,
+          "dominance": 5.2
+        }
+      },
+      "116": {
+        "experience": 3400294900,
+        "health": {
+          "army": 50
+        },
+        "strength": {
+          "army": 50
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 35
+          },
+          "strength": {
+            "army": 35
+          }
+        },
+        "capacity": {
+          "leadership": 5.2,
+          "authority": 5.2,
+          "dominance": 5.2
+        }
+      },
+      "117": {
+        "experience": 3577294900,
+        "health": {
+          "army": 51
+        },
+        "strength": {
+          "army": 51
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 35
+          },
+          "strength": {
+            "army": 35
+          }
+        },
+        "capacity": {
+          "leadership": 5.2,
+          "authority": 5.2,
+          "dominance": 5.2
+        }
+      },
+      "118": {
+        "experience": 3762294900,
+        "health": {
+          "army": 51
+        },
+        "strength": {
+          "army": 51
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 36
+          },
+          "strength": {
+            "army": 36
+          }
+        },
+        "capacity": {
+          "leadership": 5.2,
+          "authority": 5.2,
+          "dominance": 5.2
+        }
+      },
+      "119": {
+        "experience": 3956294900,
+        "health": {
+          "army": 51
+        },
+        "strength": {
+          "army": 51
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 36
+          },
+          "strength": {
+            "army": 36
+          }
+        },
+        "capacity": {
+          "leadership": 5.6,
+          "authority": 5.6,
+          "dominance": 5.6
+        }
+      },
+      "120": {
+        "experience": 4158294900,
+        "health": {
+          "army": 51
+        },
+        "strength": {
+          "army": 51
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 36
+          },
+          "strength": {
+            "army": 36
+          }
+        },
+        "capacity": {
+          "leadership": 5.6,
+          "authority": 5.6,
+          "dominance": 5.6
+        }
+      },
+      "121": {
+        "experience": 4369294900,
+        "health": {
+          "army": 52
+        },
+        "strength": {
+          "army": 52
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 36
+          },
+          "strength": {
+            "army": 36
+          }
+        },
+        "capacity": {
+          "leadership": 5.6,
+          "authority": 5.6,
+          "dominance": 5.6
+        }
+      },
+      "122": {
+        "experience": 4590294900,
+        "health": {
+          "army": 52
+        },
+        "strength": {
+          "army": 52
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 37
+          },
+          "strength": {
+            "army": 37
+          }
+        },
+        "capacity": {
+          "leadership": 5.6,
+          "authority": 5.6,
+          "dominance": 5.6
+        }
+      },
+      "123": {
+        "experience": 4821294900,
+        "health": {
+          "army": 53
+        },
+        "strength": {
+          "army": 53
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 37
+          },
+          "strength": {
+            "army": 37
+          }
+        },
+        "capacity": {
+          "leadership": 5.6,
+          "authority": 5.6,
+          "dominance": 5.6
+        }
+      },
+      "124": {
+        "experience": 5062294900,
+        "health": {
+          "army": 53
+        },
+        "strength": {
+          "army": 53
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 38
+          },
+          "strength": {
+            "army": 38
+          }
+        },
+        "capacity": {
+          "leadership": 5.6,
+          "authority": 5.6,
+          "dominance": 5.6
+        }
+      },
+      "125": {
+        "experience": 5314294900,
+        "health": {
+          "army": 53
+        },
+        "strength": {
+          "army": 53
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 38
+          },
+          "strength": {
+            "army": 38
+          }
+        },
+        "capacity": {
+          "leadership": 6,
+          "authority": 6,
+          "dominance": 6
+        }
+      },
+      "126": {
+        "experience": 5577294900,
+        "health": {
+          "army": 53
+        },
+        "strength": {
+          "army": 53
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 38
+          },
+          "strength": {
+            "army": 38
+          }
+        },
+        "capacity": {
+          "leadership": 6,
+          "authority": 6,
+          "dominance": 6
+        }
+      },
+      "127": {
+        "experience": 5852294900,
+        "health": {
+          "army": 54
+        },
+        "strength": {
+          "army": 54
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 38
+          },
+          "strength": {
+            "army": 38
+          }
+        },
+        "capacity": {
+          "leadership": 6,
+          "authority": 6,
+          "dominance": 6
+        }
+      },
+      "128": {
+        "experience": 6139294900,
+        "health": {
+          "army": 54
+        },
+        "strength": {
+          "army": 54
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 39
+          },
+          "strength": {
+            "army": 39
+          }
+        },
+        "capacity": {
+          "leadership": 6,
+          "authority": 6,
+          "dominance": 6
+        }
+      },
+      "129": {
+        "experience": 6439294900,
+        "health": {
+          "army": 54
+        },
+        "strength": {
+          "army": 54
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 39
+          },
+          "strength": {
+            "army": 39
+          }
+        },
+        "capacity": {
+          "leadership": 6.4,
+          "authority": 6.4,
+          "dominance": 6.4
+        }
+      },
+      "130": {
+        "experience": 6752294900,
+        "health": {
+          "army": 54
+        },
+        "strength": {
+          "army": 54
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 39
+          },
+          "strength": {
+            "army": 39
+          }
+        },
+        "capacity": {
+          "leadership": 6.4,
+          "authority": 6.4,
+          "dominance": 6.4
+        }
+      },
+      "131": {
+        "experience": 7080294900,
+        "health": {
+          "army": 55
+        },
+        "strength": {
+          "army": 55
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 39
+          },
+          "strength": {
+            "army": 39
+          }
+        },
+        "capacity": {
+          "leadership": 6.4,
+          "authority": 6.4,
+          "dominance": 6.4
+        }
+      },
+      "132": {
+        "experience": 7422294900,
+        "health": {
+          "army": 55
+        },
+        "strength": {
+          "army": 55
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 40
+          },
+          "strength": {
+            "army": 40
+          }
+        },
+        "capacity": {
+          "leadership": 6.4,
+          "authority": 6.4,
+          "dominance": 6.4
+        }
+      },
+      "133": {
+        "experience": 7780294900,
+        "health": {
+          "army": 57
+        },
+        "strength": {
+          "army": 57
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 40
+          },
+          "strength": {
+            "army": 40
+          }
+        },
+        "capacity": {
+          "leadership": 6.4,
+          "authority": 6.4,
+          "dominance": 6.4
+        }
+      },
+      "134": {
+        "experience": 8154294900,
+        "health": {
+          "army": 57
+        },
+        "strength": {
+          "army": 57
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 42
+          },
+          "strength": {
+            "army": 42
+          }
+        },
+        "capacity": {
+          "leadership": 6.4,
+          "authority": 6.4,
+          "dominance": 6.4
+        }
+      },
+      "135": {
+        "experience": 8544294900,
+        "health": {
+          "army": 57
+        },
+        "strength": {
+          "army": 57
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 42
+          },
+          "strength": {
+            "army": 42
+          }
+        },
+        "capacity": {
+          "leadership": 6.8,
+          "authority": 6.8,
+          "dominance": 6.8
+        }
+      },
+      "136": {
+        "experience": 8952294900,
+        "health": {
+          "army": 57
+        },
+        "strength": {
+          "army": 57
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 42
+          },
+          "strength": {
+            "army": 42
+          }
+        },
+        "capacity": {
+          "leadership": 6.8,
+          "authority": 6.8,
+          "dominance": 6.8
+        }
+      },
+      "137": {
+        "experience": 9378294900,
+        "health": {
+          "army": 59
+        },
+        "strength": {
+          "army": 59
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 42
+          },
+          "strength": {
+            "army": 42
+          }
+        },
+        "capacity": {
+          "leadership": 6.8,
+          "authority": 6.8,
+          "dominance": 6.8
+        }
+      },
+      "138": {
+        "experience": 9823294900,
+        "health": {
+          "army": 59
+        },
+        "strength": {
+          "army": 59
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 44
+          },
+          "strength": {
+            "army": 44
+          }
+        },
+        "capacity": {
+          "leadership": 6.8,
+          "authority": 6.8,
+          "dominance": 6.8
+        }
+      },
+      "139": {
+        "experience": 10288294900,
+        "health": {
+          "army": 59
+        },
+        "strength": {
+          "army": 59
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 44
+          },
+          "strength": {
+            "army": 44
+          }
+        },
+        "capacity": {
+          "leadership": 7.2,
+          "authority": 7.2,
+          "dominance": 7.2
+        }
+      },
+      "140": {
+        "experience": 10774294900,
+        "health": {
+          "army": 59
+        },
+        "strength": {
+          "army": 59
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 44
+          },
+          "strength": {
+            "army": 44
+          }
+        },
+        "capacity": {
+          "leadership": 7.2,
+          "authority": 7.2,
+          "dominance": 7.2
+        }
+      },
+      "141": {
+        "experience": 11282294900,
+        "health": {
+          "army": 61
+        },
+        "strength": {
+          "army": 61
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 44
+          },
+          "strength": {
+            "army": 44
+          }
+        },
+        "capacity": {
+          "leadership": 7.2,
+          "authority": 7.2,
+          "dominance": 7.2
+        }
+      },
+      "142": {
+        "experience": 11813294900,
+        "health": {
+          "army": 61
+        },
+        "strength": {
+          "army": 61
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 46
+          },
+          "strength": {
+            "army": 46
+          }
+        },
+        "capacity": {
+          "leadership": 7.2,
+          "authority": 7.2,
+          "dominance": 7.2
+        }
+      },
+      "143": {
+        "experience": 12368294900,
+        "health": {
+          "army": 63
+        },
+        "strength": {
+          "army": 63
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 46
+          },
+          "strength": {
+            "army": 46
+          }
+        },
+        "capacity": {
+          "leadership": 7.2,
+          "authority": 7.2,
+          "dominance": 7.2
+        }
+      },
+      "144": {
+        "experience": 12948294900,
+        "health": {
+          "army": 63
+        },
+        "strength": {
+          "army": 63
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 48
+          },
+          "strength": {
+            "army": 48
+          }
+        },
+        "capacity": {
+          "leadership": 7.2,
+          "authority": 7.2,
+          "dominance": 7.2
+        }
+      },
+      "145": {
+        "experience": 13554294900,
+        "health": {
+          "army": 63
+        },
+        "strength": {
+          "army": 63
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 48
+          },
+          "strength": {
+            "army": 48
+          }
+        },
+        "capacity": {
+          "leadership": 7.6,
+          "authority": 7.6,
+          "dominance": 7.6
+        }
+      },
+      "146": {
+        "experience": 14187294900,
+        "health": {
+          "army": 63
+        },
+        "strength": {
+          "army": 63
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 48
+          },
+          "strength": {
+            "army": 48
+          }
+        },
+        "capacity": {
+          "leadership": 7.6,
+          "authority": 7.6,
+          "dominance": 7.6
+        }
+      },
+      "147": {
+        "experience": 14849294900,
+        "health": {
+          "army": 65
+        },
+        "strength": {
+          "army": 65
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 48
+          },
+          "strength": {
+            "army": 48
+          }
+        },
+        "capacity": {
+          "leadership": 7.6,
+          "authority": 7.6,
+          "dominance": 7.6
+        }
+      },
+      "148": {
+        "experience": 15541294900,
+        "health": {
+          "army": 65
+        },
+        "strength": {
+          "army": 65
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 50
+          },
+          "strength": {
+            "army": 50
+          }
+        },
+        "capacity": {
+          "leadership": 7.6,
+          "authority": 7.6,
+          "dominance": 7.6
+        }
+      },
+      "149": {
+        "experience": 16264294900,
+        "health": {
+          "army": 65
+        },
+        "strength": {
+          "army": 65
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 50
+          },
+          "strength": {
+            "army": 50
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "150": {
+        "experience": 17020294900,
+        "health": {
+          "army": 65
+        },
+        "strength": {
+          "army": 65
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 50
+          },
+          "strength": {
+            "army": 50
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "151": {
+        "experience": 18260294900,
+        "health": {
+          "army": 67.5
+        },
+        "strength": {
+          "army": 67.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 50
+          },
+          "strength": {
+            "army": 50
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "152": {
+        "experience": 19560294900,
+        "health": {
+          "army": 70
+        },
+        "strength": {
+          "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 50
+          },
+          "strength": {
+            "army": 50
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "153": {
+        "experience": 20910294900,
+        "health": {
+          "army": 70
+        },
+        "strength": {
+          "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 52.5
+          },
+          "strength": {
+            "army": 52.5
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "154": {
+        "experience": 22320294900,
+        "health": {
+          "army": 70
+        },
+        "strength": {
+          "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 55
+          },
+          "strength": {
+            "army": 55
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "155": {
+        "experience": 23800294900,
+        "health": {
+          "army": 70
+        },
+        "strength": {
+          "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 55
+          },
+          "strength": {
+            "army": 55
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "156": {
+        "experience": 25340294900,
+        "health": {
+          "army": 70
+        },
+        "strength": {
+          "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 55
+          },
+          "strength": {
+            "army": 55
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "157": {
+        "experience": 26950294900,
+        "health": {
+          "army": 70
+        },
+        "strength": {
+          "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 55
+          },
+          "strength": {
+            "army": 55
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "158": {
+        "experience": 28630294900,
+        "health": {
+          "army": 70
+        },
+        "strength": {
+          "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 55
+          },
+          "strength": {
+            "army": 55
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "159": {
+        "experience": 30380294900,
+        "health": {
+          "army": 70
+        },
+        "strength": {
+          "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 55
+          },
+          "strength": {
+            "army": 55
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "160": {
+        "experience": 32210294900,
+        "health": {
+          "army": 70
+        },
+        "strength": {
+          "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 55
+          },
+          "strength": {
+            "army": 55
+          }
+        },
+        "capacity": {
+          "leadership": 8,
+          "authority": 8,
+          "dominance": 8
+        }
+      },
+      "161": {
+        "experience": 34120294900,
+        "health": {
+          "army": 70
+        },
+        "strength": {
+          "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 55
+          },
+          "strength": {
+            "army": 55
+          }
+        },
+        "capacity": {
+          "leadership": 8.5,
+          "authority": 8.5,
+          "dominance": 8.5
+        }
+      },
+      "162": {
+        "experience": 36120294900,
+        "health": {
+          "army": 72.5
+        },
+        "strength": {
+          "army": 72.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 55
+          },
+          "strength": {
+            "army": 55
+          }
+        },
+        "capacity": {
+          "leadership": 8.5,
+          "authority": 8.5,
+          "dominance": 8.5
+        }
+      },
+      "163": {
+        "experience": 38210294900,
+        "health": {
+          "army": 72.5
+        },
+        "strength": {
+          "army": 72.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 57.5
+          },
+          "strength": {
+            "army": 57.5
+          }
+        },
+        "capacity": {
+          "leadership": 8.5,
+          "authority": 8.5,
+          "dominance": 8.5
+        }
+      },
+      "164": {
+        "experience": 40390294900,
+        "health": {
+          "army": 72.5
+        },
+        "strength": {
+          "army": 72.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 57.5
+          },
+          "strength": {
+            "army": 57.5
+          }
+        },
+        "capacity": {
+          "leadership": 8.5,
+          "authority": 8.5,
+          "dominance": 8.5
+        }
+      },
+      "165": {
+        "experience": 42670294900,
+        "health": {
+          "army": 72.5
+        },
+        "strength": {
+          "army": 72.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 57.5
+          },
+          "strength": {
+            "army": 57.5
+          }
+        },
+        "capacity": {
+          "leadership": 8.5,
+          "authority": 8.5,
+          "dominance": 8.5
+        }
+      },
+      "166": {
+        "experience": 45050294900,
+        "health": {
+          "army": 72.5
+        },
+        "strength": {
+          "army": 72.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 57.5
+          },
+          "strength": {
+            "army": 57.5
+          }
+        },
+        "capacity": {
+          "leadership": 9,
+          "authority": 9,
+          "dominance": 9
+        }
+      },
+      "167": {
+        "experience": 47530294900,
+        "health": {
+          "army": 75
+        },
+        "strength": {
+          "army": 75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 57.5
+          },
+          "strength": {
+            "army": 57.5
+          }
+        },
+        "capacity": {
+          "leadership": 9,
+          "authority": 9,
+          "dominance": 9
+        }
+      },
+      "168": {
+        "experience": 50120294900,
+        "health": {
+          "army": 75
+        },
+        "strength": {
+          "army": 75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 60
+          },
+          "strength": {
+            "army": 60
+          }
+        },
+        "capacity": {
+          "leadership": 9,
+          "authority": 9,
+          "dominance": 9
+        }
+      },
+      "169": {
+        "experience": 52830294900,
+        "health": {
+          "army": 75
+        },
+        "strength": {
+          "army": 75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 60
+          },
+          "strength": {
+            "army": 60
+          }
+        },
+        "capacity": {
+          "leadership": 9,
+          "authority": 9,
+          "dominance": 9
+        }
+      },
+      "170": {
+        "experience": 55660294900,
+        "health": {
+          "army": 75
+        },
+        "strength": {
+          "army": 75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 60
+          },
+          "strength": {
+            "army": 60
+          }
+        },
+        "capacity": {
+          "leadership": 9,
+          "authority": 9,
+          "dominance": 9
+        }
+      },
+      "171": {
+        "experience": 58610294900,
+        "health": {
+          "army": 75
+        },
+        "strength": {
+          "army": 75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 60
+          },
+          "strength": {
+            "army": 60
+          }
+        },
+        "capacity": {
+          "leadership": 9.5,
+          "authority": 9.5,
+          "dominance": 9.5
+        }
+      },
+      "172": {
+        "experience": 61700294900,
+        "health": {
+          "army": 77.5
+        },
+        "strength": {
+          "army": 77.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 60
+          },
+          "strength": {
+            "army": 60
+          }
+        },
+        "capacity": {
+          "leadership": 9.5,
+          "authority": 9.5,
+          "dominance": 9.5
+        }
+      },
+      "173": {
+        "experience": 64920294900,
+        "health": {
+          "army": 77.5
+        },
+        "strength": {
+          "army": 77.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 62.5
+          },
+          "strength": {
+            "army": 62.5
+          }
+        },
+        "capacity": {
+          "leadership": 9.5,
+          "authority": 9.5,
+          "dominance": 9.5
+        }
+      },
+      "174": {
+        "experience": 68280294900,
+        "health": {
+          "army": 77.5
+        },
+        "strength": {
+          "army": 77.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 62.5
+          },
+          "strength": {
+            "army": 62.5
+          }
+        },
+        "capacity": {
+          "leadership": 9.5,
+          "authority": 9.5,
+          "dominance": 9.5
+        }
+      },
+      "175": {
+        "experience": 71790294900,
+        "health": {
+          "army": 77.5
+        },
+        "strength": {
+          "army": 77.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 62.5
+          },
+          "strength": {
+            "army": 62.5
+          }
+        },
+        "capacity": {
+          "leadership": 9.5,
+          "authority": 9.5,
+          "dominance": 9.5
+        }
+      },
+      "176": {
+        "experience": 75460294900,
+        "health": {
+          "army": 77.5
+        },
+        "strength": {
+          "army": 77.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 62.5
+          },
+          "strength": {
+            "army": 62.5
+          }
+        },
+        "capacity": {
+          "leadership": 10,
+          "authority": 10,
+          "dominance": 10
+        }
+      },
+      "177": {
+        "experience": 79290294900,
+        "health": {
+          "army": 80
+        },
+        "strength": {
+          "army": 80
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 62.5
+          },
+          "strength": {
+            "army": 62.5
+          }
+        },
+        "capacity": {
+          "leadership": 10,
+          "authority": 10,
+          "dominance": 10
+        }
+      },
+      "178": {
+        "experience": 83290294900,
+        "health": {
+          "army": 80
+        },
+        "strength": {
+          "army": 80
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 65
+          },
+          "strength": {
+            "army": 65
+          }
+        },
+        "capacity": {
+          "leadership": 10,
+          "authority": 10,
+          "dominance": 10
+        }
+      },
+      "179": {
+        "experience": 87470294900,
+        "health": {
+          "army": 80
+        },
+        "strength": {
+          "army": 80
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 65
+          },
+          "strength": {
+            "army": 65
+          }
+        },
+        "capacity": {
+          "leadership": 10,
+          "authority": 10,
+          "dominance": 10
+        }
+      },
+      "180": {
+        "experience": 91840294900,
+        "health": {
+          "army": 80
+        },
+        "strength": {
+          "army": 80
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 65
+          },
+          "strength": {
+            "army": 65
+          }
+        },
+        "capacity": {
+          "leadership": 10,
+          "authority": 10,
+          "dominance": 10
+        }
+      },
+      "181": {
+        "experience": 96400294900,
+        "health": {
+          "army": 80
+        },
+        "strength": {
+          "army": 80
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 65
+          },
+          "strength": {
+            "army": 65
+          }
+        },
+        "capacity": {
+          "leadership": 10.5,
+          "authority": 10.5,
+          "dominance": 10.5
+        }
+      },
+      "182": {
+        "experience": 101160294900,
+        "health": {
+          "army": 82.5
+        },
+        "strength": {
+          "army": 82.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 65
+          },
+          "strength": {
+            "army": 65
+          }
+        },
+        "capacity": {
+          "leadership": 10.5,
+          "authority": 10.5,
+          "dominance": 10.5
+        }
+      },
+      "183": {
+        "experience": 106130294900,
+        "health": {
+          "army": 82.5
+        },
+        "strength": {
+          "army": 82.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 67.5
+          },
+          "strength": {
+            "army": 67.5
+          }
+        },
+        "capacity": {
+          "leadership": 10.5,
+          "authority": 10.5,
+          "dominance": 10.5
+        }
+      },
+      "184": {
+        "experience": 111320294900,
+        "health": {
+          "army": 82.5
+        },
+        "strength": {
+          "army": 82.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 67.5
+          },
+          "strength": {
+            "army": 67.5
+          }
+        },
+        "capacity": {
+          "leadership": 10.5,
+          "authority": 10.5,
+          "dominance": 10.5
+        }
+      },
+      "185": {
+        "experience": 116740294900,
+        "health": {
+          "army": 82.5
+        },
+        "strength": {
+          "army": 82.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 67.5
+          },
+          "strength": {
+            "army": 67.5
+          }
+        },
+        "capacity": {
+          "leadership": 10.5,
+          "authority": 10.5,
+          "dominance": 10.5
+        }
+      },
+      "186": {
+        "experience": 122400294900,
+        "health": {
+          "army": 82.5
+        },
+        "strength": {
+          "army": 82.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 67.5
+          },
+          "strength": {
+            "army": 67.5
+          }
+        },
+        "capacity": {
+          "leadership": 11,
+          "authority": 11,
+          "dominance": 11
+        }
+      },
+      "187": {
+        "experience": 128320294900,
+        "health": {
+          "army": 85
+        },
+        "strength": {
+          "army": 85
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 67.5
+          },
+          "strength": {
+            "army": 67.5
+          }
+        },
+        "capacity": {
+          "leadership": 11,
+          "authority": 11,
+          "dominance": 11
+        }
+      },
+      "188": {
+        "experience": 134500294900,
+        "health": {
+          "army": 85
+        },
+        "strength": {
+          "army": 85
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 70
+          },
+          "strength": {
+            "army": 70
+          }
+        },
+        "capacity": {
+          "leadership": 11,
+          "authority": 11,
+          "dominance": 11
+        }
+      },
+      "189": {
+        "experience": 140950294900,
+        "health": {
+          "army": 85
+        },
+        "strength": {
+          "army": 85
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 70
+          },
+          "strength": {
+            "army": 70
+          }
+        },
+        "capacity": {
+          "leadership": 11,
+          "authority": 11,
+          "dominance": 11
+        }
+      },
+      "190": {
+        "experience": 147690294900,
+        "health": {
+          "army": 85
+        },
+        "strength": {
+          "army": 85
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 70
+          },
+          "strength": {
+            "army": 70
+          }
+        },
+        "capacity": {
+          "leadership": 11,
+          "authority": 11,
+          "dominance": 11
+        }
+      },
+      "191": {
+        "experience": 154740294900,
+        "health": {
+          "army": 85
+        },
+        "strength": {
+          "army": 85
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 70
+          },
+          "strength": {
+            "army": 70
+          }
+        },
+        "capacity": {
+          "leadership": 11.5,
+          "authority": 11.5,
+          "dominance": 11.5
+        }
+      },
+      "192": {
+        "experience": 162120294900,
+        "health": {
+          "army": 87.5
+        },
+        "strength": {
+          "army": 87.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 70
+          },
+          "strength": {
+            "army": 70
+          }
+        },
+        "capacity": {
+          "leadership": 11.5,
+          "authority": 11.5,
+          "dominance": 11.5
+        }
+      },
+      "193": {
+        "experience": 169840294900,
+        "health": {
+          "army": 87.5
+        },
+        "strength": {
+          "army": 87.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 72.5
+          },
+          "strength": {
+            "army": 72.5
+          }
+        },
+        "capacity": {
+          "leadership": 11.5,
+          "authority": 11.5,
+          "dominance": 11.5
+        }
+      },
+      "194": {
+        "experience": 177910294900,
+        "health": {
+          "army": 87.5
+        },
+        "strength": {
+          "army": 87.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 72.5
+          },
+          "strength": {
+            "army": 72.5
+          }
+        },
+        "capacity": {
+          "leadership": 11.5,
+          "authority": 11.5,
+          "dominance": 11.5
+        }
+      },
+      "195": {
+        "experience": 186360294900,
+        "health": {
+          "army": 87.5
+        },
+        "strength": {
+          "army": 87.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 72.5
+          },
+          "strength": {
+            "army": 72.5
+          }
+        },
+        "capacity": {
+          "leadership": 11.5,
+          "authority": 11.5,
+          "dominance": 11.5
+        }
+      },
+      "196": {
+        "experience": 195200294900,
+        "health": {
+          "army": 87.5
+        },
+        "strength": {
+          "army": 87.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 72.5
+          },
+          "strength": {
+            "army": 72.5
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "197": {
+        "experience": 204440294900,
+        "health": {
+          "army": 90
+        },
+        "strength": {
+          "army": 90
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 72.5
+          },
+          "strength": {
+            "army": 72.5
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "198": {
+        "experience": 214110294900,
+        "health": {
+          "army": 90
+        },
+        "strength": {
+          "army": 90
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 75
+          },
+          "strength": {
+            "army": 75
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "199": {
+        "experience": 224210294900,
+        "health": {
+          "army": 90
+        },
+        "strength": {
+          "army": 90
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 75
+          },
+          "strength": {
+            "army": 75
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "200": {
+        "experience": 234810294900,
+        "health": {
+          "army": 90
+        },
+        "strength": {
+          "army": 90
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 75
+          },
+          "strength": {
+            "army": 75
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "201": {
+        "experience": 245810294900,
+        "health": {
+          "army": 93
+        },
+        "strength": {
+          "army": 93
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 75
+          },
+          "strength": {
+            "army": 75
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "202": {
+        "experience": 257310294900,
+        "health": {
+          "army": 96
+        },
+        "strength": {
+          "army": 96
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 75
+          },
+          "strength": {
+            "army": 75
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "203": {
+        "experience": 269310294900,
+        "health": {
+          "army": 99
+        },
+        "strength": {
+          "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 75
+          },
+          "strength": {
+            "army": 75
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "204": {
+        "experience": 281810294900,
+        "health": {
+          "army": 99
+        },
+        "strength": {
+          "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 78
+          },
+          "strength": {
+            "army": 78
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "205": {
+        "experience": 294910294900,
+        "health": {
+          "army": 99
+        },
+        "strength": {
+          "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 81
+          },
+          "strength": {
+            "army": 81
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "206": {
+        "experience": 308510294900,
+        "health": {
+          "army": 99
+        },
+        "strength": {
+          "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 84
+          },
+          "strength": {
+            "army": 84
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "207": {
+        "experience": 322710294900,
+        "health": {
+          "army": 99
+        },
+        "strength": {
+          "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 84
+          },
+          "strength": {
+            "army": 84
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "208": {
+        "experience": 337610294900,
+        "health": {
+          "army": 99
+        },
+        "strength": {
+          "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 84
+          },
+          "strength": {
+            "army": 84
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "209": {
+        "experience": 353110294900,
+        "health": {
+          "army": 99
+        },
+        "strength": {
+          "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 84
+          },
+          "strength": {
+            "army": 84
+          }
+        },
+        "capacity": {
+          "leadership": 12,
+          "authority": 12,
+          "dominance": 12
+        }
+      },
+      "210": {
+        "experience": 369310294900,
+        "health": {
+          "army": 99
+        },
+        "strength": {
+          "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 84
+          },
+          "strength": {
+            "army": 84
+          }
+        },
+        "capacity": {
+          "leadership": 12.5,
+          "authority": 12.5,
+          "dominance": 12.5
+        }
+      },
+      "211": {
+        "experience": 386210294900,
+        "health": {
+          "army": 99
+        },
+        "strength": {
+          "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 84
+          },
+          "strength": {
+            "army": 84
+          }
+        },
+        "capacity": {
+          "leadership": 13,
+          "authority": 13,
+          "dominance": 13
+        }
+      },
+      "212": {
+        "experience": 403910294900,
+        "health": {
+          "army": 99
+        },
+        "strength": {
+          "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 84
+          },
+          "strength": {
+            "army": 84
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "213": {
+        "experience": 422410294900,
+        "health": {
+          "army": 102
+        },
+        "strength": {
+          "army": 102
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 84
+          },
+          "strength": {
+            "army": 84
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "214": {
+        "experience": 441710294900,
+        "health": {
+          "army": 105
+        },
+        "strength": {
+          "army": 105
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 84
+          },
+          "strength": {
+            "army": 84
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "215": {
+        "experience": 461810294900,
+        "health": {
+          "army": 105
+        },
+        "strength": {
+          "army": 105
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 87
+          },
+          "strength": {
+            "army": 87
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "216": {
+        "experience": 482810294900,
+        "health": {
+          "army": 105
+        },
+        "strength": {
+          "army": 105
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 90
+          },
+          "strength": {
+            "army": 90
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "217": {
+        "experience": 504710294900,
+        "health": {
+          "army": 105
+        },
+        "strength": {
+          "army": 105
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 90
+          },
+          "strength": {
+            "army": 90
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "218": {
+        "experience": 527610294900,
+        "health": {
+          "army": 105
+        },
+        "strength": {
+          "army": 105
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 90
+          },
+          "strength": {
+            "army": 90
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "219": {
+        "experience": 551510294900,
+        "health": {
+          "army": 105
+        },
+        "strength": {
+          "army": 105
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 90
+          },
+          "strength": {
+            "army": 90
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "220": {
+        "experience": 576510294900,
+        "health": {
+          "army": 105
+        },
+        "strength": {
+          "army": 105
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 90
+          },
+          "strength": {
+            "army": 90
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "221": {
+        "experience": 602610294900,
+        "health": {
+          "army": 105
+        },
+        "strength": {
+          "army": 105
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 90
+          },
+          "strength": {
+            "army": 90
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "222": {
+        "experience": 629810294900,
+        "health": {
+          "army": 108
+        },
+        "strength": {
+          "army": 108
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 90
+          },
+          "strength": {
+            "army": 90
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "223": {
+        "experience": 658210294900,
+        "health": {
+          "army": 108
+        },
+        "strength": {
+          "army": 108
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 93
+          },
+          "strength": {
+            "army": 93
+          }
+        },
+        "capacity": {
+          "leadership": 13.5,
+          "authority": 13.5,
+          "dominance": 13.5
+        }
+      },
+      "224": {
+        "experience": 687810294900,
+        "health": {
+          "army": 108
+        },
+        "strength": {
+          "army": 108
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 93
+          },
+          "strength": {
+            "army": 93
+          }
+        },
+        "capacity": {
+          "leadership": 14,
+          "authority": 14,
+          "dominance": 14
+        }
+      },
+      "225": {
+        "experience": 718810294900,
+        "health": {
+          "army": 108
+        },
+        "strength": {
+          "army": 108
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 93
+          },
+          "strength": {
+            "army": 93
+          }
+        },
+        "capacity": {
+          "leadership": 14,
+          "authority": 14,
+          "dominance": 14
+        }
+      },
+      "226": {
+        "experience": 751110294900,
+        "health": {
+          "army": 108
+        },
+        "strength": {
+          "army": 108
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 93
+          },
+          "strength": {
+            "army": 93
+          }
+        },
+        "capacity": {
+          "leadership": 14,
+          "authority": 14,
+          "dominance": 14
+        }
+      },
+      "227": {
+        "experience": 784810294900,
+        "health": {
+          "army": 108
+        },
+        "strength": {
+          "army": 108
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 93
+          },
+          "strength": {
+            "army": 93
+          }
+        },
+        "capacity": {
+          "leadership": 14,
+          "authority": 14,
+          "dominance": 14
+        }
+      },
+      "228": {
+        "experience": 820010294900,
+        "health": {
+          "army": 111
+        },
+        "strength": {
+          "army": 111
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 93
+          },
+          "strength": {
+            "army": 93
+          }
+        },
+        "capacity": {
+          "leadership": 14,
+          "authority": 14,
+          "dominance": 14
+        }
+      },
+      "229": {
+        "experience": 856810294900,
+        "health": {
+          "army": 111
+        },
+        "strength": {
+          "army": 111
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 96
+          },
+          "strength": {
+            "army": 96
+          }
+        },
+        "capacity": {
+          "leadership": 14,
+          "authority": 14,
+          "dominance": 14
+        }
+      },
+      "230": {
+        "experience": 895210294900,
+        "health": {
+          "army": 111
+        },
+        "strength": {
+          "army": 111
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 96
+          },
+          "strength": {
+            "army": 96
+          }
+        },
+        "capacity": {
+          "leadership": 14.5,
+          "authority": 14.5,
+          "dominance": 14.5
+        }
+      },
+      "231": {
+        "experience": 935310294900,
+        "health": {
+          "army": 111
+        },
+        "strength": {
+          "army": 111
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 96
+          },
+          "strength": {
+            "army": 96
+          }
+        },
+        "capacity": {
+          "leadership": 14.5,
+          "authority": 14.5,
+          "dominance": 14.5
+        }
+      },
+      "232": {
+        "experience": 977210294900,
+        "health": {
+          "army": 111
+        },
+        "strength": {
+          "army": 111
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 96
+          },
+          "strength": {
+            "army": 96
+          }
+        },
+        "capacity": {
+          "leadership": 14.5,
+          "authority": 14.5,
+          "dominance": 14.5
+        }
+      },
+      "233": {
+        "experience": 1020910294900,
+        "health": {
+          "army": 111
+        },
+        "strength": {
+          "army": 111
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 96
+          },
+          "strength": {
+            "army": 96
+          }
+        },
+        "capacity": {
+          "leadership": 14.5,
+          "authority": 14.5,
+          "dominance": 14.5
+        }
+      },
+      "234": {
+        "experience": 1066510294900,
+        "health": {
+          "army": 114
+        },
+        "strength": {
+          "army": 114
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 96
+          },
+          "strength": {
+            "army": 96
+          }
+        },
+        "capacity": {
+          "leadership": 14.5,
+          "authority": 14.5,
+          "dominance": 14.5
+        }
+      },
+      "235": {
+        "experience": 1114110294900,
+        "health": {
+          "army": 114
+        },
+        "strength": {
+          "army": 114
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 99
+          },
+          "strength": {
+            "army": 99
+          }
+        },
+        "capacity": {
+          "leadership": 14.5,
+          "authority": 14.5,
+          "dominance": 14.5
+        }
+      },
+      "236": {
+        "experience": 1163810294900,
+        "health": {
+          "army": 114
+        },
+        "strength": {
+          "army": 114
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 99
+          },
+          "strength": {
+            "army": 99
+          }
+        },
+        "capacity": {
+          "leadership": 15,
+          "authority": 15,
+          "dominance": 15
+        }
+      },
+      "237": {
+        "experience": 1215710294900,
+        "health": {
+          "army": 114
+        },
+        "strength": {
+          "army": 114
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 99
+          },
+          "strength": {
+            "army": 99
+          }
+        },
+        "capacity": {
+          "leadership": 15,
+          "authority": 15,
+          "dominance": 15
+        }
+      },
+      "238": {
+        "experience": 1269910294900,
+        "health": {
+          "army": 114
+        },
+        "strength": {
+          "army": 114
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 99
+          },
+          "strength": {
+            "army": 99
+          }
+        },
+        "capacity": {
+          "leadership": 15,
+          "authority": 15,
+          "dominance": 15
+        }
+      },
+      "239": {
+        "experience": 1326510294900,
+        "health": {
+          "army": 114
+        },
+        "strength": {
+          "army": 114
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 99
+          },
+          "strength": {
+            "army": 99
+          }
+        },
+        "capacity": {
+          "leadership": 15,
+          "authority": 15,
+          "dominance": 15
+        }
+      },
+      "240": {
+        "experience": 1385610294900,
+        "health": {
+          "army": 117
+        },
+        "strength": {
+          "army": 117
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 99
+          },
+          "strength": {
+            "army": 99
+          }
+        },
+        "capacity": {
+          "leadership": 15,
+          "authority": 15,
+          "dominance": 15
+        }
+      },
+      "241": {
+        "experience": 1447510294900,
+        "health": {
+          "army": 117
+        },
+        "strength": {
+          "army": 117
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 102
+          },
+          "strength": {
+            "army": 102
+          }
+        },
+        "capacity": {
+          "leadership": 15,
+          "authority": 15,
+          "dominance": 15
+        }
+      },
+      "242": {
+        "experience": 1512310294900,
+        "health": {
+          "army": 117
+        },
+        "strength": {
+          "army": 117
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 102
+          },
+          "strength": {
+            "army": 102
+          }
+        },
+        "capacity": {
+          "leadership": 15.5,
+          "authority": 15.5,
+          "dominance": 15.5
+        }
+      },
+      "243": {
+        "experience": 1580110294900,
+        "health": {
+          "army": 117
+        },
+        "strength": {
+          "army": 117
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 102
+          },
+          "strength": {
+            "army": 102
+          }
+        },
+        "capacity": {
+          "leadership": 15.5,
+          "authority": 15.5,
+          "dominance": 15.5
+        }
+      },
+      "244": {
+        "experience": 1651110294900,
+        "health": {
+          "army": 117
+        },
+        "strength": {
+          "army": 117
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 102
+          },
+          "strength": {
+            "army": 102
+          }
+        },
+        "capacity": {
+          "leadership": 15.5,
+          "authority": 15.5,
+          "dominance": 15.5
+        }
+      },
+      "245": {
+        "experience": 1725410294900,
+        "health": {
+          "army": 117
+        },
+        "strength": {
+          "army": 117
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 102
+          },
+          "strength": {
+            "army": 102
+          }
+        },
+        "capacity": {
+          "leadership": 15.5,
+          "authority": 15.5,
+          "dominance": 15.5
+        }
+      },
+      "246": {
+        "experience": 1803210294900,
+        "health": {
+          "army": 120
+        },
+        "strength": {
+          "army": 120
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 102
+          },
+          "strength": {
+            "army": 102
+          }
+        },
+        "capacity": {
+          "leadership": 15.5,
+          "authority": 15.5,
+          "dominance": 15.5
+        }
+      },
+      "247": {
+        "experience": 1884710294900,
+        "health": {
+          "army": 120
+        },
+        "strength": {
+          "army": 120
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 105
+          },
+          "strength": {
+            "army": 105
+          }
+        },
+        "capacity": {
+          "leadership": 15.5,
+          "authority": 15.5,
+          "dominance": 15.5
+        }
+      },
+      "248": {
+        "experience": 1970010294900,
+        "health": {
+          "army": 120
+        },
+        "strength": {
+          "army": 120
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 105
+          },
+          "strength": {
+            "army": 105
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "249": {
+        "experience": 2059310294900,
+        "health": {
+          "army": 120
+        },
+        "strength": {
+          "army": 120
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 105
+          },
+          "strength": {
+            "army": 105
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "250": {
+        "experience": 2152810294900,
+        "health": {
+          "army": 120
+        },
+        "strength": {
+          "army": 120
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 105
+          },
+          "strength": {
+            "army": 105
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "251": {
+        "experience": 2262810294900,
+        "health": {
+          "army": 124
+        },
+        "strength": {
+          "army": 124
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 105
+          },
+          "strength": {
+            "army": 105
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "252": {
+        "experience": 2377810294900,
+        "health": {
+          "army": 128
+        },
+        "strength": {
+          "army": 128
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 105
+          },
+          "strength": {
+            "army": 105
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "253": {
+        "experience": 2497810294900,
+        "health": {
+          "army": 132
+        },
+        "strength": {
+          "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 105
+          },
+          "strength": {
+            "army": 105
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "254": {
+        "experience": 2622810294900,
+        "health": {
+          "army": 132
+        },
+        "strength": {
+          "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 109
+          },
+          "strength": {
+            "army": 109
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "255": {
+        "experience": 2753810294900,
+        "health": {
+          "army": 132
+        },
+        "strength": {
+          "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 113
+          },
+          "strength": {
+            "army": 113
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "256": {
+        "experience": 2889810294900,
+        "health": {
+          "army": 132
+        },
+        "strength": {
+          "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 117
+          },
+          "strength": {
+            "army": 117
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "257": {
+        "experience": 3031810294900,
+        "health": {
+          "army": 132
+        },
+        "strength": {
+          "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 117
+          },
+          "strength": {
+            "army": 117
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "258": {
+        "experience": 3180810294900,
+        "health": {
+          "army": 132
+        },
+        "strength": {
+          "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 117
+          },
+          "strength": {
+            "army": 117
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "259": {
+        "experience": 3335810294900,
+        "health": {
+          "army": 132
+        },
+        "strength": {
+          "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 117
+          },
+          "strength": {
+            "army": 117
+          }
+        },
+        "capacity": {
+          "leadership": 16,
+          "authority": 16,
+          "dominance": 16
+        }
+      },
+      "260": {
+        "experience": 3497810294900,
+        "health": {
+          "army": 132
+        },
+        "strength": {
+          "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 117
+          },
+          "strength": {
+            "army": 117
+          }
+        },
+        "capacity": {
+          "leadership": 16.5,
+          "authority": 16.5,
+          "dominance": 16.5
+        }
+      },
+      "261": {
+        "experience": 3666810294900,
+        "health": {
+          "army": 132
+        },
+        "strength": {
+          "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 117
+          },
+          "strength": {
+            "army": 117
+          }
+        },
+        "capacity": {
+          "leadership": 17,
+          "authority": 17,
+          "dominance": 17
+        }
+      },
+      "262": {
+        "experience": 3843810294900,
+        "health": {
+          "army": 132
+        },
+        "strength": {
+          "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 117
+          },
+          "strength": {
+            "army": 117
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "263": {
+        "experience": 4028810294900,
+        "health": {
+          "army": 136
+        },
+        "strength": {
+          "army": 136
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 117
+          },
+          "strength": {
+            "army": 117
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "264": {
+        "experience": 4221810294900,
+        "health": {
+          "army": 140
+        },
+        "strength": {
+          "army": 140
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 117
+          },
+          "strength": {
+            "army": 117
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "265": {
+        "experience": 4422810294900,
+        "health": {
+          "army": 140
+        },
+        "strength": {
+          "army": 140
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 121
+          },
+          "strength": {
+            "army": 121
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "266": {
+        "experience": 4632810294900,
+        "health": {
+          "army": 140
+        },
+        "strength": {
+          "army": 140
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 125
+          },
+          "strength": {
+            "army": 125
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "267": {
+        "experience": 4851810294900,
+        "health": {
+          "army": 140
+        },
+        "strength": {
+          "army": 140
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 125
+          },
+          "strength": {
+            "army": 125
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "268": {
+        "experience": 5080810294900,
+        "health": {
+          "army": 140
+        },
+        "strength": {
+          "army": 140
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 125
+          },
+          "strength": {
+            "army": 125
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "269": {
+        "experience": 5319810294900,
+        "health": {
+          "army": 140
+        },
+        "strength": {
+          "army": 140
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 125
+          },
+          "strength": {
+            "army": 125
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "270": {
+        "experience": 5569810294900,
+        "health": {
+          "army": 140
+        },
+        "strength": {
+          "army": 140
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 125
+          },
+          "strength": {
+            "army": 125
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "271": {
+        "experience": 5830810294900,
+        "health": {
+          "army": 140
+        },
+        "strength": {
+          "army": 140
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 125
+          },
+          "strength": {
+            "army": 125
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "272": {
+        "experience": 6102810294900,
+        "health": {
+          "army": 144
+        },
+        "strength": {
+          "army": 144
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 125
+          },
+          "strength": {
+            "army": 125
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "273": {
+        "experience": 6386810294900,
+        "health": {
+          "army": 144
+        },
+        "strength": {
+          "army": 144
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 129
+          },
+          "strength": {
+            "army": 129
+          }
+        },
+        "capacity": {
+          "leadership": 17.5,
+          "authority": 17.5,
+          "dominance": 17.5
+        }
+      },
+      "274": {
+        "experience": 6682810294900,
+        "health": {
+          "army": 144
+        },
+        "strength": {
+          "army": 144
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 129
+          },
+          "strength": {
+            "army": 129
+          }
+        },
+        "capacity": {
+          "leadership": 18,
+          "authority": 18,
+          "dominance": 18
+        }
+      },
+      "275": {
+        "experience": 6992810294900,
+        "health": {
+          "army": 144
+        },
+        "strength": {
+          "army": 144
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 129
+          },
+          "strength": {
+            "army": 129
+          }
+        },
+        "capacity": {
+          "leadership": 18,
+          "authority": 18,
+          "dominance": 18
+        }
+      },
+      "276": {
+        "experience": 7315810294900,
+        "health": {
+          "army": 144
+        },
+        "strength": {
+          "army": 144
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 129
+          },
+          "strength": {
+            "army": 129
+          }
+        },
+        "capacity": {
+          "leadership": 18,
+          "authority": 18,
+          "dominance": 18
+        }
+      },
+      "277": {
+        "experience": 7652810294900,
+        "health": {
+          "army": 144
+        },
+        "strength": {
+          "army": 144
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 129
+          },
+          "strength": {
+            "army": 129
+          }
+        },
+        "capacity": {
+          "leadership": 18,
+          "authority": 18,
+          "dominance": 18
+        }
+      },
+      "278": {
+        "experience": 8004810294900,
+        "health": {
+          "army": 148
+        },
+        "strength": {
+          "army": 148
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 129
+          },
+          "strength": {
+            "army": 129
+          }
+        },
+        "capacity": {
+          "leadership": 18,
+          "authority": 18,
+          "dominance": 18
+        }
+      },
+      "279": {
+        "experience": 8372810294900,
+        "health": {
+          "army": 148
+        },
+        "strength": {
+          "army": 148
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 133
+          },
+          "strength": {
+            "army": 133
+          }
+        },
+        "capacity": {
+          "leadership": 18,
+          "authority": 18,
+          "dominance": 18
+        }
+      },
+      "280": {
+        "experience": 8756810294900,
+        "health": {
+          "army": 148
+        },
+        "strength": {
+          "army": 148
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 133
+          },
+          "strength": {
+            "army": 133
+          }
+        },
+        "capacity": {
+          "leadership": 18.5,
+          "authority": 18.5,
+          "dominance": 18.5
+        }
+      },
+      "281": {
+        "experience": 9157810294900,
+        "health": {
+          "army": 148
+        },
+        "strength": {
+          "army": 148
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 133
+          },
+          "strength": {
+            "army": 133
+          }
+        },
+        "capacity": {
+          "leadership": 18.5,
+          "authority": 18.5,
+          "dominance": 18.5
+        }
+      },
+      "282": {
+        "experience": 9576810294900,
+        "health": {
+          "army": 148
+        },
+        "strength": {
+          "army": 148
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 133
+          },
+          "strength": {
+            "army": 133
+          }
+        },
+        "capacity": {
+          "leadership": 18.5,
+          "authority": 18.5,
+          "dominance": 18.5
+        }
+      },
+      "283": {
+        "experience": 10013810294900,
+        "health": {
+          "army": 148
+        },
+        "strength": {
+          "army": 148
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 133
+          },
+          "strength": {
+            "army": 133
+          }
+        },
+        "capacity": {
+          "leadership": 18.5,
+          "authority": 18.5,
+          "dominance": 18.5
+        }
+      },
+      "284": {
+        "experience": 10469810294900,
+        "health": {
+          "army": 152
+        },
+        "strength": {
+          "army": 152
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 133
+          },
+          "strength": {
+            "army": 133
+          }
+        },
+        "capacity": {
+          "leadership": 18.5,
+          "authority": 18.5,
+          "dominance": 18.5
+        }
+      },
+      "285": {
+        "experience": 10945810294900,
+        "health": {
+          "army": 152
+        },
+        "strength": {
+          "army": 152
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 137
+          },
+          "strength": {
+            "army": 137
+          }
+        },
+        "capacity": {
+          "leadership": 18.5,
+          "authority": 18.5,
+          "dominance": 18.5
+        }
+      },
+      "286": {
+        "experience": 11442810294900,
+        "health": {
+          "army": 152
+        },
+        "strength": {
+          "army": 152
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 137
+          },
+          "strength": {
+            "army": 137
+          }
+        },
+        "capacity": {
+          "leadership": 19,
+          "authority": 19,
+          "dominance": 19
+        }
+      },
+      "287": {
+        "experience": 11961810294900,
+        "health": {
+          "army": 152
+        },
+        "strength": {
+          "army": 152
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 137
+          },
+          "strength": {
+            "army": 137
+          }
+        },
+        "capacity": {
+          "leadership": 19,
+          "authority": 19,
+          "dominance": 19
+        }
+      },
+      "288": {
+        "experience": 12503810294900,
+        "health": {
+          "army": 152
+        },
+        "strength": {
+          "army": 152
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 137
+          },
+          "strength": {
+            "army": 137
+          }
+        },
+        "capacity": {
+          "leadership": 19,
+          "authority": 19,
+          "dominance": 19
+        }
+      },
+      "289": {
+        "experience": 13069810294900,
+        "health": {
+          "army": 152
+        },
+        "strength": {
+          "army": 152
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 137
+          },
+          "strength": {
+            "army": 137
+          }
+        },
+        "capacity": {
+          "leadership": 19,
+          "authority": 19,
+          "dominance": 19
+        }
+      },
+      "290": {
+        "experience": 13660810294900,
+        "health": {
+          "army": 156
+        },
+        "strength": {
+          "army": 156
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 137
+          },
+          "strength": {
+            "army": 137
+          }
+        },
+        "capacity": {
+          "leadership": 19,
+          "authority": 19,
+          "dominance": 19
+        }
+      },
+      "291": {
+        "experience": 14279810294900,
+        "health": {
+          "army": 156
+        },
+        "strength": {
+          "army": 156
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 141
+          },
+          "strength": {
+            "army": 141
+          }
+        },
+        "capacity": {
+          "leadership": 19,
+          "authority": 19,
+          "dominance": 19
+        }
+      },
+      "292": {
+        "experience": 14927810294900,
+        "health": {
+          "army": 156
+        },
+        "strength": {
+          "army": 156
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 141
+          },
+          "strength": {
+            "army": 141
+          }
+        },
+        "capacity": {
+          "leadership": 19.5,
+          "authority": 19.5,
+          "dominance": 19.5
+        }
+      },
+      "293": {
+        "experience": 15605810294900,
+        "health": {
+          "army": 156
+        },
+        "strength": {
+          "army": 156
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 141
+          },
+          "strength": {
+            "army": 141
+          }
+        },
+        "capacity": {
+          "leadership": 19.5,
+          "authority": 19.5,
+          "dominance": 19.5
+        }
+      },
+      "294": {
+        "experience": 16315810294900,
+        "health": {
+          "army": 156
+        },
+        "strength": {
+          "army": 156
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 141
+          },
+          "strength": {
+            "army": 141
+          }
+        },
+        "capacity": {
+          "leadership": 19.5,
+          "authority": 19.5,
+          "dominance": 19.5
+        }
+      },
+      "295": {
+        "experience": 17058810294900,
+        "health": {
+          "army": 156
+        },
+        "strength": {
+          "army": 156
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 141
+          },
+          "strength": {
+            "army": 141
+          }
+        },
+        "capacity": {
+          "leadership": 19.5,
+          "authority": 19.5,
+          "dominance": 19.5
+        }
+      },
+      "296": {
+        "experience": 17836810294900,
+        "health": {
+          "army": 160
+        },
+        "strength": {
+          "army": 160
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 141
+          },
+          "strength": {
+            "army": 141
+          }
+        },
+        "capacity": {
+          "leadership": 19.5,
+          "authority": 19.5,
+          "dominance": 19.5
+        }
+      },
+      "297": {
+        "experience": 18651810294900,
+        "health": {
+          "army": 160
+        },
+        "strength": {
+          "army": 160
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 145
+          },
+          "strength": {
+            "army": 145
+          }
+        },
+        "capacity": {
+          "leadership": 19.5,
+          "authority": 19.5,
+          "dominance": 19.5
+        }
+      },
+      "298": {
+        "experience": 19504810294900,
+        "health": {
+          "army": 160
+        },
+        "strength": {
+          "army": 160
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 145
+          },
+          "strength": {
+            "army": 145
+          }
+        },
+        "capacity": {
+          "leadership": 20,
+          "authority": 20,
+          "dominance": 20
+        }
+      },
+      "299": {
+        "experience": 20397810294900,
+        "health": {
+          "army": 160
+        },
+        "strength": {
+          "army": 160
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 145
+          },
+          "strength": {
+            "army": 145
+          }
+        },
+        "capacity": {
+          "leadership": 20,
+          "authority": 20,
+          "dominance": 20
+        }
+      },
+      "300": {
+        "experience": 21332810294900,
+        "health": {
+          "army": 160
+        },
+        "strength": {
+          "army": 160
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 145
+          },
+          "strength": {
+            "army": 145
+          }
+        },
+        "capacity": {
+          "leadership": 20,
+          "authority": 20,
+          "dominance": 20
+        }
+      }
+    },
+    "grades": {
+      "1": {
+        "requiredLevel": 20,
+        "orbs": 0
+      },
+      "2": {
+        "requiredLevel": 50,
+        "orbs": 3000,
+        "againstPlayers": {
+          "health": {
+            "army": 15
+          },
+          "strength": {
+            "army": 15
+          }
+        }
+      },
+      "3": {
+        "requiredLevel": 100,
+        "orbs": 7500,
+        "againstPlayers": {
+          "health": {
+            "army": 15
+          },
+          "strength": {
+            "army": 15
+          }
+        },
+        "capacity": {
+          "leadership": 5,
+          "authority": 5,
+          "dominance": 5
+        }
+      },
+      "4": {
+        "requiredLevel": 150,
+        "orbs": 22000,
+        "againstPlayers": {
+          "health": {
+            "army": 15
+          },
+          "strength": {
+            "army": 15
+          }
+        },
+        "capacity": {
+          "leadership": 5,
+          "authority": 5,
+          "dominance": 5
+        }
+      },
+      "5": {
+        "requiredLevel": 200,
+        "orbs": 52000,
+        "againstPlayers": {
+          "health": {
+            "army": 15
+          },
+          "strength": {
+            "army": 15
+          }
+        },
+        "capacity": {
+          "leadership": 5,
+          "authority": 5,
+          "dominance": 5
+        }
+      },
+      "6": {
+        "requiredLevel": 250,
+        "orbs": 75000,
+        "againstPlayers": {
+          "health": {
+            "army": 15
+          },
+          "strength": {
+            "army": 15
+          }
+        },
+        "capacity": {
+          "leadership": 5,
+          "authority": 5,
+          "dominance": 5
+        }
+      },
+      "7": {
+        "requiredLevel": 300,
+        "orbs": 220000,
+        "againstPlayers": {
+          "health": {
+            "army": 45
+          },
+          "strength": {
+            "army": 45
+          }
+        },
+        "capacity": {
+          "leadership": 5,
+          "authority": 5,
+          "dominance": 5
+        }
+      },
+      "8": {
+        "requiredLevel": 300,
+        "orbs": 600000,
+        "againstPlayers": {
+          "health": {
+            "army": 85
+          },
+          "strength": {
+            "army": 85
+          }
+        },
+        "capacity": {
+          "leadership": 5,
+          "authority": 5,
+          "dominance": 5
+        }
+      }
+    }
+  }
+]

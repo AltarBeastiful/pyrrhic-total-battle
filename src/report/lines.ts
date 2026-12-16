@@ -21,6 +21,10 @@ const plural = (count: number, one: string, many: string): string =>
 
 const nameIn = (table: readonly { id: string; name: string }[], id: string): string =>
   table.find((row) => row.id === id)?.name ?? id;
+const dragonText = (dragon: Profile['sources']['dragon']): string =>
+  dragon.level === undefined
+    ? 'no level set'
+    : `level ${String(dragon.level)}, grade ${String(dragon.grade ?? 1)}`;
 const captainName = (id: string): string => nameIn(captainTable, id);
 const artifactName = (id: string): string => nameIn(artifactTable, id);
 const eventName = (id: string): string => nameIn(eventTable, id);
@@ -111,7 +115,7 @@ export function adaptLines(
       summary:
         report.dragon === null
           ? null
-          : `Army strength ${String(profile.sources.dragon.strength.army ?? 0)} → ${String(dragon.sources.dragon.strength.army ?? 0)}, army health ${String(profile.sources.dragon.health.army ?? 0)} → ${String(dragon.sources.dragon.health.army ?? 0)}`,
+          : `${dragonText(profile.sources.dragon)} → ${dragonText(dragon.sources.dragon)}`,
       details: [],
     },
     tiers: {

@@ -1,5 +1,289 @@
 [
   {
+    "id": "celestial-scales",
+    "name": "Celestial Scales",
+    "levels": {
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {},
+      "6": {},
+      "7": {},
+      "8": {},
+      "9": {},
+      "10": {},
+      "11": {},
+      "12": {},
+      "13": {},
+      "14": {},
+      "15": {},
+      "16": {},
+      "17": {},
+      "18": {},
+      "19": {},
+      "20": {},
+      "21": {},
+      "22": {},
+      "23": {},
+      "24": {},
+      "25": {},
+      "26": {},
+      "27": {},
+      "28": {},
+      "29": {},
+      "30": {},
+      "31": {},
+      "32": {},
+      "33": {},
+      "34": {},
+      "35": {},
+      "36": {},
+      "37": {},
+      "38": {},
+      "39": {},
+      "40": {},
+      "41": {},
+      "42": {},
+      "43": {},
+      "44": {},
+      "45": {},
+      "46": {},
+      "47": {},
+      "48": {},
+      "49": {},
+      "50": {},
+      "51": {},
+      "52": {},
+      "53": {},
+      "54": {},
+      "55": {},
+      "56": {},
+      "57": {},
+      "58": {},
+      "59": {},
+      "60": {}
+    },
+    "stars": {
+      "0.1": {
+        "special": {
+          "strikeTwoSquadsChance": 1.1
+        }
+      },
+      "0.2": {
+        "special": {
+          "strikeTwoSquadsChance": 1.2
+        }
+      },
+      "0.3": {
+        "special": {
+          "strikeTwoSquadsChance": 1.3
+        }
+      },
+      "0.4": {
+        "special": {
+          "strikeTwoSquadsChance": 1.4
+        }
+      },
+      "1.0": {
+        "special": {
+          "strikeTwoSquadsChance": 1.6
+        }
+      },
+      "1.1": {
+        "special": {
+          "strikeTwoSquadsChance": 1.8
+        }
+      },
+      "1.2": {
+        "special": {
+          "strikeTwoSquadsChance": 2
+        }
+      },
+      "1.3": {
+        "special": {
+          "strikeTwoSquadsChance": 2.2
+        }
+      },
+      "1.4": {
+        "special": {
+          "strikeTwoSquadsChance": 2.4
+        }
+      },
+      "2.0": {
+        "special": {
+          "strikeTwoSquadsChance": 2.7
+        }
+      },
+      "2.1": {
+        "special": {
+          "strikeTwoSquadsChance": 3
+        }
+      },
+      "2.2": {
+        "special": {
+          "strikeTwoSquadsChance": 3.3
+        }
+      },
+      "2.3": {
+        "special": {
+          "strikeTwoSquadsChance": 3.6
+        }
+      },
+      "2.4": {
+        "special": {
+          "strikeTwoSquadsChance": 3.9
+        }
+      },
+      "3.0": {
+        "special": {
+          "strikeTwoSquadsChance": 4.3
+        }
+      },
+      "3.1": {
+        "special": {
+          "strikeTwoSquadsChance": 4.7
+        }
+      },
+      "3.2": {
+        "special": {
+          "strikeTwoSquadsChance": 5.1
+        }
+      },
+      "3.3": {
+        "special": {
+          "strikeTwoSquadsChance": 5.5
+        }
+      },
+      "3.4": {
+        "special": {
+          "strikeTwoSquadsChance": 5.9
+        }
+      },
+      "4.0": {
+        "special": {
+          "strikeTwoSquadsChance": 6.5
+        }
+      },
+      "4.1": {
+        "special": {
+          "strikeTwoSquadsChance": 7.1
+        }
+      },
+      "4.2": {
+        "special": {
+          "strikeTwoSquadsChance": 7.7
+        }
+      },
+      "4.3": {
+        "special": {
+          "strikeTwoSquadsChance": 8.3
+        }
+      },
+      "4.4": {
+        "special": {
+          "strikeTwoSquadsChance": 8.9
+        }
+      },
+      "5.0": {
+        "special": {
+          "strikeTwoSquadsChance": 10
+        }
+      }
+    },
+    "randomOptions": [
+      {
+        "id": "armyStrength",
+        "values": {
+          "rare": {
+            "strength": {
+              "army": 10
+            }
+          },
+          "epic": {
+            "strength": {
+              "army": 20
+            }
+          },
+          "legendary": {
+            "strength": {
+              "army": 50
+            }
+          }
+        }
+      },
+      {
+        "id": "armyStrengthAndHealth",
+        "values": {
+          "rare": {
+            "health": {
+              "army": 5
+            },
+            "strength": {
+              "army": 5
+            }
+          },
+          "epic": {
+            "health": {
+              "army": 10
+            },
+            "strength": {
+              "army": 10
+            }
+          },
+          "legendary": {
+            "health": {
+              "army": 25
+            },
+            "strength": {
+              "army": 25
+            }
+          }
+        }
+      },
+      {
+        "id": "experienceBonus",
+        "values": {
+          "rare": {
+            "unused": {
+              "experienceBonus": 0.7
+            }
+          },
+          "epic": {
+            "unused": {
+              "experienceBonus": 1.4
+            }
+          },
+          "legendary": {
+            "unused": {
+              "experienceBonus": 3.5
+            }
+          }
+        }
+      },
+      {
+        "id": "strikeTwoSquadsChance",
+        "values": {
+          "rare": {
+            "special": {
+              "strikeTwoSquadsChance": 0.2
+            }
+          },
+          "epic": {
+            "special": {
+              "strikeTwoSquadsChance": 0.4
+            }
+          },
+          "legendary": {
+            "special": {
+              "strikeTwoSquadsChance": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "fan-of-the-five-winds",
     "name": "Fan of the Five Winds",
     "levels": {
@@ -3862,6 +4146,800 @@
               },
               "strength": {
                 "army": 100
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "horn-of-silence",
+    "name": "Horn of Silence",
+    "levels": {
+      "1": {
+        "health": {
+          "specialist": 25
+        },
+        "strength": {
+          "specialist": 25
+        }
+      },
+      "2": {
+        "health": {
+          "specialist": 26
+        },
+        "strength": {
+          "specialist": 26
+        }
+      },
+      "3": {
+        "health": {
+          "specialist": 27
+        },
+        "strength": {
+          "specialist": 27
+        }
+      },
+      "4": {
+        "health": {
+          "specialist": 28
+        },
+        "strength": {
+          "specialist": 28
+        }
+      },
+      "5": {
+        "health": {
+          "specialist": 29
+        },
+        "strength": {
+          "specialist": 29
+        }
+      },
+      "6": {
+        "health": {
+          "specialist": 30
+        },
+        "strength": {
+          "specialist": 30
+        }
+      },
+      "7": {
+        "health": {
+          "specialist": 31
+        },
+        "strength": {
+          "specialist": 31
+        }
+      },
+      "8": {
+        "health": {
+          "specialist": 32
+        },
+        "strength": {
+          "specialist": 32
+        }
+      },
+      "9": {
+        "health": {
+          "specialist": 33
+        },
+        "strength": {
+          "specialist": 33
+        }
+      },
+      "10": {
+        "health": {
+          "specialist": 34
+        },
+        "strength": {
+          "specialist": 34
+        }
+      },
+      "11": {
+        "health": {
+          "specialist": 35
+        },
+        "strength": {
+          "specialist": 35
+        }
+      },
+      "12": {
+        "health": {
+          "specialist": 36
+        },
+        "strength": {
+          "specialist": 36
+        }
+      },
+      "13": {
+        "health": {
+          "specialist": 37
+        },
+        "strength": {
+          "specialist": 37
+        }
+      },
+      "14": {
+        "health": {
+          "specialist": 38
+        },
+        "strength": {
+          "specialist": 38
+        }
+      },
+      "15": {
+        "health": {
+          "specialist": 39
+        },
+        "strength": {
+          "specialist": 39
+        }
+      },
+      "16": {
+        "health": {
+          "specialist": 40
+        },
+        "strength": {
+          "specialist": 40
+        }
+      },
+      "17": {
+        "health": {
+          "specialist": 41
+        },
+        "strength": {
+          "specialist": 41
+        }
+      },
+      "18": {
+        "health": {
+          "specialist": 42
+        },
+        "strength": {
+          "specialist": 42
+        }
+      },
+      "19": {
+        "health": {
+          "specialist": 43
+        },
+        "strength": {
+          "specialist": 43
+        }
+      },
+      "20": {
+        "health": {
+          "specialist": 44
+        },
+        "strength": {
+          "specialist": 44
+        }
+      },
+      "21": {
+        "health": {
+          "specialist": 46
+        },
+        "strength": {
+          "specialist": 46
+        }
+      },
+      "22": {
+        "health": {
+          "specialist": 48
+        },
+        "strength": {
+          "specialist": 48
+        }
+      },
+      "23": {
+        "health": {
+          "specialist": 50
+        },
+        "strength": {
+          "specialist": 50
+        }
+      },
+      "24": {
+        "health": {
+          "specialist": 52
+        },
+        "strength": {
+          "specialist": 52
+        }
+      },
+      "25": {
+        "health": {
+          "specialist": 54
+        },
+        "strength": {
+          "specialist": 54
+        }
+      },
+      "26": {
+        "health": {
+          "specialist": 56
+        },
+        "strength": {
+          "specialist": 56
+        }
+      },
+      "27": {
+        "health": {
+          "specialist": 58
+        },
+        "strength": {
+          "specialist": 58
+        }
+      },
+      "28": {
+        "health": {
+          "specialist": 60
+        },
+        "strength": {
+          "specialist": 60
+        }
+      },
+      "29": {
+        "health": {
+          "specialist": 62
+        },
+        "strength": {
+          "specialist": 62
+        }
+      },
+      "30": {
+        "health": {
+          "specialist": 64
+        },
+        "strength": {
+          "specialist": 64
+        }
+      },
+      "31": {
+        "health": {
+          "specialist": 67
+        },
+        "strength": {
+          "specialist": 67
+        }
+      },
+      "32": {
+        "health": {
+          "specialist": 70
+        },
+        "strength": {
+          "specialist": 70
+        }
+      },
+      "33": {
+        "health": {
+          "specialist": 73
+        },
+        "strength": {
+          "specialist": 73
+        }
+      },
+      "34": {
+        "health": {
+          "specialist": 76
+        },
+        "strength": {
+          "specialist": 76
+        }
+      },
+      "35": {
+        "health": {
+          "specialist": 79
+        },
+        "strength": {
+          "specialist": 79
+        }
+      },
+      "36": {
+        "health": {
+          "specialist": 82
+        },
+        "strength": {
+          "specialist": 82
+        }
+      },
+      "37": {
+        "health": {
+          "specialist": 85
+        },
+        "strength": {
+          "specialist": 85
+        }
+      },
+      "38": {
+        "health": {
+          "specialist": 88
+        },
+        "strength": {
+          "specialist": 88
+        }
+      },
+      "39": {
+        "health": {
+          "specialist": 91
+        },
+        "strength": {
+          "specialist": 91
+        }
+      },
+      "40": {
+        "health": {
+          "specialist": 94
+        },
+        "strength": {
+          "specialist": 94
+        }
+      },
+      "41": {
+        "health": {
+          "specialist": 99
+        },
+        "strength": {
+          "specialist": 99
+        }
+      },
+      "42": {
+        "health": {
+          "specialist": 104
+        },
+        "strength": {
+          "specialist": 104
+        }
+      },
+      "43": {
+        "health": {
+          "specialist": 109
+        },
+        "strength": {
+          "specialist": 109
+        }
+      },
+      "44": {
+        "health": {
+          "specialist": 114
+        },
+        "strength": {
+          "specialist": 114
+        }
+      },
+      "45": {
+        "health": {
+          "specialist": 119
+        },
+        "strength": {
+          "specialist": 119
+        }
+      },
+      "46": {
+        "health": {
+          "specialist": 124
+        },
+        "strength": {
+          "specialist": 124
+        }
+      },
+      "47": {
+        "health": {
+          "specialist": 129
+        },
+        "strength": {
+          "specialist": 129
+        }
+      },
+      "48": {
+        "health": {
+          "specialist": 134
+        },
+        "strength": {
+          "specialist": 134
+        }
+      },
+      "49": {
+        "health": {
+          "specialist": 139
+        },
+        "strength": {
+          "specialist": 139
+        }
+      },
+      "50": {
+        "health": {
+          "specialist": 144
+        },
+        "strength": {
+          "specialist": 144
+        }
+      },
+      "51": {
+        "health": {
+          "specialist": 152
+        },
+        "strength": {
+          "specialist": 152
+        }
+      },
+      "52": {
+        "health": {
+          "specialist": 160
+        },
+        "strength": {
+          "specialist": 160
+        }
+      },
+      "53": {
+        "health": {
+          "specialist": 168
+        },
+        "strength": {
+          "specialist": 168
+        }
+      },
+      "54": {
+        "health": {
+          "specialist": 176
+        },
+        "strength": {
+          "specialist": 176
+        }
+      },
+      "55": {
+        "health": {
+          "specialist": 184
+        },
+        "strength": {
+          "specialist": 184
+        }
+      },
+      "56": {
+        "health": {
+          "specialist": 192
+        },
+        "strength": {
+          "specialist": 192
+        }
+      },
+      "57": {
+        "health": {
+          "specialist": 200
+        },
+        "strength": {
+          "specialist": 200
+        }
+      },
+      "58": {
+        "health": {
+          "specialist": 208
+        },
+        "strength": {
+          "specialist": 208
+        }
+      },
+      "59": {
+        "health": {
+          "specialist": 216
+        },
+        "strength": {
+          "specialist": 216
+        }
+      },
+      "60": {
+        "health": {
+          "specialist": 225
+        },
+        "strength": {
+          "specialist": 225
+        }
+      }
+    },
+    "stars": {
+      "0.1": {
+        "health": {
+          "specialist": 25
+        },
+        "strength": {
+          "specialist": 25
+        }
+      },
+      "0.2": {
+        "health": {
+          "specialist": 26.5
+        },
+        "strength": {
+          "specialist": 26.5
+        }
+      },
+      "0.3": {
+        "health": {
+          "specialist": 28
+        },
+        "strength": {
+          "specialist": 28
+        }
+      },
+      "0.4": {
+        "health": {
+          "specialist": 29.5
+        },
+        "strength": {
+          "specialist": 29.5
+        }
+      },
+      "1.0": {
+        "health": {
+          "specialist": 33
+        },
+        "strength": {
+          "specialist": 33
+        }
+      },
+      "1.1": {
+        "health": {
+          "specialist": 36.5
+        },
+        "strength": {
+          "specialist": 36.5
+        }
+      },
+      "1.2": {
+        "health": {
+          "specialist": 40
+        },
+        "strength": {
+          "specialist": 40
+        }
+      },
+      "1.3": {
+        "health": {
+          "specialist": 43.5
+        },
+        "strength": {
+          "specialist": 43.5
+        }
+      },
+      "1.4": {
+        "health": {
+          "specialist": 47
+        },
+        "strength": {
+          "specialist": 47
+        }
+      },
+      "2.0": {
+        "health": {
+          "specialist": 53.5
+        },
+        "strength": {
+          "specialist": 53.5
+        }
+      },
+      "2.1": {
+        "health": {
+          "specialist": 60
+        },
+        "strength": {
+          "specialist": 60
+        }
+      },
+      "2.2": {
+        "health": {
+          "specialist": 66.5
+        },
+        "strength": {
+          "specialist": 66.5
+        }
+      },
+      "2.3": {
+        "health": {
+          "specialist": 73
+        },
+        "strength": {
+          "specialist": 73
+        }
+      },
+      "2.4": {
+        "health": {
+          "specialist": 79.5
+        },
+        "strength": {
+          "specialist": 79.5
+        }
+      },
+      "3.0": {
+        "health": {
+          "specialist": 90
+        },
+        "strength": {
+          "specialist": 90
+        }
+      },
+      "3.1": {
+        "health": {
+          "specialist": 100.5
+        },
+        "strength": {
+          "specialist": 100.5
+        }
+      },
+      "3.2": {
+        "health": {
+          "specialist": 111
+        },
+        "strength": {
+          "specialist": 111
+        }
+      },
+      "3.3": {
+        "health": {
+          "specialist": 121.5
+        },
+        "strength": {
+          "specialist": 121.5
+        }
+      },
+      "3.4": {
+        "health": {
+          "specialist": 132
+        },
+        "strength": {
+          "specialist": 132
+        }
+      },
+      "4.0": {
+        "health": {
+          "specialist": 147.5
+        },
+        "strength": {
+          "specialist": 147.5
+        }
+      },
+      "4.1": {
+        "health": {
+          "specialist": 163
+        },
+        "strength": {
+          "specialist": 163
+        }
+      },
+      "4.2": {
+        "health": {
+          "specialist": 178.5
+        },
+        "strength": {
+          "specialist": 178.5
+        }
+      },
+      "4.3": {
+        "health": {
+          "specialist": 194
+        },
+        "strength": {
+          "specialist": 194
+        }
+      },
+      "4.4": {
+        "health": {
+          "specialist": 209.5
+        },
+        "strength": {
+          "specialist": 209.5
+        }
+      },
+      "5.0": {
+        "health": {
+          "specialist": 225
+        },
+        "strength": {
+          "specialist": 225
+        }
+      }
+    },
+    "randomOptions": [
+      {
+        "id": "specialistHealth",
+        "values": {
+          "rare": {
+            "health": {
+              "specialist": 20
+            }
+          },
+          "epic": {
+            "health": {
+              "specialist": 40
+            }
+          },
+          "legendary": {
+            "health": {
+              "specialist": 100
+            }
+          }
+        }
+      },
+      {
+        "id": "specialistStrength",
+        "values": {
+          "rare": {
+            "strength": {
+              "specialist": 20
+            }
+          },
+          "epic": {
+            "strength": {
+              "specialist": 40
+            }
+          },
+          "legendary": {
+            "strength": {
+              "specialist": 100
+            }
+          }
+        }
+      },
+      {
+        "id": "specialistStrengthAndHealth",
+        "values": {
+          "rare": {
+            "health": {
+              "specialist": 10
+            },
+            "strength": {
+              "specialist": 10
+            }
+          },
+          "epic": {
+            "health": {
+              "specialist": 20
+            },
+            "strength": {
+              "specialist": 20
+            }
+          },
+          "legendary": {
+            "health": {
+              "specialist": 50
+            },
+            "strength": {
+              "specialist": 50
+            }
+          }
+        }
+      },
+      {
+        "id": "specialistStrengthAndHealthAgainstPlayers",
+        "values": {
+          "rare": {
+            "againstPlayers": {
+              "health": {
+                "specialist": 20
+              },
+              "strength": {
+                "specialist": 20
+              }
+            }
+          },
+          "epic": {
+            "againstPlayers": {
+              "health": {
+                "specialist": 40
+              },
+              "strength": {
+                "specialist": 40
+              }
+            }
+          },
+          "legendary": {
+            "againstPlayers": {
+              "health": {
+                "specialist": 100
+              },
+              "strength": {
+                "specialist": 100
               }
             }
           }
@@ -9209,6 +10287,710 @@
     ]
   },
   {
+    "id": "spectral-censer",
+    "name": "Spectral Censer",
+    "levels": {
+      "1": {
+        "health": {
+          "monster": 21
+        },
+        "strength": {
+          "monster": 21
+        }
+      },
+      "2": {
+        "health": {
+          "monster": 22
+        },
+        "strength": {
+          "monster": 22
+        }
+      },
+      "3": {
+        "health": {
+          "monster": 23
+        },
+        "strength": {
+          "monster": 23
+        }
+      },
+      "4": {
+        "health": {
+          "monster": 24
+        },
+        "strength": {
+          "monster": 24
+        }
+      },
+      "5": {
+        "health": {
+          "monster": 25
+        },
+        "strength": {
+          "monster": 25
+        }
+      },
+      "6": {
+        "health": {
+          "monster": 26
+        },
+        "strength": {
+          "monster": 26
+        }
+      },
+      "7": {
+        "health": {
+          "monster": 27
+        },
+        "strength": {
+          "monster": 27
+        }
+      },
+      "8": {
+        "health": {
+          "monster": 28
+        },
+        "strength": {
+          "monster": 28
+        }
+      },
+      "9": {
+        "health": {
+          "monster": 29
+        },
+        "strength": {
+          "monster": 29
+        }
+      },
+      "10": {
+        "health": {
+          "monster": 30
+        },
+        "strength": {
+          "monster": 30
+        }
+      },
+      "11": {
+        "health": {
+          "monster": 31
+        },
+        "strength": {
+          "monster": 31
+        }
+      },
+      "12": {
+        "health": {
+          "monster": 32
+        },
+        "strength": {
+          "monster": 32
+        }
+      },
+      "13": {
+        "health": {
+          "monster": 33
+        },
+        "strength": {
+          "monster": 33
+        }
+      },
+      "14": {
+        "health": {
+          "monster": 34
+        },
+        "strength": {
+          "monster": 34
+        }
+      },
+      "15": {
+        "health": {
+          "monster": 35
+        },
+        "strength": {
+          "monster": 35
+        }
+      },
+      "16": {
+        "health": {
+          "monster": 36
+        },
+        "strength": {
+          "monster": 36
+        }
+      },
+      "17": {
+        "health": {
+          "monster": 37
+        },
+        "strength": {
+          "monster": 37
+        }
+      },
+      "18": {
+        "health": {
+          "monster": 38
+        },
+        "strength": {
+          "monster": 38
+        }
+      },
+      "19": {
+        "health": {
+          "monster": 39
+        },
+        "strength": {
+          "monster": 39
+        }
+      },
+      "20": {
+        "health": {
+          "monster": 40
+        },
+        "strength": {
+          "monster": 40
+        }
+      },
+      "21": {
+        "health": {
+          "monster": 42
+        },
+        "strength": {
+          "monster": 42
+        }
+      },
+      "22": {
+        "health": {
+          "monster": 44
+        },
+        "strength": {
+          "monster": 44
+        }
+      },
+      "23": {
+        "health": {
+          "monster": 46
+        },
+        "strength": {
+          "monster": 46
+        }
+      },
+      "24": {
+        "health": {
+          "monster": 48
+        },
+        "strength": {
+          "monster": 48
+        }
+      },
+      "25": {
+        "health": {
+          "monster": 50
+        },
+        "strength": {
+          "monster": 50
+        }
+      },
+      "26": {
+        "health": {
+          "monster": 52
+        },
+        "strength": {
+          "monster": 52
+        }
+      },
+      "27": {
+        "health": {
+          "monster": 54
+        },
+        "strength": {
+          "monster": 54
+        }
+      },
+      "28": {
+        "health": {
+          "monster": 56
+        },
+        "strength": {
+          "monster": 56
+        }
+      },
+      "29": {
+        "health": {
+          "monster": 58
+        },
+        "strength": {
+          "monster": 58
+        }
+      },
+      "30": {
+        "health": {
+          "monster": 60
+        },
+        "strength": {
+          "monster": 60
+        }
+      },
+      "31": {
+        "health": {
+          "monster": 63
+        },
+        "strength": {
+          "monster": 63
+        }
+      },
+      "32": {
+        "health": {
+          "monster": 66
+        },
+        "strength": {
+          "monster": 66
+        }
+      },
+      "33": {
+        "health": {
+          "monster": 69
+        },
+        "strength": {
+          "monster": 69
+        }
+      },
+      "34": {
+        "health": {
+          "monster": 72
+        },
+        "strength": {
+          "monster": 72
+        }
+      },
+      "35": {
+        "health": {
+          "monster": 75
+        },
+        "strength": {
+          "monster": 75
+        }
+      },
+      "36": {
+        "health": {
+          "monster": 78
+        },
+        "strength": {
+          "monster": 78
+        }
+      },
+      "37": {
+        "health": {
+          "monster": 81
+        },
+        "strength": {
+          "monster": 81
+        }
+      },
+      "38": {
+        "health": {
+          "monster": 84
+        },
+        "strength": {
+          "monster": 84
+        }
+      },
+      "39": {
+        "health": {
+          "monster": 87
+        },
+        "strength": {
+          "monster": 87
+        }
+      },
+      "40": {
+        "health": {
+          "monster": 90
+        },
+        "strength": {
+          "monster": 90
+        }
+      },
+      "41": {
+        "health": {
+          "monster": 94
+        },
+        "strength": {
+          "monster": 94
+        }
+      },
+      "42": {
+        "health": {
+          "monster": 98
+        },
+        "strength": {
+          "monster": 98
+        }
+      },
+      "43": {
+        "health": {
+          "monster": 102
+        },
+        "strength": {
+          "monster": 102
+        }
+      },
+      "44": {
+        "health": {
+          "monster": 106
+        },
+        "strength": {
+          "monster": 106
+        }
+      },
+      "45": {
+        "health": {
+          "monster": 110
+        },
+        "strength": {
+          "monster": 110
+        }
+      },
+      "46": {
+        "health": {
+          "monster": 114
+        },
+        "strength": {
+          "monster": 114
+        }
+      },
+      "47": {
+        "health": {
+          "monster": 118
+        },
+        "strength": {
+          "monster": 118
+        }
+      },
+      "48": {
+        "health": {
+          "monster": 122
+        },
+        "strength": {
+          "monster": 122
+        }
+      },
+      "49": {
+        "health": {
+          "monster": 126
+        },
+        "strength": {
+          "monster": 126
+        }
+      },
+      "50": {
+        "health": {
+          "monster": 130
+        },
+        "strength": {
+          "monster": 130
+        }
+      },
+      "51": {
+        "health": {
+          "monster": 135
+        },
+        "strength": {
+          "monster": 135
+        }
+      },
+      "52": {
+        "health": {
+          "monster": 140
+        },
+        "strength": {
+          "monster": 140
+        }
+      },
+      "53": {
+        "health": {
+          "monster": 145
+        },
+        "strength": {
+          "monster": 145
+        }
+      },
+      "54": {
+        "health": {
+          "monster": 150
+        },
+        "strength": {
+          "monster": 150
+        }
+      },
+      "55": {
+        "health": {
+          "monster": 155
+        },
+        "strength": {
+          "monster": 155
+        }
+      },
+      "56": {
+        "health": {
+          "monster": 160
+        },
+        "strength": {
+          "monster": 160
+        }
+      },
+      "57": {
+        "health": {
+          "monster": 165
+        },
+        "strength": {
+          "monster": 165
+        }
+      },
+      "58": {
+        "health": {
+          "monster": 170
+        },
+        "strength": {
+          "monster": 170
+        }
+      },
+      "59": {
+        "health": {
+          "monster": 175
+        },
+        "strength": {
+          "monster": 175
+        }
+      },
+      "60": {
+        "health": {
+          "monster": 180
+        },
+        "strength": {
+          "monster": 180
+        }
+      }
+    },
+    "stars": {
+      "0.1": {
+        "capacity": {
+          "dominance": 3.8
+        }
+      },
+      "0.2": {
+        "capacity": {
+          "dominance": 4.2
+        }
+      },
+      "0.3": {
+        "capacity": {
+          "dominance": 4.6
+        }
+      },
+      "0.4": {
+        "capacity": {
+          "dominance": 5
+        }
+      },
+      "1.0": {
+        "capacity": {
+          "dominance": 5.8
+        }
+      },
+      "1.1": {
+        "capacity": {
+          "dominance": 6.6
+        }
+      },
+      "1.2": {
+        "capacity": {
+          "dominance": 7.4
+        }
+      },
+      "1.3": {
+        "capacity": {
+          "dominance": 8.2
+        }
+      },
+      "1.4": {
+        "capacity": {
+          "dominance": 9
+        }
+      },
+      "2.0": {
+        "capacity": {
+          "dominance": 10.2
+        }
+      },
+      "2.1": {
+        "capacity": {
+          "dominance": 11.4
+        }
+      },
+      "2.2": {
+        "capacity": {
+          "dominance": 12.6
+        }
+      },
+      "2.3": {
+        "capacity": {
+          "dominance": 13.8
+        }
+      },
+      "2.4": {
+        "capacity": {
+          "dominance": 15
+        }
+      },
+      "3.0": {
+        "capacity": {
+          "dominance": 16.6
+        }
+      },
+      "3.1": {
+        "capacity": {
+          "dominance": 18.2
+        }
+      },
+      "3.2": {
+        "capacity": {
+          "dominance": 19.8
+        }
+      },
+      "3.3": {
+        "capacity": {
+          "dominance": 21.4
+        }
+      },
+      "3.4": {
+        "capacity": {
+          "dominance": 23
+        }
+      },
+      "4.0": {
+        "capacity": {
+          "dominance": 25
+        }
+      },
+      "4.1": {
+        "capacity": {
+          "dominance": 27
+        }
+      },
+      "4.2": {
+        "capacity": {
+          "dominance": 29
+        }
+      },
+      "4.3": {
+        "capacity": {
+          "dominance": 31
+        }
+      },
+      "4.4": {
+        "capacity": {
+          "dominance": 33
+        }
+      },
+      "5.0": {
+        "capacity": {
+          "dominance": 35
+        }
+      }
+    },
+    "randomOptions": [
+      {
+        "id": "dominance",
+        "values": {
+          "rare": {
+            "capacity": {
+              "dominance": 1
+            }
+          },
+          "epic": {
+            "capacity": {
+              "dominance": 2
+            }
+          },
+          "legendary": {
+            "capacity": {
+              "dominance": 5
+            }
+          }
+        }
+      },
+      {
+        "id": "monsterHealth",
+        "values": {
+          "rare": {
+            "health": {
+              "monster": 20
+            }
+          },
+          "epic": {
+            "health": {
+              "monster": 40
+            }
+          },
+          "legendary": {
+            "health": {
+              "monster": 100
+            }
+          }
+        }
+      },
+      {
+        "id": "monsterStrength",
+        "values": {
+          "rare": {
+            "strength": {
+              "monster": 20
+            }
+          },
+          "epic": {
+            "strength": {
+              "monster": 40
+            }
+          },
+          "legendary": {
+            "strength": {
+              "monster": 100
+            }
+          }
+        }
+      },
+      {
+        "id": "monsterStrengthAndHealth",
+        "values": {
+          "rare": {
+            "health": {
+              "monster": 10
+            },
+            "strength": {
+              "monster": 10
+            }
+          },
+          "epic": {
+            "health": {
+              "monster": 20
+            },
+            "strength": {
+              "monster": 20
+            }
+          },
+          "legendary": {
+            "health": {
+              "monster": 50
+            },
+            "strength": {
+              "monster": 50
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "technobomb",
     "name": "Technobomb",
     "levels": {
@@ -11584,6 +13366,430 @@
               "strength": {
                 "ranged": 50
               }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "whispering-pearl",
+    "name": "Whispering Pearl",
+    "levels": {
+      "1": {
+        "strength": {
+          "army": 21
+        }
+      },
+      "2": {
+        "strength": {
+          "army": 22
+        }
+      },
+      "3": {
+        "strength": {
+          "army": 23
+        }
+      },
+      "4": {
+        "strength": {
+          "army": 24
+        }
+      },
+      "5": {
+        "strength": {
+          "army": 25
+        }
+      },
+      "6": {
+        "strength": {
+          "army": 26
+        }
+      },
+      "7": {
+        "strength": {
+          "army": 27
+        }
+      },
+      "8": {
+        "strength": {
+          "army": 28
+        }
+      },
+      "9": {
+        "strength": {
+          "army": 29
+        }
+      },
+      "10": {
+        "strength": {
+          "army": 30
+        }
+      },
+      "11": {
+        "strength": {
+          "army": 31
+        }
+      },
+      "12": {
+        "strength": {
+          "army": 32
+        }
+      },
+      "13": {
+        "strength": {
+          "army": 33
+        }
+      },
+      "14": {
+        "strength": {
+          "army": 34
+        }
+      },
+      "15": {
+        "strength": {
+          "army": 35
+        }
+      },
+      "16": {
+        "strength": {
+          "army": 36
+        }
+      },
+      "17": {
+        "strength": {
+          "army": 37
+        }
+      },
+      "18": {
+        "strength": {
+          "army": 38
+        }
+      },
+      "19": {
+        "strength": {
+          "army": 39
+        }
+      },
+      "20": {
+        "strength": {
+          "army": 40
+        }
+      },
+      "21": {
+        "strength": {
+          "army": 42
+        }
+      },
+      "22": {
+        "strength": {
+          "army": 44
+        }
+      },
+      "23": {
+        "strength": {
+          "army": 46
+        }
+      },
+      "24": {
+        "strength": {
+          "army": 48
+        }
+      },
+      "25": {
+        "strength": {
+          "army": 50
+        }
+      },
+      "26": {
+        "strength": {
+          "army": 52
+        }
+      },
+      "27": {
+        "strength": {
+          "army": 54
+        }
+      },
+      "28": {
+        "strength": {
+          "army": 56
+        }
+      },
+      "29": {
+        "strength": {
+          "army": 58
+        }
+      },
+      "30": {
+        "strength": {
+          "army": 60
+        }
+      },
+      "31": {
+        "strength": {
+          "army": 63
+        }
+      },
+      "32": {
+        "strength": {
+          "army": 66
+        }
+      },
+      "33": {
+        "strength": {
+          "army": 69
+        }
+      },
+      "34": {
+        "strength": {
+          "army": 72
+        }
+      },
+      "35": {
+        "strength": {
+          "army": 75
+        }
+      },
+      "36": {
+        "strength": {
+          "army": 78
+        }
+      },
+      "37": {
+        "strength": {
+          "army": 81
+        }
+      },
+      "38": {
+        "strength": {
+          "army": 84
+        }
+      },
+      "39": {
+        "strength": {
+          "army": 87
+        }
+      },
+      "40": {
+        "strength": {
+          "army": 90
+        }
+      },
+      "41": {
+        "strength": {
+          "army": 94
+        }
+      },
+      "42": {
+        "strength": {
+          "army": 98
+        }
+      },
+      "43": {
+        "strength": {
+          "army": 102
+        }
+      },
+      "44": {
+        "strength": {
+          "army": 106
+        }
+      },
+      "45": {
+        "strength": {
+          "army": 110
+        }
+      },
+      "46": {
+        "strength": {
+          "army": 114
+        }
+      },
+      "47": {
+        "strength": {
+          "army": 118
+        }
+      },
+      "48": {
+        "strength": {
+          "army": 122
+        }
+      },
+      "49": {
+        "strength": {
+          "army": 126
+        }
+      },
+      "50": {
+        "strength": {
+          "army": 130
+        }
+      },
+      "51": {
+        "strength": {
+          "army": 135
+        }
+      },
+      "52": {
+        "strength": {
+          "army": 140
+        }
+      },
+      "53": {
+        "strength": {
+          "army": 145
+        }
+      },
+      "54": {
+        "strength": {
+          "army": 150
+        }
+      },
+      "55": {
+        "strength": {
+          "army": 155
+        }
+      },
+      "56": {
+        "strength": {
+          "army": 160
+        }
+      },
+      "57": {
+        "strength": {
+          "army": 165
+        }
+      },
+      "58": {
+        "strength": {
+          "army": 170
+        }
+      },
+      "59": {
+        "strength": {
+          "army": 175
+        }
+      },
+      "60": {
+        "strength": {
+          "army": 180
+        }
+      }
+    },
+    "stars": {
+      "0.1": {},
+      "0.2": {},
+      "0.3": {},
+      "0.4": {},
+      "1.0": {},
+      "1.1": {},
+      "1.2": {},
+      "1.3": {},
+      "1.4": {},
+      "2.0": {},
+      "2.1": {},
+      "2.2": {},
+      "2.3": {},
+      "2.4": {},
+      "3.0": {},
+      "3.1": {},
+      "3.2": {},
+      "3.3": {},
+      "3.4": {},
+      "4.0": {},
+      "4.1": {},
+      "4.2": {},
+      "4.3": {},
+      "4.4": {},
+      "5.0": {}
+    },
+    "randomOptions": [
+      {
+        "id": "armyHealth",
+        "values": {
+          "rare": {
+            "health": {
+              "army": 10
+            }
+          },
+          "epic": {
+            "health": {
+              "army": 20
+            }
+          },
+          "legendary": {
+            "health": {
+              "army": 50
+            }
+          }
+        }
+      },
+      {
+        "id": "armyStrength",
+        "values": {
+          "rare": {
+            "strength": {
+              "army": 10
+            }
+          },
+          "epic": {
+            "strength": {
+              "army": 20
+            }
+          },
+          "legendary": {
+            "strength": {
+              "army": 50
+            }
+          }
+        }
+      },
+      {
+        "id": "armyStrengthAndHealth",
+        "values": {
+          "rare": {
+            "health": {
+              "army": 5
+            },
+            "strength": {
+              "army": 5
+            }
+          },
+          "epic": {
+            "health": {
+              "army": 10
+            },
+            "strength": {
+              "army": 10
+            }
+          },
+          "legendary": {
+            "health": {
+              "army": 25
+            },
+            "strength": {
+              "army": 25
+            }
+          }
+        }
+      },
+      {
+        "id": "valorBonus",
+        "values": {
+          "rare": {
+            "unused": {
+              "valorBonus": 0.7
+            }
+          },
+          "epic": {
+            "unused": {
+              "valorBonus": 1.4
+            }
+          },
+          "legendary": {
+            "unused": {
+              "valorBonus": 3.5
             }
           }
         }

@@ -28,6 +28,7 @@ import {
   artifacts,
   battleSelection,
   capacities,
+  dragons,
   captains,
   customMercenaryToUnit,
   equipment,
@@ -55,6 +56,7 @@ const TABLES: Record<TableFile, unknown> = {
   'battleSelection.json': battleSelection,
   'capacities.json': capacities,
   'captains.json': captains,
+  'dragons.json': dragons,
   'equipment.json': equipment,
   'events.json': events,
   'heroes.json': heroes,
@@ -309,14 +311,14 @@ describe('integrity', () => {
     }
   });
 
-  it('gives every one of the sixteen artifacts 60 levels and 25 star steps, 0.1 to 5.0', () => {
+  it('gives every one of the twenty artifacts 60 levels and 25 star steps, 0.1 to 5.0', () => {
     const levels = Array.from({ length: 60 }, (_, index) => String(index + 1));
     const steps = [
       ...['0.1', '0.2', '0.3', '0.4'],
       ...[1, 2, 3, 4].flatMap((star) => [0, 1, 2, 3, 4].map((part) => `${String(star)}.${String(part)}`)),
       '5.0',
     ];
-    expect(artifacts).toHaveLength(16);
+    expect(artifacts).toHaveLength(20);
     for (const artifact of artifacts) {
       expect(Object.keys(artifact.levels), artifact.id).toEqual(levels);
       expect(Object.keys(artifact.stars), artifact.id).toEqual(steps);

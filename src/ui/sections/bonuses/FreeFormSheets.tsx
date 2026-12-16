@@ -5,7 +5,7 @@
  * They differ in one line of wording and in whether the row can be named or deleted, so they share
  * one shell here rather than repeating the grid three times.
  */
-import { Stack, TextInput } from '@mantine/core';
+import { Group, NumberInput, Stack, TextInput } from '@mantine/core';
 
 import { removePermanentSource, removeSourceEntry, updateSources } from '@/state/actions/bonuses';
 import type { Profile, ProfileSources } from '@/state/schema';
@@ -132,6 +132,44 @@ export function CustomSheet({ profile, entryId, summary, onClose }: FreeFormProp
 export function DragonSheet({ profile, summary, onClose }: FreeFormProps) {
   return (
     <SourceSheet size="lg" title="Dragon" where={WHERE.dragon} summary={summary} onClose={onClose}>
+      <Group align="flex-end">
+        <NumberInput
+          label="Level"
+          description="1 to 300. The game's table gives the army bonus."
+          min={1}
+          max={300}
+          allowDecimal={false}
+          value={profile.sources.dragon.level ?? ''}
+          onFocus={(event) => {
+            event.currentTarget.select();
+          }}
+          onChange={(next) => {
+            const level = typeof next === 'number' ? next : undefined;
+            updateSources(profile.id, (current) => {
+              const { level: _was, ...rest } = current.dragon;
+              return { ...current, dragon: level === undefined ? rest : { ...rest, level } };
+            });
+          }}
+        />
+        <NumberInput
+          label="Grade"
+          description="1 to 8"
+          min={1}
+          max={8}
+          allowDecimal={false}
+          value={profile.sources.dragon.grade ?? ''}
+          onFocus={(event) => {
+            event.currentTarget.select();
+          }}
+          onChange={(next) => {
+            const grade = typeof next === 'number' ? next : undefined;
+            updateSources(profile.id, (current) => {
+              const { grade: _was, ...rest } = current.dragon;
+              return { ...current, dragon: grade === undefined ? rest : { ...rest, grade } };
+            });
+          }}
+        />
+      </Group>
       <BonusKeyGrid
         value={readBonusValues(profile.sources.dragon)}
         scope={DRAGON_SCOPE}

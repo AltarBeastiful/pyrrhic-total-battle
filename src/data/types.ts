@@ -185,6 +185,33 @@ export interface ArtifactRow extends Pick<BonusContribution, 'health' | 'strengt
   capacity?: ArtifactCapacity;
 }
 
+/**
+ * One level of a dragon: the game's own figures for it (percent), as its screen lists them. `health` and
+ * `strength` hold the army-wide bonus, `againstPlayers` what counts in the Prime Arena only, `capacity` the
+ * Leadership, Authority and Dominance it adds. Zero lines are left out.
+ */
+export interface DragonRow extends Pick<ArtifactRow, 'health' | 'strength' | 'againstPlayers'> {
+  /** Percent added to Leadership, Authority and Dominance. Not a total of a march. */
+  capacity?: Partial<Record<'leadership' | 'authority' | 'dominance', number>>;
+}
+export interface DragonLevel extends DragonRow {
+  /** Experience needed to reach the level. */
+  experience: number;
+}
+export interface DragonGrade extends DragonRow {
+  /** The level the dragon must have reached to take the grade. */
+  requiredLevel: number;
+  /** Dragon Orbs the grade costs (grade 1 is free). */
+  orbs: number;
+}
+/** A dragon: what each level and each grade gives. A dragon gives its level's row plus its grade's. */
+export interface DragonRecord {
+  id: string;
+  name: string;
+  levels: Record<string, DragonLevel>;
+  grades: Record<string, DragonGrade>;
+}
+
 /** The capacity pools an artifact can raise, in percent. */
 export type ArtifactCapacity = Partial<Record<'leadership' | 'dominance', number>>;
 
@@ -195,7 +222,7 @@ export type ArtifactRarity = (typeof ARTIFACT_RARITIES)[number];
 /** What one rolled random bonus gives: a row, plus the kinds only a random bonus carries so far. */
 export interface ArtifactOptionValue extends ArtifactRow {
   /** Figures the app never counts, kept so the option can be shown. */
-  unused?: Partial<Record<'authority' | 'marchSpeed', number>>;
+  unused?: Partial<Record<'authority' | 'marchSpeed' | 'experienceBonus' | 'valorBonus', number>>;
 }
 
 export interface ArtifactRandomOption {

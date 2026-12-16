@@ -19,7 +19,7 @@ import {
 } from '../../scripts/artifacts-convert.ts';
 import { artifacts } from '../../src/data/index.ts';
 
-/** The sixteen names the converter must find in an export. */
+/** The twenty names the converter must find in an export. */
 const NAMES = [
   'Fan of the Five Winds',
   'Forest Crown',
@@ -37,6 +37,10 @@ const NAMES = [
   'Valkyrie Diadem',
   "Warden's Quiver",
   "Zeus' Lightning",
+  'Horn of Silence',
+  'Spectral Censer',
+  'Whispering Pearl',
+  'Celestial Scales',
 ];
 
 /** Unit-set sizes of this hand-made export, on purpose unlike any real snapshot's. */
@@ -119,17 +123,19 @@ function roll(
 }
 
 describe('convertArtifacts', () => {
-  it('builds the sixteen artifacts under the ids saved profiles use', () => {
+  it('builds the twenty artifacts under the ids saved profiles use', () => {
     expect(
       convertArtifacts(handMade())
         .map((row) => row.id)
         .sort(),
     ).toEqual([
+      'celestial-scales',
       'fan-of-the-five-winds',
       'forest-crown',
       'ghostflame-lantern',
       'griffinwing-mask',
       'heart-of-the-forest',
+      'horn-of-silence',
       'ifrit-lords-belt',
       'knight-of-dalarna',
       'mars-twin-blades',
@@ -137,9 +143,11 @@ describe('convertArtifacts', () => {
       'philosophers-stone',
       'ruby-brooch',
       'source-flask',
+      'spectral-censer',
       'technobomb',
       'valkyrie-diadem',
       'wardens-quiver',
+      'whispering-pearl',
       'zeus-lightning',
     ]);
   });

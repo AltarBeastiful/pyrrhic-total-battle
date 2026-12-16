@@ -418,7 +418,7 @@ test('an artifact is equipped from its chip and levelled from its gear', async (
   openGroup('Artifacts');
 
   const row = within(card()).getByRole('group', { name: 'Artifacts' });
-  expect(within(row).getAllByRole('checkbox')).toHaveLength(16);
+  expect(within(row).getAllByRole('checkbox')).toHaveLength(20);
   expect(within(row).getByRole('checkbox', { name: "Equip Mars' Twin Blades" })).toBeTruthy();
 
   fireEvent.click(within(row).getByRole('checkbox', { name: 'Equip Ruby Brooch' }));

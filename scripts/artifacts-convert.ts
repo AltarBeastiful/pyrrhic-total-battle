@@ -46,6 +46,10 @@ const ARTIFACTS: Record<string, string> = {
   'valkyrie-diadem': 'Valkyrie Diadem',
   'wardens-quiver': "Warden's Quiver",
   'zeus-lightning': "Zeus' Lightning",
+  'horn-of-silence': 'Horn of Silence',
+  'spectral-censer': 'Spectral Censer',
+  'whispering-pearl': 'Whispering Pearl',
+  'celestial-scales': 'Celestial Scales',
 };
 
 const LEVELS = 60;
@@ -80,7 +84,7 @@ type Kind =
   | { special: SpecialKey; set: 'army' | 'none'; inScale?: true }
   /** A capacity bonus, or a kind the app does not use. Neither names a unit set. */
   | { capacity: 'leadership' | 'dominance' }
-  | { unused: 'authority' | 'marchSpeed' };
+  | { unused: 'authority' | 'marchSpeed' | 'experienceBonus' | 'valorBonus' };
 
 const KINDS: Record<string, Kind> = {
   UNIT_HEALTH: { bucket: 'health' },
@@ -94,6 +98,8 @@ const KINDS: Record<string, Kind> = {
   HERO_DOMINANCE: { capacity: 'dominance' },
   HERO_MASTERY: { unused: 'authority' },
   MARCH_SPEED_PVE: { unused: 'marchSpeed' },
+  REWARD_EXP_BONUS: { unused: 'experienceBonus' },
+  REWARD_CURRENCY_BONUS: { unused: 'valorBonus' },
 };
 
 /** Does an effect of this kind name a unit set the converter has to know? */
@@ -151,7 +157,7 @@ type Decoded =
   | { bucket: 'health' | 'strength'; key: BonusKey; value: number; againstPlayers: boolean }
   | { bucket: 'special'; key: SpecialKey; value: number }
   | { bucket: 'capacity'; key: 'leadership' | 'dominance'; value: number }
-  | { bucket: 'unused'; key: 'authority' | 'marchSpeed'; value: number };
+  | { bucket: 'unused'; key: 'authority' | 'marchSpeed' | 'experienceBonus' | 'valorBonus'; value: number };
 
 function decode(effect: DumpEffect, sets: UnitSets, record: string): Decoded {
   const kind = KINDS[effect.typeName];

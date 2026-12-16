@@ -32,10 +32,10 @@ export interface ReportArtifact {
   lines: { line: number; stats: ReportStat[] }[];
 }
 
-/** What the dragon gives the whole army: its level's line plus its grade's, as the report's own table says. */
+/** The dragon's level and grade; what they give comes from the game table (`dragons.json`). */
 export interface ReportDragon {
-  armyStrength: number;
-  armyHealth: number;
+  level: number;
+  grade: number;
 }
 
 /** A stat of a piece of equipment, with the family of units it reaches (derived from the units it applies to). */

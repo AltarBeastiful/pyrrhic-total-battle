@@ -141,14 +141,12 @@ export function adaptScenario(
   }
 
   if (sections.has('dragon') && report.dragon !== null) {
-    const { armyStrength, armyHealth } = report.dragon;
+    // The level and grade now carry the army lines (from the game table), so the typed ones are cleared.
+    const { army: _strength, ...strength } = sources.dragon.strength;
+    const { army: _health, ...health } = sources.dragon.health;
     sources = {
       ...sources,
-      dragon: {
-        ...sources.dragon,
-        strength: { ...sources.dragon.strength, army: armyStrength },
-        health: { ...sources.dragon.health, army: armyHealth },
-      },
+      dragon: { ...sources.dragon, level: report.dragon.level, grade: report.dragon.grade, strength, health },
     };
     active = { ...active, dragon: true };
   }

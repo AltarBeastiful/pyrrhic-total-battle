@@ -22,6 +22,7 @@ const v1Schema = z.object({
     target: z.object({ id: z.number(), name: z.string(), level: z.number() }),
   }),
   attacker: z.object({
+    dragon: z.object({ level: z.number(), grade: z.number() }).optional(),
     captains: z.array(
       z.object({
         hero_id: z.number(),
@@ -248,8 +249,8 @@ export function parseV1(json: unknown): ParsedReport {
       hitOrder,
       unitBonuses,
       equipment: piecesOf(data),
-      // The format gives the dragon's level and grade, not what they give the army.
-      dragon: null,
+      dragon:
+        attacker.dragon === undefined ? null : { level: attacker.dragon.level, grade: attacker.dragon.grade },
       warnings,
     },
   };

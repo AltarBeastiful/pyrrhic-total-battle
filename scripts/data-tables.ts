@@ -80,7 +80,8 @@ function artifactRow(value: Json): Json {
   const out = order(contribution(value), ARTIFACT_ROW_KEYS) as JsonObject;
   if ('againstPlayers' in out) out.againstPlayers = contribution(out.againstPlayers as Json);
   if ('capacity' in out) out.capacity = order(out.capacity as Json, ['leadership', 'dominance']);
-  if ('unused' in out) out.unused = order(out.unused as Json, ['authority', 'marchSpeed']);
+  if ('unused' in out)
+    out.unused = order(out.unused as Json, ['authority', 'marchSpeed', 'experienceBonus', 'valorBonus']);
   return out;
 }
 
@@ -138,6 +139,30 @@ const MERCENARY_KEYS = [
 
 /** Record-level canonical form, per table file. */
 const SHAPES: Record<TableFile, (value: Json) => Json> = {
+  'dragons.json': (value) => {
+    const out = order(value, ['id', 'name', 'levels', 'grades']) as JsonObject;
+    for (const key of ['levels', 'grades'] as const) {
+      const rungs = byNumericKey(out[key] as Json) as JsonObject;
+      for (const rung of Object.keys(rungs)) {
+        const row = order(rungs[rung] as Json, [
+          'experience',
+          'requiredLevel',
+          'orbs',
+          'health',
+          'strength',
+          'againstPlayers',
+          'capacity',
+        ]) as JsonObject;
+        if ('againstPlayers' in row)
+          row.againstPlayers = order(row.againstPlayers as Json, ['health', 'strength']);
+        if ('capacity' in row)
+          row.capacity = order(row.capacity as Json, ['leadership', 'authority', 'dominance']);
+        rungs[rung] = row;
+      }
+      out[key] = rungs;
+    }
+    return out;
+  },
   'troops.json': (value) => unit(value, TROOP_KEYS),
   'monsters.json': (value) => unit(value, MONSTER_KEYS),
   'mercenaries.json': (value) => unit(value, MERCENARY_KEYS),

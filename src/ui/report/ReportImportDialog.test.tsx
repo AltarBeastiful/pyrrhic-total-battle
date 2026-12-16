@@ -166,15 +166,13 @@ test('an artifact Pyrrhic has no table for is listed, not added', () => {
   expect(profile().sources.artifacts).toHaveLength(2);
 });
 
-test('the dragon is not stated by the format: the Adapt tab has no Dragon line, and Apply leaves the dragon alone', () => {
-  const before = JSON.stringify(profile().sources.dragon);
+test('the dragon is its level and grade: Apply sets them, switches the dragon on and types no army line', () => {
   open(sample);
-  expect(screen.queryByRole('checkbox', { name: 'Dragon' })).toBeNull();
-  expect(screen.queryByText(/^Army strength /)).toBeNull();
+  expect(screen.getByRole('checkbox', { name: 'Dragon' })).toBeTruthy();
   apply();
 
-  expect(JSON.stringify(profile().sources.dragon)).toBe(before);
-  expect(setup().active.dragon).toBe(false);
+  expect(profile().sources.dragon).toMatchObject({ level: 96, grade: 3, strength: {}, health: {} });
+  expect(setup().active.dragon).toBe(true);
 });
 
 const owned = (id: string, quality: 'poor' | 'uncommon' | 'rare') => ({
@@ -247,7 +245,7 @@ test('the Bonuses tab has no minus sign and every chip is a share with an arrow 
   expect(panel.querySelectorAll('[data-legend]')).toHaveLength(1);
 });
 
-test('the sample reads as shares: the tiles average 66 % strength and 55 % health, Guardsmen 63 % and 50 %', () => {
+test('the sample reads as shares: the tiles average 72 % strength and 91 % health, Guardsmen 69 % and 82 %', () => {
   open(sample);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
   const panel = screen.getByRole('tabpanel');
@@ -256,13 +254,13 @@ test('the sample reads as shares: the tiles average 66 % strength and 55 % healt
   );
   expect(
     tiles.map((tile) => tile.querySelector('[data-share-text]')!.getAttribute('data-share-text')),
-  ).toEqual(['66 %', '55 %']);
+  ).toEqual(['72 %', '91 %']);
   const guardsmen = panel.querySelector('[data-group="guardsmen"]')!;
   expect(
     [...guardsmen.querySelectorAll(':scope > button [data-share-text]')].map((chip) =>
       chip.getAttribute('data-share-text'),
     ),
-  ).toEqual(['63 %', '50 %']);
+  ).toEqual(['69 %', '82 %']);
 });
 
 test('the Bonuses tab opens on two totals and a card per group', () => {
@@ -441,7 +439,7 @@ test('artifact random lines come from the report effects', () => {
 
 test('B-53: undo takes back one applied section at a time, last first, and reads the account in between', () => {
   open(sample);
-  for (const name of ['Target and march type', 'Equipment', 'Tier ranges']) {
+  for (const name of ['Target and march type', 'Equipment', 'Tier ranges', 'Dragon']) {
     fireEvent.click(screen.getByRole('checkbox', { name }));
   }
   apply();
@@ -463,10 +461,10 @@ test('B-53: undo takes back one applied section at a time, last first, and reads
 describe('B-59: only Adapt looks like an action', () => {
   test('the footer button counts the ticked sections and goes quiet at none', () => {
     open(sample);
-    expect(screen.getByRole('button', { name: 'Apply 5 sections' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Apply 6 sections' })).toBeTruthy();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Captains' }));
-    expect(screen.getByRole('button', { name: 'Apply 4 sections' })).toBeTruthy();
-    for (const name of ['Artifacts', 'Equipment', 'Target and march type']) {
+    expect(screen.getByRole('button', { name: 'Apply 5 sections' })).toBeTruthy();
+    for (const name of ['Artifacts', 'Equipment', 'Target and march type', 'Dragon']) {
       fireEvent.click(screen.getByRole('checkbox', { name }));
     }
     expect(screen.getByRole('button', { name: 'Apply 1 section' })).toBeTruthy();
@@ -488,7 +486,7 @@ describe('B-59: only Adapt looks like an action', () => {
     fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
     expect(screen.queryByRole('button', { name: /^Apply/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Back to Adapt' }));
-    expect(screen.getByRole('button', { name: 'Apply 5 sections' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Apply 6 sections' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Back to Adapt' })).toBeNull();
   });
 });

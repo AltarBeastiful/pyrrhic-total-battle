@@ -24,6 +24,7 @@ import {
   artifacts as artifactTable,
   captains as captainTable,
   customMercenaryToUnit,
+  dragons as dragonTable,
   equipment as equipmentTable,
   events as eventTable,
   getUnits,
@@ -43,6 +44,7 @@ import type {
   CaptainProgression,
   CaptainRecord,
   Category,
+  DragonRow,
   EquipmentRecord,
   EventRecord,
   Group,
@@ -240,6 +242,15 @@ function artifactRows(record: ArtifactRecord, entry: ArtifactState): (ArtifactRo
   return [record.levels[String(entry.level)], record.stars[entry.star], ...rolled];
 }
 
+/** The table rows of the dragon's level and grade (the first dragon of the table), none without a level. */
+export function dragonRows(dragon: { level?: number | undefined; grade?: number | undefined }): DragonRow[] {
+  const record = dragonTable[0];
+  if (record === undefined || dragon.level === undefined) return [];
+  return [record.levels[String(dragon.level)], record.grades[String(dragon.grade ?? 1)]].flatMap((row) =>
+    row === undefined ? [] : [row],
+  );
+}
+
 /**
  * What an artifact gives as the player has it, on this kind of march: its level row, its star row and the
  * random lines its star has opened, each read from the game's table (B-39, B-42). What any of them gives
@@ -404,6 +415,10 @@ export function resolveSources(
     addInto(value.health, sources.dragon.health);
     addInto(value.strength, sources.dragon.strength);
     addInto(value.special, sources.dragon.special);
+    for (const row of dragonRows(sources.dragon)) {
+      addContribution(value, row);
+      if (setup.marchType === 'arena') addContribution(value, row.againstPlayers);
+    }
     out.push(toSource(nextId('dragon'), 'Dragon', 'dragon', value));
   }
 
