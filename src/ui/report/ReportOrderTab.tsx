@@ -3,8 +3,6 @@ import { Badge, Box, Button, Group, Stack, Text, UnstyledButton } from '@mantine
 import { ArrowRight, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-import type { ReportSection } from '@/report/apply';
-import { adaptScenario } from '@/report/apply';
 import { unitNamed } from '@/report/names';
 import { compareHitOrder, placements } from '@/report/order';
 import type { Placement } from '@/report/order';
@@ -290,21 +288,12 @@ function FirstDifference({ report, comparison }: { report: BattleReport; compari
   );
 }
 
-export function ReportOrderTab({
-  report,
-  ticked,
-}: {
-  report: BattleReport;
-  ticked: ReadonlySet<ReportSection>;
-}) {
+export function ReportOrderTab({ report }: { report: BattleReport }) {
   const profile = useStore(selectActiveProfile);
   const setup = useStore(selectActiveSetup);
   if (profile === undefined || setup === undefined) return null;
-  const adapted = adaptScenario(report, profile, setup, ticked);
-  const request = buildStackRequest(
-    { ...profile, sources: adapted.sources, troops: adapted.troops },
-    { ...setup, marchType: adapted.marchType, active: adapted.active },
-  );
+  // B-66: the saved account and the active setup, as the battle summary reads them; the Adapt ticks do not enter.
+  const request = buildStackRequest(profile, setup);
   const hits = compareHitOrder(report, request);
   return (
     <Stack gap="md">

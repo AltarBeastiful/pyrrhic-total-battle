@@ -58,7 +58,7 @@ describe.each(PATHS)('the Battle order tab, hit order, %s path', (_name, kernel)
     // The board: the report's place on the left, Pyrrhic's on the right, the shift as a badge.
     const left = screen.getByRole('button', { name: /^Report place 1: Rider I(,|$)/ });
     expect(left.getAttribute('aria-pressed')).toBe('false');
-    expect(screen.getByRole('button', { name: /^Pyrrhic place 1: Swordsman I/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Pyrrhic place 1: Stone Gargoyle/ })).toBeTruthy();
     const moved = screen.getByRole('button', { name: /^Pyrrhic place \d+: Rider I(,|$)/ });
     expect(within(moved).getByText(/^[▲▼] \d+$/)).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Report place 25: Arbalester/ })).toBeTruthy();
@@ -70,6 +70,45 @@ describe.each(PATHS)('the Battle order tab, hit order, %s path', (_name, kernel)
     // The strike-order comparison is gone (2026-12-15): the hit board says it all.
     expect(screen.queryByText(/Who strikes first/)).toBeNull();
     expect(screen.queryByRole('table')).toBeNull();
+  });
+
+  test('B-66: Pyrrhic column ranks with the saved account, whatever the Adapt ticks', () => {
+    const pyrrhicColumn = () =>
+      screen.getAllByRole('button', { name: /^Pyrrhic place \d+:/ }).map((button) => {
+        const label = button.getAttribute('aria-label') ?? '';
+        return /^Pyrrhic place \d+: ([^,]+)/.exec(label)?.[1] ?? label;
+      });
+    const column = (): string[] => {
+      renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+      openOrder(true);
+      const names = pyrrhicColumn();
+      cleanup();
+      return names;
+    };
+    const plain = column();
+    expect(plain[0]).toBe('Stone Gargoyle');
+
+    // The saved account gives the mounted type a health bonus the report's setup does not have.
+    const root = useStore.getState().doc;
+    const profile = root.profiles.find((entry) => entry.id === root.activeProfileId)!;
+    useStore.getState().updateProfile(profile.id, {
+      sources: {
+        ...profile.sources,
+        permanent: profile.sources.permanent.map((entry, index) =>
+          index === 0 ? { ...entry, health: { mounted: 500 } } : entry,
+        ),
+      },
+    });
+    const boosted = column();
+    // Total health per stack (count x health, mounted multiplied): a mounted stack now falls first.
+    expect(boosted[0]).toBe('Battle Boar');
+    expect(boosted).not.toEqual(plain);
+
+    // Ticking or unticking Adapt sections leaves the column where it was.
+    renderWithTheme(<ReportImportDialog text={sample} onClose={() => {}} />);
+    for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box);
+    openOrder(true);
+    expect(pyrrhicColumn()).toEqual(boosted);
   });
 });
 
