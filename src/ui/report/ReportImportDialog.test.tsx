@@ -15,6 +15,7 @@ import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store'
 import { renderWithTheme } from '@/ui/kit/testRender';
 
 import sample from '../../report/fixtures/pyrrhic-v1-arachne-loss.json?raw';
+import full from '../../report/fixtures/pyrrhic-v1-arachne-full.json?raw';
 import { ReportImportDialog } from './ReportImportDialog';
 
 beforeEach(() => {
@@ -350,6 +351,33 @@ test('B-69: a report on a target that is no epic monster shows no epic metric', 
   expect(tileShares(panel).map(([metric]) => metric)).toEqual(['strength', 'health']);
   expect(panel.querySelector('[data-metric="epic"]')).toBeNull();
   expect(within(panel).queryByRole('img', { name: EPIC })).toBeNull();
+});
+
+test('B-70: the figures by source, with a dash and a warning for the side that has nothing', () => {
+  const panel = openBonuses(full);
+  const table = within(panel).getByRole('table', { name: 'By source' });
+  expect([...table.querySelectorAll('tbody')].map((body) => body.getAttribute('data-category'))).toEqual([
+    'captains',
+    'artifacts',
+    'equipment',
+    'research',
+    'other',
+  ]);
+  expect(within(table).getByRole('columnheader', { name: 'Report' })).toBeTruthy();
+  expect(within(table).getByRole('columnheader', { name: 'Pyrrhic' })).toBeTruthy();
+  // A fresh account has no research; the report names no VIP, clan or title.
+  const research = table.querySelector<HTMLElement>('tbody[data-category="research"]')!;
+  expect(within(research).getAllByRole('img', { name: 'Not in Pyrrhic' })).toHaveLength(2);
+  const other = table.querySelector<HTMLElement>('tbody[data-category="other"]')!;
+  expect(within(other).getAllByRole('img', { name: 'Not in the report' })).toHaveLength(2);
+  expect(table.textContent).not.toMatch(/(^|[^\d.])0(\.0)?%/);
+});
+
+test('B-70: a source row opens onto the entry names', () => {
+  const panel = openBonuses(full);
+  expect(panel.textContent).not.toContain('Cleopatra, level 100');
+  fireEvent.click(within(panel).getByRole('button', { name: 'Captains' }));
+  expect(panel.textContent).toContain('Cleopatra, level 100');
 });
 
 test('applying raises each row’s highest unlocked tier to the highest the report fought with', () => {

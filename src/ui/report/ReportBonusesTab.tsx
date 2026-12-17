@@ -16,18 +16,27 @@ import {
   Progress,
   SimpleGrid,
   Stack,
+  Table,
   Text,
   Tooltip,
   UnstyledButton,
 } from '@mantine/core';
-import { ArrowRight, Check, ChevronDown, ChevronRight, ChevronUp, FileText } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  FileText,
+  TriangleAlert,
+} from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { aggregateBonuses } from '@/engine/bonuses';
 import type { ReportSection } from '@/report/apply';
 import { adaptScenario, isEpicTarget } from '@/report/apply';
-import { biggestGap, compareBonuses, gapLevel, METRICS, recapBonuses } from '@/report/compare';
+import { biggestGap, compareBonuses, gapLevel, METRICS, recapBonuses, shareOf } from '@/report/compare';
 import type {
   Figures,
   GapLevel,
@@ -38,6 +47,8 @@ import type {
   RecapRow,
   RecapTotal,
 } from '@/report/compare';
+import { recapBySource } from '@/report/sources';
+import type { SourceCategory, SourceRow } from '@/report/sources';
 import type { BattleReport } from '@/report/parse';
 import { resolveSources } from '@/state/derive';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
@@ -404,6 +415,119 @@ function GroupCard({ group }: { group: RecapGroup }) {
   );
 }
 
+const CATEGORY_LABEL: Record<SourceCategory, string> = {
+  captains: 'Captains',
+  artifacts: 'Artifacts',
+  equipment: 'Equipment',
+  research: 'Research',
+  other: 'VIP, clan, titles, other',
+};
+
+/** One side's figure of a source; a side with nothing is a dash and a warning, never 0 %. */
+function SideFigure({ value, missing }: { value: number | null; missing: string }) {
+  if (value !== null) return <>{pct(value)}</>;
+  return (
+    <Group gap={4} wrap="nowrap" justify="flex-end" c="var(--mantine-color-brass-text)">
+      <Box component="span" role="img" aria-label={missing} style={{ display: 'inline-flex' }}>
+        <TriangleAlert size={14} aria-hidden />
+      </Box>
+      <span aria-hidden>{'\u2013'}</span>
+    </Group>
+  );
+}
+
+/** One category: a line per metric; its name opens the entries behind both sides. */
+function SourceBody({ row }: { row: SourceRow }) {
+  const [open, setOpen] = useState(false);
+  const metrics = METRICS.flatMap((metric) => {
+    const figure = row[metric];
+    return figure === null ? [] : [{ metric, figure }];
+  });
+  return (
+    <Table.Tbody data-category={row.category}>
+      <Table.Tr>
+        <Table.Th colSpan={4} fw={600}>
+          <UnstyledButton
+            aria-expanded={open}
+            onClick={() => {
+              setOpen(!open);
+            }}
+            fz="inherit"
+            fw="inherit"
+          >
+            <Group gap={4} wrap="nowrap">
+              {open ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
+              {CATEGORY_LABEL[row.category]}
+            </Group>
+          </UnstyledButton>
+        </Table.Th>
+      </Table.Tr>
+      {metrics.map(({ metric, figure: { report, pyrrhic } }) => {
+        const both =
+          report === null || pyrrhic === null
+            ? null
+            : { gap: report - pyrrhic, share: shareOf({ report, pyrrhic }) };
+        return (
+          <Table.Tr key={metric} data-metric={metric}>
+            <Table.Td pl={24}>
+              <MetricGlyph metric={metric} scale={0.9} />
+            </Table.Td>
+            <Table.Td ta="right">
+              <SideFigure value={report} missing="Not in the report" />
+            </Table.Td>
+            <Table.Td ta="right">
+              <SideFigure value={pyrrhic} missing="Not in Pyrrhic" />
+            </Table.Td>
+            <Table.Td ta="right">{both !== null && <ShareChip figure={both} size="md" />}</Table.Td>
+          </Table.Tr>
+        );
+      })}
+      {open && (
+        <Table.Tr>
+          <Table.Td colSpan={4}>
+            <SimpleGrid cols={2} spacing="xs">
+              {(['report', 'pyrrhic'] as const).map((side) => (
+                <Stack key={side} gap={2}>
+                  <Text size="sm" c="dimmed">
+                    {side === 'report' ? 'Report' : 'Pyrrhic'}
+                  </Text>
+                  {row.names[side].map((name) => (
+                    <Text key={name} size="sm">
+                      {name}
+                    </Text>
+                  ))}
+                  {row.names[side].length === 0 && <Text size="sm">{'\u2013'}</Text>}
+                </Stack>
+              ))}
+            </SimpleGrid>
+          </Table.Td>
+        </Table.Tr>
+      )}
+    </Table.Tbody>
+  );
+}
+
+/** B-70: what is being compared, source by source. */
+function BySource({ rows }: { rows: readonly SourceRow[] }) {
+  return (
+    <Paper withBorder radius="md" px={4} py={4} maw={570}>
+      <Table aria-label="By source" fz="0.8125rem" horizontalSpacing={4} verticalSpacing={2}>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>By source</Table.Th>
+            <Table.Th ta="right">Report</Table.Th>
+            <Table.Th ta="right">Pyrrhic</Table.Th>
+            <Table.Th />
+          </Table.Tr>
+        </Table.Thead>
+        {rows.map((row) => (
+          <SourceBody key={row.category} row={row} />
+        ))}
+      </Table>
+    </Paper>
+  );
+}
+
 export function ReportBonusesTab({
   report,
   ticked,
@@ -415,20 +539,13 @@ export function ReportBonusesTab({
   const setup = useStore(selectActiveSetup);
   if (profile === undefined || setup === undefined) return null;
   const adapted = adaptScenario(report, profile, setup, ticked);
-  const totalsOn = (marchType: typeof adapted.marchType) =>
-    aggregateBonuses(
-      resolveSources(
-        { ...profile, sources: adapted.sources },
-        { ...setup, marchType, active: adapted.active },
-      ),
-    );
+  const sourcesOn = (marchType: typeof adapted.marchType) =>
+    resolveSources({ ...profile, sources: adapted.sources }, { ...setup, marchType, active: adapted.active });
   // B-69: against an epic monster the epic figure is read as on an epic march, whatever is ticked or saved.
+  const plain = sourcesOn(adapted.marchType);
+  const epic = isEpicTarget(report.target.name) ? sourcesOn('epic') : null;
   const recap = recapBonuses(
-    compareBonuses(
-      report.unitBonuses,
-      totalsOn(adapted.marchType),
-      isEpicTarget(report.target.name) ? totalsOn('epic') : null,
-    ),
+    compareBonuses(report.unitBonuses, aggregateBonuses(plain), epic && aggregateBonuses(epic)),
   );
   return (
     <Stack gap="md">
@@ -438,6 +555,7 @@ export function ReportBonusesTab({
           return total === null ? null : <TotalTile key={metric} metric={metric} total={total} />;
         })}
       </SimpleGrid>
+      <BySource rows={recapBySource(report, plain, epic)} />
       <Legend />
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" style={{ alignItems: 'start' }}>
         {recap.groups.map((group) => (

@@ -64,6 +64,15 @@ export interface ReportUnitBonus {
   crit: number;
   /** Strength that only counts against an epic monster; not part of `strength`. */
   epicStrength: number;
+  /** B-70: every effect behind the figures above but crit, as the report names it. */
+  sources: ReportSource[];
+}
+
+/** One effect's part of a unit's strength, strength against epic monsters, or health. */
+export interface ReportSource {
+  name: string;
+  stat: 'strength' | 'epic' | 'health';
+  percent: number;
 }
 
 export interface ReportHit {
