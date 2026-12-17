@@ -4,7 +4,7 @@
  * what the account holds once the owner presses Apply. The sample is the 2026-12-15 Arachne's Swarm level 50
  * attack (a loss), trimmed to the fields the importer reads.
  */
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
 import { signatureOf } from '@/report/equipment';
@@ -223,161 +223,30 @@ test('a piece the account has no entry for is never added', () => {
   expect(profile().sources.equipment).toEqual([]);
 });
 
-test('a Bonuses bar is Pyrrhic as a share of the report, so the gap can be read', () => {
-  open(sample);
-  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
-  const bars = [...document.querySelectorAll('[data-share]')];
-  expect(bars.length).toBeGreaterThan(0);
-  const shares = bars.map((bar) => Number(bar.getAttribute('data-share')));
-  for (const share of shares) expect(share).toBeLessThanOrEqual(100);
-  expect(new Set(shares).size).toBeGreaterThan(1);
-});
-
-test('the Bonuses tab has no minus sign and every chip is a share with an arrow and a level', () => {
-  open(sample);
-  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
-  const panel = screen.getByRole('tabpanel');
-  expect(panel.textContent).not.toMatch(/[−-]\s?\d/);
-  const chips = [...panel.querySelectorAll('[data-share-text]')];
-  expect(chips.length).toBeGreaterThan(4);
-  for (const chip of chips) expect(chip.getAttribute('data-share-text')).toMatch(/^\d+(\.\d)? %$/);
-  // The group rows carry no raw figures (they wait in a tooltip); the legend appears once.
-  for (const row of panel.querySelectorAll('[data-group] button')) expect(row.textContent).not.toMatch(/→/);
-  expect(panel.querySelectorAll('[data-legend]')).toHaveLength(1);
-});
-
-test('the sample reads as shares: tiles 57 % strength, 100 % epic and 91 % health', () => {
-  open(sample);
-  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
-  const panel = screen.getByRole('tabpanel');
-  const tiles = [...panel.querySelectorAll('[data-gap-level]')].filter(
-    (node) => node.tagName === 'DIV' && node.className.includes('Paper'),
-  );
-  expect(
-    tiles.map((tile) => tile.querySelector('[data-share-text]')!.getAttribute('data-share-text')),
-  ).toEqual(['57 %', '100 %', '91 %']);
-  const guardsmen = panel.querySelector('[data-group="guardsmen"]')!;
-  expect(
-    [...guardsmen.querySelectorAll(':scope > button [data-share-text]')].map((chip) =>
-      chip.getAttribute('data-share-text'),
-    ),
-  ).toEqual(['53 %', '100 %', '82 %']);
-});
-
-test('the Bonuses tab opens on two totals and a card per group', () => {
-  open(sample);
-  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
-
-  const cards = [...document.querySelectorAll('[data-group]')].map((card) => card.getAttribute('data-group'));
-  expect(cards.length).toBeGreaterThan(0);
-  expect(document.querySelectorAll('[data-gap-level]').length).toBeGreaterThan(2);
-  // A flat group is one collapsed line and does not open.
-  for (const flat of document.querySelectorAll('[data-group][data-flat]'))
-    expect(flat.querySelector('button')).toBeNull();
-});
-
-test('a group opens onto merged lines: identical units share one line with a tier range', async () => {
-  open(sample);
-  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
-  fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
-
-  const lines = await screen.findAllByRole('listitem', { name: /^(ARC|RD|SP) I II III IV/ });
-  expect(lines).toHaveLength(3);
-  const unit = lines[0]!;
-  expect(within(unit).getByText(/^(ARC|RD|SP)$/)).toBeTruthy();
-  expect(unit.getAttribute('data-tiers')).toBe('1,2,3,4');
-  expect(unit.querySelectorAll('[data-gap-level]')).toHaveLength(3);
-});
-
 const openBonuses = (text: string) => {
   open(text);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
   return screen.getByRole('tabpanel');
 };
-const tileShares = (panel: HTMLElement) =>
-  [...panel.querySelectorAll('[data-tile]')].map((tile) => [
-    tile.getAttribute('data-tile'),
-    tile.querySelector('[data-share-text]')!.getAttribute('data-share-text'),
-  ]);
-const EPIC = 'strength against epic monsters';
 
-test('B-69: plain strength and epic strength each have a tile, a group line and a unit chip', async () => {
-  const panel = openBonuses(sample);
-  expect(tileShares(panel).map(([metric]) => metric)).toEqual(['strength', 'epic', 'health']);
-  const guardsmen = panel.querySelector<HTMLElement>('[data-group="guardsmen"]')!;
-  expect(
-    [...guardsmen.querySelectorAll(':scope > button [data-metric]')].map((n) =>
-      n.getAttribute('data-metric'),
-    ),
-  ).toEqual(['strength', 'epic', 'health']);
-  expect(within(guardsmen).getAllByRole('img', { name: EPIC }).length).toBeGreaterThan(0);
-  fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
-  const unit = await screen.findByRole('listitem', { name: /^RD I II III IV/ });
-  expect(unit.querySelectorAll('[data-gap-level]')).toHaveLength(3);
-});
-
-test('B-69: a unit tooltip gives the report\u2019s plain strength and its epic strength apart', async () => {
-  openBonuses(sample);
-  fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
-  const unit = await screen.findByRole('listitem', { name: /^RD I II III IV/ });
-  fireEvent.mouseEnter(unit.querySelector('[data-metric="strength"]')!);
-  expect((await screen.findByRole('tooltip')).textContent).toMatch(/439\.8% →/);
-  fireEvent.mouseLeave(unit.querySelector('[data-metric="strength"]')!);
-  fireEvent.mouseEnter(unit.querySelector('[data-metric="epic"]')!);
-  await waitFor(() => {
-    expect(screen.getByRole('tooltip').textContent).toMatch(/257\.0% →/);
-  });
-});
-
-test('B-69: unticking the target and march type leaves the epic figures as they are', () => {
-  const epicTile = () => tileShares(screen.getByRole('tabpanel')).find(([metric]) => metric === 'epic');
-  updateSources(profile().id, (sources) => ({
-    ...sources,
-    captains: [{ id: 'a', captainId: 'leonidas', level: 66, star: 2 }],
-  }));
-  openBonuses(sample);
-  const before = epicTile();
-  fireEvent.click(screen.getByRole('tab', { name: /Adapt/ }));
-  fireEvent.click(screen.getByRole('checkbox', { name: 'Target and march type' }));
-  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
-  expect(setup().marchType).not.toBe('epic');
-  expect(epicTile()).toEqual(before);
-});
-
-test('B-69: a report on a target that is no epic monster shows no epic metric', () => {
-  const panel = openBonuses(
-    edited((report) => ((report.meta.target as { name: string }).name = 'Troll Camp')),
-  );
-  expect(tileShares(panel).map(([metric]) => metric)).toEqual(['strength', 'health']);
-  expect(panel.querySelector('[data-metric="epic"]')).toBeNull();
-  expect(within(panel).queryByRole('img', { name: EPIC })).toBeNull();
-});
-
-test('B-70: the figures by source, with a dash and a warning for the side that has nothing', () => {
+test('B-75: the Bonuses tab heads the fight and lists one stat and one scope a row, Pyrrhic then battle', () => {
   const panel = openBonuses(full);
-  const table = within(panel).getByRole('table', { name: 'By source' });
-  expect([...table.querySelectorAll('tbody')].map((body) => body.getAttribute('data-category'))).toEqual([
-    'captains',
-    'artifacts',
-    'equipment',
-    'research',
-    'other',
-  ]);
-  expect(within(table).getByRole('columnheader', { name: 'Report' })).toBeTruthy();
-  expect(within(table).getByRole('columnheader', { name: 'Pyrrhic' })).toBeTruthy();
-  // A fresh account has no research; the report names no VIP, clan or title.
-  const research = table.querySelector<HTMLElement>('tbody[data-category="research"]')!;
-  expect(within(research).getAllByRole('img', { name: 'Not in Pyrrhic' })).toHaveLength(2);
-  const other = table.querySelector<HTMLElement>('tbody[data-category="other"]')!;
-  expect(within(other).getAllByRole('img', { name: 'Not in the report' })).toHaveLength(2);
-  expect(table.textContent).not.toMatch(/(^|[^\d.])0(\.0)?%/);
+  expect(within(panel).getByText('Leonidas, Cleopatra, Aurora · 15 Dec')).toBeTruthy();
+  const army = within(panel).getByRole('region', { name: 'Army' });
+  expect(within(army).getByText('Pyrrhic')).toBeTruthy();
+  expect(within(army).getByText('Battle')).toBeTruthy();
+  expect(within(army).getByRole('listitem', { name: /^Army strength, not listed: Pyrrhic/ })).toBeTruthy();
+  const types = within(panel).getByRole('region', { name: 'By type' });
+  expect(within(types).getByRole('listitem', { name: /^Monsters double damage, / })).toBeTruthy();
 });
 
-test('B-70: a source row opens onto the entry names', () => {
+test('B-75: a candidate is marked possible, and what agrees is folded away', () => {
   const panel = openBonuses(full);
-  expect(panel.textContent).not.toContain('Cleopatra, level 100');
-  fireEvent.click(within(panel).getByRole('button', { name: 'Captains' }));
-  expect(panel.textContent).toContain('Cleopatra, level 100');
+  expect(within(panel).getAllByLabelText(/^possible: /).length).toBeGreaterThan(0);
+  const match = within(panel).getByRole('button', { name: 'Match' });
+  expect(match.getAttribute('aria-expanded')).toBe('false');
+  fireEvent.click(match);
+  expect(match.getAttribute('aria-expanded')).toBe('true');
 });
 
 test('applying raises each row’s highest unlocked tier to the highest the report fought with', () => {
@@ -531,8 +400,9 @@ test('the pieces that match nothing are listed with the report slot', () => {
 
 test('Adapt does not repeat the target and captains the section cards already show', () => {
   open(sample);
-  expect(screen.queryByText('Target')).toBeNull();
-  expect(screen.queryByText('Captains', { selector: 'span' })).toBeNull();
+  const panel = screen.getByRole('tabpanel');
+  expect(within(panel).queryByText('Target')).toBeNull();
+  expect(within(panel).queryByText('Captains', { selector: 'span' })).toBeNull();
   expect(screen.getByRole('checkbox', { name: 'Captains' })).toBeTruthy();
 });
 

@@ -14,6 +14,7 @@ import type {
   ReportPiece,
   ReportSource,
   ReportStat,
+  ReportStep,
 } from './parse';
 import { NOT_A_REPORT, TESTED_DECODER_VERSIONS, TESTED_GAME_DATA } from './constants';
 import { plain, unitNamed } from './names';
@@ -27,6 +28,7 @@ const v1Schema = z.object({
     entry_id: z.string(),
     type: z.string(),
     state: z.string(),
+    created: z.number().nullable().optional(),
     decoder_version: z.number().nullable().optional(),
     game_data: z.string().nullable().optional(),
     target: z.object({ id: z.number(), name: z.string(), level: z.number() }),
@@ -87,6 +89,10 @@ const v1Schema = z.object({
       side: z.string(),
       striker_unit: z.number(),
       target_unit: z.number().optional(),
+      striker_count: z.number().optional(),
+      damage: z.number().optional(),
+      bonus_damage: z.number().optional(),
+      crit_damage: z.number().optional(),
       target_count_after: z.number().optional(),
     }),
   ),
@@ -127,11 +133,12 @@ const STAT: Record<string, string> = {
   strength_vs_epic_monsters: 'UNIT_POWER_EPIC_MONSTERS',
 };
 
-/** The report's stat names the Bonuses tab compares, as its metrics. */
+/** The report's stat names the Bonuses tab compares. */
 const METRIC: Record<string, ReportSource['stat']> = {
   strength: 'strength',
   health: 'health',
   strength_vs_epic_monsters: 'epic',
+  crit: 'crit',
 };
 
 const stats = (lines: readonly { stat: string; pct: number }[]): ReportStat[] =>
@@ -262,9 +269,11 @@ export function parseV1(json: unknown): ParsedReport {
       health: bonus?.health_pct ?? 0,
       crit: bonus?.crit_pct ?? 0,
       epicStrength: bonus?.strength_vs_epic_monsters_pct ?? 0,
-      sources: (bonus?.sources ?? []).flatMap(({ name, stat, pct }) => {
+      baseStrength: unit.strength ?? 0,
+      baseHealth: unit.health ?? 0,
+      sources: (bonus?.sources ?? []).flatMap(({ effect_id, name, stat, pct }) => {
         const metric = METRIC[stat];
-        return metric === undefined ? [] : [{ name, stat: metric, percent: pct }];
+        return metric === undefined ? [] : [{ effectId: effect_id, name, stat: metric, percent: pct }];
       }),
     };
   });
@@ -277,11 +286,29 @@ export function parseV1(json: unknown): ParsedReport {
       stars: captain.stars,
     }))
     .sort((a, b) => a.slot - b.slot);
+  const steps: ReportStep[] = data.steps.flatMap((step) =>
+    step.side !== 'A' && step.side !== 'D'
+      ? []
+      : [
+          {
+            side: step.side,
+            striker: step.striker_unit,
+            target: step.target_unit ?? null,
+            strikers: step.striker_count ?? 0,
+            damage: step.damage ?? 0,
+            bonusDamage: step.bonus_damage ?? 0,
+            critDamage: step.crit_damage ?? 0,
+            countAfter: step.target_count_after ?? null,
+          },
+        ],
+  );
   return {
     ok: true,
     report: {
       entryId: meta.entry_id,
       target: { name: meta.target.name, level: meta.target.level },
+      fought: meta.created ?? null,
+      steps,
       captains,
       artifacts: artifactsOf(data),
       hitOrder,

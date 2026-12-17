@@ -64,15 +64,44 @@ export interface ReportUnitBonus {
   crit: number;
   /** Strength that only counts against an epic monster; not part of `strength`. */
   epicStrength: number;
-  /** B-70: every effect behind the figures above but crit, as the report names it. */
+  /** B-75: the unit's own strength and health in the report, before any bonus. */
+  baseStrength: number;
+  baseHealth: number;
+  /** Every effect behind the figures above. */
   sources: ReportSource[];
 }
 
-/** One effect's part of a unit's strength, strength against epic monsters, or health. */
+/** One effect's part of a unit's strength, strength against epic monsters, health or double damage chance. */
 export interface ReportSource {
+  effectId: number;
   name: string;
-  stat: 'strength' | 'epic' | 'health';
+  stat: 'strength' | 'epic' | 'health' | 'crit';
   percent: number;
+}
+
+/** One hit of the battle: `side` A is ours. */
+export interface ReportStep {
+  side: 'A' | 'D';
+  striker: number;
+  target: number | null;
+  strikers: number;
+  damage: number;
+  /** The part of `damage` from strength against the target. */
+  bonusDamage: number;
+  critDamage: number;
+  /** Units of the target left standing; null when the report does not say. */
+  countAfter: number | null;
+}
+
+/** What {@link measureUnlisted} reads of one unit of the army; the listed figures are the report's totals. */
+export interface MeasuredUnit {
+  unitId: number;
+  count: number;
+  baseStrength: number;
+  baseHealth: number;
+  /** Strength listed, against epic monsters included. */
+  listedStrength: number;
+  listedHealth: number;
 }
 
 export interface ReportHit {
@@ -85,6 +114,10 @@ export interface ReportHit {
 export interface BattleReport {
   entryId: string;
   target: { name: string; level: number };
+  /** When the battle was fought, in Unix seconds; null when the report does not say. */
+  fought: number | null;
+  /** B-75: the battle's hits, in order. */
+  steps: ReportStep[];
   /** In march slot order. */
   captains: ReportCaptain[];
   /** In captain slot order. */
