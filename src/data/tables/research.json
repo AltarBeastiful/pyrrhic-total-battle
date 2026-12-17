@@ -1,0 +1,8978 @@
+[
+  {
+    "id": 800,
+    "name": "Ranged units' strength I",
+    "tree": "Hall of Fame",
+    "group": "hallOfFame",
+    "levels": [
+      {
+        "effectId": 53000,
+        "strength": {
+          "army": 0.5
+        }
+      },
+      {
+        "effectId": 53001,
+        "strength": {
+          "army": 1
+        }
+      },
+      {
+        "effectId": 53002,
+        "strength": {
+          "army": 1.5
+        }
+      },
+      {
+        "effectId": 53003,
+        "strength": {
+          "army": 2
+        }
+      },
+      {
+        "effectId": 53004,
+        "strength": {
+          "army": 2.5
+        }
+      },
+      {
+        "effectId": 53005,
+        "strength": {
+          "army": 3
+        }
+      },
+      {
+        "effectId": 53006,
+        "strength": {
+          "army": 3.5
+        }
+      },
+      {
+        "effectId": 53007,
+        "strength": {
+          "army": 4
+        }
+      },
+      {
+        "effectId": 53008,
+        "strength": {
+          "army": 4.5
+        }
+      },
+      {
+        "effectId": 53009,
+        "strength": {
+          "army": 5
+        }
+      },
+      {
+        "effectId": 53010,
+        "strength": {
+          "army": 6
+        }
+      },
+      {
+        "effectId": 53011,
+        "strength": {
+          "army": 7
+        }
+      },
+      {
+        "effectId": 53012,
+        "strength": {
+          "army": 8
+        }
+      },
+      {
+        "effectId": 53013,
+        "strength": {
+          "army": 9
+        }
+      },
+      {
+        "effectId": 53014,
+        "strength": {
+          "army": 10
+        }
+      },
+      {
+        "effectId": 53015,
+        "strength": {
+          "army": 11
+        }
+      },
+      {
+        "effectId": 53016,
+        "strength": {
+          "army": 12
+        }
+      },
+      {
+        "effectId": 53017,
+        "strength": {
+          "army": 13
+        }
+      },
+      {
+        "effectId": 53018,
+        "strength": {
+          "army": 14
+        }
+      },
+      {
+        "effectId": 53019,
+        "strength": {
+          "army": 15
+        }
+      },
+      {
+        "effectId": 53020,
+        "strength": {
+          "army": 15.75
+        }
+      },
+      {
+        "effectId": 53021,
+        "strength": {
+          "army": 16.5
+        }
+      },
+      {
+        "effectId": 53022,
+        "strength": {
+          "army": 17.25
+        }
+      },
+      {
+        "effectId": 53023,
+        "strength": {
+          "army": 18
+        }
+      },
+      {
+        "effectId": 53024,
+        "strength": {
+          "army": 18.75
+        }
+      },
+      {
+        "effectId": 53025,
+        "strength": {
+          "army": 19.5
+        }
+      },
+      {
+        "effectId": 53026,
+        "strength": {
+          "army": 20.25
+        }
+      },
+      {
+        "effectId": 53027,
+        "strength": {
+          "army": 21
+        }
+      },
+      {
+        "effectId": 53028,
+        "strength": {
+          "army": 21.75
+        }
+      },
+      {
+        "effectId": 53029,
+        "strength": {
+          "army": 22.5
+        }
+      },
+      {
+        "effectId": 53030,
+        "strength": {
+          "army": 23.25
+        }
+      },
+      {
+        "effectId": 53031,
+        "strength": {
+          "army": 24
+        }
+      },
+      {
+        "effectId": 53032,
+        "strength": {
+          "army": 24.75
+        }
+      },
+      {
+        "effectId": 53033,
+        "strength": {
+          "army": 25.5
+        }
+      },
+      {
+        "effectId": 53034,
+        "strength": {
+          "army": 26.25
+        }
+      },
+      {
+        "effectId": 53035,
+        "strength": {
+          "army": 27
+        }
+      },
+      {
+        "effectId": 53036,
+        "strength": {
+          "army": 27.75
+        }
+      },
+      {
+        "effectId": 53037,
+        "strength": {
+          "army": 28.5
+        }
+      },
+      {
+        "effectId": 53038,
+        "strength": {
+          "army": 29.25
+        }
+      },
+      {
+        "effectId": 53039,
+        "strength": {
+          "army": 30
+        }
+      },
+      {
+        "effectId": 53040,
+        "strength": {
+          "army": 30.75
+        }
+      },
+      {
+        "effectId": 53041,
+        "strength": {
+          "army": 31.5
+        }
+      },
+      {
+        "effectId": 53042,
+        "strength": {
+          "army": 32.25
+        }
+      },
+      {
+        "effectId": 53043,
+        "strength": {
+          "army": 33
+        }
+      },
+      {
+        "effectId": 53044,
+        "strength": {
+          "army": 33.75
+        }
+      },
+      {
+        "effectId": 53045,
+        "strength": {
+          "army": 34.5
+        }
+      },
+      {
+        "effectId": 53046,
+        "strength": {
+          "army": 35.25
+        }
+      },
+      {
+        "effectId": 53047,
+        "strength": {
+          "army": 36
+        }
+      },
+      {
+        "effectId": 53048,
+        "strength": {
+          "army": 36.75
+        }
+      },
+      {
+        "effectId": 53049,
+        "strength": {
+          "army": 37.5
+        }
+      },
+      {
+        "effectId": 53050,
+        "strength": {
+          "army": 38.25
+        }
+      },
+      {
+        "effectId": 53051,
+        "strength": {
+          "army": 39
+        }
+      },
+      {
+        "effectId": 53052,
+        "strength": {
+          "army": 39.75
+        }
+      },
+      {
+        "effectId": 53053,
+        "strength": {
+          "army": 40.5
+        }
+      },
+      {
+        "effectId": 53054,
+        "strength": {
+          "army": 41.25
+        }
+      },
+      {
+        "effectId": 53055,
+        "strength": {
+          "army": 42
+        }
+      },
+      {
+        "effectId": 53056,
+        "strength": {
+          "army": 42.75
+        }
+      },
+      {
+        "effectId": 53057,
+        "strength": {
+          "army": 43.5
+        }
+      },
+      {
+        "effectId": 53058,
+        "strength": {
+          "army": 44.25
+        }
+      },
+      {
+        "effectId": 53059,
+        "strength": {
+          "army": 45
+        }
+      },
+      {
+        "effectId": 53060,
+        "strength": {
+          "army": 46
+        }
+      },
+      {
+        "effectId": 53061,
+        "strength": {
+          "army": 47
+        }
+      },
+      {
+        "effectId": 53062,
+        "strength": {
+          "army": 48
+        }
+      },
+      {
+        "effectId": 53063,
+        "strength": {
+          "army": 49
+        }
+      },
+      {
+        "effectId": 53064,
+        "strength": {
+          "army": 50
+        }
+      },
+      {
+        "effectId": 53065,
+        "strength": {
+          "army": 51
+        }
+      },
+      {
+        "effectId": 53066,
+        "strength": {
+          "army": 52
+        }
+      },
+      {
+        "effectId": 53067,
+        "strength": {
+          "army": 53
+        }
+      },
+      {
+        "effectId": 53068,
+        "strength": {
+          "army": 54
+        }
+      },
+      {
+        "effectId": 53069,
+        "strength": {
+          "army": 55
+        }
+      },
+      {
+        "effectId": 53070,
+        "strength": {
+          "army": 56
+        }
+      },
+      {
+        "effectId": 53071,
+        "strength": {
+          "army": 57
+        }
+      },
+      {
+        "effectId": 53072,
+        "strength": {
+          "army": 58
+        }
+      },
+      {
+        "effectId": 53073,
+        "strength": {
+          "army": 59
+        }
+      },
+      {
+        "effectId": 53074,
+        "strength": {
+          "army": 60
+        }
+      },
+      {
+        "effectId": 53075,
+        "strength": {
+          "army": 61
+        }
+      },
+      {
+        "effectId": 53076,
+        "strength": {
+          "army": 62
+        }
+      },
+      {
+        "effectId": 53077,
+        "strength": {
+          "army": 63
+        }
+      },
+      {
+        "effectId": 53078,
+        "strength": {
+          "army": 64
+        }
+      },
+      {
+        "effectId": 53079,
+        "strength": {
+          "army": 65
+        }
+      },
+      {
+        "effectId": 53080,
+        "strength": {
+          "army": 66.25
+        }
+      },
+      {
+        "effectId": 53081,
+        "strength": {
+          "army": 67.5
+        }
+      },
+      {
+        "effectId": 53082,
+        "strength": {
+          "army": 68.75
+        }
+      },
+      {
+        "effectId": 53083,
+        "strength": {
+          "army": 70
+        }
+      },
+      {
+        "effectId": 53084,
+        "strength": {
+          "army": 71.25
+        }
+      },
+      {
+        "effectId": 53085,
+        "strength": {
+          "army": 72.5
+        }
+      },
+      {
+        "effectId": 53086,
+        "strength": {
+          "army": 73.75
+        }
+      },
+      {
+        "effectId": 53087,
+        "strength": {
+          "army": 75
+        }
+      },
+      {
+        "effectId": 53088,
+        "strength": {
+          "army": 76.25
+        }
+      },
+      {
+        "effectId": 53089,
+        "strength": {
+          "army": 77.5
+        }
+      },
+      {
+        "effectId": 53090,
+        "strength": {
+          "army": 78.75
+        }
+      },
+      {
+        "effectId": 53091,
+        "strength": {
+          "army": 80
+        }
+      },
+      {
+        "effectId": 53092,
+        "strength": {
+          "army": 81.25
+        }
+      },
+      {
+        "effectId": 53093,
+        "strength": {
+          "army": 82.5
+        }
+      },
+      {
+        "effectId": 53094,
+        "strength": {
+          "army": 83.75
+        }
+      },
+      {
+        "effectId": 53095,
+        "strength": {
+          "army": 85
+        }
+      },
+      {
+        "effectId": 53096,
+        "strength": {
+          "army": 86.25
+        }
+      },
+      {
+        "effectId": 53097,
+        "strength": {
+          "army": 87.5
+        }
+      },
+      {
+        "effectId": 53098,
+        "strength": {
+          "army": 88.75
+        }
+      },
+      {
+        "effectId": 53099,
+        "strength": {
+          "army": 90
+        }
+      },
+      {
+        "effectId": 53100,
+        "strength": {
+          "army": 91.5
+        }
+      },
+      {
+        "effectId": 53101,
+        "strength": {
+          "army": 93
+        }
+      },
+      {
+        "effectId": 53102,
+        "strength": {
+          "army": 94.5
+        }
+      },
+      {
+        "effectId": 53103,
+        "strength": {
+          "army": 96
+        }
+      },
+      {
+        "effectId": 53104,
+        "strength": {
+          "army": 97.5
+        }
+      },
+      {
+        "effectId": 53105,
+        "strength": {
+          "army": 99
+        }
+      },
+      {
+        "effectId": 53106,
+        "strength": {
+          "army": 100.5
+        }
+      },
+      {
+        "effectId": 53107,
+        "strength": {
+          "army": 102
+        }
+      },
+      {
+        "effectId": 53108,
+        "strength": {
+          "army": 103.5
+        }
+      },
+      {
+        "effectId": 53109,
+        "strength": {
+          "army": 105
+        }
+      },
+      {
+        "effectId": 53110,
+        "strength": {
+          "army": 106.5
+        }
+      },
+      {
+        "effectId": 53111,
+        "strength": {
+          "army": 108
+        }
+      },
+      {
+        "effectId": 53112,
+        "strength": {
+          "army": 109.5
+        }
+      },
+      {
+        "effectId": 53113,
+        "strength": {
+          "army": 111
+        }
+      },
+      {
+        "effectId": 53114,
+        "strength": {
+          "army": 112.5
+        }
+      },
+      {
+        "effectId": 53115,
+        "strength": {
+          "army": 114
+        }
+      },
+      {
+        "effectId": 53116,
+        "strength": {
+          "army": 115.5
+        }
+      },
+      {
+        "effectId": 53117,
+        "strength": {
+          "army": 117
+        }
+      },
+      {
+        "effectId": 53118,
+        "strength": {
+          "army": 118.5
+        }
+      },
+      {
+        "effectId": 53119,
+        "strength": {
+          "army": 120
+        }
+      },
+      {
+        "effectId": 53120,
+        "strength": {
+          "army": 122
+        }
+      },
+      {
+        "effectId": 53121,
+        "strength": {
+          "army": 124
+        }
+      },
+      {
+        "effectId": 53122,
+        "strength": {
+          "army": 126
+        }
+      },
+      {
+        "effectId": 53123,
+        "strength": {
+          "army": 128
+        }
+      },
+      {
+        "effectId": 53124,
+        "strength": {
+          "army": 130
+        }
+      },
+      {
+        "effectId": 53125,
+        "strength": {
+          "army": 132
+        }
+      },
+      {
+        "effectId": 53126,
+        "strength": {
+          "army": 134
+        }
+      },
+      {
+        "effectId": 53127,
+        "strength": {
+          "army": 136
+        }
+      },
+      {
+        "effectId": 53128,
+        "strength": {
+          "army": 138
+        }
+      },
+      {
+        "effectId": 53129,
+        "strength": {
+          "army": 140
+        }
+      },
+      {
+        "effectId": 53130,
+        "strength": {
+          "army": 142
+        }
+      },
+      {
+        "effectId": 53131,
+        "strength": {
+          "army": 144
+        }
+      },
+      {
+        "effectId": 53132,
+        "strength": {
+          "army": 146
+        }
+      },
+      {
+        "effectId": 53133,
+        "strength": {
+          "army": 148
+        }
+      },
+      {
+        "effectId": 53134,
+        "strength": {
+          "army": 150
+        }
+      },
+      {
+        "effectId": 53135,
+        "strength": {
+          "army": 152
+        }
+      },
+      {
+        "effectId": 53136,
+        "strength": {
+          "army": 154
+        }
+      },
+      {
+        "effectId": 53137,
+        "strength": {
+          "army": 156
+        }
+      },
+      {
+        "effectId": 53138,
+        "strength": {
+          "army": 158
+        }
+      },
+      {
+        "effectId": 53139,
+        "strength": {
+          "army": 160
+        }
+      },
+      {
+        "effectId": 53140,
+        "strength": {
+          "army": 161.5
+        }
+      },
+      {
+        "effectId": 53141,
+        "strength": {
+          "army": 163
+        }
+      },
+      {
+        "effectId": 53142,
+        "strength": {
+          "army": 164.5
+        }
+      },
+      {
+        "effectId": 53143,
+        "strength": {
+          "army": 166
+        }
+      },
+      {
+        "effectId": 53144,
+        "strength": {
+          "army": 167.5
+        }
+      },
+      {
+        "effectId": 53145,
+        "strength": {
+          "army": 169
+        }
+      },
+      {
+        "effectId": 53146,
+        "strength": {
+          "army": 170.5
+        }
+      },
+      {
+        "effectId": 53147,
+        "strength": {
+          "army": 172
+        }
+      },
+      {
+        "effectId": 53148,
+        "strength": {
+          "army": 173.5
+        }
+      },
+      {
+        "effectId": 53149,
+        "strength": {
+          "army": 175
+        }
+      },
+      {
+        "effectId": 53150,
+        "strength": {
+          "army": 176.5
+        }
+      },
+      {
+        "effectId": 53151,
+        "strength": {
+          "army": 178
+        }
+      },
+      {
+        "effectId": 53152,
+        "strength": {
+          "army": 179.5
+        }
+      },
+      {
+        "effectId": 53153,
+        "strength": {
+          "army": 181
+        }
+      },
+      {
+        "effectId": 53154,
+        "strength": {
+          "army": 182.5
+        }
+      },
+      {
+        "effectId": 53155,
+        "strength": {
+          "army": 184
+        }
+      },
+      {
+        "effectId": 53156,
+        "strength": {
+          "army": 185.5
+        }
+      },
+      {
+        "effectId": 53157,
+        "strength": {
+          "army": 187
+        }
+      },
+      {
+        "effectId": 53158,
+        "strength": {
+          "army": 188.5
+        }
+      },
+      {
+        "effectId": 53159,
+        "strength": {
+          "army": 190
+        }
+      },
+      {
+        "effectId": 53160,
+        "strength": {
+          "army": 193
+        }
+      },
+      {
+        "effectId": 53161,
+        "strength": {
+          "army": 196
+        }
+      },
+      {
+        "effectId": 53162,
+        "strength": {
+          "army": 199
+        }
+      },
+      {
+        "effectId": 53163,
+        "strength": {
+          "army": 202
+        }
+      },
+      {
+        "effectId": 53164,
+        "strength": {
+          "army": 205
+        }
+      },
+      {
+        "effectId": 53165,
+        "strength": {
+          "army": 208
+        }
+      },
+      {
+        "effectId": 53166,
+        "strength": {
+          "army": 211
+        }
+      },
+      {
+        "effectId": 53167,
+        "strength": {
+          "army": 214
+        }
+      },
+      {
+        "effectId": 53168,
+        "strength": {
+          "army": 217
+        }
+      },
+      {
+        "effectId": 53169,
+        "strength": {
+          "army": 220
+        }
+      },
+      {
+        "effectId": 53170,
+        "strength": {
+          "army": 223
+        }
+      },
+      {
+        "effectId": 53171,
+        "strength": {
+          "army": 226
+        }
+      },
+      {
+        "effectId": 53172,
+        "strength": {
+          "army": 229
+        }
+      },
+      {
+        "effectId": 53173,
+        "strength": {
+          "army": 232
+        }
+      },
+      {
+        "effectId": 53174,
+        "strength": {
+          "army": 235
+        }
+      },
+      {
+        "effectId": 53175,
+        "strength": {
+          "army": 238
+        }
+      },
+      {
+        "effectId": 53176,
+        "strength": {
+          "army": 241
+        }
+      },
+      {
+        "effectId": 53177,
+        "strength": {
+          "army": 244
+        }
+      },
+      {
+        "effectId": 53178,
+        "strength": {
+          "army": 247
+        }
+      },
+      {
+        "effectId": 53179,
+        "strength": {
+          "army": 250
+        }
+      }
+    ]
+  },
+  {
+    "id": 801,
+    "name": "Mounted units' strength I",
+    "tree": "Hall of Fame",
+    "group": "hallOfFame",
+    "levels": [
+      {
+        "effectId": 54000,
+        "health": {
+          "army": 0.5
+        }
+      },
+      {
+        "effectId": 54001,
+        "health": {
+          "army": 1
+        }
+      },
+      {
+        "effectId": 54002,
+        "health": {
+          "army": 1.5
+        }
+      },
+      {
+        "effectId": 54003,
+        "health": {
+          "army": 2
+        }
+      },
+      {
+        "effectId": 54004,
+        "health": {
+          "army": 2.5
+        }
+      },
+      {
+        "effectId": 54005,
+        "health": {
+          "army": 3
+        }
+      },
+      {
+        "effectId": 54006,
+        "health": {
+          "army": 3.5
+        }
+      },
+      {
+        "effectId": 54007,
+        "health": {
+          "army": 4
+        }
+      },
+      {
+        "effectId": 54008,
+        "health": {
+          "army": 4.5
+        }
+      },
+      {
+        "effectId": 54009,
+        "health": {
+          "army": 5
+        }
+      },
+      {
+        "effectId": 54010,
+        "health": {
+          "army": 6
+        }
+      },
+      {
+        "effectId": 54011,
+        "health": {
+          "army": 7
+        }
+      },
+      {
+        "effectId": 54012,
+        "health": {
+          "army": 8
+        }
+      },
+      {
+        "effectId": 54013,
+        "health": {
+          "army": 9
+        }
+      },
+      {
+        "effectId": 54014,
+        "health": {
+          "army": 10
+        }
+      },
+      {
+        "effectId": 54015,
+        "health": {
+          "army": 11
+        }
+      },
+      {
+        "effectId": 54016,
+        "health": {
+          "army": 12
+        }
+      },
+      {
+        "effectId": 54017,
+        "health": {
+          "army": 13
+        }
+      },
+      {
+        "effectId": 54018,
+        "health": {
+          "army": 14
+        }
+      },
+      {
+        "effectId": 54019,
+        "health": {
+          "army": 15
+        }
+      },
+      {
+        "effectId": 54020,
+        "health": {
+          "army": 15.75
+        }
+      },
+      {
+        "effectId": 54021,
+        "health": {
+          "army": 16.5
+        }
+      },
+      {
+        "effectId": 54022,
+        "health": {
+          "army": 17.25
+        }
+      },
+      {
+        "effectId": 54023,
+        "health": {
+          "army": 18
+        }
+      },
+      {
+        "effectId": 54024,
+        "health": {
+          "army": 18.75
+        }
+      },
+      {
+        "effectId": 54025,
+        "health": {
+          "army": 19.5
+        }
+      },
+      {
+        "effectId": 54026,
+        "health": {
+          "army": 20.25
+        }
+      },
+      {
+        "effectId": 54027,
+        "health": {
+          "army": 21
+        }
+      },
+      {
+        "effectId": 54028,
+        "health": {
+          "army": 21.75
+        }
+      },
+      {
+        "effectId": 54029,
+        "health": {
+          "army": 22.5
+        }
+      },
+      {
+        "effectId": 54030,
+        "health": {
+          "army": 23.25
+        }
+      },
+      {
+        "effectId": 54031,
+        "health": {
+          "army": 24
+        }
+      },
+      {
+        "effectId": 54032,
+        "health": {
+          "army": 24.75
+        }
+      },
+      {
+        "effectId": 54033,
+        "health": {
+          "army": 25.5
+        }
+      },
+      {
+        "effectId": 54034,
+        "health": {
+          "army": 26.25
+        }
+      },
+      {
+        "effectId": 54035,
+        "health": {
+          "army": 27
+        }
+      },
+      {
+        "effectId": 54036,
+        "health": {
+          "army": 27.75
+        }
+      },
+      {
+        "effectId": 54037,
+        "health": {
+          "army": 28.5
+        }
+      },
+      {
+        "effectId": 54038,
+        "health": {
+          "army": 29.25
+        }
+      },
+      {
+        "effectId": 54039,
+        "health": {
+          "army": 30
+        }
+      },
+      {
+        "effectId": 54040,
+        "health": {
+          "army": 30.75
+        }
+      },
+      {
+        "effectId": 54041,
+        "health": {
+          "army": 31.5
+        }
+      },
+      {
+        "effectId": 54042,
+        "health": {
+          "army": 32.25
+        }
+      },
+      {
+        "effectId": 54043,
+        "health": {
+          "army": 33
+        }
+      },
+      {
+        "effectId": 54044,
+        "health": {
+          "army": 33.75
+        }
+      },
+      {
+        "effectId": 54045,
+        "health": {
+          "army": 34.5
+        }
+      },
+      {
+        "effectId": 54046,
+        "health": {
+          "army": 35.25
+        }
+      },
+      {
+        "effectId": 54047,
+        "health": {
+          "army": 36
+        }
+      },
+      {
+        "effectId": 54048,
+        "health": {
+          "army": 36.75
+        }
+      },
+      {
+        "effectId": 54049,
+        "health": {
+          "army": 37.5
+        }
+      },
+      {
+        "effectId": 54050,
+        "health": {
+          "army": 38.25
+        }
+      },
+      {
+        "effectId": 54051,
+        "health": {
+          "army": 39
+        }
+      },
+      {
+        "effectId": 54052,
+        "health": {
+          "army": 39.75
+        }
+      },
+      {
+        "effectId": 54053,
+        "health": {
+          "army": 40.5
+        }
+      },
+      {
+        "effectId": 54054,
+        "health": {
+          "army": 41.25
+        }
+      },
+      {
+        "effectId": 54055,
+        "health": {
+          "army": 42
+        }
+      },
+      {
+        "effectId": 54056,
+        "health": {
+          "army": 42.75
+        }
+      },
+      {
+        "effectId": 54057,
+        "health": {
+          "army": 43.5
+        }
+      },
+      {
+        "effectId": 54058,
+        "health": {
+          "army": 44.25
+        }
+      },
+      {
+        "effectId": 54059,
+        "health": {
+          "army": 45
+        }
+      },
+      {
+        "effectId": 54060,
+        "health": {
+          "army": 46
+        }
+      },
+      {
+        "effectId": 54061,
+        "health": {
+          "army": 47
+        }
+      },
+      {
+        "effectId": 54062,
+        "health": {
+          "army": 48
+        }
+      },
+      {
+        "effectId": 54063,
+        "health": {
+          "army": 49
+        }
+      },
+      {
+        "effectId": 54064,
+        "health": {
+          "army": 50
+        }
+      },
+      {
+        "effectId": 54065,
+        "health": {
+          "army": 51
+        }
+      },
+      {
+        "effectId": 54066,
+        "health": {
+          "army": 52
+        }
+      },
+      {
+        "effectId": 54067,
+        "health": {
+          "army": 53
+        }
+      },
+      {
+        "effectId": 54068,
+        "health": {
+          "army": 54
+        }
+      },
+      {
+        "effectId": 54069,
+        "health": {
+          "army": 55
+        }
+      },
+      {
+        "effectId": 54070,
+        "health": {
+          "army": 56
+        }
+      },
+      {
+        "effectId": 54071,
+        "health": {
+          "army": 57
+        }
+      },
+      {
+        "effectId": 54072,
+        "health": {
+          "army": 58
+        }
+      },
+      {
+        "effectId": 54073,
+        "health": {
+          "army": 59
+        }
+      },
+      {
+        "effectId": 54074,
+        "health": {
+          "army": 60
+        }
+      },
+      {
+        "effectId": 54075,
+        "health": {
+          "army": 61
+        }
+      },
+      {
+        "effectId": 54076,
+        "health": {
+          "army": 62
+        }
+      },
+      {
+        "effectId": 54077,
+        "health": {
+          "army": 63
+        }
+      },
+      {
+        "effectId": 54078,
+        "health": {
+          "army": 64
+        }
+      },
+      {
+        "effectId": 54079,
+        "health": {
+          "army": 65
+        }
+      },
+      {
+        "effectId": 54080,
+        "health": {
+          "army": 66.25
+        }
+      },
+      {
+        "effectId": 54081,
+        "health": {
+          "army": 67.5
+        }
+      },
+      {
+        "effectId": 54082,
+        "health": {
+          "army": 68.75
+        }
+      },
+      {
+        "effectId": 54083,
+        "health": {
+          "army": 70
+        }
+      },
+      {
+        "effectId": 54084,
+        "health": {
+          "army": 71.25
+        }
+      },
+      {
+        "effectId": 54085,
+        "health": {
+          "army": 72.5
+        }
+      },
+      {
+        "effectId": 54086,
+        "health": {
+          "army": 73.75
+        }
+      },
+      {
+        "effectId": 54087,
+        "health": {
+          "army": 75
+        }
+      },
+      {
+        "effectId": 54088,
+        "health": {
+          "army": 76.25
+        }
+      },
+      {
+        "effectId": 54089,
+        "health": {
+          "army": 77.5
+        }
+      },
+      {
+        "effectId": 54090,
+        "health": {
+          "army": 78.75
+        }
+      },
+      {
+        "effectId": 54091,
+        "health": {
+          "army": 80
+        }
+      },
+      {
+        "effectId": 54092,
+        "health": {
+          "army": 81.25
+        }
+      },
+      {
+        "effectId": 54093,
+        "health": {
+          "army": 82.5
+        }
+      },
+      {
+        "effectId": 54094,
+        "health": {
+          "army": 83.75
+        }
+      },
+      {
+        "effectId": 54095,
+        "health": {
+          "army": 85
+        }
+      },
+      {
+        "effectId": 54096,
+        "health": {
+          "army": 86.25
+        }
+      },
+      {
+        "effectId": 54097,
+        "health": {
+          "army": 87.5
+        }
+      },
+      {
+        "effectId": 54098,
+        "health": {
+          "army": 88.75
+        }
+      },
+      {
+        "effectId": 54099,
+        "health": {
+          "army": 90
+        }
+      },
+      {
+        "effectId": 54100,
+        "health": {
+          "army": 91.5
+        }
+      },
+      {
+        "effectId": 54101,
+        "health": {
+          "army": 93
+        }
+      },
+      {
+        "effectId": 54102,
+        "health": {
+          "army": 94.5
+        }
+      },
+      {
+        "effectId": 54103,
+        "health": {
+          "army": 96
+        }
+      },
+      {
+        "effectId": 54104,
+        "health": {
+          "army": 97.5
+        }
+      },
+      {
+        "effectId": 54105,
+        "health": {
+          "army": 99
+        }
+      },
+      {
+        "effectId": 54106,
+        "health": {
+          "army": 100.5
+        }
+      },
+      {
+        "effectId": 54107,
+        "health": {
+          "army": 102
+        }
+      },
+      {
+        "effectId": 54108,
+        "health": {
+          "army": 103.5
+        }
+      },
+      {
+        "effectId": 54109,
+        "health": {
+          "army": 105
+        }
+      },
+      {
+        "effectId": 54110,
+        "health": {
+          "army": 106.5
+        }
+      },
+      {
+        "effectId": 54111,
+        "health": {
+          "army": 108
+        }
+      },
+      {
+        "effectId": 54112,
+        "health": {
+          "army": 109.5
+        }
+      },
+      {
+        "effectId": 54113,
+        "health": {
+          "army": 111
+        }
+      },
+      {
+        "effectId": 54114,
+        "health": {
+          "army": 112.5
+        }
+      },
+      {
+        "effectId": 54115,
+        "health": {
+          "army": 114
+        }
+      },
+      {
+        "effectId": 54116,
+        "health": {
+          "army": 115.5
+        }
+      },
+      {
+        "effectId": 54117,
+        "health": {
+          "army": 117
+        }
+      },
+      {
+        "effectId": 54118,
+        "health": {
+          "army": 118.5
+        }
+      },
+      {
+        "effectId": 54119,
+        "health": {
+          "army": 120
+        }
+      },
+      {
+        "effectId": 54120,
+        "health": {
+          "army": 122
+        }
+      },
+      {
+        "effectId": 54121,
+        "health": {
+          "army": 124
+        }
+      },
+      {
+        "effectId": 54122,
+        "health": {
+          "army": 126
+        }
+      },
+      {
+        "effectId": 54123,
+        "health": {
+          "army": 128
+        }
+      },
+      {
+        "effectId": 54124,
+        "health": {
+          "army": 130
+        }
+      },
+      {
+        "effectId": 54125,
+        "health": {
+          "army": 132
+        }
+      },
+      {
+        "effectId": 54126,
+        "health": {
+          "army": 134
+        }
+      },
+      {
+        "effectId": 54127,
+        "health": {
+          "army": 136
+        }
+      },
+      {
+        "effectId": 54128,
+        "health": {
+          "army": 138
+        }
+      },
+      {
+        "effectId": 54129,
+        "health": {
+          "army": 140
+        }
+      },
+      {
+        "effectId": 54130,
+        "health": {
+          "army": 142
+        }
+      },
+      {
+        "effectId": 54131,
+        "health": {
+          "army": 144
+        }
+      },
+      {
+        "effectId": 54132,
+        "health": {
+          "army": 146
+        }
+      },
+      {
+        "effectId": 54133,
+        "health": {
+          "army": 148
+        }
+      },
+      {
+        "effectId": 54134,
+        "health": {
+          "army": 150
+        }
+      },
+      {
+        "effectId": 54135,
+        "health": {
+          "army": 152
+        }
+      },
+      {
+        "effectId": 54136,
+        "health": {
+          "army": 154
+        }
+      },
+      {
+        "effectId": 54137,
+        "health": {
+          "army": 156
+        }
+      },
+      {
+        "effectId": 54138,
+        "health": {
+          "army": 158
+        }
+      },
+      {
+        "effectId": 54139,
+        "health": {
+          "army": 160
+        }
+      },
+      {
+        "effectId": 54140,
+        "health": {
+          "army": 161.5
+        }
+      },
+      {
+        "effectId": 54141,
+        "health": {
+          "army": 163
+        }
+      },
+      {
+        "effectId": 54142,
+        "health": {
+          "army": 164.5
+        }
+      },
+      {
+        "effectId": 54143,
+        "health": {
+          "army": 166
+        }
+      },
+      {
+        "effectId": 54144,
+        "health": {
+          "army": 167.5
+        }
+      },
+      {
+        "effectId": 54145,
+        "health": {
+          "army": 169
+        }
+      },
+      {
+        "effectId": 54146,
+        "health": {
+          "army": 170.5
+        }
+      },
+      {
+        "effectId": 54147,
+        "health": {
+          "army": 172
+        }
+      },
+      {
+        "effectId": 54148,
+        "health": {
+          "army": 173.5
+        }
+      },
+      {
+        "effectId": 54149,
+        "health": {
+          "army": 175
+        }
+      },
+      {
+        "effectId": 54150,
+        "health": {
+          "army": 176.5
+        }
+      },
+      {
+        "effectId": 54151,
+        "health": {
+          "army": 178
+        }
+      },
+      {
+        "effectId": 54152,
+        "health": {
+          "army": 179.5
+        }
+      },
+      {
+        "effectId": 54153,
+        "health": {
+          "army": 181
+        }
+      },
+      {
+        "effectId": 54154,
+        "health": {
+          "army": 182.5
+        }
+      },
+      {
+        "effectId": 54155,
+        "health": {
+          "army": 184
+        }
+      },
+      {
+        "effectId": 54156,
+        "health": {
+          "army": 185.5
+        }
+      },
+      {
+        "effectId": 54157,
+        "health": {
+          "army": 187
+        }
+      },
+      {
+        "effectId": 54158,
+        "health": {
+          "army": 188.5
+        }
+      },
+      {
+        "effectId": 54159,
+        "health": {
+          "army": 190
+        }
+      },
+      {
+        "effectId": 54160,
+        "health": {
+          "army": 193
+        }
+      },
+      {
+        "effectId": 54161,
+        "health": {
+          "army": 196
+        }
+      },
+      {
+        "effectId": 54162,
+        "health": {
+          "army": 199
+        }
+      },
+      {
+        "effectId": 54163,
+        "health": {
+          "army": 202
+        }
+      },
+      {
+        "effectId": 54164,
+        "health": {
+          "army": 205
+        }
+      },
+      {
+        "effectId": 54165,
+        "health": {
+          "army": 208
+        }
+      },
+      {
+        "effectId": 54166,
+        "health": {
+          "army": 211
+        }
+      },
+      {
+        "effectId": 54167,
+        "health": {
+          "army": 214
+        }
+      },
+      {
+        "effectId": 54168,
+        "health": {
+          "army": 217
+        }
+      },
+      {
+        "effectId": 54169,
+        "health": {
+          "army": 220
+        }
+      },
+      {
+        "effectId": 54170,
+        "health": {
+          "army": 223
+        }
+      },
+      {
+        "effectId": 54171,
+        "health": {
+          "army": 226
+        }
+      },
+      {
+        "effectId": 54172,
+        "health": {
+          "army": 229
+        }
+      },
+      {
+        "effectId": 54173,
+        "health": {
+          "army": 232
+        }
+      },
+      {
+        "effectId": 54174,
+        "health": {
+          "army": 235
+        }
+      },
+      {
+        "effectId": 54175,
+        "health": {
+          "army": 238
+        }
+      },
+      {
+        "effectId": 54176,
+        "health": {
+          "army": 241
+        }
+      },
+      {
+        "effectId": 54177,
+        "health": {
+          "army": 244
+        }
+      },
+      {
+        "effectId": 54178,
+        "health": {
+          "army": 247
+        }
+      },
+      {
+        "effectId": 54179,
+        "health": {
+          "army": 250
+        }
+      }
+    ]
+  },
+  {
+    "id": 1700,
+    "name": "Army strength I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 20900,
+        "strength": {
+          "army": 0.5
+        }
+      },
+      {
+        "effectId": 20901,
+        "strength": {
+          "army": 1
+        }
+      },
+      {
+        "effectId": 20902,
+        "strength": {
+          "army": 1.5
+        }
+      },
+      {
+        "effectId": 20903,
+        "strength": {
+          "army": 2
+        }
+      },
+      {
+        "effectId": 20904,
+        "strength": {
+          "army": 3
+        }
+      },
+      {
+        "effectId": 20905,
+        "strength": {
+          "army": 4
+        }
+      },
+      {
+        "effectId": 20906,
+        "strength": {
+          "army": 5
+        }
+      },
+      {
+        "effectId": 20907,
+        "strength": {
+          "army": 7
+        }
+      },
+      {
+        "effectId": 20908,
+        "strength": {
+          "army": 11
+        }
+      },
+      {
+        "effectId": 20909,
+        "strength": {
+          "army": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": 1701,
+    "name": "Army health I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 20910,
+        "health": {
+          "army": 0.5
+        }
+      },
+      {
+        "effectId": 20911,
+        "health": {
+          "army": 1
+        }
+      },
+      {
+        "effectId": 20912,
+        "health": {
+          "army": 1.5
+        }
+      },
+      {
+        "effectId": 20913,
+        "health": {
+          "army": 2
+        }
+      },
+      {
+        "effectId": 20914,
+        "health": {
+          "army": 3
+        }
+      },
+      {
+        "effectId": 20915,
+        "health": {
+          "army": 4
+        }
+      },
+      {
+        "effectId": 20916,
+        "health": {
+          "army": 5
+        }
+      },
+      {
+        "effectId": 20917,
+        "health": {
+          "army": 7
+        }
+      },
+      {
+        "effectId": 20918,
+        "health": {
+          "army": 11
+        }
+      },
+      {
+        "effectId": 20919,
+        "health": {
+          "army": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": 1702,
+    "name": "Ranged units' strength I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 21020,
+        "strength": {
+          "ranged": 0.5
+        }
+      },
+      {
+        "effectId": 21021,
+        "strength": {
+          "ranged": 1
+        }
+      },
+      {
+        "effectId": 21022,
+        "strength": {
+          "ranged": 1.5
+        }
+      },
+      {
+        "effectId": 21023,
+        "strength": {
+          "ranged": 2
+        }
+      },
+      {
+        "effectId": 21024,
+        "strength": {
+          "ranged": 3
+        }
+      },
+      {
+        "effectId": 21025,
+        "strength": {
+          "ranged": 4
+        }
+      },
+      {
+        "effectId": 21026,
+        "strength": {
+          "ranged": 6
+        }
+      },
+      {
+        "effectId": 21027,
+        "strength": {
+          "ranged": 10
+        }
+      },
+      {
+        "effectId": 21028,
+        "strength": {
+          "ranged": 17
+        }
+      },
+      {
+        "effectId": 21029,
+        "strength": {
+          "ranged": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 1703,
+    "name": "Mounted units' strength I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 21060,
+        "strength": {
+          "mounted": 0.5
+        }
+      },
+      {
+        "effectId": 21061,
+        "strength": {
+          "mounted": 1
+        }
+      },
+      {
+        "effectId": 21062,
+        "strength": {
+          "mounted": 1.5
+        }
+      },
+      {
+        "effectId": 21063,
+        "strength": {
+          "mounted": 2
+        }
+      },
+      {
+        "effectId": 21064,
+        "strength": {
+          "mounted": 3
+        }
+      },
+      {
+        "effectId": 21065,
+        "strength": {
+          "mounted": 4
+        }
+      },
+      {
+        "effectId": 21066,
+        "strength": {
+          "mounted": 6
+        }
+      },
+      {
+        "effectId": 21067,
+        "strength": {
+          "mounted": 10
+        }
+      },
+      {
+        "effectId": 21068,
+        "strength": {
+          "mounted": 17
+        }
+      },
+      {
+        "effectId": 21069,
+        "strength": {
+          "mounted": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 1704,
+    "name": "Melee units' strength I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 21040,
+        "strength": {
+          "melee": 0.5
+        }
+      },
+      {
+        "effectId": 21041,
+        "strength": {
+          "melee": 1
+        }
+      },
+      {
+        "effectId": 21042,
+        "strength": {
+          "melee": 1.5
+        }
+      },
+      {
+        "effectId": 21043,
+        "strength": {
+          "melee": 2
+        }
+      },
+      {
+        "effectId": 21044,
+        "strength": {
+          "melee": 3
+        }
+      },
+      {
+        "effectId": 21045,
+        "strength": {
+          "melee": 4
+        }
+      },
+      {
+        "effectId": 21046,
+        "strength": {
+          "melee": 6
+        }
+      },
+      {
+        "effectId": 21047,
+        "strength": {
+          "melee": 10
+        }
+      },
+      {
+        "effectId": 21048,
+        "strength": {
+          "melee": 17
+        }
+      },
+      {
+        "effectId": 21049,
+        "strength": {
+          "melee": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 1705,
+    "name": "Siege engines' strength I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 21080,
+        "strength": {
+          "engineers": 0.5
+        }
+      },
+      {
+        "effectId": 21081,
+        "strength": {
+          "engineers": 1
+        }
+      },
+      {
+        "effectId": 21082,
+        "strength": {
+          "engineers": 1.5
+        }
+      },
+      {
+        "effectId": 21083,
+        "strength": {
+          "engineers": 2
+        }
+      },
+      {
+        "effectId": 21084,
+        "strength": {
+          "engineers": 3
+        }
+      },
+      {
+        "effectId": 21085,
+        "strength": {
+          "engineers": 4
+        }
+      },
+      {
+        "effectId": 21086,
+        "strength": {
+          "engineers": 6
+        }
+      },
+      {
+        "effectId": 21087,
+        "strength": {
+          "engineers": 10
+        }
+      },
+      {
+        "effectId": 21088,
+        "strength": {
+          "engineers": 17
+        }
+      },
+      {
+        "effectId": 21089,
+        "strength": {
+          "engineers": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 1707,
+    "name": "Ranged units' health I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 20920,
+        "health": {
+          "ranged": 0.5
+        }
+      },
+      {
+        "effectId": 20921,
+        "health": {
+          "ranged": 1
+        }
+      },
+      {
+        "effectId": 20922,
+        "health": {
+          "ranged": 1.5
+        }
+      },
+      {
+        "effectId": 20923,
+        "health": {
+          "ranged": 2
+        }
+      },
+      {
+        "effectId": 20924,
+        "health": {
+          "ranged": 3
+        }
+      },
+      {
+        "effectId": 20925,
+        "health": {
+          "ranged": 4
+        }
+      },
+      {
+        "effectId": 20926,
+        "health": {
+          "ranged": 6
+        }
+      },
+      {
+        "effectId": 20927,
+        "health": {
+          "ranged": 10
+        }
+      },
+      {
+        "effectId": 20928,
+        "health": {
+          "ranged": 17
+        }
+      },
+      {
+        "effectId": 20929,
+        "health": {
+          "ranged": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 1708,
+    "name": "Mounted units' health I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 20960,
+        "health": {
+          "mounted": 0.5
+        }
+      },
+      {
+        "effectId": 20961,
+        "health": {
+          "mounted": 1
+        }
+      },
+      {
+        "effectId": 20962,
+        "health": {
+          "mounted": 1.5
+        }
+      },
+      {
+        "effectId": 20963,
+        "health": {
+          "mounted": 2
+        }
+      },
+      {
+        "effectId": 20964,
+        "health": {
+          "mounted": 3
+        }
+      },
+      {
+        "effectId": 20965,
+        "health": {
+          "mounted": 4
+        }
+      },
+      {
+        "effectId": 20966,
+        "health": {
+          "mounted": 6
+        }
+      },
+      {
+        "effectId": 20967,
+        "health": {
+          "mounted": 10
+        }
+      },
+      {
+        "effectId": 20968,
+        "health": {
+          "mounted": 17
+        }
+      },
+      {
+        "effectId": 20969,
+        "health": {
+          "mounted": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 1709,
+    "name": "Melee units' health I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 20940,
+        "health": {
+          "melee": 0.5
+        }
+      },
+      {
+        "effectId": 20941,
+        "health": {
+          "melee": 1
+        }
+      },
+      {
+        "effectId": 20942,
+        "health": {
+          "melee": 1.5
+        }
+      },
+      {
+        "effectId": 20943,
+        "health": {
+          "melee": 2
+        }
+      },
+      {
+        "effectId": 20944,
+        "health": {
+          "melee": 3
+        }
+      },
+      {
+        "effectId": 20945,
+        "health": {
+          "melee": 4
+        }
+      },
+      {
+        "effectId": 20946,
+        "health": {
+          "melee": 6
+        }
+      },
+      {
+        "effectId": 20947,
+        "health": {
+          "melee": 10
+        }
+      },
+      {
+        "effectId": 20948,
+        "health": {
+          "melee": 17
+        }
+      },
+      {
+        "effectId": 20949,
+        "health": {
+          "melee": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 1710,
+    "name": "Siege engines' health I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 20980,
+        "health": {
+          "engineers": 0.5
+        }
+      },
+      {
+        "effectId": 20981,
+        "health": {
+          "engineers": 1
+        }
+      },
+      {
+        "effectId": 20982,
+        "health": {
+          "engineers": 1.5
+        }
+      },
+      {
+        "effectId": 20983,
+        "health": {
+          "engineers": 2
+        }
+      },
+      {
+        "effectId": 20984,
+        "health": {
+          "engineers": 3
+        }
+      },
+      {
+        "effectId": 20985,
+        "health": {
+          "engineers": 4
+        }
+      },
+      {
+        "effectId": 20986,
+        "health": {
+          "engineers": 6
+        }
+      },
+      {
+        "effectId": 20987,
+        "health": {
+          "engineers": 10
+        }
+      },
+      {
+        "effectId": 20988,
+        "health": {
+          "engineers": 17
+        }
+      },
+      {
+        "effectId": 20989,
+        "health": {
+          "engineers": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 1712,
+    "name": "Ranged units' strength II",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 21030,
+        "strength": {
+          "ranged": 1
+        }
+      },
+      {
+        "effectId": 21031,
+        "strength": {
+          "ranged": 2
+        }
+      },
+      {
+        "effectId": 21032,
+        "strength": {
+          "ranged": 3
+        }
+      },
+      {
+        "effectId": 21033,
+        "strength": {
+          "ranged": 4
+        }
+      },
+      {
+        "effectId": 21034,
+        "strength": {
+          "ranged": 6
+        }
+      },
+      {
+        "effectId": 21035,
+        "strength": {
+          "ranged": 8
+        }
+      },
+      {
+        "effectId": 21036,
+        "strength": {
+          "ranged": 12
+        }
+      },
+      {
+        "effectId": 21037,
+        "strength": {
+          "ranged": 18
+        }
+      },
+      {
+        "effectId": 21038,
+        "strength": {
+          "ranged": 30
+        }
+      },
+      {
+        "effectId": 21039,
+        "strength": {
+          "ranged": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 1713,
+    "name": "Mounted units' strength II",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 21070,
+        "strength": {
+          "mounted": 1
+        }
+      },
+      {
+        "effectId": 21071,
+        "strength": {
+          "mounted": 2
+        }
+      },
+      {
+        "effectId": 21072,
+        "strength": {
+          "mounted": 3
+        }
+      },
+      {
+        "effectId": 21073,
+        "strength": {
+          "mounted": 4
+        }
+      },
+      {
+        "effectId": 21074,
+        "strength": {
+          "mounted": 6
+        }
+      },
+      {
+        "effectId": 21075,
+        "strength": {
+          "mounted": 8
+        }
+      },
+      {
+        "effectId": 21076,
+        "strength": {
+          "mounted": 12
+        }
+      },
+      {
+        "effectId": 21077,
+        "strength": {
+          "mounted": 18
+        }
+      },
+      {
+        "effectId": 21078,
+        "strength": {
+          "mounted": 30
+        }
+      },
+      {
+        "effectId": 21079,
+        "strength": {
+          "mounted": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 1714,
+    "name": "Melee units' strength II",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 21050,
+        "strength": {
+          "melee": 1
+        }
+      },
+      {
+        "effectId": 21051,
+        "strength": {
+          "melee": 2
+        }
+      },
+      {
+        "effectId": 21052,
+        "strength": {
+          "melee": 3
+        }
+      },
+      {
+        "effectId": 21053,
+        "strength": {
+          "melee": 4
+        }
+      },
+      {
+        "effectId": 21054,
+        "strength": {
+          "melee": 6
+        }
+      },
+      {
+        "effectId": 21055,
+        "strength": {
+          "melee": 8
+        }
+      },
+      {
+        "effectId": 21056,
+        "strength": {
+          "melee": 12
+        }
+      },
+      {
+        "effectId": 21057,
+        "strength": {
+          "melee": 18
+        }
+      },
+      {
+        "effectId": 21058,
+        "strength": {
+          "melee": 30
+        }
+      },
+      {
+        "effectId": 21059,
+        "strength": {
+          "melee": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 1715,
+    "name": "Ranged units' health II",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 20930,
+        "health": {
+          "ranged": 1
+        }
+      },
+      {
+        "effectId": 20931,
+        "health": {
+          "ranged": 2
+        }
+      },
+      {
+        "effectId": 20932,
+        "health": {
+          "ranged": 3
+        }
+      },
+      {
+        "effectId": 20933,
+        "health": {
+          "ranged": 4
+        }
+      },
+      {
+        "effectId": 20934,
+        "health": {
+          "ranged": 6
+        }
+      },
+      {
+        "effectId": 20935,
+        "health": {
+          "ranged": 8
+        }
+      },
+      {
+        "effectId": 20936,
+        "health": {
+          "ranged": 12
+        }
+      },
+      {
+        "effectId": 20937,
+        "health": {
+          "ranged": 18
+        }
+      },
+      {
+        "effectId": 20938,
+        "health": {
+          "ranged": 30
+        }
+      },
+      {
+        "effectId": 20939,
+        "health": {
+          "ranged": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 1716,
+    "name": "Mounted units' health II",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 20970,
+        "health": {
+          "mounted": 1
+        }
+      },
+      {
+        "effectId": 20971,
+        "health": {
+          "mounted": 2
+        }
+      },
+      {
+        "effectId": 20972,
+        "health": {
+          "mounted": 3
+        }
+      },
+      {
+        "effectId": 20973,
+        "health": {
+          "mounted": 4
+        }
+      },
+      {
+        "effectId": 20974,
+        "health": {
+          "mounted": 6
+        }
+      },
+      {
+        "effectId": 20975,
+        "health": {
+          "mounted": 8
+        }
+      },
+      {
+        "effectId": 20976,
+        "health": {
+          "mounted": 12
+        }
+      },
+      {
+        "effectId": 20977,
+        "health": {
+          "mounted": 18
+        }
+      },
+      {
+        "effectId": 20978,
+        "health": {
+          "mounted": 30
+        }
+      },
+      {
+        "effectId": 20979,
+        "health": {
+          "mounted": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 1717,
+    "name": "Melee units' health II",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 20950,
+        "health": {
+          "melee": 1
+        }
+      },
+      {
+        "effectId": 20951,
+        "health": {
+          "melee": 2
+        }
+      },
+      {
+        "effectId": 20952,
+        "health": {
+          "melee": 3
+        }
+      },
+      {
+        "effectId": 20953,
+        "health": {
+          "melee": 4
+        }
+      },
+      {
+        "effectId": 20954,
+        "health": {
+          "melee": 6
+        }
+      },
+      {
+        "effectId": 20955,
+        "health": {
+          "melee": 8
+        }
+      },
+      {
+        "effectId": 20956,
+        "health": {
+          "melee": 12
+        }
+      },
+      {
+        "effectId": 20957,
+        "health": {
+          "melee": 18
+        }
+      },
+      {
+        "effectId": 20958,
+        "health": {
+          "melee": 30
+        }
+      },
+      {
+        "effectId": 20959,
+        "health": {
+          "melee": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 1720,
+    "name": "Siege engines' strength II",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 21090,
+        "strength": {
+          "engineers": 1
+        }
+      },
+      {
+        "effectId": 21091,
+        "strength": {
+          "engineers": 2
+        }
+      },
+      {
+        "effectId": 21092,
+        "strength": {
+          "engineers": 3
+        }
+      },
+      {
+        "effectId": 21093,
+        "strength": {
+          "engineers": 4
+        }
+      },
+      {
+        "effectId": 21094,
+        "strength": {
+          "engineers": 6
+        }
+      },
+      {
+        "effectId": 21095,
+        "strength": {
+          "engineers": 8
+        }
+      },
+      {
+        "effectId": 21096,
+        "strength": {
+          "engineers": 12
+        }
+      },
+      {
+        "effectId": 21097,
+        "strength": {
+          "engineers": 18
+        }
+      },
+      {
+        "effectId": 21098,
+        "strength": {
+          "engineers": 30
+        }
+      },
+      {
+        "effectId": 21099,
+        "strength": {
+          "engineers": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 1721,
+    "name": "Siege engines' health II",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 20990,
+        "health": {
+          "engineers": 1
+        }
+      },
+      {
+        "effectId": 20991,
+        "health": {
+          "engineers": 2
+        }
+      },
+      {
+        "effectId": 20992,
+        "health": {
+          "engineers": 3
+        }
+      },
+      {
+        "effectId": 20993,
+        "health": {
+          "engineers": 4
+        }
+      },
+      {
+        "effectId": 20994,
+        "health": {
+          "engineers": 6
+        }
+      },
+      {
+        "effectId": 20995,
+        "health": {
+          "engineers": 8
+        }
+      },
+      {
+        "effectId": 20996,
+        "health": {
+          "engineers": 12
+        }
+      },
+      {
+        "effectId": 20997,
+        "health": {
+          "engineers": 18
+        }
+      },
+      {
+        "effectId": 20998,
+        "health": {
+          "engineers": 30
+        }
+      },
+      {
+        "effectId": 20999,
+        "health": {
+          "engineers": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 1741,
+    "name": "Flying units' strength III",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19000,
+        "strength": {
+          "flying": 1
+        }
+      },
+      {
+        "effectId": 19001,
+        "strength": {
+          "flying": 2
+        }
+      },
+      {
+        "effectId": 19002,
+        "strength": {
+          "flying": 3.5
+        }
+      },
+      {
+        "effectId": 19003,
+        "strength": {
+          "flying": 4.5
+        }
+      },
+      {
+        "effectId": 19004,
+        "strength": {
+          "flying": 6.5
+        }
+      },
+      {
+        "effectId": 19005,
+        "strength": {
+          "flying": 9
+        }
+      },
+      {
+        "effectId": 19006,
+        "strength": {
+          "flying": 14
+        }
+      },
+      {
+        "effectId": 19007,
+        "strength": {
+          "flying": 20
+        }
+      },
+      {
+        "effectId": 19008,
+        "strength": {
+          "flying": 35
+        }
+      },
+      {
+        "effectId": 19009,
+        "strength": {
+          "flying": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": 1742,
+    "name": "Flying units' health III",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19010,
+        "health": {
+          "flying": 1
+        }
+      },
+      {
+        "effectId": 19011,
+        "health": {
+          "flying": 2
+        }
+      },
+      {
+        "effectId": 19012,
+        "health": {
+          "flying": 3.5
+        }
+      },
+      {
+        "effectId": 19013,
+        "health": {
+          "flying": 4.5
+        }
+      },
+      {
+        "effectId": 19014,
+        "health": {
+          "flying": 6.5
+        }
+      },
+      {
+        "effectId": 19015,
+        "health": {
+          "flying": 9
+        }
+      },
+      {
+        "effectId": 19016,
+        "health": {
+          "flying": 14
+        }
+      },
+      {
+        "effectId": 19017,
+        "health": {
+          "flying": 20
+        }
+      },
+      {
+        "effectId": 19018,
+        "health": {
+          "flying": 35
+        }
+      },
+      {
+        "effectId": 19019,
+        "health": {
+          "flying": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": 1743,
+    "name": "Ranged units' strength III",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19020,
+        "strength": {
+          "ranged": 1
+        }
+      },
+      {
+        "effectId": 19021,
+        "strength": {
+          "ranged": 2
+        }
+      },
+      {
+        "effectId": 19022,
+        "strength": {
+          "ranged": 3.5
+        }
+      },
+      {
+        "effectId": 19023,
+        "strength": {
+          "ranged": 4.5
+        }
+      },
+      {
+        "effectId": 19024,
+        "strength": {
+          "ranged": 6.5
+        }
+      },
+      {
+        "effectId": 19025,
+        "strength": {
+          "ranged": 9
+        }
+      },
+      {
+        "effectId": 19026,
+        "strength": {
+          "ranged": 14
+        }
+      },
+      {
+        "effectId": 19027,
+        "strength": {
+          "ranged": 20
+        }
+      },
+      {
+        "effectId": 19028,
+        "strength": {
+          "ranged": 35
+        }
+      },
+      {
+        "effectId": 19029,
+        "strength": {
+          "ranged": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": 1744,
+    "name": "Mounted units' strength III",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19030,
+        "strength": {
+          "mounted": 1
+        }
+      },
+      {
+        "effectId": 19031,
+        "strength": {
+          "mounted": 2
+        }
+      },
+      {
+        "effectId": 19032,
+        "strength": {
+          "mounted": 3.5
+        }
+      },
+      {
+        "effectId": 19033,
+        "strength": {
+          "mounted": 4.5
+        }
+      },
+      {
+        "effectId": 19034,
+        "strength": {
+          "mounted": 6.5
+        }
+      },
+      {
+        "effectId": 19035,
+        "strength": {
+          "mounted": 9
+        }
+      },
+      {
+        "effectId": 19036,
+        "strength": {
+          "mounted": 14
+        }
+      },
+      {
+        "effectId": 19037,
+        "strength": {
+          "mounted": 20
+        }
+      },
+      {
+        "effectId": 19038,
+        "strength": {
+          "mounted": 35
+        }
+      },
+      {
+        "effectId": 19039,
+        "strength": {
+          "mounted": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": 1745,
+    "name": "Melee units' strength III",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19040,
+        "strength": {
+          "melee": 1
+        }
+      },
+      {
+        "effectId": 19041,
+        "strength": {
+          "melee": 2
+        }
+      },
+      {
+        "effectId": 19042,
+        "strength": {
+          "melee": 3.5
+        }
+      },
+      {
+        "effectId": 19043,
+        "strength": {
+          "melee": 4.5
+        }
+      },
+      {
+        "effectId": 19044,
+        "strength": {
+          "melee": 6.5
+        }
+      },
+      {
+        "effectId": 19045,
+        "strength": {
+          "melee": 9
+        }
+      },
+      {
+        "effectId": 19046,
+        "strength": {
+          "melee": 14
+        }
+      },
+      {
+        "effectId": 19047,
+        "strength": {
+          "melee": 20
+        }
+      },
+      {
+        "effectId": 19048,
+        "strength": {
+          "melee": 35
+        }
+      },
+      {
+        "effectId": 19049,
+        "strength": {
+          "melee": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": 1746,
+    "name": "Ranged units' health III",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19050,
+        "health": {
+          "ranged": 1
+        }
+      },
+      {
+        "effectId": 19051,
+        "health": {
+          "ranged": 2
+        }
+      },
+      {
+        "effectId": 19052,
+        "health": {
+          "ranged": 3.5
+        }
+      },
+      {
+        "effectId": 19053,
+        "health": {
+          "ranged": 4.5
+        }
+      },
+      {
+        "effectId": 19054,
+        "health": {
+          "ranged": 6.5
+        }
+      },
+      {
+        "effectId": 19055,
+        "health": {
+          "ranged": 9
+        }
+      },
+      {
+        "effectId": 19056,
+        "health": {
+          "ranged": 14
+        }
+      },
+      {
+        "effectId": 19057,
+        "health": {
+          "ranged": 20
+        }
+      },
+      {
+        "effectId": 19058,
+        "health": {
+          "ranged": 35
+        }
+      },
+      {
+        "effectId": 19059,
+        "health": {
+          "ranged": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": 1747,
+    "name": "Mounted units' health III",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19060,
+        "health": {
+          "mounted": 1
+        }
+      },
+      {
+        "effectId": 19061,
+        "health": {
+          "mounted": 2
+        }
+      },
+      {
+        "effectId": 19062,
+        "health": {
+          "mounted": 3.5
+        }
+      },
+      {
+        "effectId": 19063,
+        "health": {
+          "mounted": 4.5
+        }
+      },
+      {
+        "effectId": 19064,
+        "health": {
+          "mounted": 6.5
+        }
+      },
+      {
+        "effectId": 19065,
+        "health": {
+          "mounted": 9
+        }
+      },
+      {
+        "effectId": 19066,
+        "health": {
+          "mounted": 14
+        }
+      },
+      {
+        "effectId": 19067,
+        "health": {
+          "mounted": 20
+        }
+      },
+      {
+        "effectId": 19068,
+        "health": {
+          "mounted": 35
+        }
+      },
+      {
+        "effectId": 19069,
+        "health": {
+          "mounted": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": 1748,
+    "name": "Melee units' health III",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19070,
+        "health": {
+          "melee": 1
+        }
+      },
+      {
+        "effectId": 19071,
+        "health": {
+          "melee": 2
+        }
+      },
+      {
+        "effectId": 19072,
+        "health": {
+          "melee": 3.5
+        }
+      },
+      {
+        "effectId": 19073,
+        "health": {
+          "melee": 4.5
+        }
+      },
+      {
+        "effectId": 19074,
+        "health": {
+          "melee": 6.5
+        }
+      },
+      {
+        "effectId": 19075,
+        "health": {
+          "melee": 9
+        }
+      },
+      {
+        "effectId": 19076,
+        "health": {
+          "melee": 14
+        }
+      },
+      {
+        "effectId": 19077,
+        "health": {
+          "melee": 20
+        }
+      },
+      {
+        "effectId": 19078,
+        "health": {
+          "melee": 35
+        }
+      },
+      {
+        "effectId": 19079,
+        "health": {
+          "melee": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": 1749,
+    "name": "Siege engines' strength III",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19080,
+        "strength": {
+          "engineers": 1
+        }
+      },
+      {
+        "effectId": 19081,
+        "strength": {
+          "engineers": 2
+        }
+      },
+      {
+        "effectId": 19082,
+        "strength": {
+          "engineers": 3.5
+        }
+      },
+      {
+        "effectId": 19083,
+        "strength": {
+          "engineers": 4.5
+        }
+      },
+      {
+        "effectId": 19084,
+        "strength": {
+          "engineers": 6.5
+        }
+      },
+      {
+        "effectId": 19085,
+        "strength": {
+          "engineers": 9
+        }
+      },
+      {
+        "effectId": 19086,
+        "strength": {
+          "engineers": 14
+        }
+      },
+      {
+        "effectId": 19087,
+        "strength": {
+          "engineers": 20
+        }
+      },
+      {
+        "effectId": 19088,
+        "strength": {
+          "engineers": 35
+        }
+      },
+      {
+        "effectId": 19089,
+        "strength": {
+          "engineers": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": 1750,
+    "name": "Siege engines' health III",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19090,
+        "health": {
+          "engineers": 1
+        }
+      },
+      {
+        "effectId": 19091,
+        "health": {
+          "engineers": 2
+        }
+      },
+      {
+        "effectId": 19092,
+        "health": {
+          "engineers": 3.5
+        }
+      },
+      {
+        "effectId": 19093,
+        "health": {
+          "engineers": 4.5
+        }
+      },
+      {
+        "effectId": 19094,
+        "health": {
+          "engineers": 6.5
+        }
+      },
+      {
+        "effectId": 19095,
+        "health": {
+          "engineers": 9
+        }
+      },
+      {
+        "effectId": 19096,
+        "health": {
+          "engineers": 14
+        }
+      },
+      {
+        "effectId": 19097,
+        "health": {
+          "engineers": 20
+        }
+      },
+      {
+        "effectId": 19098,
+        "health": {
+          "engineers": 35
+        }
+      },
+      {
+        "effectId": 19099,
+        "health": {
+          "engineers": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": 1753,
+    "name": "Flying units' strength IV",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19120,
+        "strength": {
+          "flying": 1.5
+        }
+      },
+      {
+        "effectId": 19121,
+        "strength": {
+          "flying": 2.5
+        }
+      },
+      {
+        "effectId": 19122,
+        "strength": {
+          "flying": 3.5
+        }
+      },
+      {
+        "effectId": 19123,
+        "strength": {
+          "flying": 5
+        }
+      },
+      {
+        "effectId": 19124,
+        "strength": {
+          "flying": 7.5
+        }
+      },
+      {
+        "effectId": 19125,
+        "strength": {
+          "flying": 10
+        }
+      },
+      {
+        "effectId": 19126,
+        "strength": {
+          "flying": 15
+        }
+      },
+      {
+        "effectId": 19127,
+        "strength": {
+          "flying": 25
+        }
+      },
+      {
+        "effectId": 19128,
+        "strength": {
+          "flying": 40
+        }
+      },
+      {
+        "effectId": 19129,
+        "strength": {
+          "flying": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 1754,
+    "name": "Flying units' health IV",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19130,
+        "health": {
+          "flying": 1.5
+        }
+      },
+      {
+        "effectId": 19131,
+        "health": {
+          "flying": 2.5
+        }
+      },
+      {
+        "effectId": 19132,
+        "health": {
+          "flying": 3.5
+        }
+      },
+      {
+        "effectId": 19133,
+        "health": {
+          "flying": 5
+        }
+      },
+      {
+        "effectId": 19134,
+        "health": {
+          "flying": 7.5
+        }
+      },
+      {
+        "effectId": 19135,
+        "health": {
+          "flying": 10
+        }
+      },
+      {
+        "effectId": 19136,
+        "health": {
+          "flying": 15
+        }
+      },
+      {
+        "effectId": 19137,
+        "health": {
+          "flying": 25
+        }
+      },
+      {
+        "effectId": 19138,
+        "health": {
+          "flying": 40
+        }
+      },
+      {
+        "effectId": 19139,
+        "health": {
+          "flying": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 1755,
+    "name": "Ranged units' strength IV",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19140,
+        "strength": {
+          "ranged": 1.5
+        }
+      },
+      {
+        "effectId": 19141,
+        "strength": {
+          "ranged": 2.5
+        }
+      },
+      {
+        "effectId": 19142,
+        "strength": {
+          "ranged": 3.5
+        }
+      },
+      {
+        "effectId": 19143,
+        "strength": {
+          "ranged": 5
+        }
+      },
+      {
+        "effectId": 19144,
+        "strength": {
+          "ranged": 7.5
+        }
+      },
+      {
+        "effectId": 19145,
+        "strength": {
+          "ranged": 10
+        }
+      },
+      {
+        "effectId": 19146,
+        "strength": {
+          "ranged": 15
+        }
+      },
+      {
+        "effectId": 19147,
+        "strength": {
+          "ranged": 25
+        }
+      },
+      {
+        "effectId": 19148,
+        "strength": {
+          "ranged": 40
+        }
+      },
+      {
+        "effectId": 19149,
+        "strength": {
+          "ranged": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 1756,
+    "name": "Mounted units' strength IV",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19150,
+        "strength": {
+          "mounted": 1.5
+        }
+      },
+      {
+        "effectId": 19151,
+        "strength": {
+          "mounted": 2.5
+        }
+      },
+      {
+        "effectId": 19152,
+        "strength": {
+          "mounted": 3.5
+        }
+      },
+      {
+        "effectId": 19153,
+        "strength": {
+          "mounted": 5
+        }
+      },
+      {
+        "effectId": 19154,
+        "strength": {
+          "mounted": 7.5
+        }
+      },
+      {
+        "effectId": 19155,
+        "strength": {
+          "mounted": 10
+        }
+      },
+      {
+        "effectId": 19156,
+        "strength": {
+          "mounted": 15
+        }
+      },
+      {
+        "effectId": 19157,
+        "strength": {
+          "mounted": 25
+        }
+      },
+      {
+        "effectId": 19158,
+        "strength": {
+          "mounted": 40
+        }
+      },
+      {
+        "effectId": 19159,
+        "strength": {
+          "mounted": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 1757,
+    "name": "Melee units' strength IV",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19160,
+        "strength": {
+          "melee": 1.5
+        }
+      },
+      {
+        "effectId": 19161,
+        "strength": {
+          "melee": 2.5
+        }
+      },
+      {
+        "effectId": 19162,
+        "strength": {
+          "melee": 3.5
+        }
+      },
+      {
+        "effectId": 19163,
+        "strength": {
+          "melee": 5
+        }
+      },
+      {
+        "effectId": 19164,
+        "strength": {
+          "melee": 7.5
+        }
+      },
+      {
+        "effectId": 19165,
+        "strength": {
+          "melee": 10
+        }
+      },
+      {
+        "effectId": 19166,
+        "strength": {
+          "melee": 15
+        }
+      },
+      {
+        "effectId": 19167,
+        "strength": {
+          "melee": 25
+        }
+      },
+      {
+        "effectId": 19168,
+        "strength": {
+          "melee": 40
+        }
+      },
+      {
+        "effectId": 19169,
+        "strength": {
+          "melee": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 1758,
+    "name": "Ranged units' health IV",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19170,
+        "health": {
+          "ranged": 1.5
+        }
+      },
+      {
+        "effectId": 19171,
+        "health": {
+          "ranged": 2.5
+        }
+      },
+      {
+        "effectId": 19172,
+        "health": {
+          "ranged": 3.5
+        }
+      },
+      {
+        "effectId": 19173,
+        "health": {
+          "ranged": 5
+        }
+      },
+      {
+        "effectId": 19174,
+        "health": {
+          "ranged": 7.5
+        }
+      },
+      {
+        "effectId": 19175,
+        "health": {
+          "ranged": 10
+        }
+      },
+      {
+        "effectId": 19176,
+        "health": {
+          "ranged": 15
+        }
+      },
+      {
+        "effectId": 19177,
+        "health": {
+          "ranged": 25
+        }
+      },
+      {
+        "effectId": 19178,
+        "health": {
+          "ranged": 40
+        }
+      },
+      {
+        "effectId": 19179,
+        "health": {
+          "ranged": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 1759,
+    "name": "Mounted units' health IV",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19180,
+        "health": {
+          "mounted": 1.5
+        }
+      },
+      {
+        "effectId": 19181,
+        "health": {
+          "mounted": 2.5
+        }
+      },
+      {
+        "effectId": 19182,
+        "health": {
+          "mounted": 3.5
+        }
+      },
+      {
+        "effectId": 19183,
+        "health": {
+          "mounted": 5
+        }
+      },
+      {
+        "effectId": 19184,
+        "health": {
+          "mounted": 7.5
+        }
+      },
+      {
+        "effectId": 19185,
+        "health": {
+          "mounted": 10
+        }
+      },
+      {
+        "effectId": 19186,
+        "health": {
+          "mounted": 15
+        }
+      },
+      {
+        "effectId": 19187,
+        "health": {
+          "mounted": 25
+        }
+      },
+      {
+        "effectId": 19188,
+        "health": {
+          "mounted": 40
+        }
+      },
+      {
+        "effectId": 19189,
+        "health": {
+          "mounted": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 1760,
+    "name": "Melee units' health IV",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19190,
+        "health": {
+          "melee": 1.5
+        }
+      },
+      {
+        "effectId": 19191,
+        "health": {
+          "melee": 2.5
+        }
+      },
+      {
+        "effectId": 19192,
+        "health": {
+          "melee": 3.5
+        }
+      },
+      {
+        "effectId": 19193,
+        "health": {
+          "melee": 5
+        }
+      },
+      {
+        "effectId": 19194,
+        "health": {
+          "melee": 7.5
+        }
+      },
+      {
+        "effectId": 19195,
+        "health": {
+          "melee": 10
+        }
+      },
+      {
+        "effectId": 19196,
+        "health": {
+          "melee": 15
+        }
+      },
+      {
+        "effectId": 19197,
+        "health": {
+          "melee": 25
+        }
+      },
+      {
+        "effectId": 19198,
+        "health": {
+          "melee": 40
+        }
+      },
+      {
+        "effectId": 19199,
+        "health": {
+          "melee": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 1761,
+    "name": "Siege engines' health IV",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19200,
+        "health": {
+          "engineers": 1.5
+        }
+      },
+      {
+        "effectId": 19201,
+        "health": {
+          "engineers": 2.5
+        }
+      },
+      {
+        "effectId": 19202,
+        "health": {
+          "engineers": 3.5
+        }
+      },
+      {
+        "effectId": 19203,
+        "health": {
+          "engineers": 5
+        }
+      },
+      {
+        "effectId": 19204,
+        "health": {
+          "engineers": 7.5
+        }
+      },
+      {
+        "effectId": 19205,
+        "health": {
+          "engineers": 10
+        }
+      },
+      {
+        "effectId": 19206,
+        "health": {
+          "engineers": 15
+        }
+      },
+      {
+        "effectId": 19207,
+        "health": {
+          "engineers": 25
+        }
+      },
+      {
+        "effectId": 19208,
+        "health": {
+          "engineers": 40
+        }
+      },
+      {
+        "effectId": 19209,
+        "health": {
+          "engineers": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 1762,
+    "name": "Siege engines' strength IV",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19210,
+        "strength": {
+          "engineers": 1.5
+        }
+      },
+      {
+        "effectId": 19211,
+        "strength": {
+          "engineers": 2.5
+        }
+      },
+      {
+        "effectId": 19212,
+        "strength": {
+          "engineers": 3.5
+        }
+      },
+      {
+        "effectId": 19213,
+        "strength": {
+          "engineers": 5
+        }
+      },
+      {
+        "effectId": 19214,
+        "strength": {
+          "engineers": 7.5
+        }
+      },
+      {
+        "effectId": 19215,
+        "strength": {
+          "engineers": 10
+        }
+      },
+      {
+        "effectId": 19216,
+        "strength": {
+          "engineers": 15
+        }
+      },
+      {
+        "effectId": 19217,
+        "strength": {
+          "engineers": 25
+        }
+      },
+      {
+        "effectId": 19218,
+        "strength": {
+          "engineers": 40
+        }
+      },
+      {
+        "effectId": 19219,
+        "strength": {
+          "engineers": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 1765,
+    "name": "Flying units' strength V",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19240,
+        "strength": {
+          "flying": 2
+        }
+      },
+      {
+        "effectId": 19241,
+        "strength": {
+          "flying": 3
+        }
+      },
+      {
+        "effectId": 19242,
+        "strength": {
+          "flying": 4.5
+        }
+      },
+      {
+        "effectId": 19243,
+        "strength": {
+          "flying": 6
+        }
+      },
+      {
+        "effectId": 19244,
+        "strength": {
+          "flying": 9
+        }
+      },
+      {
+        "effectId": 19245,
+        "strength": {
+          "flying": 12
+        }
+      },
+      {
+        "effectId": 19246,
+        "strength": {
+          "flying": 18
+        }
+      },
+      {
+        "effectId": 19247,
+        "strength": {
+          "flying": 30
+        }
+      },
+      {
+        "effectId": 19248,
+        "strength": {
+          "flying": 50
+        }
+      },
+      {
+        "effectId": 19249,
+        "strength": {
+          "flying": 80
+        }
+      }
+    ]
+  },
+  {
+    "id": 1766,
+    "name": "Flying units' health V",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19250,
+        "health": {
+          "flying": 2
+        }
+      },
+      {
+        "effectId": 19251,
+        "health": {
+          "flying": 3
+        }
+      },
+      {
+        "effectId": 19252,
+        "health": {
+          "flying": 4.5
+        }
+      },
+      {
+        "effectId": 19253,
+        "health": {
+          "flying": 6
+        }
+      },
+      {
+        "effectId": 19254,
+        "health": {
+          "flying": 9
+        }
+      },
+      {
+        "effectId": 19255,
+        "health": {
+          "flying": 12
+        }
+      },
+      {
+        "effectId": 19256,
+        "health": {
+          "flying": 18
+        }
+      },
+      {
+        "effectId": 19257,
+        "health": {
+          "flying": 30
+        }
+      },
+      {
+        "effectId": 19258,
+        "health": {
+          "flying": 50
+        }
+      },
+      {
+        "effectId": 19259,
+        "health": {
+          "flying": 80
+        }
+      }
+    ]
+  },
+  {
+    "id": 1767,
+    "name": "Ranged units' strength V",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19260,
+        "strength": {
+          "ranged": 2
+        }
+      },
+      {
+        "effectId": 19261,
+        "strength": {
+          "ranged": 3
+        }
+      },
+      {
+        "effectId": 19262,
+        "strength": {
+          "ranged": 4.5
+        }
+      },
+      {
+        "effectId": 19263,
+        "strength": {
+          "ranged": 6
+        }
+      },
+      {
+        "effectId": 19264,
+        "strength": {
+          "ranged": 9
+        }
+      },
+      {
+        "effectId": 19265,
+        "strength": {
+          "ranged": 12
+        }
+      },
+      {
+        "effectId": 19266,
+        "strength": {
+          "ranged": 18
+        }
+      },
+      {
+        "effectId": 19267,
+        "strength": {
+          "ranged": 30
+        }
+      },
+      {
+        "effectId": 19268,
+        "strength": {
+          "ranged": 50
+        }
+      },
+      {
+        "effectId": 19269,
+        "strength": {
+          "ranged": 80
+        }
+      }
+    ]
+  },
+  {
+    "id": 1768,
+    "name": "Mounted units' strength V",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19270,
+        "strength": {
+          "mounted": 2
+        }
+      },
+      {
+        "effectId": 19271,
+        "strength": {
+          "mounted": 3
+        }
+      },
+      {
+        "effectId": 19272,
+        "strength": {
+          "mounted": 4.5
+        }
+      },
+      {
+        "effectId": 19273,
+        "strength": {
+          "mounted": 6
+        }
+      },
+      {
+        "effectId": 19274,
+        "strength": {
+          "mounted": 9
+        }
+      },
+      {
+        "effectId": 19275,
+        "strength": {
+          "mounted": 12
+        }
+      },
+      {
+        "effectId": 19276,
+        "strength": {
+          "mounted": 18
+        }
+      },
+      {
+        "effectId": 19277,
+        "strength": {
+          "mounted": 30
+        }
+      },
+      {
+        "effectId": 19278,
+        "strength": {
+          "mounted": 50
+        }
+      },
+      {
+        "effectId": 19279,
+        "strength": {
+          "mounted": 80
+        }
+      }
+    ]
+  },
+  {
+    "id": 1769,
+    "name": "Melee units' strength V",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19280,
+        "strength": {
+          "melee": 2
+        }
+      },
+      {
+        "effectId": 19281,
+        "strength": {
+          "melee": 3
+        }
+      },
+      {
+        "effectId": 19282,
+        "strength": {
+          "melee": 4.5
+        }
+      },
+      {
+        "effectId": 19283,
+        "strength": {
+          "melee": 6
+        }
+      },
+      {
+        "effectId": 19284,
+        "strength": {
+          "melee": 9
+        }
+      },
+      {
+        "effectId": 19285,
+        "strength": {
+          "melee": 12
+        }
+      },
+      {
+        "effectId": 19286,
+        "strength": {
+          "melee": 18
+        }
+      },
+      {
+        "effectId": 19287,
+        "strength": {
+          "melee": 30
+        }
+      },
+      {
+        "effectId": 19288,
+        "strength": {
+          "melee": 50
+        }
+      },
+      {
+        "effectId": 19289,
+        "strength": {
+          "melee": 80
+        }
+      }
+    ]
+  },
+  {
+    "id": 1770,
+    "name": "Siege engines' health V",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19290,
+        "health": {
+          "engineers": 2
+        }
+      },
+      {
+        "effectId": 19291,
+        "health": {
+          "engineers": 3
+        }
+      },
+      {
+        "effectId": 19292,
+        "health": {
+          "engineers": 4.5
+        }
+      },
+      {
+        "effectId": 19293,
+        "health": {
+          "engineers": 6
+        }
+      },
+      {
+        "effectId": 19294,
+        "health": {
+          "engineers": 9
+        }
+      },
+      {
+        "effectId": 19295,
+        "health": {
+          "engineers": 12
+        }
+      },
+      {
+        "effectId": 19296,
+        "health": {
+          "engineers": 18
+        }
+      },
+      {
+        "effectId": 19297,
+        "health": {
+          "engineers": 30
+        }
+      },
+      {
+        "effectId": 19298,
+        "health": {
+          "engineers": 50
+        }
+      },
+      {
+        "effectId": 19299,
+        "health": {
+          "engineers": 80
+        }
+      }
+    ]
+  },
+  {
+    "id": 1771,
+    "name": "Siege engines' strength V",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19300,
+        "strength": {
+          "engineers": 2
+        }
+      },
+      {
+        "effectId": 19301,
+        "strength": {
+          "engineers": 3
+        }
+      },
+      {
+        "effectId": 19302,
+        "strength": {
+          "engineers": 4.5
+        }
+      },
+      {
+        "effectId": 19303,
+        "strength": {
+          "engineers": 6
+        }
+      },
+      {
+        "effectId": 19304,
+        "strength": {
+          "engineers": 9
+        }
+      },
+      {
+        "effectId": 19305,
+        "strength": {
+          "engineers": 12
+        }
+      },
+      {
+        "effectId": 19306,
+        "strength": {
+          "engineers": 18
+        }
+      },
+      {
+        "effectId": 19307,
+        "strength": {
+          "engineers": 30
+        }
+      },
+      {
+        "effectId": 19308,
+        "strength": {
+          "engineers": 50
+        }
+      },
+      {
+        "effectId": 19309,
+        "strength": {
+          "engineers": 80
+        }
+      }
+    ]
+  },
+  {
+    "id": 1774,
+    "name": "Ranged units' health V",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19330,
+        "health": {
+          "ranged": 2
+        }
+      },
+      {
+        "effectId": 19331,
+        "health": {
+          "ranged": 3
+        }
+      },
+      {
+        "effectId": 19332,
+        "health": {
+          "ranged": 4.5
+        }
+      },
+      {
+        "effectId": 19333,
+        "health": {
+          "ranged": 6
+        }
+      },
+      {
+        "effectId": 19334,
+        "health": {
+          "ranged": 9
+        }
+      },
+      {
+        "effectId": 19335,
+        "health": {
+          "ranged": 12
+        }
+      },
+      {
+        "effectId": 19336,
+        "health": {
+          "ranged": 18
+        }
+      },
+      {
+        "effectId": 19337,
+        "health": {
+          "ranged": 30
+        }
+      },
+      {
+        "effectId": 19338,
+        "health": {
+          "ranged": 50
+        }
+      },
+      {
+        "effectId": 19339,
+        "health": {
+          "ranged": 80
+        }
+      }
+    ]
+  },
+  {
+    "id": 1775,
+    "name": "Mounted units' health V",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19340,
+        "health": {
+          "mounted": 2
+        }
+      },
+      {
+        "effectId": 19341,
+        "health": {
+          "mounted": 3
+        }
+      },
+      {
+        "effectId": 19342,
+        "health": {
+          "mounted": 4.5
+        }
+      },
+      {
+        "effectId": 19343,
+        "health": {
+          "mounted": 6
+        }
+      },
+      {
+        "effectId": 19344,
+        "health": {
+          "mounted": 9
+        }
+      },
+      {
+        "effectId": 19345,
+        "health": {
+          "mounted": 12
+        }
+      },
+      {
+        "effectId": 19346,
+        "health": {
+          "mounted": 18
+        }
+      },
+      {
+        "effectId": 19347,
+        "health": {
+          "mounted": 30
+        }
+      },
+      {
+        "effectId": 19348,
+        "health": {
+          "mounted": 50
+        }
+      },
+      {
+        "effectId": 19349,
+        "health": {
+          "mounted": 80
+        }
+      }
+    ]
+  },
+  {
+    "id": 1776,
+    "name": "Melee units' health V",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 19350,
+        "health": {
+          "melee": 2
+        }
+      },
+      {
+        "effectId": 19351,
+        "health": {
+          "melee": 3
+        }
+      },
+      {
+        "effectId": 19352,
+        "health": {
+          "melee": 4.5
+        }
+      },
+      {
+        "effectId": 19353,
+        "health": {
+          "melee": 6
+        }
+      },
+      {
+        "effectId": 19354,
+        "health": {
+          "melee": 9
+        }
+      },
+      {
+        "effectId": 19355,
+        "health": {
+          "melee": 12
+        }
+      },
+      {
+        "effectId": 19356,
+        "health": {
+          "melee": 18
+        }
+      },
+      {
+        "effectId": 19357,
+        "health": {
+          "melee": 30
+        }
+      },
+      {
+        "effectId": 19358,
+        "health": {
+          "melee": 50
+        }
+      },
+      {
+        "effectId": 19359,
+        "health": {
+          "melee": 80
+        }
+      }
+    ]
+  },
+  {
+    "id": 5100,
+    "name": "Flying units' strength I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 81000,
+        "strength": {
+          "flying": 0.5
+        }
+      },
+      {
+        "effectId": 81001,
+        "strength": {
+          "flying": 1
+        }
+      },
+      {
+        "effectId": 81002,
+        "strength": {
+          "flying": 1.5
+        }
+      },
+      {
+        "effectId": 81003,
+        "strength": {
+          "flying": 2
+        }
+      },
+      {
+        "effectId": 81004,
+        "strength": {
+          "flying": 3
+        }
+      },
+      {
+        "effectId": 81005,
+        "strength": {
+          "flying": 4
+        }
+      },
+      {
+        "effectId": 81006,
+        "strength": {
+          "flying": 6
+        }
+      },
+      {
+        "effectId": 81007,
+        "strength": {
+          "flying": 10
+        }
+      },
+      {
+        "effectId": 81008,
+        "strength": {
+          "flying": 17
+        }
+      },
+      {
+        "effectId": 81009,
+        "strength": {
+          "flying": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 5101,
+    "name": "Flying units' health I",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 81010,
+        "health": {
+          "flying": 0.5
+        }
+      },
+      {
+        "effectId": 81011,
+        "health": {
+          "flying": 1
+        }
+      },
+      {
+        "effectId": 81012,
+        "health": {
+          "flying": 1.5
+        }
+      },
+      {
+        "effectId": 81013,
+        "health": {
+          "flying": 2
+        }
+      },
+      {
+        "effectId": 81014,
+        "health": {
+          "flying": 3
+        }
+      },
+      {
+        "effectId": 81015,
+        "health": {
+          "flying": 4
+        }
+      },
+      {
+        "effectId": 81016,
+        "health": {
+          "flying": 6
+        }
+      },
+      {
+        "effectId": 81017,
+        "health": {
+          "flying": 10
+        }
+      },
+      {
+        "effectId": 81018,
+        "health": {
+          "flying": 17
+        }
+      },
+      {
+        "effectId": 81019,
+        "health": {
+          "flying": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 5102,
+    "name": "Beasts' strength I",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81020,
+        "strength": {
+          "beast": 0.5
+        }
+      },
+      {
+        "effectId": 81021,
+        "strength": {
+          "beast": 1
+        }
+      },
+      {
+        "effectId": 81022,
+        "strength": {
+          "beast": 1.5
+        }
+      },
+      {
+        "effectId": 81023,
+        "strength": {
+          "beast": 2
+        }
+      },
+      {
+        "effectId": 81024,
+        "strength": {
+          "beast": 3
+        }
+      },
+      {
+        "effectId": 81025,
+        "strength": {
+          "beast": 4
+        }
+      },
+      {
+        "effectId": 81026,
+        "strength": {
+          "beast": 5
+        }
+      },
+      {
+        "effectId": 81027,
+        "strength": {
+          "beast": 7
+        }
+      },
+      {
+        "effectId": 81028,
+        "strength": {
+          "beast": 11
+        }
+      },
+      {
+        "effectId": 81029,
+        "strength": {
+          "beast": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": 5103,
+    "name": "Giants' strength I",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81030,
+        "strength": {
+          "giant": 0.5
+        }
+      },
+      {
+        "effectId": 81031,
+        "strength": {
+          "giant": 1
+        }
+      },
+      {
+        "effectId": 81032,
+        "strength": {
+          "giant": 1.5
+        }
+      },
+      {
+        "effectId": 81033,
+        "strength": {
+          "giant": 2
+        }
+      },
+      {
+        "effectId": 81034,
+        "strength": {
+          "giant": 3
+        }
+      },
+      {
+        "effectId": 81035,
+        "strength": {
+          "giant": 4
+        }
+      },
+      {
+        "effectId": 81036,
+        "strength": {
+          "giant": 5
+        }
+      },
+      {
+        "effectId": 81037,
+        "strength": {
+          "giant": 7
+        }
+      },
+      {
+        "effectId": 81038,
+        "strength": {
+          "giant": 11
+        }
+      },
+      {
+        "effectId": 81039,
+        "strength": {
+          "giant": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": 5104,
+    "name": "Elementals' strength I",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81040,
+        "strength": {
+          "elemental": 0.5
+        }
+      },
+      {
+        "effectId": 81041,
+        "strength": {
+          "elemental": 1
+        }
+      },
+      {
+        "effectId": 81042,
+        "strength": {
+          "elemental": 1.5
+        }
+      },
+      {
+        "effectId": 81043,
+        "strength": {
+          "elemental": 2
+        }
+      },
+      {
+        "effectId": 81044,
+        "strength": {
+          "elemental": 3
+        }
+      },
+      {
+        "effectId": 81045,
+        "strength": {
+          "elemental": 4
+        }
+      },
+      {
+        "effectId": 81046,
+        "strength": {
+          "elemental": 5
+        }
+      },
+      {
+        "effectId": 81047,
+        "strength": {
+          "elemental": 7
+        }
+      },
+      {
+        "effectId": 81048,
+        "strength": {
+          "elemental": 11
+        }
+      },
+      {
+        "effectId": 81049,
+        "strength": {
+          "elemental": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": 5105,
+    "name": "Dragons' strength I",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81050,
+        "strength": {
+          "dragon": 0.5
+        }
+      },
+      {
+        "effectId": 81051,
+        "strength": {
+          "dragon": 1
+        }
+      },
+      {
+        "effectId": 81052,
+        "strength": {
+          "dragon": 1.5
+        }
+      },
+      {
+        "effectId": 81053,
+        "strength": {
+          "dragon": 2
+        }
+      },
+      {
+        "effectId": 81054,
+        "strength": {
+          "dragon": 3
+        }
+      },
+      {
+        "effectId": 81055,
+        "strength": {
+          "dragon": 4
+        }
+      },
+      {
+        "effectId": 81056,
+        "strength": {
+          "dragon": 5
+        }
+      },
+      {
+        "effectId": 81057,
+        "strength": {
+          "dragon": 7
+        }
+      },
+      {
+        "effectId": 81058,
+        "strength": {
+          "dragon": 11
+        }
+      },
+      {
+        "effectId": 81059,
+        "strength": {
+          "dragon": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": 5106,
+    "name": "Beasts' health I",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81060,
+        "health": {
+          "beast": 0.5
+        }
+      },
+      {
+        "effectId": 81061,
+        "health": {
+          "beast": 1
+        }
+      },
+      {
+        "effectId": 81062,
+        "health": {
+          "beast": 1.5
+        }
+      },
+      {
+        "effectId": 81063,
+        "health": {
+          "beast": 2
+        }
+      },
+      {
+        "effectId": 81064,
+        "health": {
+          "beast": 3
+        }
+      },
+      {
+        "effectId": 81065,
+        "health": {
+          "beast": 4
+        }
+      },
+      {
+        "effectId": 81066,
+        "health": {
+          "beast": 5
+        }
+      },
+      {
+        "effectId": 81067,
+        "health": {
+          "beast": 7
+        }
+      },
+      {
+        "effectId": 81068,
+        "health": {
+          "beast": 11
+        }
+      },
+      {
+        "effectId": 81069,
+        "health": {
+          "beast": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": 5107,
+    "name": "Giants' health I",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81070,
+        "health": {
+          "giant": 0.5
+        }
+      },
+      {
+        "effectId": 81071,
+        "health": {
+          "giant": 1
+        }
+      },
+      {
+        "effectId": 81072,
+        "health": {
+          "giant": 1.5
+        }
+      },
+      {
+        "effectId": 81073,
+        "health": {
+          "giant": 2
+        }
+      },
+      {
+        "effectId": 81074,
+        "health": {
+          "giant": 3
+        }
+      },
+      {
+        "effectId": 81075,
+        "health": {
+          "giant": 4
+        }
+      },
+      {
+        "effectId": 81076,
+        "health": {
+          "giant": 5
+        }
+      },
+      {
+        "effectId": 81077,
+        "health": {
+          "giant": 7
+        }
+      },
+      {
+        "effectId": 81078,
+        "health": {
+          "giant": 11
+        }
+      },
+      {
+        "effectId": 81079,
+        "health": {
+          "giant": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": 5108,
+    "name": "Elementals' health I",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81080,
+        "health": {
+          "elemental": 0.5
+        }
+      },
+      {
+        "effectId": 81081,
+        "health": {
+          "elemental": 1
+        }
+      },
+      {
+        "effectId": 81082,
+        "health": {
+          "elemental": 1.5
+        }
+      },
+      {
+        "effectId": 81083,
+        "health": {
+          "elemental": 2
+        }
+      },
+      {
+        "effectId": 81084,
+        "health": {
+          "elemental": 3
+        }
+      },
+      {
+        "effectId": 81085,
+        "health": {
+          "elemental": 4
+        }
+      },
+      {
+        "effectId": 81086,
+        "health": {
+          "elemental": 5
+        }
+      },
+      {
+        "effectId": 81087,
+        "health": {
+          "elemental": 7
+        }
+      },
+      {
+        "effectId": 81088,
+        "health": {
+          "elemental": 11
+        }
+      },
+      {
+        "effectId": 81089,
+        "health": {
+          "elemental": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": 5109,
+    "name": "Dragons' health I",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81090,
+        "health": {
+          "dragon": 0.5
+        }
+      },
+      {
+        "effectId": 81091,
+        "health": {
+          "dragon": 1
+        }
+      },
+      {
+        "effectId": 81092,
+        "health": {
+          "dragon": 1.5
+        }
+      },
+      {
+        "effectId": 81093,
+        "health": {
+          "dragon": 2
+        }
+      },
+      {
+        "effectId": 81094,
+        "health": {
+          "dragon": 3
+        }
+      },
+      {
+        "effectId": 81095,
+        "health": {
+          "dragon": 4
+        }
+      },
+      {
+        "effectId": 81096,
+        "health": {
+          "dragon": 5
+        }
+      },
+      {
+        "effectId": 81097,
+        "health": {
+          "dragon": 7
+        }
+      },
+      {
+        "effectId": 81098,
+        "health": {
+          "dragon": 11
+        }
+      },
+      {
+        "effectId": 81099,
+        "health": {
+          "dragon": 19
+        }
+      }
+    ]
+  },
+  {
+    "id": 5110,
+    "name": "Flying units' strength II",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 81100,
+        "strength": {
+          "flying": 1
+        }
+      },
+      {
+        "effectId": 81101,
+        "strength": {
+          "flying": 2
+        }
+      },
+      {
+        "effectId": 81102,
+        "strength": {
+          "flying": 3
+        }
+      },
+      {
+        "effectId": 81103,
+        "strength": {
+          "flying": 4
+        }
+      },
+      {
+        "effectId": 81104,
+        "strength": {
+          "flying": 6
+        }
+      },
+      {
+        "effectId": 81105,
+        "strength": {
+          "flying": 8
+        }
+      },
+      {
+        "effectId": 81106,
+        "strength": {
+          "flying": 12
+        }
+      },
+      {
+        "effectId": 81107,
+        "strength": {
+          "flying": 18
+        }
+      },
+      {
+        "effectId": 81108,
+        "strength": {
+          "flying": 30
+        }
+      },
+      {
+        "effectId": 81109,
+        "strength": {
+          "flying": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 5111,
+    "name": "Flying units' health II",
+    "tree": "Army modernization",
+    "group": "armyModernization",
+    "levels": [
+      {
+        "effectId": 81110,
+        "health": {
+          "flying": 1
+        }
+      },
+      {
+        "effectId": 81111,
+        "health": {
+          "flying": 2
+        }
+      },
+      {
+        "effectId": 81112,
+        "health": {
+          "flying": 3
+        }
+      },
+      {
+        "effectId": 81113,
+        "health": {
+          "flying": 4
+        }
+      },
+      {
+        "effectId": 81114,
+        "health": {
+          "flying": 6
+        }
+      },
+      {
+        "effectId": 81115,
+        "health": {
+          "flying": 8
+        }
+      },
+      {
+        "effectId": 81116,
+        "health": {
+          "flying": 12
+        }
+      },
+      {
+        "effectId": 81117,
+        "health": {
+          "flying": 18
+        }
+      },
+      {
+        "effectId": 81118,
+        "health": {
+          "flying": 30
+        }
+      },
+      {
+        "effectId": 81119,
+        "health": {
+          "flying": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 5113,
+    "name": "Beasts' strength II",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81130,
+        "strength": {
+          "beast": 0.5
+        }
+      },
+      {
+        "effectId": 81131,
+        "strength": {
+          "beast": 1
+        }
+      },
+      {
+        "effectId": 81132,
+        "strength": {
+          "beast": 1.5
+        }
+      },
+      {
+        "effectId": 81133,
+        "strength": {
+          "beast": 2
+        }
+      },
+      {
+        "effectId": 81134,
+        "strength": {
+          "beast": 3
+        }
+      },
+      {
+        "effectId": 81135,
+        "strength": {
+          "beast": 4
+        }
+      },
+      {
+        "effectId": 81136,
+        "strength": {
+          "beast": 6
+        }
+      },
+      {
+        "effectId": 81137,
+        "strength": {
+          "beast": 10
+        }
+      },
+      {
+        "effectId": 81138,
+        "strength": {
+          "beast": 17
+        }
+      },
+      {
+        "effectId": 81139,
+        "strength": {
+          "beast": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 5114,
+    "name": "Giants' strength II",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81140,
+        "strength": {
+          "giant": 0.5
+        }
+      },
+      {
+        "effectId": 81141,
+        "strength": {
+          "giant": 1
+        }
+      },
+      {
+        "effectId": 81142,
+        "strength": {
+          "giant": 1.5
+        }
+      },
+      {
+        "effectId": 81143,
+        "strength": {
+          "giant": 2
+        }
+      },
+      {
+        "effectId": 81144,
+        "strength": {
+          "giant": 3
+        }
+      },
+      {
+        "effectId": 81145,
+        "strength": {
+          "giant": 4
+        }
+      },
+      {
+        "effectId": 81146,
+        "strength": {
+          "giant": 6
+        }
+      },
+      {
+        "effectId": 81147,
+        "strength": {
+          "giant": 10
+        }
+      },
+      {
+        "effectId": 81148,
+        "strength": {
+          "giant": 17
+        }
+      },
+      {
+        "effectId": 81149,
+        "strength": {
+          "giant": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 5115,
+    "name": "Elementals' strength II",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81150,
+        "strength": {
+          "elemental": 0.5
+        }
+      },
+      {
+        "effectId": 81151,
+        "strength": {
+          "elemental": 1
+        }
+      },
+      {
+        "effectId": 81152,
+        "strength": {
+          "elemental": 1.5
+        }
+      },
+      {
+        "effectId": 81153,
+        "strength": {
+          "elemental": 2
+        }
+      },
+      {
+        "effectId": 81154,
+        "strength": {
+          "elemental": 3
+        }
+      },
+      {
+        "effectId": 81155,
+        "strength": {
+          "elemental": 4
+        }
+      },
+      {
+        "effectId": 81156,
+        "strength": {
+          "elemental": 6
+        }
+      },
+      {
+        "effectId": 81157,
+        "strength": {
+          "elemental": 10
+        }
+      },
+      {
+        "effectId": 81158,
+        "strength": {
+          "elemental": 17
+        }
+      },
+      {
+        "effectId": 81159,
+        "strength": {
+          "elemental": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 5116,
+    "name": "Dragons' strength II",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81160,
+        "strength": {
+          "dragon": 0.5
+        }
+      },
+      {
+        "effectId": 81161,
+        "strength": {
+          "dragon": 1
+        }
+      },
+      {
+        "effectId": 81162,
+        "strength": {
+          "dragon": 1.5
+        }
+      },
+      {
+        "effectId": 81163,
+        "strength": {
+          "dragon": 2
+        }
+      },
+      {
+        "effectId": 81164,
+        "strength": {
+          "dragon": 3
+        }
+      },
+      {
+        "effectId": 81165,
+        "strength": {
+          "dragon": 4
+        }
+      },
+      {
+        "effectId": 81166,
+        "strength": {
+          "dragon": 6
+        }
+      },
+      {
+        "effectId": 81167,
+        "strength": {
+          "dragon": 10
+        }
+      },
+      {
+        "effectId": 81168,
+        "strength": {
+          "dragon": 17
+        }
+      },
+      {
+        "effectId": 81169,
+        "strength": {
+          "dragon": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 5117,
+    "name": "Beasts' health II",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81170,
+        "health": {
+          "beast": 0.5
+        }
+      },
+      {
+        "effectId": 81171,
+        "health": {
+          "beast": 1
+        }
+      },
+      {
+        "effectId": 81172,
+        "health": {
+          "beast": 1.5
+        }
+      },
+      {
+        "effectId": 81173,
+        "health": {
+          "beast": 2
+        }
+      },
+      {
+        "effectId": 81174,
+        "health": {
+          "beast": 3
+        }
+      },
+      {
+        "effectId": 81175,
+        "health": {
+          "beast": 4
+        }
+      },
+      {
+        "effectId": 81176,
+        "health": {
+          "beast": 6
+        }
+      },
+      {
+        "effectId": 81177,
+        "health": {
+          "beast": 10
+        }
+      },
+      {
+        "effectId": 81178,
+        "health": {
+          "beast": 17
+        }
+      },
+      {
+        "effectId": 81179,
+        "health": {
+          "beast": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 5118,
+    "name": "Chance for beasts to strike two squads",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81180,
+        "special": {
+          "beastsStrikeTwoSquadsChance": 0.5
+        }
+      },
+      {
+        "effectId": 81181,
+        "special": {
+          "beastsStrikeTwoSquadsChance": 1
+        }
+      },
+      {
+        "effectId": 81182,
+        "special": {
+          "beastsStrikeTwoSquadsChance": 1.5
+        }
+      },
+      {
+        "effectId": 81183,
+        "special": {
+          "beastsStrikeTwoSquadsChance": 2
+        }
+      },
+      {
+        "effectId": 81184,
+        "special": {
+          "beastsStrikeTwoSquadsChance": 2.5
+        }
+      },
+      {
+        "effectId": 81185,
+        "special": {
+          "beastsStrikeTwoSquadsChance": 3
+        }
+      },
+      {
+        "effectId": 81186,
+        "special": {
+          "beastsStrikeTwoSquadsChance": 3.5
+        }
+      },
+      {
+        "effectId": 81187,
+        "special": {
+          "beastsStrikeTwoSquadsChance": 4
+        }
+      },
+      {
+        "effectId": 81188,
+        "special": {
+          "beastsStrikeTwoSquadsChance": 4.5
+        }
+      },
+      {
+        "effectId": 81189,
+        "special": {
+          "beastsStrikeTwoSquadsChance": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": 5119,
+    "name": "Elementals' health II",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81190,
+        "health": {
+          "elemental": 0.5
+        }
+      },
+      {
+        "effectId": 81191,
+        "health": {
+          "elemental": 1
+        }
+      },
+      {
+        "effectId": 81192,
+        "health": {
+          "elemental": 1.5
+        }
+      },
+      {
+        "effectId": 81193,
+        "health": {
+          "elemental": 2
+        }
+      },
+      {
+        "effectId": 81194,
+        "health": {
+          "elemental": 3
+        }
+      },
+      {
+        "effectId": 81195,
+        "health": {
+          "elemental": 4
+        }
+      },
+      {
+        "effectId": 81196,
+        "health": {
+          "elemental": 6
+        }
+      },
+      {
+        "effectId": 81197,
+        "health": {
+          "elemental": 10
+        }
+      },
+      {
+        "effectId": 81198,
+        "health": {
+          "elemental": 17
+        }
+      },
+      {
+        "effectId": 81199,
+        "health": {
+          "elemental": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 5120,
+    "name": "Chance for elementals to strike two squads",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81200,
+        "special": {
+          "elementalsStrikeTwoSquadsChance": 0.5
+        }
+      },
+      {
+        "effectId": 81201,
+        "special": {
+          "elementalsStrikeTwoSquadsChance": 1
+        }
+      },
+      {
+        "effectId": 81202,
+        "special": {
+          "elementalsStrikeTwoSquadsChance": 1.5
+        }
+      },
+      {
+        "effectId": 81203,
+        "special": {
+          "elementalsStrikeTwoSquadsChance": 2
+        }
+      },
+      {
+        "effectId": 81204,
+        "special": {
+          "elementalsStrikeTwoSquadsChance": 2.5
+        }
+      },
+      {
+        "effectId": 81205,
+        "special": {
+          "elementalsStrikeTwoSquadsChance": 3
+        }
+      },
+      {
+        "effectId": 81206,
+        "special": {
+          "elementalsStrikeTwoSquadsChance": 3.5
+        }
+      },
+      {
+        "effectId": 81207,
+        "special": {
+          "elementalsStrikeTwoSquadsChance": 4
+        }
+      },
+      {
+        "effectId": 81208,
+        "special": {
+          "elementalsStrikeTwoSquadsChance": 4.5
+        }
+      },
+      {
+        "effectId": 81209,
+        "special": {
+          "elementalsStrikeTwoSquadsChance": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": 5121,
+    "name": "Chance for giants to strike two squads",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81210,
+        "special": {
+          "giantsStrikeTwoSquadsChance": 0.5
+        }
+      },
+      {
+        "effectId": 81211,
+        "special": {
+          "giantsStrikeTwoSquadsChance": 1
+        }
+      },
+      {
+        "effectId": 81212,
+        "special": {
+          "giantsStrikeTwoSquadsChance": 1.5
+        }
+      },
+      {
+        "effectId": 81213,
+        "special": {
+          "giantsStrikeTwoSquadsChance": 2
+        }
+      },
+      {
+        "effectId": 81214,
+        "special": {
+          "giantsStrikeTwoSquadsChance": 2.5
+        }
+      },
+      {
+        "effectId": 81215,
+        "special": {
+          "giantsStrikeTwoSquadsChance": 3
+        }
+      },
+      {
+        "effectId": 81216,
+        "special": {
+          "giantsStrikeTwoSquadsChance": 3.5
+        }
+      },
+      {
+        "effectId": 81217,
+        "special": {
+          "giantsStrikeTwoSquadsChance": 4
+        }
+      },
+      {
+        "effectId": 81218,
+        "special": {
+          "giantsStrikeTwoSquadsChance": 4.5
+        }
+      },
+      {
+        "effectId": 81219,
+        "special": {
+          "giantsStrikeTwoSquadsChance": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": 5122,
+    "name": "Giants' health II",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81220,
+        "health": {
+          "giant": 0.5
+        }
+      },
+      {
+        "effectId": 81221,
+        "health": {
+          "giant": 1
+        }
+      },
+      {
+        "effectId": 81222,
+        "health": {
+          "giant": 1.5
+        }
+      },
+      {
+        "effectId": 81223,
+        "health": {
+          "giant": 2
+        }
+      },
+      {
+        "effectId": 81224,
+        "health": {
+          "giant": 3
+        }
+      },
+      {
+        "effectId": 81225,
+        "health": {
+          "giant": 4
+        }
+      },
+      {
+        "effectId": 81226,
+        "health": {
+          "giant": 6
+        }
+      },
+      {
+        "effectId": 81227,
+        "health": {
+          "giant": 10
+        }
+      },
+      {
+        "effectId": 81228,
+        "health": {
+          "giant": 17
+        }
+      },
+      {
+        "effectId": 81229,
+        "health": {
+          "giant": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 5123,
+    "name": "Chance for dragons to strike two squads",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81230,
+        "special": {
+          "dragonsStrikeTwoSquadsChance": 0.5
+        }
+      },
+      {
+        "effectId": 81231,
+        "special": {
+          "dragonsStrikeTwoSquadsChance": 1
+        }
+      },
+      {
+        "effectId": 81232,
+        "special": {
+          "dragonsStrikeTwoSquadsChance": 1.5
+        }
+      },
+      {
+        "effectId": 81233,
+        "special": {
+          "dragonsStrikeTwoSquadsChance": 2
+        }
+      },
+      {
+        "effectId": 81234,
+        "special": {
+          "dragonsStrikeTwoSquadsChance": 2.5
+        }
+      },
+      {
+        "effectId": 81235,
+        "special": {
+          "dragonsStrikeTwoSquadsChance": 3
+        }
+      },
+      {
+        "effectId": 81236,
+        "special": {
+          "dragonsStrikeTwoSquadsChance": 3.5
+        }
+      },
+      {
+        "effectId": 81237,
+        "special": {
+          "dragonsStrikeTwoSquadsChance": 4
+        }
+      },
+      {
+        "effectId": 81238,
+        "special": {
+          "dragonsStrikeTwoSquadsChance": 4.5
+        }
+      },
+      {
+        "effectId": 81239,
+        "special": {
+          "dragonsStrikeTwoSquadsChance": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": 5124,
+    "name": "Dragons' health II",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81240,
+        "health": {
+          "dragon": 0.5
+        }
+      },
+      {
+        "effectId": 81241,
+        "health": {
+          "dragon": 1
+        }
+      },
+      {
+        "effectId": 81242,
+        "health": {
+          "dragon": 1.5
+        }
+      },
+      {
+        "effectId": 81243,
+        "health": {
+          "dragon": 2
+        }
+      },
+      {
+        "effectId": 81244,
+        "health": {
+          "dragon": 3
+        }
+      },
+      {
+        "effectId": 81245,
+        "health": {
+          "dragon": 4
+        }
+      },
+      {
+        "effectId": 81246,
+        "health": {
+          "dragon": 6
+        }
+      },
+      {
+        "effectId": 81247,
+        "health": {
+          "dragon": 10
+        }
+      },
+      {
+        "effectId": 81248,
+        "health": {
+          "dragon": 17
+        }
+      },
+      {
+        "effectId": 81249,
+        "health": {
+          "dragon": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": 5125,
+    "name": "Beasts' strength III",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81250,
+        "strength": {
+          "beast": 1
+        }
+      },
+      {
+        "effectId": 81251,
+        "strength": {
+          "beast": 2
+        }
+      },
+      {
+        "effectId": 81252,
+        "strength": {
+          "beast": 3
+        }
+      },
+      {
+        "effectId": 81253,
+        "strength": {
+          "beast": 4
+        }
+      },
+      {
+        "effectId": 81254,
+        "strength": {
+          "beast": 6
+        }
+      },
+      {
+        "effectId": 81255,
+        "strength": {
+          "beast": 8
+        }
+      },
+      {
+        "effectId": 81256,
+        "strength": {
+          "beast": 12
+        }
+      },
+      {
+        "effectId": 81257,
+        "strength": {
+          "beast": 18
+        }
+      },
+      {
+        "effectId": 81258,
+        "strength": {
+          "beast": 30
+        }
+      },
+      {
+        "effectId": 81259,
+        "strength": {
+          "beast": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 5127,
+    "name": "Beasts' health III",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81270,
+        "health": {
+          "beast": 1
+        }
+      },
+      {
+        "effectId": 81271,
+        "health": {
+          "beast": 2
+        }
+      },
+      {
+        "effectId": 81272,
+        "health": {
+          "beast": 3
+        }
+      },
+      {
+        "effectId": 81273,
+        "health": {
+          "beast": 4
+        }
+      },
+      {
+        "effectId": 81274,
+        "health": {
+          "beast": 6
+        }
+      },
+      {
+        "effectId": 81275,
+        "health": {
+          "beast": 8
+        }
+      },
+      {
+        "effectId": 81276,
+        "health": {
+          "beast": 12
+        }
+      },
+      {
+        "effectId": 81277,
+        "health": {
+          "beast": 18
+        }
+      },
+      {
+        "effectId": 81278,
+        "health": {
+          "beast": 30
+        }
+      },
+      {
+        "effectId": 81279,
+        "health": {
+          "beast": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 5128,
+    "name": "Elementals' strength III",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81280,
+        "strength": {
+          "elemental": 1
+        }
+      },
+      {
+        "effectId": 81281,
+        "strength": {
+          "elemental": 2
+        }
+      },
+      {
+        "effectId": 81282,
+        "strength": {
+          "elemental": 3
+        }
+      },
+      {
+        "effectId": 81283,
+        "strength": {
+          "elemental": 4
+        }
+      },
+      {
+        "effectId": 81284,
+        "strength": {
+          "elemental": 6
+        }
+      },
+      {
+        "effectId": 81285,
+        "strength": {
+          "elemental": 8
+        }
+      },
+      {
+        "effectId": 81286,
+        "strength": {
+          "elemental": 12
+        }
+      },
+      {
+        "effectId": 81287,
+        "strength": {
+          "elemental": 18
+        }
+      },
+      {
+        "effectId": 81288,
+        "strength": {
+          "elemental": 30
+        }
+      },
+      {
+        "effectId": 81289,
+        "strength": {
+          "elemental": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 5130,
+    "name": "Elementals' health III",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81300,
+        "health": {
+          "elemental": 1
+        }
+      },
+      {
+        "effectId": 81301,
+        "health": {
+          "elemental": 2
+        }
+      },
+      {
+        "effectId": 81302,
+        "health": {
+          "elemental": 3
+        }
+      },
+      {
+        "effectId": 81303,
+        "health": {
+          "elemental": 4
+        }
+      },
+      {
+        "effectId": 81304,
+        "health": {
+          "elemental": 6
+        }
+      },
+      {
+        "effectId": 81305,
+        "health": {
+          "elemental": 8
+        }
+      },
+      {
+        "effectId": 81306,
+        "health": {
+          "elemental": 12
+        }
+      },
+      {
+        "effectId": 81307,
+        "health": {
+          "elemental": 18
+        }
+      },
+      {
+        "effectId": 81308,
+        "health": {
+          "elemental": 30
+        }
+      },
+      {
+        "effectId": 81309,
+        "health": {
+          "elemental": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 5131,
+    "name": "Giants' strength III",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81310,
+        "strength": {
+          "giant": 1
+        }
+      },
+      {
+        "effectId": 81311,
+        "strength": {
+          "giant": 2
+        }
+      },
+      {
+        "effectId": 81312,
+        "strength": {
+          "giant": 3
+        }
+      },
+      {
+        "effectId": 81313,
+        "strength": {
+          "giant": 4
+        }
+      },
+      {
+        "effectId": 81314,
+        "strength": {
+          "giant": 6
+        }
+      },
+      {
+        "effectId": 81315,
+        "strength": {
+          "giant": 8
+        }
+      },
+      {
+        "effectId": 81316,
+        "strength": {
+          "giant": 12
+        }
+      },
+      {
+        "effectId": 81317,
+        "strength": {
+          "giant": 18
+        }
+      },
+      {
+        "effectId": 81318,
+        "strength": {
+          "giant": 30
+        }
+      },
+      {
+        "effectId": 81319,
+        "strength": {
+          "giant": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 5133,
+    "name": "Giants' health III",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81330,
+        "health": {
+          "giant": 1
+        }
+      },
+      {
+        "effectId": 81331,
+        "health": {
+          "giant": 2
+        }
+      },
+      {
+        "effectId": 81332,
+        "health": {
+          "giant": 3
+        }
+      },
+      {
+        "effectId": 81333,
+        "health": {
+          "giant": 4
+        }
+      },
+      {
+        "effectId": 81334,
+        "health": {
+          "giant": 6
+        }
+      },
+      {
+        "effectId": 81335,
+        "health": {
+          "giant": 8
+        }
+      },
+      {
+        "effectId": 81336,
+        "health": {
+          "giant": 12
+        }
+      },
+      {
+        "effectId": 81337,
+        "health": {
+          "giant": 18
+        }
+      },
+      {
+        "effectId": 81338,
+        "health": {
+          "giant": 30
+        }
+      },
+      {
+        "effectId": 81339,
+        "health": {
+          "giant": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 5134,
+    "name": "Dragons' strength III",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81340,
+        "strength": {
+          "dragon": 1
+        }
+      },
+      {
+        "effectId": 81341,
+        "strength": {
+          "dragon": 2
+        }
+      },
+      {
+        "effectId": 81342,
+        "strength": {
+          "dragon": 3
+        }
+      },
+      {
+        "effectId": 81343,
+        "strength": {
+          "dragon": 4
+        }
+      },
+      {
+        "effectId": 81344,
+        "strength": {
+          "dragon": 6
+        }
+      },
+      {
+        "effectId": 81345,
+        "strength": {
+          "dragon": 8
+        }
+      },
+      {
+        "effectId": 81346,
+        "strength": {
+          "dragon": 12
+        }
+      },
+      {
+        "effectId": 81347,
+        "strength": {
+          "dragon": 18
+        }
+      },
+      {
+        "effectId": 81348,
+        "strength": {
+          "dragon": 30
+        }
+      },
+      {
+        "effectId": 81349,
+        "strength": {
+          "dragon": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 5136,
+    "name": "Dragons' health III",
+    "tree": "Monsters boost",
+    "group": "monstersBoost",
+    "levels": [
+      {
+        "effectId": 81360,
+        "health": {
+          "dragon": 1
+        }
+      },
+      {
+        "effectId": 81361,
+        "health": {
+          "dragon": 2
+        }
+      },
+      {
+        "effectId": 81362,
+        "health": {
+          "dragon": 3
+        }
+      },
+      {
+        "effectId": 81363,
+        "health": {
+          "dragon": 4
+        }
+      },
+      {
+        "effectId": 81364,
+        "health": {
+          "dragon": 6
+        }
+      },
+      {
+        "effectId": 81365,
+        "health": {
+          "dragon": 8
+        }
+      },
+      {
+        "effectId": 81366,
+        "health": {
+          "dragon": 12
+        }
+      },
+      {
+        "effectId": 81367,
+        "health": {
+          "dragon": 18
+        }
+      },
+      {
+        "effectId": 81368,
+        "health": {
+          "dragon": 30
+        }
+      },
+      {
+        "effectId": 81369,
+        "health": {
+          "dragon": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": 10103,
+    "name": "Siege engines' health I",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61030,
+        "health": {
+          "engineers": 1
+        }
+      },
+      {
+        "effectId": 61031,
+        "health": {
+          "engineers": 2
+        }
+      },
+      {
+        "effectId": 61032,
+        "health": {
+          "engineers": 3
+        }
+      },
+      {
+        "effectId": 61033,
+        "health": {
+          "engineers": 4
+        }
+      },
+      {
+        "effectId": 61034,
+        "health": {
+          "engineers": 5
+        }
+      },
+      {
+        "effectId": 61035,
+        "health": {
+          "engineers": 7
+        }
+      },
+      {
+        "effectId": 61036,
+        "health": {
+          "engineers": 10
+        }
+      },
+      {
+        "effectId": 61037,
+        "health": {
+          "engineers": 15
+        }
+      },
+      {
+        "effectId": 61038,
+        "health": {
+          "engineers": 22
+        }
+      },
+      {
+        "effectId": 61039,
+        "health": {
+          "engineers": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": 10106,
+    "name": "Ranged units' health I",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61060,
+        "health": {
+          "ranged": 1
+        }
+      },
+      {
+        "effectId": 61061,
+        "health": {
+          "ranged": 2
+        }
+      },
+      {
+        "effectId": 61062,
+        "health": {
+          "ranged": 3
+        }
+      },
+      {
+        "effectId": 61063,
+        "health": {
+          "ranged": 4
+        }
+      },
+      {
+        "effectId": 61064,
+        "health": {
+          "ranged": 5
+        }
+      },
+      {
+        "effectId": 61065,
+        "health": {
+          "ranged": 7
+        }
+      },
+      {
+        "effectId": 61066,
+        "health": {
+          "ranged": 10
+        }
+      },
+      {
+        "effectId": 61067,
+        "health": {
+          "ranged": 15
+        }
+      },
+      {
+        "effectId": 61068,
+        "health": {
+          "ranged": 22
+        }
+      },
+      {
+        "effectId": 61069,
+        "health": {
+          "ranged": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": 10107,
+    "name": "Melee units' health I",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61070,
+        "health": {
+          "melee": 1
+        }
+      },
+      {
+        "effectId": 61071,
+        "health": {
+          "melee": 2
+        }
+      },
+      {
+        "effectId": 61072,
+        "health": {
+          "melee": 3
+        }
+      },
+      {
+        "effectId": 61073,
+        "health": {
+          "melee": 4
+        }
+      },
+      {
+        "effectId": 61074,
+        "health": {
+          "melee": 5
+        }
+      },
+      {
+        "effectId": 61075,
+        "health": {
+          "melee": 7
+        }
+      },
+      {
+        "effectId": 61076,
+        "health": {
+          "melee": 10
+        }
+      },
+      {
+        "effectId": 61077,
+        "health": {
+          "melee": 15
+        }
+      },
+      {
+        "effectId": 61078,
+        "health": {
+          "melee": 22
+        }
+      },
+      {
+        "effectId": 61079,
+        "health": {
+          "melee": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": 10108,
+    "name": "Mounted units' health I",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61080,
+        "health": {
+          "mounted": 1
+        }
+      },
+      {
+        "effectId": 61081,
+        "health": {
+          "mounted": 2
+        }
+      },
+      {
+        "effectId": 61082,
+        "health": {
+          "mounted": 3
+        }
+      },
+      {
+        "effectId": 61083,
+        "health": {
+          "mounted": 4
+        }
+      },
+      {
+        "effectId": 61084,
+        "health": {
+          "mounted": 5
+        }
+      },
+      {
+        "effectId": 61085,
+        "health": {
+          "mounted": 7
+        }
+      },
+      {
+        "effectId": 61086,
+        "health": {
+          "mounted": 10
+        }
+      },
+      {
+        "effectId": 61087,
+        "health": {
+          "mounted": 15
+        }
+      },
+      {
+        "effectId": 61088,
+        "health": {
+          "mounted": 22
+        }
+      },
+      {
+        "effectId": 61089,
+        "health": {
+          "mounted": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": 10118,
+    "name": "Siege engines' strength I",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61180,
+        "strength": {
+          "engineers": 1
+        }
+      },
+      {
+        "effectId": 61181,
+        "strength": {
+          "engineers": 2
+        }
+      },
+      {
+        "effectId": 61182,
+        "strength": {
+          "engineers": 3
+        }
+      },
+      {
+        "effectId": 61183,
+        "strength": {
+          "engineers": 4
+        }
+      },
+      {
+        "effectId": 61184,
+        "strength": {
+          "engineers": 5
+        }
+      },
+      {
+        "effectId": 61185,
+        "strength": {
+          "engineers": 7
+        }
+      },
+      {
+        "effectId": 61186,
+        "strength": {
+          "engineers": 10
+        }
+      },
+      {
+        "effectId": 61187,
+        "strength": {
+          "engineers": 15
+        }
+      },
+      {
+        "effectId": 61188,
+        "strength": {
+          "engineers": 22
+        }
+      },
+      {
+        "effectId": 61189,
+        "strength": {
+          "engineers": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": 10121,
+    "name": "Ranged units' strength I",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61210,
+        "strength": {
+          "ranged": 1
+        }
+      },
+      {
+        "effectId": 61211,
+        "strength": {
+          "ranged": 2
+        }
+      },
+      {
+        "effectId": 61212,
+        "strength": {
+          "ranged": 3
+        }
+      },
+      {
+        "effectId": 61213,
+        "strength": {
+          "ranged": 4
+        }
+      },
+      {
+        "effectId": 61214,
+        "strength": {
+          "ranged": 5
+        }
+      },
+      {
+        "effectId": 61215,
+        "strength": {
+          "ranged": 7
+        }
+      },
+      {
+        "effectId": 61216,
+        "strength": {
+          "ranged": 10
+        }
+      },
+      {
+        "effectId": 61217,
+        "strength": {
+          "ranged": 15
+        }
+      },
+      {
+        "effectId": 61218,
+        "strength": {
+          "ranged": 22
+        }
+      },
+      {
+        "effectId": 61219,
+        "strength": {
+          "ranged": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": 10122,
+    "name": "Melee units' strength I",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61220,
+        "strength": {
+          "melee": 1
+        }
+      },
+      {
+        "effectId": 61221,
+        "strength": {
+          "melee": 2
+        }
+      },
+      {
+        "effectId": 61222,
+        "strength": {
+          "melee": 3
+        }
+      },
+      {
+        "effectId": 61223,
+        "strength": {
+          "melee": 4
+        }
+      },
+      {
+        "effectId": 61224,
+        "strength": {
+          "melee": 5
+        }
+      },
+      {
+        "effectId": 61225,
+        "strength": {
+          "melee": 7
+        }
+      },
+      {
+        "effectId": 61226,
+        "strength": {
+          "melee": 10
+        }
+      },
+      {
+        "effectId": 61227,
+        "strength": {
+          "melee": 15
+        }
+      },
+      {
+        "effectId": 61228,
+        "strength": {
+          "melee": 22
+        }
+      },
+      {
+        "effectId": 61229,
+        "strength": {
+          "melee": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": 10123,
+    "name": "Mounted units' strength I",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61230,
+        "strength": {
+          "mounted": 1
+        }
+      },
+      {
+        "effectId": 61231,
+        "strength": {
+          "mounted": 2
+        }
+      },
+      {
+        "effectId": 61232,
+        "strength": {
+          "mounted": 3
+        }
+      },
+      {
+        "effectId": 61233,
+        "strength": {
+          "mounted": 4
+        }
+      },
+      {
+        "effectId": 61234,
+        "strength": {
+          "mounted": 5
+        }
+      },
+      {
+        "effectId": 61235,
+        "strength": {
+          "mounted": 7
+        }
+      },
+      {
+        "effectId": 61236,
+        "strength": {
+          "mounted": 10
+        }
+      },
+      {
+        "effectId": 61237,
+        "strength": {
+          "mounted": 15
+        }
+      },
+      {
+        "effectId": 61238,
+        "strength": {
+          "mounted": 22
+        }
+      },
+      {
+        "effectId": 61239,
+        "strength": {
+          "mounted": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": 10137,
+    "name": "Siege engines' health II",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61370,
+        "health": {
+          "engineers": 1.5
+        }
+      },
+      {
+        "effectId": 61371,
+        "health": {
+          "engineers": 2.5
+        }
+      },
+      {
+        "effectId": 61372,
+        "health": {
+          "engineers": 3.5
+        }
+      },
+      {
+        "effectId": 61373,
+        "health": {
+          "engineers": 5
+        }
+      },
+      {
+        "effectId": 61374,
+        "health": {
+          "engineers": 7.5
+        }
+      },
+      {
+        "effectId": 61375,
+        "health": {
+          "engineers": 10
+        }
+      },
+      {
+        "effectId": 61376,
+        "health": {
+          "engineers": 15
+        }
+      },
+      {
+        "effectId": 61377,
+        "health": {
+          "engineers": 25
+        }
+      },
+      {
+        "effectId": 61378,
+        "health": {
+          "engineers": 40
+        }
+      },
+      {
+        "effectId": 61379,
+        "health": {
+          "engineers": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 10140,
+    "name": "Ranged units' health II",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61400,
+        "health": {
+          "ranged": 1.5
+        }
+      },
+      {
+        "effectId": 61401,
+        "health": {
+          "ranged": 2.5
+        }
+      },
+      {
+        "effectId": 61402,
+        "health": {
+          "ranged": 3.5
+        }
+      },
+      {
+        "effectId": 61403,
+        "health": {
+          "ranged": 5
+        }
+      },
+      {
+        "effectId": 61404,
+        "health": {
+          "ranged": 7.5
+        }
+      },
+      {
+        "effectId": 61405,
+        "health": {
+          "ranged": 10
+        }
+      },
+      {
+        "effectId": 61406,
+        "health": {
+          "ranged": 15
+        }
+      },
+      {
+        "effectId": 61407,
+        "health": {
+          "ranged": 25
+        }
+      },
+      {
+        "effectId": 61408,
+        "health": {
+          "ranged": 40
+        }
+      },
+      {
+        "effectId": 61409,
+        "health": {
+          "ranged": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 10141,
+    "name": "Melee units' health II",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61410,
+        "health": {
+          "melee": 1.5
+        }
+      },
+      {
+        "effectId": 61411,
+        "health": {
+          "melee": 2.5
+        }
+      },
+      {
+        "effectId": 61412,
+        "health": {
+          "melee": 3.5
+        }
+      },
+      {
+        "effectId": 61413,
+        "health": {
+          "melee": 5
+        }
+      },
+      {
+        "effectId": 61414,
+        "health": {
+          "melee": 7.5
+        }
+      },
+      {
+        "effectId": 61415,
+        "health": {
+          "melee": 10
+        }
+      },
+      {
+        "effectId": 61416,
+        "health": {
+          "melee": 15
+        }
+      },
+      {
+        "effectId": 61417,
+        "health": {
+          "melee": 25
+        }
+      },
+      {
+        "effectId": 61418,
+        "health": {
+          "melee": 40
+        }
+      },
+      {
+        "effectId": 61419,
+        "health": {
+          "melee": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 10142,
+    "name": "Mounted units' health II",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61420,
+        "health": {
+          "mounted": 1.5
+        }
+      },
+      {
+        "effectId": 61421,
+        "health": {
+          "mounted": 2.5
+        }
+      },
+      {
+        "effectId": 61422,
+        "health": {
+          "mounted": 3.5
+        }
+      },
+      {
+        "effectId": 61423,
+        "health": {
+          "mounted": 5
+        }
+      },
+      {
+        "effectId": 61424,
+        "health": {
+          "mounted": 7.5
+        }
+      },
+      {
+        "effectId": 61425,
+        "health": {
+          "mounted": 10
+        }
+      },
+      {
+        "effectId": 61426,
+        "health": {
+          "mounted": 15
+        }
+      },
+      {
+        "effectId": 61427,
+        "health": {
+          "mounted": 25
+        }
+      },
+      {
+        "effectId": 61428,
+        "health": {
+          "mounted": 40
+        }
+      },
+      {
+        "effectId": 61429,
+        "health": {
+          "mounted": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 10150,
+    "name": "Siege engines' strength II",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61500,
+        "strength": {
+          "engineers": 1.5
+        }
+      },
+      {
+        "effectId": 61501,
+        "strength": {
+          "engineers": 2.5
+        }
+      },
+      {
+        "effectId": 61502,
+        "strength": {
+          "engineers": 3.5
+        }
+      },
+      {
+        "effectId": 61503,
+        "strength": {
+          "engineers": 5
+        }
+      },
+      {
+        "effectId": 61504,
+        "strength": {
+          "engineers": 7.5
+        }
+      },
+      {
+        "effectId": 61505,
+        "strength": {
+          "engineers": 10
+        }
+      },
+      {
+        "effectId": 61506,
+        "strength": {
+          "engineers": 15
+        }
+      },
+      {
+        "effectId": 61507,
+        "strength": {
+          "engineers": 25
+        }
+      },
+      {
+        "effectId": 61508,
+        "strength": {
+          "engineers": 40
+        }
+      },
+      {
+        "effectId": 61509,
+        "strength": {
+          "engineers": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 10153,
+    "name": "Ranged units' strength II",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61530,
+        "strength": {
+          "ranged": 1.5
+        }
+      },
+      {
+        "effectId": 61531,
+        "strength": {
+          "ranged": 2.5
+        }
+      },
+      {
+        "effectId": 61532,
+        "strength": {
+          "ranged": 3.5
+        }
+      },
+      {
+        "effectId": 61533,
+        "strength": {
+          "ranged": 5
+        }
+      },
+      {
+        "effectId": 61534,
+        "strength": {
+          "ranged": 7.5
+        }
+      },
+      {
+        "effectId": 61535,
+        "strength": {
+          "ranged": 10
+        }
+      },
+      {
+        "effectId": 61536,
+        "strength": {
+          "ranged": 15
+        }
+      },
+      {
+        "effectId": 61537,
+        "strength": {
+          "ranged": 25
+        }
+      },
+      {
+        "effectId": 61538,
+        "strength": {
+          "ranged": 40
+        }
+      },
+      {
+        "effectId": 61539,
+        "strength": {
+          "ranged": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 10154,
+    "name": "Melee units' strength II",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61540,
+        "strength": {
+          "melee": 1.5
+        }
+      },
+      {
+        "effectId": 61541,
+        "strength": {
+          "melee": 2.5
+        }
+      },
+      {
+        "effectId": 61542,
+        "strength": {
+          "melee": 3.5
+        }
+      },
+      {
+        "effectId": 61543,
+        "strength": {
+          "melee": 5
+        }
+      },
+      {
+        "effectId": 61544,
+        "strength": {
+          "melee": 7.5
+        }
+      },
+      {
+        "effectId": 61545,
+        "strength": {
+          "melee": 10
+        }
+      },
+      {
+        "effectId": 61546,
+        "strength": {
+          "melee": 15
+        }
+      },
+      {
+        "effectId": 61547,
+        "strength": {
+          "melee": 25
+        }
+      },
+      {
+        "effectId": 61548,
+        "strength": {
+          "melee": 40
+        }
+      },
+      {
+        "effectId": 61549,
+        "strength": {
+          "melee": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 10155,
+    "name": "Mounted units' strength II",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61550,
+        "strength": {
+          "mounted": 1.5
+        }
+      },
+      {
+        "effectId": 61551,
+        "strength": {
+          "mounted": 2.5
+        }
+      },
+      {
+        "effectId": 61552,
+        "strength": {
+          "mounted": 3.5
+        }
+      },
+      {
+        "effectId": 61553,
+        "strength": {
+          "mounted": 5
+        }
+      },
+      {
+        "effectId": 61554,
+        "strength": {
+          "mounted": 7.5
+        }
+      },
+      {
+        "effectId": 61555,
+        "strength": {
+          "mounted": 10
+        }
+      },
+      {
+        "effectId": 61556,
+        "strength": {
+          "mounted": 15
+        }
+      },
+      {
+        "effectId": 61557,
+        "strength": {
+          "mounted": 25
+        }
+      },
+      {
+        "effectId": 61558,
+        "strength": {
+          "mounted": 40
+        }
+      },
+      {
+        "effectId": 61559,
+        "strength": {
+          "mounted": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 10156,
+    "name": "Flying units' health I",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61560,
+        "health": {
+          "flying": 1
+        }
+      },
+      {
+        "effectId": 61561,
+        "health": {
+          "flying": 2
+        }
+      },
+      {
+        "effectId": 61562,
+        "health": {
+          "flying": 3
+        }
+      },
+      {
+        "effectId": 61563,
+        "health": {
+          "flying": 4
+        }
+      },
+      {
+        "effectId": 61564,
+        "health": {
+          "flying": 5
+        }
+      },
+      {
+        "effectId": 61565,
+        "health": {
+          "flying": 7
+        }
+      },
+      {
+        "effectId": 61566,
+        "health": {
+          "flying": 10
+        }
+      },
+      {
+        "effectId": 61567,
+        "health": {
+          "flying": 15
+        }
+      },
+      {
+        "effectId": 61568,
+        "health": {
+          "flying": 22
+        }
+      },
+      {
+        "effectId": 61569,
+        "health": {
+          "flying": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": 10157,
+    "name": "Flying units' strength I",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61570,
+        "strength": {
+          "flying": 1
+        }
+      },
+      {
+        "effectId": 61571,
+        "strength": {
+          "flying": 2
+        }
+      },
+      {
+        "effectId": 61572,
+        "strength": {
+          "flying": 3
+        }
+      },
+      {
+        "effectId": 61573,
+        "strength": {
+          "flying": 4
+        }
+      },
+      {
+        "effectId": 61574,
+        "strength": {
+          "flying": 5
+        }
+      },
+      {
+        "effectId": 61575,
+        "strength": {
+          "flying": 7
+        }
+      },
+      {
+        "effectId": 61576,
+        "strength": {
+          "flying": 10
+        }
+      },
+      {
+        "effectId": 61577,
+        "strength": {
+          "flying": 15
+        }
+      },
+      {
+        "effectId": 61578,
+        "strength": {
+          "flying": 22
+        }
+      },
+      {
+        "effectId": 61579,
+        "strength": {
+          "flying": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": 10158,
+    "name": "Flying units' health II",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61580,
+        "health": {
+          "flying": 1.5
+        }
+      },
+      {
+        "effectId": 61581,
+        "health": {
+          "flying": 2.5
+        }
+      },
+      {
+        "effectId": 61582,
+        "health": {
+          "flying": 3.5
+        }
+      },
+      {
+        "effectId": 61583,
+        "health": {
+          "flying": 5
+        }
+      },
+      {
+        "effectId": 61584,
+        "health": {
+          "flying": 7.5
+        }
+      },
+      {
+        "effectId": 61585,
+        "health": {
+          "flying": 10
+        }
+      },
+      {
+        "effectId": 61586,
+        "health": {
+          "flying": 15
+        }
+      },
+      {
+        "effectId": 61587,
+        "health": {
+          "flying": 25
+        }
+      },
+      {
+        "effectId": 61588,
+        "health": {
+          "flying": 40
+        }
+      },
+      {
+        "effectId": 61589,
+        "health": {
+          "flying": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": 10159,
+    "name": "Flying units' strength II",
+    "tree": "Allies",
+    "group": "clan",
+    "levels": [
+      {
+        "effectId": 61590,
+        "strength": {
+          "flying": 1.5
+        }
+      },
+      {
+        "effectId": 61591,
+        "strength": {
+          "flying": 2.5
+        }
+      },
+      {
+        "effectId": 61592,
+        "strength": {
+          "flying": 3.5
+        }
+      },
+      {
+        "effectId": 61593,
+        "strength": {
+          "flying": 5
+        }
+      },
+      {
+        "effectId": 61594,
+        "strength": {
+          "flying": 7.5
+        }
+      },
+      {
+        "effectId": 61595,
+        "strength": {
+          "flying": 10
+        }
+      },
+      {
+        "effectId": 61596,
+        "strength": {
+          "flying": 15
+        }
+      },
+      {
+        "effectId": 61597,
+        "strength": {
+          "flying": 25
+        }
+      },
+      {
+        "effectId": 61598,
+        "strength": {
+          "flying": 40
+        }
+      },
+      {
+        "effectId": 61599,
+        "strength": {
+          "flying": 70
+        }
+      }
+    ]
+  }
+]

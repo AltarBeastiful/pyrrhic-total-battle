@@ -8,6 +8,11 @@ How to read a line: **what changed** — how it was verified.
 
 ## v2 — 2026-11-27
 
+- **Research table** — `research.json` carries the 102 research nodes, clan technologies and Hall of Fame lines
+  that change an army figure, level by level with the game's effect ids, from the recon dump of the game's
+  talents. No total of a march reads it yet. Verified by `researchConvert.test.ts`: every research line of the
+  two sample reports matches a level of this table or a rank of `talents.json`.
+
 - **Four artifacts: Horn of Silence, Spectral Censer, Whispering Pearl, Celestial Scales** — added to
   `artifacts.json` (20 artifacts) from the game-data service's `heroes_artifacts` dataset (build 2026-12-15), same
   decoder as the other sixteen. Their experience and valor bonuses are carried as `unused` (`experienceBonus`,

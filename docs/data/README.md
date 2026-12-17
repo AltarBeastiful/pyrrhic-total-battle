@@ -24,7 +24,7 @@ One table is deliberately incomplete and marked as such:
   VIP screen in game (each level lists its army health and army strength bonus) and fill them in. Until then
   the app lets you type the total by hand.
 
-`artifacts.json`, `capacities.json` and `talents.json` are not hand-edited at all: they are **generated** from
+`artifacts.json`, `capacities.json`, `research.json` and `talents.json` are not hand-edited at all: they are **generated** from
 exports of the game's own data (see [Artifacts](#artifacts-artifactsjson),
 [Capacities](#capacities-capacitiesjson) and [Talents](#talents-talentsjson)).
 
@@ -49,6 +49,7 @@ kept, marked `againstPlayers`, and apply in Prime Arena only. The march calculat
 | `events.json`     | Event effects the engine models                            | Event screen while the event runs                            |
 | `vip.json`        | VIP level → army health and strength                       | VIP screen                                                   |
 | `talents.json`    | Hero talent nodes of the four hero trees (B-21)            | Hero screen, Talents tabs (rebuilt from the recon dump)      |
+| `research.json`   | Research and clan technologies with army figures (B-72)   | Academy, clan Technologies, Hall of Fame (rebuilt from the recon dump) |
 | `temple.json`     | Temple level → revival cost divisor                        | Temple building screen                                       |
 | `orders.json`     | Default kill orders and the captain picker order           | —                                                            |
 | `version.json`    | `dataVersion`, verification date, notes                    | —                                                            |
@@ -65,6 +66,19 @@ only nodes the game places on a tree: 63, 71, 49 and 54 nodes, 4 319 ranks. Ten 
 nodes with no place and no effect are left out. `values[r - 1]` is the total bonus in percent at rank `r`
 (a negative figure is a price cut), `costs[r - 1]` the talent points that rank costs, `parents` the nodes that
 must hold a rank first, `levelGate` the hero level the first rank needs.
+
+### Research (`research.json`)
+
+Built, not hand-edited: `pnpm data:research [path]` rebuilds it from the same `talents.json` dump as the hero
+talents. It holds every node that changes army strength, army health or a monster race's "strike two squads"
+chance: 52 of Army modernization, 28 of Monsters boost, 20 clan technologies (the game's Allies branch) and the
+2 army lines of the captains' Hall of Fame. `levels[n - 1]` is level `n`: the game's `effectId` (what a battle
+report names) and the total bonus at that level, on the app's bonus keys. A stat, a unit list or a branch the
+converter does not know stops the build, naming the node ([[design-rules]]).
+
+Left out: figures against players, the chance to block a strike, scouts and fortifications (no bonus key),
+Fortifications of the clan (reinforcements and fortifications only), Modernization II (Skylands realm only),
+VIP (`vip.json`) and the hero trees (`talents.json`).
 
 ## Fields
 
