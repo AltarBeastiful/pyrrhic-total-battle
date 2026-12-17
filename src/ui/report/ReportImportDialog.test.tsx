@@ -245,7 +245,7 @@ test('the Bonuses tab has no minus sign and every chip is a share with an arrow 
   expect(panel.querySelectorAll('[data-legend]')).toHaveLength(1);
 });
 
-test('the sample reads as shares: the tiles average 72 % strength and 91 % health, Guardsmen 69 % and 82 %', () => {
+test('the sample reads as shares: the tiles average 73 % strength and 91 % health, Guardsmen 69 % and 82 %', () => {
   open(sample);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
   const panel = screen.getByRole('tabpanel');
@@ -254,7 +254,7 @@ test('the sample reads as shares: the tiles average 72 % strength and 91 % healt
   );
   expect(
     tiles.map((tile) => tile.querySelector('[data-share-text]')!.getAttribute('data-share-text')),
-  ).toEqual(['72 %', '91 %']);
+  ).toEqual(['73 %', '91 %']);
   const guardsmen = panel.querySelector('[data-group="guardsmen"]')!;
   expect(
     [...guardsmen.querySelectorAll(':scope > button [data-share-text]')].map((chip) =>

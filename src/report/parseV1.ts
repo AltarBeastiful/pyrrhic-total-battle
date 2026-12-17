@@ -8,6 +8,8 @@ import { z } from 'zod';
 
 import type { ParsedReport, PieceStat, ReportArtifact, ReportHit, ReportPiece, ReportStat } from './parse';
 import { NOT_A_REPORT, TESTED_DECODER_VERSIONS, TESTED_GAME_DATA } from './constants';
+import { plain, unitNamed } from './names';
+import { getUnits } from '@/data';
 
 const sourceSchema = z.object({ effect_id: z.number(), name: z.string(), stat: z.string(), pct: z.number() });
 
@@ -57,6 +59,8 @@ const v1Schema = z.object({
         name: z.string(),
         traits: z.array(z.string()),
         count_start: z.number(),
+        strength: z.number().optional(),
+        health: z.number().optional(),
       }),
     ),
   }),
@@ -81,6 +85,21 @@ const v1Schema = z.object({
 });
 
 type V1 = z.infer<typeof v1Schema>;
+
+/**
+ * Pyrrhic's name for a unit. The report leaves the tier off some mercenaries ("Knight" for "Knight VI"), so those
+ * are found by their base strength and health; anything else keeps the report's name.
+ */
+function sheetName({ name, strength, health }: V1['attacker']['units'][number]): string {
+  if (unitNamed(name) !== undefined) return name;
+  const sheet = getUnits().find(
+    (unit) =>
+      unit.strength === strength &&
+      unit.health === health &&
+      plain(unit.name.replace(/ [IVX]+$/, '')) === plain(name),
+  );
+  return sheet?.name ?? name;
+}
 
 /** The unit traits that name a family of equipment, in the order they are tried. */
 const FAMILY_TRAITS: readonly [string, string][] = [
@@ -200,7 +219,8 @@ export function parseV1(json: unknown): ParsedReport {
     : [
         'The game data of this report is newer than the one this importer was tested on: unit data may be out of date.',
       ];
-  const nameOf = new Map(attacker.units.map((unit) => [unit.unit_id, unit.name]));
+  const units = attacker.units.map((unit) => ({ ...unit, name: sheetName(unit) }));
+  const nameOf = new Map(units.map((unit) => [unit.unit_id, unit.name]));
   // B-58: the defender's steps name which of our types each hit lands on; the first one on a type places it.
   const hitOrder: ReportHit[] = [];
   for (const step of data.steps) {
@@ -213,11 +233,11 @@ export function parseV1(json: unknown): ParsedReport {
     if (seen === undefined) hitOrder.push({ unitId, name, wiped });
     else if (wiped) seen.wiped = true;
   }
-  for (const unit of attacker.units) {
+  for (const unit of units) {
     if (!hitOrder.some((hit) => hit.unitId === unit.unit_id))
       hitOrder.push({ unitId: unit.unit_id, name: unit.name, wiped: false });
   }
-  const unitBonuses = attacker.units.map((unit) => {
+  const unitBonuses = units.map((unit) => {
     const bonus = data.bonuses_by_unit[String(unit.unit_id)];
     const epicStrength = bonus?.strength_vs_epic_monsters_pct ?? 0;
     return {

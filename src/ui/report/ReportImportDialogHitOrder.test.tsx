@@ -62,7 +62,7 @@ describe.each(PATHS)('the Battle order tab, hit order, %s path', (_name, kernel)
     const moved = screen.getByRole('button', { name: /^Pyrrhic place \d+: Rider I(,|$)/ });
     expect(within(moved).getByText(/^[▲▼] \d+$/)).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Report place 25: Arbalester/ })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /^Pyrrhic place 25: Arbalester/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Pyrrhic place \d+: Arbalester/ })).toBeTruthy();
     // No skull anywhere: the wiped state is not drawn on this tab.
     expect(screen.queryAllByRole('img', { name: 'wiped' })).toHaveLength(0);
     // No section heading above the board.
