@@ -18,6 +18,7 @@ import {
   MARCH_TYPES,
   QUALITIES,
   RACES,
+  RESEARCH_GROUPS,
   SPECIAL_KEYS,
   STRENGTH_AGAINST_KEYS,
   TALENT_TREES,
@@ -43,6 +44,7 @@ import type {
   HeroRecord,
   MatchupBonus,
   MercenaryRecord,
+  ResearchRecord,
   MonsterRecord,
   OrderTables,
   OtherPillRecord,
@@ -325,6 +327,23 @@ export const talentSchema = z.strictObject({
   costs: z.array(z.int().positive()).min(1),
 }) satisfies z.ZodType<Loose<TalentRecord>>;
 
+export const researchSchema = z.strictObject({
+  id: gameId,
+  name,
+  tree: name,
+  group: z.enum(RESEARCH_GROUPS),
+  levels: z
+    .array(
+      z.strictObject({
+        effectId: gameId,
+        health: bonusMapSchema.optional(),
+        strength: bonusMapSchema.optional(),
+        special: specialMapSchema.optional(),
+      }),
+    )
+    .min(1),
+}) satisfies z.ZodType<Loose<ResearchRecord>>;
+
 export const versionSchema = z.strictObject({
   dataVersion: z.int().positive(),
   verifiedOn: z.iso.date(),
@@ -372,6 +391,7 @@ export const heroesTableSchema = z.array(heroSchema);
 export const otherPillsTableSchema = z.array(otherPillSchema);
 export const eventsTableSchema = z.array(eventSchema);
 export const talentsTableSchema = z.array(talentSchema);
+export const researchTableSchema = z.array(researchSchema);
 export const vipTableSchema = z.array(vipSchema);
 
 /**
@@ -392,6 +412,7 @@ export const TABLE_SCHEMAS = {
   'monsters.json': monstersTableSchema,
   'orders.json': ordersSchema,
   'otherPills.json': otherPillsTableSchema,
+  'research.json': researchTableSchema,
   'talents.json': talentsTableSchema,
   'temple.json': templeSchema,
   'titles.json': titlesTableSchema,

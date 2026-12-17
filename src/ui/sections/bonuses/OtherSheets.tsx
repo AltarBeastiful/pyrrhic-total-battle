@@ -4,16 +4,18 @@
  * The hero used to live here too; it left for the head of the captain row, where its gear opens the
  * pick in a popover (D-34).
  */
-import { Alert, SimpleGrid, Stack } from '@mantine/core';
+import { Group, Stack, Text } from '@mantine/core';
 
 import { updateSources } from '@/state/actions/bonuses';
-import { vipNeedsManual } from '@/state/derive';
+import { vipRow } from '@/state/derive';
 import type { Profile } from '@/state/schema';
+import { Glyph } from '@/ui/domain/Glyph';
 import { NumberField } from '@/ui/kit';
 
-import { MAX_VIP_LEVEL, WHERE } from './rows';
+import { describeContribution } from './labels';
+import { MAX_VIP_LEVEL, vipWorth, WHERE } from './rows';
 import type { TotalsSummary } from './rows';
-import { FieldGroup, SourceSheet } from './SourceSheet';
+import { SourceSheet, WorthList } from './SourceSheet';
 
 export interface OtherSheetProps {
   profile: Profile;
@@ -35,39 +37,13 @@ export function VipSheet({ profile, summary, onClose }: OtherSheetProps) {
             updateSources(profile.id, (current) => ({ ...current, vipLevel: next ?? 0 }));
           }}
         />
-        {vipNeedsManual(profile) && (
-          <FieldGroup label="Values you type, in percent">
-            <Alert color="brass" variant="light">
-              We have not measured the VIP table at this level. Type the army health and strength your VIP
-              screen shows.
-            </Alert>
-            <SimpleGrid cols={2} spacing="xs">
-              <NumberField
-                label="Army health"
-                allowEmpty
-                allowDecimal
-                value={sources.vipManual?.health ?? null}
-                onChange={(next) => {
-                  updateSources(profile.id, (current) => ({
-                    ...current,
-                    vipManual: { health: next ?? 0, strength: current.vipManual?.strength ?? 0 },
-                  }));
-                }}
-              />
-              <NumberField
-                label="Army strength"
-                allowEmpty
-                allowDecimal
-                value={sources.vipManual?.strength ?? null}
-                onChange={(next) => {
-                  updateSources(profile.id, (current) => ({
-                    ...current,
-                    vipManual: { health: current.vipManual?.health ?? 0, strength: next ?? 0 },
-                  }));
-                }}
-              />
-            </SimpleGrid>
-          </FieldGroup>
+        {vipRow(profile) ? (
+          <WorthList lines={describeContribution(vipWorth(profile))} empty="0 %" />
+        ) : (
+          <Group gap="xs">
+            <Glyph kind="warning" label={`VIP ${String(sources.vipLevel)} is not in the game table`} />
+            <Text size="sm">0 %</Text>
+          </Group>
         )}
       </Stack>
     </SourceSheet>

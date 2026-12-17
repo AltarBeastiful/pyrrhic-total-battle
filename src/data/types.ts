@@ -327,6 +327,26 @@ export interface TalentRecord {
   costs: number[];
 }
 
+/** The groups research is listed in, as the game's screens name them. */
+export const RESEARCH_GROUPS = ['armyModernization', 'monstersBoost', 'clan', 'hallOfFame'] as const;
+export type ResearchGroup = (typeof RESEARCH_GROUPS)[number];
+
+/** One level of a research: the game's effect id and the total bonus at that level (percent). */
+export interface ResearchLevel extends Pick<BonusContribution, 'health' | 'strength' | 'special'> {
+  effectId: number;
+}
+
+/** A research or clan technology that changes an army figure (B-72). `levels[n - 1]` is level `n`. */
+export interface ResearchRecord {
+  /** The game's own tech id. */
+  id: number;
+  name: string;
+  /** The game's branch the node sits in. */
+  tree: string;
+  group: ResearchGroup;
+  levels: ResearchLevel[];
+}
+
 export interface DataVersion {
   dataVersion: number;
   verifiedOn: string; // ISO date

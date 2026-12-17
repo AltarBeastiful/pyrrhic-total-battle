@@ -232,6 +232,13 @@ const SHAPES: Record<TableFile, (value: Json) => Json> = {
     out.layout = order(out.layout as Json, ['x', 'y', 'link', 'place', 'flipped']);
     return out;
   },
+  'research.json': (value) => {
+    const out = order(value, ['id', 'name', 'tree', 'group', 'levels']) as JsonObject;
+    out.levels = (out.levels as Json[]).map((level) =>
+      order(contribution(level), ['effectId', 'health', 'strength', 'special']),
+    );
+    return out;
+  },
   'vip.json': (value) => {
     const out = order(value, ['level', 'bonus']) as JsonObject;
     out.bonus = contribution(out.bonus as Json);
