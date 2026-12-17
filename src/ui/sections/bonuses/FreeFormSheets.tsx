@@ -1,9 +1,9 @@
 /**
- * The three editors that are nothing but the 13-key grid: a permanent source, a source of your own,
- * and your dragon.
+ * The two editors that are nothing but the 13-key grid, a permanent source and a source of your own, and the
+ * dragon's, which takes a level and a grade.
  *
- * They differ in one line of wording and in whether the row can be named or deleted, so they share
- * one shell here rather than repeating the grid three times.
+ * They differ in one line of wording and in whether the row can be named or deleted, so the grid
+ * editors share one shell here.
  */
 import { Group, NumberInput, Stack, TextInput } from '@mantine/core';
 
@@ -11,7 +11,7 @@ import { removePermanentSource, removeSourceEntry, updateSources } from '@/state
 import type { Profile, ProfileSources } from '@/state/schema';
 
 import { BonusKeyGrid } from './BonusKeyGrid';
-import { DRAGON_SCOPE, PERMANENT_SCOPE } from './scopes';
+import { PERMANENT_SCOPE } from './scopes';
 import { PERMANENT_WHERE, WHERE } from './rows';
 import type { TotalsSummary } from './rows';
 import { SourceSheet } from './SourceSheet';
@@ -170,16 +170,6 @@ export function DragonSheet({ profile, summary, onClose }: FreeFormProps) {
           }}
         />
       </Group>
-      <BonusKeyGrid
-        value={readBonusValues(profile.sources.dragon)}
-        scope={DRAGON_SCOPE}
-        onChange={(next) => {
-          updateSources(profile.id, (current) => ({
-            ...current,
-            dragon: applyBonusValues(current.dragon, next),
-          }));
-        }}
-      />
     </SourceSheet>
   );
 }

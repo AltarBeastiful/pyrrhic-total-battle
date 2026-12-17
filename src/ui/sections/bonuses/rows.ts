@@ -43,6 +43,7 @@ import {
   artifactBonus,
   artifactCapacity,
   captainValue,
+  dragonBonus,
   isArenaOnly,
   resolveSources,
   vipNeedsManual,
@@ -396,8 +397,11 @@ function otherGroup(profile: Profile, setup: BattleSetup): SourceGroup {
     row({
       id: 'dragon',
       name: 'Dragon',
-      value: rowValue(sources.dragon),
-      lines: describeContribution(sources.dragon),
+      value:
+        sources.dragon.level === undefined
+          ? rowValue(dragonBonus(sources.dragon, setup.marchType))
+          : `Level ${String(sources.dragon.level)}, grade ${String(sources.dragon.grade ?? 1)}`,
+      lines: describeContribution(dragonBonus(sources.dragon, setup.marchType)),
       on: active.dragon,
       toggle: { flag: 'dragon' },
       editor: { kind: 'dragon' },
@@ -570,8 +574,7 @@ export const WHERE: Record<EditorTarget['kind'], string> = {
   custom:
     'wherever the bonus comes from: a temporary buff, a new source, anything the lists above miss. Type the percentage on the key it applies to.',
   vip: 'the VIP screen: your level, and the army bonus written next to it.',
-  dragon:
-    'the Dragon screen: the army bonuses it grants at its current level, plus what its equipped runes add.',
+  dragon: 'the Dragon screen: its level and its grade.',
   recovery: 'the Temple for its level; the cost and speed bonuses sit on your barracks and workshops.',
 };
 

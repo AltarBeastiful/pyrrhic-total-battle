@@ -252,6 +252,25 @@ export function dragonRows(dragon: { level?: number | undefined; grade?: number 
 }
 
 /**
+ * What the dragon gives on this kind of march: the table's rows once it has a level. A profile that typed its
+ * army lines before there was a table keeps them until a level is set.
+ */
+export function dragonBonus(dragon: ProfileSources['dragon'], marchType: SetupMarchType): Draft {
+  const value = draft();
+  const rows = dragonRows(dragon);
+  if (rows.length === 0) {
+    addInto(value.health, dragon.health);
+    addInto(value.strength, dragon.strength);
+    addInto(value.special, dragon.special);
+  }
+  for (const row of rows) {
+    addContribution(value, row);
+    if (marchType === 'arena') addContribution(value, row.againstPlayers);
+  }
+  return value;
+}
+
+/**
  * What an artifact gives as the player has it, on this kind of march: its level row, its star row and the
  * random lines its star has opened, each read from the game's table (B-39, B-42). What any of them gives
  * against other players is added in the Prime Arena only, in the same additive bracket (B-41). Capacity,
@@ -411,15 +430,7 @@ export function resolveSources(
   }
 
   if (active.dragon) {
-    const value = draft();
-    addInto(value.health, sources.dragon.health);
-    addInto(value.strength, sources.dragon.strength);
-    addInto(value.special, sources.dragon.special);
-    for (const row of dragonRows(sources.dragon)) {
-      addContribution(value, row);
-      if (setup.marchType === 'arena') addContribution(value, row.againstPlayers);
-    }
-    out.push(toSource(nextId('dragon'), 'Dragon', 'dragon', value));
+    out.push(toSource(nextId('dragon'), 'Dragon', 'dragon', dragonBonus(sources.dragon, setup.marchType)));
   }
 
   for (const entry of activeEntries(sources.custom, active.custom)) {
