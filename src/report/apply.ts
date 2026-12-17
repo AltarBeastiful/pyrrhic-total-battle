@@ -23,6 +23,10 @@ export const captainIdOf = (name: string): string | undefined =>
 export const eventIdOf = (targetName: string): string | undefined =>
   eventTable.find((event) => plain(targetName).includes(plain(event.name.split(/[ '’]/)[0] ?? '')))?.id;
 
+/** Whether the report's target is an epic monster: the game names it so, or it is a known epic event's. */
+export const isEpicTarget = (targetName: string): boolean =>
+  /\bepic\b/i.test(targetName) || eventIdOf(targetName) !== undefined;
+
 /** What the report's artifacts become: the ones Pyrrhic has a table for, and the names it has none for. */
 export function artifactPlan(report: BattleReport) {
   const known = report.artifacts.flatMap((artifact) => {

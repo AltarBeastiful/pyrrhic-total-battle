@@ -6,7 +6,15 @@
  */
 import { z } from 'zod';
 
-import type { ParsedReport, PieceStat, ReportArtifact, ReportHit, ReportPiece, ReportStat } from './parse';
+import type {
+  ParsedReport,
+  PieceStat,
+  ReportArtifact,
+  ReportHit,
+  ReportPiece,
+  ReportSource,
+  ReportStat,
+} from './parse';
 import { NOT_A_REPORT, TESTED_DECODER_VERSIONS, TESTED_GAME_DATA } from './constants';
 import { plain, unitNamed } from './names';
 import { getUnits } from '@/data';
@@ -117,6 +125,13 @@ const STAT: Record<string, string> = {
   health: 'UNIT_HEALTH',
   crit: 'UNIT_CRIT',
   strength_vs_epic_monsters: 'UNIT_POWER_EPIC_MONSTERS',
+};
+
+/** The report's stat names the Bonuses tab compares, as its metrics. */
+const METRIC: Record<string, ReportSource['stat']> = {
+  strength: 'strength',
+  health: 'health',
+  strength_vs_epic_monsters: 'epic',
 };
 
 const stats = (lines: readonly { stat: string; pct: number }[]): ReportStat[] =>
@@ -239,15 +254,18 @@ export function parseV1(json: unknown): ParsedReport {
   }
   const unitBonuses = units.map((unit) => {
     const bonus = data.bonuses_by_unit[String(unit.unit_id)];
-    const epicStrength = bonus?.strength_vs_epic_monsters_pct ?? 0;
     return {
       unitId: unit.unit_id,
       name: unit.name,
       count: unit.count_start,
-      strength: (bonus?.strength_pct ?? 0) + epicStrength,
+      strength: bonus?.strength_pct ?? 0,
       health: bonus?.health_pct ?? 0,
       crit: bonus?.crit_pct ?? 0,
-      epicStrength,
+      epicStrength: bonus?.strength_vs_epic_monsters_pct ?? 0,
+      sources: (bonus?.sources ?? []).flatMap(({ name, stat, pct }) => {
+        const metric = METRIC[stat];
+        return metric === undefined ? [] : [{ name, stat: metric, percent: pct }];
+      }),
     };
   });
   const captains = attacker.captains
