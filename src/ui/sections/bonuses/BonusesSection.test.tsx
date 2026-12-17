@@ -1309,3 +1309,24 @@ test('a plain click on a piece still switches it, and the No set card is gone on
   restore();
   expect(within(card()).queryByRole('group', { name: 'No set' })).toBeNull();
 });
+
+test('the VIP sheet takes the level only and shows what the table gives', async () => {
+  const user = userEvent.setup();
+  updateSources(profile()!.id, (current) => ({ ...current, vipLevel: 8 }));
+  renderWithTheme(<BonusesSection />);
+  await user.click(within(card()).getByRole('button', { name: /VIP level 8/ }));
+  const sheet = await screen.findByRole('dialog', { name: 'VIP' });
+  expect(within(sheet).getAllByRole('textbox')).toHaveLength(1);
+  expect(sheet.textContent).toContain('+4 %');
+  expect(within(sheet).queryByRole('img', { name: /not in the game table/ })).toBeNull();
+});
+
+test('a VIP level with no table row says so with an icon', async () => {
+  const user = userEvent.setup();
+  updateSources(profile()!.id, (current) => ({ ...current, vipLevel: 30 }));
+  renderWithTheme(<BonusesSection />);
+  await user.click(within(card()).getByRole('button', { name: /VIP level 30/ }));
+  const sheet = await screen.findByRole('dialog', { name: 'VIP' });
+  expect(within(sheet).getByRole('img', { name: 'VIP 30 is not in the game table' })).toBeTruthy();
+  expect(within(sheet).getAllByRole('textbox')).toHaveLength(1);
+});

@@ -18,12 +18,6 @@ has re-read in game can be wrong: if a table disagrees with your unit sheet, the
 request with a screenshot. `version.json` records the date the tables were last verified, and the app shows
 it in its About panel.
 
-One table is deliberately incomplete and marked as such:
-
-- **`vip.json`** — the VIP bonuses were not in the capture. Every level is currently `0`. Read them off the
-  VIP screen in game (each level lists its army health and army strength bonus) and fill them in. Until then
-  the app lets you type the total by hand.
-
 `artifacts.json`, `capacities.json` and `talents.json` are not hand-edited at all: they are **generated** from
 exports of the game's own data (see [Artifacts](#artifacts-artifactsjson),
 [Capacities](#capacities-capacitiesjson) and [Talents](#talents-talentsjson)).

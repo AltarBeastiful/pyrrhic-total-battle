@@ -32,7 +32,7 @@ import { UNIT_FAMILIES } from '../engine/types';
 import type { Method, Objective, RecoveryMode } from '../engine/types';
 
 /** Bumped whenever a stored shape changes; every bump needs a `migrations[n]` entry and a fixture test. */
-export const SCHEMA_VERSION = 28;
+export const SCHEMA_VERSION = 29;
 
 // ---- Small building blocks -----------------------------------------------------------------------
 export const bonusKeySchema = z.enum(BONUS_KEYS);
@@ -224,8 +224,6 @@ export const sourcesSchema = z.object({
   titles: z.array(z.string()),
   hero: z.string().optional(),
   vipLevel: z.int().min(0),
-  /** Typed by hand when the VIP table does not cover the account's level. */
-  vipManual: z.object({ health: z.number(), strength: z.number() }).optional(),
   dragon: z.object({
     /** The dragon's level and grade: what the game table gives for them is added to the typed lines below. */
     level: z.int().min(1).max(300).optional(),

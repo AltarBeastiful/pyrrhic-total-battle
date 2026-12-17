@@ -532,6 +532,14 @@ export function dropArenaStackCap(profile: Record<string, unknown>): Record<stri
   return { ...profile, primeArena: rest };
 }
 
+/** `28 → 29` for one profile (B-71): the hand-typed VIP values are dropped; the level stays. */
+export function dropTypedVip(profile: Record<string, unknown>): Record<string, unknown> {
+  const sources = profile.sources;
+  if (!isPlainObject(sources) || !('vipManual' in sources)) return profile;
+  const { vipManual: _vipManual, ...rest } = sources;
+  return { ...profile, sources: rest };
+}
+
 function migrateProfiles(doc: Record<string, unknown>, step: Migration): unknown {
   if (!Array.isArray(doc.profiles)) return doc.profiles;
   return doc.profiles.map((profile) => (isPlainObject(profile) ? step(profile) : profile));
@@ -562,6 +570,7 @@ function migrateProfiles(doc: Record<string, unknown>, step: Migration): unknown
  * the version keeps an older build from dropping them.
  * `26 → 27`: the permanent sources gain the "Other Arena bonus" row and the arena an empty enemy (B-46).
  * `27 → 28`: the arena's stack cap is dropped.
+ * `28 → 29`: the typed VIP values go; the level and the game table give the bonus (B-71).
  */
 export const migrations: MigrationTable = {
   0: (doc) => ({ ...doc, schemaVersion: 1 }),
@@ -592,6 +601,7 @@ export const migrations: MigrationTable = {
   25: (doc) => ({ ...doc, schemaVersion: 26 }),
   26: (doc) => ({ ...doc, schemaVersion: 27, profiles: migrateProfiles(doc, addArenaEnemy) }),
   27: (doc) => ({ ...doc, schemaVersion: 28, profiles: migrateProfiles(doc, dropArenaStackCap) }),
+  28: (doc) => ({ ...doc, schemaVersion: 29, profiles: migrateProfiles(doc, dropTypedVip) }),
 };
 
 /**
@@ -631,6 +641,7 @@ export const profileMigrations: MigrationTable = {
   25: identity,
   26: addArenaEnemy,
   27: dropArenaStackCap,
+  28: dropTypedVip,
 };
 /**
  * A saved stack carries a *whole setup*, so `3 → 4`, `4 → 5`, `5 → 6` and `7 → 8` reach inside it: the
@@ -669,6 +680,7 @@ export const savedStackMigrations: MigrationTable = {
   25: identity,
   26: identity,
   27: identity,
+  28: identity,
 };
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
