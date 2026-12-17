@@ -25,7 +25,6 @@ import {
   otherPills as otherPillTable,
   temple,
   titles as titleTable,
-  vip as vipTable,
 } from '@/data';
 import { QUALITIES } from '@/data/types';
 import type {
@@ -45,10 +44,11 @@ import {
   captainValue,
   isArenaOnly,
   resolveSources,
-  vipNeedsManual,
+  vipRow,
 } from '@/state/derive';
 import type { BattleSetup, Profile, ProfileSources, SetupMarchType } from '@/state/schema';
 
+import { GLYPHS } from '@/ui/domain/glyphs';
 import { describeContribution, isEmptyBonus, mergeBonus, rowLines, rowValue } from './labels';
 import type { BonusLike } from './labels';
 import { singleKey } from './values';
@@ -212,12 +212,9 @@ export function optionNote(
   return { counted, note: counted ? null : 'Not counted' };
 }
 
-/** What VIP is worth right now: the table row, or the values typed when we have no row. */
+/** What VIP is worth right now: the game table's row for the level, nothing when it has none. */
 export function vipWorth(profile: Profile): BonusLike {
-  const { vipLevel, vipManual } = profile.sources;
-  if (!vipNeedsManual(profile)) return vipTable.find((entry) => entry.level === vipLevel)?.bonus ?? {};
-  if (!vipManual) return {};
-  return { health: { army: vipManual.health }, strength: { army: vipManual.strength } };
+  return vipRow(profile)?.bonus ?? {};
 }
 
 /** The temple divides revival costs; level 0 divides by 1, i.e. it changes nothing. */
@@ -387,7 +384,7 @@ function otherGroup(profile: Profile, setup: BattleSetup): SourceGroup {
     row({
       id: 'vip',
       name: `VIP level ${String(sources.vipLevel)}`,
-      value: rowValue(vipWorth(profile)),
+      value: vipRow(profile) ? rowValue(vipWorth(profile)) : `${GLYPHS.warning} 0 %`,
       lines: describeContribution(vipWorth(profile)),
       on: active.vip,
       toggle: { flag: 'vip' },
@@ -569,7 +566,7 @@ export const WHERE: Record<EditorTarget['kind'], string> = {
     'wherever it is granted. Read the percentage off that screen and type it on the key it applies to.',
   custom:
     'wherever the bonus comes from: a temporary buff, a new source, anything the lists above miss. Type the percentage on the key it applies to.',
-  vip: 'the VIP screen: your level, and the army bonus written next to it.',
+  vip: 'the VIP screen: your level.',
   dragon:
     'the Dragon screen: the army bonuses it grants at its current level, plus what its equipped runes add.',
   recovery: 'the Temple for its level; the cost and speed bonuses sit on your barracks and workshops.',

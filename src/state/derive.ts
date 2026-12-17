@@ -12,8 +12,7 @@
  * Assumptions taken (see the story report):
  * - Artifact contribution = the level row plus the star row of the game's table (B-39): the in-game sheet
  *   shows one number, so we read the two as additive. The rows may feed different stats.
- * - VIP falls back to `sources.vipManual` whenever the table has no row for the level or the row is all
- *   zeroes (today `vip.json` is a placeholder: every level is 0).
+ * - VIP is the table row of the account's level; a level with no row adds 0 (`vipRow`).
  * - Conditional sources (Svyatogor "alone only", Amanitore "group marches only", Hercules "epic monsters
  *   only") are applied whenever they are switched on; the condition is surfaced as text by
  *   `sourceCaveats()` for the UI to show. The one exception is a march that names its type (W17 C5-0):
@@ -282,19 +281,9 @@ export function artifactCapacity(record: ArtifactRecord, entry: ArtifactState): 
 }
 
 // ---- VIP -------------------------------------------------------------------------------------------
-const contributionIsZero = (bonus: BonusContribution): boolean =>
-  [bonus.health, bonus.strength, bonus.special].every(
-    (map) => map === undefined || Object.values(map).every((value) => !value),
-  );
-
-/**
- * Does this profile need the hand-typed VIP values (no row for the level, or a placeholder all-zero row)?
- * Level 0 is genuinely "no VIP", not an unknown, so it never asks for manual values.
- */
-export function vipNeedsManual(profile: Profile, tables: DeriveTables = DEFAULT_TABLES): boolean {
-  if (profile.sources.vipLevel === 0) return false;
-  const row = tables.vip.find((entry) => entry.level === profile.sources.vipLevel);
-  return row === undefined || contributionIsZero(row.bonus);
+/** The table row of the account's VIP level, or `undefined` when the game table has none. */
+export function vipRow(profile: Profile, tables: DeriveTables = DEFAULT_TABLES) {
+  return tables.vip.find((entry) => entry.level === profile.sources.vipLevel);
 }
 
 const titleCase = (value: string): string => value.charAt(0).toUpperCase() + value.slice(1);
@@ -399,14 +388,9 @@ export function resolveSources(
 
   // VIP.
   if (active.vip) {
-    const row = tables.vip.find((entry) => entry.level === sources.vipLevel);
     const value = draft();
-    if (row && !contributionIsZero(row.bonus)) {
-      addContribution(value, row.bonus);
-    } else if (sources.vipManual) {
-      addKey(value.health, 'army', sources.vipManual.health);
-      addKey(value.strength, 'army', sources.vipManual.strength);
-    }
+    const row = vipRow(profile, tables);
+    if (row) addContribution(value, row.bonus);
     out.push(toSource(nextId('vip'), `VIP ${sources.vipLevel}`, 'vip', value));
   }
 
@@ -471,14 +455,6 @@ export function sourceCaveats(
   if (setup.active.hero && sources.hero !== undefined) {
     const record = byId(tables.heroes, sources.hero);
     if (record?.aloneOnly) notes.push(`${record.name}: applies only when marching alone.`);
-  }
-
-  if (setup.active.vip && vipNeedsManual(profile, tables)) {
-    notes.push(
-      sources.vipManual
-        ? `VIP ${sources.vipLevel} is not in the table — the values you typed are used.`
-        : `VIP ${sources.vipLevel} is not in the table — enter its bonus by hand or it counts as 0.`,
-    );
   }
 
   for (const id of setup.active.events) {

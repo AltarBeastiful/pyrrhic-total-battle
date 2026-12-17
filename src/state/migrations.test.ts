@@ -1367,4 +1367,30 @@ describe('migrateProfile', () => {
       expect(migrateProfile(JSON.parse(JSON.stringify(once)) as Record<string, unknown>, 27)).toEqual(once);
     });
   });
+
+  describe('v28 → v29: the VIP bonus comes from the game table (B-71)', () => {
+    const v28Doc = (): Record<string, unknown> => {
+      const doc = JSON.parse(JSON.stringify(newRoot('device'))) as Record<string, unknown>;
+      const profile = (doc.profiles as { sources: Record<string, unknown> }[])[0]!;
+      profile.sources.vipLevel = 8;
+      profile.sources.vipManual = { health: 40, strength: 45 };
+      return { ...doc, schemaVersion: 28 };
+    };
+
+    it('keeps the level and drops the typed values, without a dropped-field warning', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const migrated = migrate(v28Doc());
+      expect(migrated.schemaVersion).toBe(SCHEMA_VERSION);
+      expect(migrated.profiles[0]!.sources.vipLevel).toBe(8);
+      expect('vipManual' in migrated.profiles[0]!.sources).toBe(false);
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    it('upgrades an exported v28 profile once', () => {
+      const profile = (v28Doc().profiles as Record<string, unknown>[])[0]!;
+      const once = migrateProfile(profile, 28);
+      expect('vipManual' in once.sources).toBe(false);
+      expect(migrateProfile(JSON.parse(JSON.stringify(once)) as Record<string, unknown>, 28)).toEqual(once);
+    });
+  });
 });

@@ -17,7 +17,6 @@ import {
   eventEnemyFormation,
   resolveSources,
   sourceCaveats,
-  vipNeedsManual,
 } from './derive';
 import type { ArtifactLine, BattleSetup, Profile, SetupMarchType } from './schema';
 
@@ -267,27 +266,20 @@ describe('resolveSources — permanent, titles, hero, pills, VIP, dragon, custom
     profile.sources.vipLevel = 12;
     setup.active.vip = true;
 
-    expect(vipNeedsManual(profile)).toBe(false);
     const vip = sourceById(resolveSources(profile, setup), 'vip');
     expect(vip?.health).toEqual({ army: 8 });
     expect(vip?.strength).toEqual({ army: 8 });
   });
 
-  it('falls back to the hand-typed VIP values for a level the table does not list', () => {
+  it('gives 0 for a VIP level the table has no row for', () => {
     const { profile, setup } = fixture();
     profile.sources.vipLevel = 30;
-    profile.sources.vipManual = { health: 40, strength: 45 };
     setup.active.vip = true;
 
-    expect(vipNeedsManual(profile)).toBe(true);
     const vip = sourceById(resolveSources(profile, setup), 'vip');
-    expect(vip?.kind).toBe('vip');
     expect(vip?.label).toBe('VIP 30');
-    expect(vip?.health).toEqual({ army: 40 });
-    expect(vip?.strength).toEqual({ army: 45 });
-    expect(sourceCaveats(profile, setup)).toContain(
-      'VIP 30 is not in the table — the values you typed are used.',
-    );
+    expect(vip?.health).toBeUndefined();
+    expect(vip?.strength).toBeUndefined();
   });
 
   it('includes the dragon and custom sources when they are active', () => {
