@@ -1,7 +1,7 @@
 /**
  * B-47: the Bonuses tab's numbers. For every unit type the report's army fought with, what the report's effects
- * gave it (strength, health, chance to deal double damage) against what Pyrrhic gives it for the same march once
- * the report's setup is applied. Percentages as the game states them; the interface shows Pyrrhic as a share of the report (B-64); the gap (report minus Pyrrhic) only orders and colours.
+ * gave it (strength, health, chance to deal double damage, and strength against epic monsters apart, B-69)
+ * against what Pyrrhic gives it for the same march once the report's setup is applied. Percentages as the game states them; the interface shows Pyrrhic as a share of the report (B-64); the gap (report minus Pyrrhic) only orders and colours.
  */
 import { getUnits } from '@/data';
 import { healthPercent, strengthPercent, unitFamily } from '@/engine';
@@ -29,10 +29,8 @@ export interface UnitComparison {
   report: Triple;
   /** Null when Pyrrhic has no unit of this name. */
   pyrrhic: Triple | null;
-  /** The part of Pyrrhic's strength that only counts against an epic monster; 0 on any other march. */
-  epicStrength: number;
-  /** The part of the report's strength that only counts against an epic monster. */
-  reportEpicStrength: number;
+  /** B-69: strength against epic monsters, apart from strength; null off an epic target or without a sheet. */
+  epic: { report: number; pyrrhic: number } | null;
 }
 
 const CRIT_KEY = {
@@ -42,21 +40,22 @@ const CRIT_KEY = {
   monster: 'monstersDoubleDamageChance',
 } as const;
 
-function pyrrhicTriple(unit: UnitDef, totals: BonusTotals, epic: boolean): Triple {
+function pyrrhicTriple(unit: UnitDef, totals: BonusTotals): Triple {
   const groupKey =
     unit.group === undefined ? undefined : (CRIT_KEY as Record<string, string | undefined>)[unit.group];
   const special = totals.special as Record<string, number>;
   return {
-    strength: strengthPercent(unit, totals) + (epic ? totals.special.armyStrengthAgainstEpicMonsters : 0),
+    strength: strengthPercent(unit, totals),
     health: healthPercent(unit, totals),
     crit: totals.special.doubleDamageChance + (groupKey === undefined ? 0 : (special[groupKey] ?? 0)),
   };
 }
 
+/** `epicTotals` are the bonuses of an epic march, or null when the report's target is no epic monster. */
 export function compareBonuses(
   units: readonly ReportUnitBonus[],
   totals: BonusTotals,
-  epic: boolean,
+  epicTotals: BonusTotals | null,
 ): UnitComparison[] {
   const sheets = getUnits();
   return units.map((bonus) => {
@@ -69,9 +68,11 @@ export function compareBonuses(
       label: unit === undefined ? bonus.name : unit.label.replace(/\d+$/, '') || unit.label,
       tier: unit?.tier ?? 0,
       report: { strength: bonus.strength, health: bonus.health, crit: bonus.crit },
-      pyrrhic: unit === undefined ? null : pyrrhicTriple(unit, totals, epic),
-      reportEpicStrength: bonus.epicStrength,
-      epicStrength: unit === undefined || !epic ? 0 : totals.special.armyStrengthAgainstEpicMonsters,
+      pyrrhic: unit === undefined ? null : pyrrhicTriple(unit, totals),
+      epic:
+        unit === undefined || epicTotals === null
+          ? null
+          : { report: bonus.epicStrength, pyrrhic: epicTotals.special.armyStrengthAgainstEpicMonsters },
     };
   });
 }
@@ -101,26 +102,30 @@ export interface RecapFigure {
   share: number;
 }
 
-export interface RecapRow {
+/** The figures the recap compares, in the order the interface shows them. */
+export const METRICS = ['strength', 'epic', 'health'] as const;
+export type Metric = (typeof METRICS)[number];
+
+/** One figure per metric; the epic one is null off an epic target. */
+export interface Figures {
+  strength: RecapFigure;
+  epic: RecapFigure | null;
+  health: RecapFigure;
+}
+
+export interface RecapRow extends Figures {
   unitId: number;
   name: string;
   label: string;
   tier: number;
   category: string;
-  strength: RecapFigure;
-  health: RecapFigure;
-  /** Strength that only counts against an epic monster, in the report and in Pyrrhic; 0 off an epic march. */
-  reportEpicStrength: number;
-  epicStrength: number;
-  /** Neither figure has a gap. */
+  /** No figure has a gap. */
   flat: boolean;
 }
 
-export interface RecapGroup {
+export interface RecapGroup extends Figures {
   family: UnitFamily;
   units: number;
-  strength: RecapFigure;
-  health: RecapFigure;
   flat: boolean;
   rows: RecapRow[];
   /** B-65: the rows with identical figures merged, biggest gap first. */
@@ -128,29 +133,25 @@ export interface RecapGroup {
 }
 
 /** B-65: one or more units of a family and category that carry the same figures, shown as one line. */
-export interface RecapLine {
+export interface RecapLine extends Figures {
   label: string;
   category: string;
   /** Ascending tiers merged into the line. */
   tiers: number[];
-  strength: RecapFigure;
-  health: RecapFigure;
-  /** The epic part differs between report and Pyrrhic (only then is it worth a mark). */
-  epic: boolean;
   flat: boolean;
 }
 
+/** The largest gap over every metric a row, line or group carries: what it sorts and colours by. */
+export const biggestGap = (figures: Figures): number =>
+  Math.max(...METRICS.map((metric) => Math.abs(figures[metric]?.gap ?? 0)));
+
+const byGap = (a: Figures, b: Figures): number => biggestGap(b) - biggestGap(a);
+const isFlat = (figures: Figures): boolean => gapLevel(biggestGap(figures)) === 'same';
+
 const lineKey = (row: RecapRow): string =>
-  [
-    row.label,
-    row.category,
-    row.strength.report,
-    row.strength.pyrrhic,
-    row.health.report,
-    row.health.pyrrhic,
-    row.reportEpicStrength,
-    row.epicStrength,
-  ].join('|');
+  [row.label, row.category, ...METRICS.flatMap((metric) => [row[metric]?.report, row[metric]?.pyrrhic])].join(
+    '|',
+  );
 
 /** B-65: merge rows that differ only by tier. */
 export function mergeRows(rows: readonly RecapRow[]): RecapLine[] {
@@ -162,22 +163,12 @@ export function mergeRows(rows: readonly RecapRow[]): RecapLine[] {
       line.tiers.push(row.tier);
       continue;
     }
-    merged.set(key, {
-      label: row.label,
-      category: row.category,
-      tiers: [row.tier],
-      strength: row.strength,
-      health: row.health,
-      epic:
-        row.reportEpicStrength > 0 &&
-        row.epicStrength > 0 &&
-        gapLevel(row.reportEpicStrength - row.epicStrength) !== 'same',
-      flat: row.flat,
-    });
+    const { label, category, strength, epic, health, flat } = row;
+    merged.set(key, { label, category, tiers: [row.tier], strength, epic, health, flat });
   }
   const lines = [...merged.values()];
   for (const line of lines) line.tiers.sort((a, b) => a - b);
-  return lines.sort((a, b) => biggest(b.strength.gap, b.health.gap) - biggest(a.strength.gap, a.health.gap));
+  return lines.sort(byGap);
 }
 
 export interface RecapWorst {
@@ -197,85 +188,90 @@ export interface RecapTotal {
 }
 
 export interface BonusesRecap {
-  totals: { strength: RecapTotal; health: RecapTotal };
+  totals: { strength: RecapTotal; epic: RecapTotal | null; health: RecapTotal };
   groups: RecapGroup[];
 }
 
 const mean = (values: readonly number[]): number => values.reduce((a, b) => a + b, 0) / values.length;
-const figure = (rows: readonly RecapRow[], metric: 'strength' | 'health'): RecapFigure => {
-  const report = mean(rows.map((row) => row[metric].report));
-  const pyrrhic = mean(rows.map((row) => row[metric].pyrrhic));
-  return {
-    report,
-    pyrrhic,
-    gap: mean(rows.map((row) => row[metric].gap)),
-    share: shareOf({ report, pyrrhic }),
-  };
+const compared = (pair: { report: number; pyrrhic: number }): RecapFigure => ({
+  ...pair,
+  gap: pair.report - pair.pyrrhic,
+  share: shareOf(pair),
+});
+/** The mean figure of a metric over the rows that carry it, or null when none does. */
+const figure = (rows: readonly RecapRow[], metric: Metric): RecapFigure | null => {
+  const figures = rows.flatMap((row) => row[metric] ?? []);
+  if (figures.length === 0) return null;
+  const report = mean(figures.map((one) => one.report));
+  const pyrrhic = mean(figures.map((one) => one.pyrrhic));
+  return { report, pyrrhic, gap: mean(figures.map((one) => one.gap)), share: shareOf({ report, pyrrhic }) };
 };
-const biggest = (strength: number, health: number): number => Math.max(Math.abs(strength), Math.abs(health));
 
 /** B-60: the comparison per group, biggest gap first, and the average over every unit with a sheet. */
 export function recapBonuses(units: readonly UnitComparison[]): BonusesRecap {
   const rows = new Map<UnitFamily, RecapRow[]>();
   for (const unit of units) {
     if (unit.pyrrhic === null) continue;
-    const strength = { report: unit.report.strength, pyrrhic: unit.pyrrhic.strength };
-    const health = { report: unit.report.health, pyrrhic: unit.pyrrhic.health };
     const row: RecapRow = {
       unitId: unit.unitId,
       name: unit.name,
       label: unit.label,
       tier: unit.tier,
       category: unit.category,
-      strength: { ...strength, gap: strength.report - strength.pyrrhic, share: shareOf(strength) },
-      health: { ...health, gap: health.report - health.pyrrhic, share: shareOf(health) },
-      reportEpicStrength: unit.reportEpicStrength,
-      epicStrength: unit.epicStrength,
+      strength: compared({ report: unit.report.strength, pyrrhic: unit.pyrrhic.strength }),
+      epic: unit.epic === null ? null : compared(unit.epic),
+      health: compared({ report: unit.report.health, pyrrhic: unit.pyrrhic.health }),
       flat: false,
     };
-    row.flat = gapLevel(row.strength.gap) === 'same' && gapLevel(row.health.gap) === 'same';
+    row.flat = isFlat(row);
     rows.set(unit.family, [...(rows.get(unit.family) ?? []), row]);
   }
   const groups = [...rows.entries()]
     .map(([family, members]): RecapGroup => {
-      const strength = figure(members, 'strength');
-      const health = figure(members, 'health');
+      const figures: Figures = {
+        strength: figure(members, 'strength')!,
+        epic: figure(members, 'epic'),
+        health: figure(members, 'health')!,
+      };
       return {
         family,
         units: members.length,
-        strength,
-        health,
-        flat: gapLevel(strength.gap) === 'same' && gapLevel(health.gap) === 'same',
-        rows: [...members].sort(
-          (a, b) => biggest(b.strength.gap, b.health.gap) - biggest(a.strength.gap, a.health.gap),
-        ),
+        ...figures,
+        flat: isFlat(figures),
+        rows: [...members].sort(byGap),
         lines: mergeRows(members),
       };
     })
-    .sort((a, b) => biggest(b.strength.gap, b.health.gap) - biggest(a.strength.gap, a.health.gap));
+    .sort(byGap);
   const all = groups.flatMap((group) => group.rows);
-  const total = (metric: 'strength' | 'health'): RecapTotal => {
-    const worst = all.reduce(
-      (best, row) => (Math.abs(row[metric].gap) > Math.abs(best[metric].gap) ? row : best),
-      all[0]!,
+  const total = (metric: Metric): RecapTotal | null => {
+    const mine = all.flatMap((row) => {
+      const one = row[metric];
+      return one === null ? [] : [{ row, one }];
+    });
+    const overall = figure(all, metric);
+    if (overall === null) return null;
+    const worst = mine.reduce((best, next) =>
+      Math.abs(next.one.gap) > Math.abs(best.one.gap) ? next : best,
     );
     return {
-      gap: mean(all.map((row) => row[metric].gap)),
-      share: shareOf({
-        report: mean(all.map((row) => row[metric].report)),
-        pyrrhic: mean(all.map((row) => row[metric].pyrrhic)),
-      }),
+      gap: overall.gap,
+      share: overall.share,
       worst: {
-        label: worst.label,
-        tier: worst.tier,
-        category: worst.category,
-        gap: worst[metric].gap,
-        share: worst[metric].share,
+        label: worst.row.label,
+        tier: worst.row.tier,
+        category: worst.row.category,
+        gap: worst.one.gap,
+        share: worst.one.share,
       },
     };
   };
   return {
-    totals: all.length === 0 ? EMPTY : { strength: total('strength'), health: total('health') },
+    totals: {
+      strength: total('strength') ?? NONE,
+      epic: total('epic'),
+      health: total('health') ?? NONE,
+    },
     groups,
   };
 }
@@ -285,4 +281,3 @@ const NONE: RecapTotal = {
   share: 100,
   worst: { label: '', tier: 0, category: '', gap: 0, share: 100 },
 };
-const EMPTY = { strength: NONE, health: NONE };

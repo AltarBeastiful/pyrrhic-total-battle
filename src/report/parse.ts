@@ -57,12 +57,12 @@ export interface ReportUnitBonus {
   name: string;
   /** How many of this type marched; 0 when the report does not say. */
   count: number;
-  /** Army strength, plus the strength against epic monsters the artifacts give. */
+  /** Army strength alone; the strength against epic monsters is {@link epicStrength}. */
   strength: number;
   health: number;
   /** Chance to deal double damage, from effects alone (a unit's own base chance is not in it). */
   crit: number;
-  /** The part of `strength` that only counts against an epic monster. */
+  /** Strength that only counts against an epic monster; not part of `strength`. */
   epicStrength: number;
 }
 

@@ -219,15 +219,14 @@ export function parseV1(json: unknown): ParsedReport {
   }
   const unitBonuses = attacker.units.map((unit) => {
     const bonus = data.bonuses_by_unit[String(unit.unit_id)];
-    const epicStrength = bonus?.strength_vs_epic_monsters_pct ?? 0;
     return {
       unitId: unit.unit_id,
       name: unit.name,
       count: unit.count_start,
-      strength: (bonus?.strength_pct ?? 0) + epicStrength,
+      strength: bonus?.strength_pct ?? 0,
       health: bonus?.health_pct ?? 0,
       crit: bonus?.crit_pct ?? 0,
-      epicStrength,
+      epicStrength: bonus?.strength_vs_epic_monsters_pct ?? 0,
     };
   });
   const captains = attacker.captains

@@ -4,7 +4,7 @@
  * what the account holds once the owner presses Apply. The sample is the 2026-12-15 Arachne's Swarm level 50
  * attack (a loss), trimmed to the fields the importer reads.
  */
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
 import { signatureOf } from '@/report/equipment';
@@ -245,7 +245,7 @@ test('the Bonuses tab has no minus sign and every chip is a share with an arrow 
   expect(panel.querySelectorAll('[data-legend]')).toHaveLength(1);
 });
 
-test('the sample reads as shares: the tiles average 72 % strength and 91 % health, Guardsmen 69 % and 82 %', () => {
+test('the sample reads as shares: tiles 56 % strength, 100 % epic and 91 % health', () => {
   open(sample);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
   const panel = screen.getByRole('tabpanel');
@@ -254,13 +254,13 @@ test('the sample reads as shares: the tiles average 72 % strength and 91 % healt
   );
   expect(
     tiles.map((tile) => tile.querySelector('[data-share-text]')!.getAttribute('data-share-text')),
-  ).toEqual(['72 %', '91 %']);
+  ).toEqual(['56 %', '100 %', '91 %']);
   const guardsmen = panel.querySelector('[data-group="guardsmen"]')!;
   expect(
     [...guardsmen.querySelectorAll(':scope > button [data-share-text]')].map((chip) =>
       chip.getAttribute('data-share-text'),
     ),
-  ).toEqual(['69 %', '82 %']);
+  ).toEqual(['53 %', '100 %', '82 %']);
 });
 
 test('the Bonuses tab opens on two totals and a card per group', () => {
@@ -285,17 +285,71 @@ test('a group opens onto merged lines: identical units share one line with a tie
   const unit = lines[0]!;
   expect(within(unit).getByText(/^(ARC|RD|SP)$/)).toBeTruthy();
   expect(unit.getAttribute('data-tiers')).toBe('1,2,3,4');
-  expect(unit.querySelectorAll('[data-gap-level]')).toHaveLength(2);
+  expect(unit.querySelectorAll('[data-gap-level]')).toHaveLength(3);
 });
 
-test('the epic mark is gone where the epic part is equal in the report and Pyrrhic, and off an epic march', async () => {
-  open(sample);
+const openBonuses = (text: string) => {
+  open(text);
   fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
+  return screen.getByRole('tabpanel');
+};
+const tileShares = (panel: HTMLElement) =>
+  [...panel.querySelectorAll('[data-tile]')].map((tile) => [
+    tile.getAttribute('data-tile'),
+    tile.querySelector('[data-share-text]')!.getAttribute('data-share-text'),
+  ]);
+const EPIC = 'strength against epic monsters';
+
+test('B-69: plain strength and epic strength each have a tile, a group line and a unit chip', async () => {
+  const panel = openBonuses(sample);
+  expect(tileShares(panel).map(([metric]) => metric)).toEqual(['strength', 'epic', 'health']);
+  const guardsmen = panel.querySelector<HTMLElement>('[data-group="guardsmen"]')!;
+  expect(
+    [...guardsmen.querySelectorAll(':scope > button [data-metric]')].map((n) =>
+      n.getAttribute('data-metric'),
+    ),
+  ).toEqual(['strength', 'epic', 'health']);
+  expect(within(guardsmen).getAllByRole('img', { name: EPIC }).length).toBeGreaterThan(0);
   fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
-  const unit = await screen.findByRole('listitem', { name: /^ARC I II III IV/ });
-  expect(within(unit).queryByRole('img', { name: /epic/ })).toBeNull();
-  // No raw "a -> a" figure is printed on a line.
-  expect(unit.textContent).not.toMatch(/→/);
+  const unit = await screen.findByRole('listitem', { name: /^RD I II III IV/ });
+  expect(unit.querySelectorAll('[data-gap-level]')).toHaveLength(3);
+});
+
+test('B-69: a unit tooltip gives the report\u2019s plain strength and its epic strength apart', async () => {
+  openBonuses(sample);
+  fireEvent.click(screen.getByRole('button', { name: 'Guardsmen' }));
+  const unit = await screen.findByRole('listitem', { name: /^RD I II III IV/ });
+  fireEvent.mouseEnter(unit.querySelector('[data-metric="strength"]')!);
+  expect((await screen.findByRole('tooltip')).textContent).toMatch(/439\.8% →/);
+  fireEvent.mouseLeave(unit.querySelector('[data-metric="strength"]')!);
+  fireEvent.mouseEnter(unit.querySelector('[data-metric="epic"]')!);
+  await waitFor(() => {
+    expect(screen.getByRole('tooltip').textContent).toMatch(/257\.0% →/);
+  });
+});
+
+test('B-69: unticking the target and march type leaves the epic figures as they are', () => {
+  const epicTile = () => tileShares(screen.getByRole('tabpanel')).find(([metric]) => metric === 'epic');
+  updateSources(profile().id, (sources) => ({
+    ...sources,
+    captains: [{ id: 'a', captainId: 'leonidas', level: 66, star: 2 }],
+  }));
+  openBonuses(sample);
+  const before = epicTile();
+  fireEvent.click(screen.getByRole('tab', { name: /Adapt/ }));
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Target and march type' }));
+  fireEvent.click(screen.getByRole('tab', { name: /Bonuses/ }));
+  expect(setup().marchType).not.toBe('epic');
+  expect(epicTile()).toEqual(before);
+});
+
+test('B-69: a report on a target that is no epic monster shows no epic metric', () => {
+  const panel = openBonuses(
+    edited((report) => ((report.meta.target as { name: string }).name = 'Troll Camp')),
+  );
+  expect(tileShares(panel).map(([metric]) => metric)).toEqual(['strength', 'health']);
+  expect(panel.querySelector('[data-metric="epic"]')).toBeNull();
+  expect(within(panel).queryByRole('img', { name: EPIC })).toBeNull();
 });
 
 test('applying raises each row’s highest unlocked tier to the highest the report fought with', () => {

@@ -19,8 +19,13 @@ const unit = (
   category: 'ranged',
   report: { strength: strength[0], health: health[0], crit: 0 },
   pyrrhic: { strength: strength[1], health: health[1], crit: 0 },
-  epicStrength: 0,
-  reportEpicStrength: 0,
+  epic: null,
+});
+
+/** The same unit with its strength against epic monsters, report then Pyrrhic. */
+const vsEpic = (base: UnitComparison, report: number, pyrrhic: number): UnitComparison => ({
+  ...base,
+  epic: { report, pyrrhic },
 });
 
 test('a gap is within 0.5 points, up to 5, or above', () => {
@@ -93,20 +98,31 @@ test('B-65: units with identical figures merge into one line by tier range; a di
   ]);
 });
 
-test('B-65: the epic mark shows only when the epic part differs between report and Pyrrhic', () => {
-  const same = {
-    ...unit('Archer', 'guardsmen', 1, [700, 690], [112, 98]),
-    reportEpicStrength: 257,
-    epicStrength: 257,
-  };
-  const differs = {
-    ...unit('Swordsman', 'guardsmen', 1, [700, 690], [112, 98]),
-    reportEpicStrength: 257,
-    epicStrength: 200,
-  };
-  const lines = recapBonuses([same, differs]).groups[0]!.lines;
-  expect(lines.map((line) => [line.label, line.epic])).toEqual([
-    ['ARC', false],
-    ['SWO', true],
+test('B-69: epic strength is a metric of its own, with its own share, total and worst unit', () => {
+  const { totals, groups } = recapBonuses([
+    vsEpic(unit('Archer', 'guardsmen', 1, [400, 400], [100, 100]), 257, 257),
+    vsEpic(unit('Rider', 'guardsmen', 1, [400, 400], [100, 100]), 257, 200),
   ]);
+  expect(totals.strength.share).toBeCloseTo(100, 5);
+  expect(totals.epic?.share).toBeCloseTo((228.5 / 257) * 100, 5);
+  expect(totals.epic?.worst).toMatchObject({ label: 'RID', gap: 57 });
+  expect(groups[0]).toMatchObject({ flat: false, epic: { report: 257, pyrrhic: 228.5 } });
+});
+
+test('B-69: the epic gap alone sorts groups and units, and splits a merged line', () => {
+  const { groups } = recapBonuses([
+    vsEpic(unit('Archer', 'guardsmen', 1, [400, 390], [100, 100]), 257, 257),
+    vsEpic(unit('Archer', 'guardsmen', 2, [400, 390], [100, 100]), 257, 100),
+    vsEpic(unit('Swordsman', 'specialists', 1, [400, 380], [100, 100]), 257, 257),
+  ]);
+  expect(groups.map((group) => group.family)).toEqual(['guardsmen', 'specialists']);
+  expect(groups[0]!.rows.map((row) => row.tier)).toEqual([2, 1]);
+  expect(groups[0]!.lines.map((line) => line.tiers)).toEqual([[2], [1]]);
+});
+
+test('B-69: with no epic figures there is no epic metric anywhere', () => {
+  const { totals, groups } = recapBonuses(rows);
+  expect(totals.epic).toBeNull();
+  expect(groups.map((group) => group.epic)).toEqual([null, null, null]);
+  expect(groups[0]!.lines[0]!.epic).toBeNull();
 });
