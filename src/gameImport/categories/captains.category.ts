@@ -37,7 +37,7 @@ function figuresOf(entries: Pick<Entry, 'captainId' | 'level' | 'star'>[]): Figu
 }
 
 export const category: Category = {
-  order: 300,
+  order: 200,
   plan: ({ game, saved }) => {
     const list = profileList(game, 'captains');
     if (list === undefined) return { changes: [], notApplied: [] };

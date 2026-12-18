@@ -11,7 +11,7 @@ const figuresAt = (level: number | undefined, grade: number | undefined): Figure
   sumContributions(dragonRows({ level, grade }));
 
 export const category: Category = {
-  order: 320,
+  order: 220,
   plan: ({ game, saved }) => {
     const list = profileList(game, 'dragons');
     if (list === undefined || RECORD === undefined) return { changes: [], notApplied: [] };

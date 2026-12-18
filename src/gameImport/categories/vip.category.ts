@@ -9,7 +9,7 @@ const figuresAt = (level: number): Figures => {
 };
 
 export const category: Category = {
-  order: 310,
+  order: 210,
   plan: ({ game, saved }) => {
     // `vip` is a number, not a list; absent = not read yet.
     const level = wholeNumber(game.raw.vip);

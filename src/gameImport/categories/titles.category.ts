@@ -15,7 +15,7 @@ const figuresOf = (ids: string[]): Figures =>
  * is placed only when the profile names it (or gives the table's own id). Any other line is listed, never guessed.
  */
 export const category: Category = {
-  order: 330,
+  order: 230,
   plan: ({ game, saved }) => {
     const list = profileList(game, 'titles');
     if (list === undefined) return { changes: [], notApplied: [] };
