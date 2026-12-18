@@ -25,8 +25,9 @@ function tickedFigures(entries: Entry[], ticked: string[]): Figures {
 }
 
 const figuresOf = (piece: EquipmentPiece): ResearchLevel => ({
-  strength: piece.strength,
-  health: piece.health,
+  effectId: piece.id,
+  strength: piece.strength ?? {},
+  health: piece.health ?? {},
   ...(piece.special !== undefined ? { special: piece.special } : {}),
 });
 
