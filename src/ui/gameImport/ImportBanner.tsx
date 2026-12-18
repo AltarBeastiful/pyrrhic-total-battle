@@ -4,7 +4,7 @@
  * Apply is followed by an Undo toast. Nothing is applied silently.
  */
 import { Alert, Button, Group, Paper, Stack, Text } from '@mantine/core';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { UndoSnapshot } from '@/gameImport/types';
 
@@ -135,12 +135,19 @@ export function ImportBanner() {
 }
 
 function UndoToast({ onClose, auto }: { onClose: () => void; auto: boolean }) {
+  // Set once per toast: a re-render with a new `onClose` must not restart the clock.
+  const latest = useRef(onClose);
   useEffect(() => {
-    const timer = setTimeout(onClose, TOAST_MS);
+    latest.current = onClose;
+  });
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      latest.current();
+    }, TOAST_MS);
     return () => {
       clearTimeout(timer);
     };
-  }, [onClose]);
+  }, []);
   return (
     <Paper
       role="status"

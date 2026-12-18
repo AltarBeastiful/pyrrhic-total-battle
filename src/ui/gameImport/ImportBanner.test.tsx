@@ -5,7 +5,8 @@
  */
 import { cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, expect, test } from 'vitest';
+import { act } from '@testing-library/react';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { inventedProfileText, KNOWN_LEVELS } from '@/gameImport/fixtures';
 import { newRoot } from '@/state/defaults';
@@ -85,4 +86,26 @@ test('a file that is not a game profile says so and shows no banner', async () =
   renderWithTheme(<ImportBanner />);
   expect(await loadGameProfileText('{"hello":1}')).toMatch(/not a Total Battle profile/);
   expect(screen.queryByRole('region', { name: /game account/i })).toBeNull();
+});
+
+test('the Undo toast closes 12 seconds after it appeared, however often the banner re-renders', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  try {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    await show();
+    await user.click(await screen.findByRole('button', { name: 'Apply' }));
+    expect(screen.getByRole('status')).toBeTruthy();
+    act(() => {
+      vi.advanceTimersByTime(8_000);
+    });
+    act(() => {
+      useUiStore.getState().setGameError('re-render');
+    });
+    act(() => {
+      vi.advanceTimersByTime(4_500);
+    });
+    expect(screen.queryByRole('status')).toBeNull();
+  } finally {
+    vi.useRealTimers();
+  }
 });

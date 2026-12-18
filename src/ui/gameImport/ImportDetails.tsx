@@ -51,6 +51,16 @@ function scopeLines(change: CategoryChange): { key: string; text: string }[] {
         });
     }
   }
+  const specials = new Set([
+    ...Object.keys(change.current.special ?? {}),
+    ...Object.keys(change.next.special ?? {}),
+  ]);
+  for (const key of specials) {
+    const was = (change.current.special as Record<string, number | undefined> | undefined)?.[key] ?? 0;
+    const now = (change.next.special as Record<string, number | undefined> | undefined)?.[key] ?? 0;
+    if (was !== now)
+      lines.push({ key: `special-${key}`, text: `${words(key)}  ${signed(was)} → ${signed(now)}` });
+  }
   return lines;
 }
 
@@ -143,8 +153,8 @@ export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsP
             </Group>
             <Spoiler maxHeight={66} showLabel="Show all" hideLabel="Show less">
               <Stack gap={2}>
-                {plan.notApplied.map((line) => (
-                  <Text key={`${line.category}-${String(line.id)}`} size="xs" c="dimmed">
+                {plan.notApplied.map((line, index) => (
+                  <Text key={`${line.category}-${String(line.id)}-${index}`} size="xs" c="dimmed">
                     {line.name || `#${String(line.id)}`} ·{' '}
                     {line.reason === 'level' ? 'level beyond the data' : 'unknown to the data'}
                   </Text>

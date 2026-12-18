@@ -27,10 +27,13 @@ export const category: Category = {
     const health: Record<string, number> = {};
     const special: Record<string, number> = {};
     const names: string[] = [];
+    const seen = new Set<number>();
     const notApplied: NotAppliedLine[] = [];
     for (const item of owned as { id?: unknown; kind?: unknown; name?: unknown }[]) {
       if (typeof item !== 'object' || item === null || typeof item.id !== 'number') continue;
       if (typeof item.kind === 'string' && !KINDS.has(item.kind)) continue;
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
       const record = TABLE.get(item.id);
       if (record === undefined) {
         const name = typeof item.name === 'string' ? item.name : '';

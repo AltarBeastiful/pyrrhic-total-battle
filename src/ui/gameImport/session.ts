@@ -11,6 +11,35 @@ import { planImport } from '@/gameImport/plan';
 import { hashProfileText, readGameProfile } from '@/gameImport/read';
 import type { ImportPlan, UndoSnapshot } from '@/gameImport/types';
 
+type Read = { hash: string; profileId: string; profile: Parameters<typeof planImport>[0] };
+
+/** The profile's own fields (not its sync stamps) that differ between two versions of it. */
+const SYNC_KEYS = new Set(['id', 'rev', 'updatedAt', 'deviceId', 'sectionUpdatedAt']);
+
+/**
+ * Saves what an import (or its Undo) changed: every top-level field of the profile that differs, whatever category
+ * wrote it (sources, talents, setups, the arena's setup ...). A setup that changed gets its own sync stamp.
+ */
+function persist(profile: Profile, next: Profile): void {
+  const deviceId = useStore.getState().doc.deviceId;
+  const patch: Record<string, unknown> = {};
+  for (const key of Object.keys(next) as (keyof Profile)[]) {
+    if (SYNC_KEYS.has(key) || next[key] === profile[key]) continue;
+    patch[key] = next[key];
+  }
+  if (patch.setups !== undefined) {
+    patch.setups = next.setups.map((setup) =>
+      profile.setups.includes(setup)
+        ? setup
+        : { ...setup, rev: setup.rev + 1, updatedAt: Date.now(), deviceId },
+    );
+  }
+  for (const key of Object.keys(profile) as (keyof Profile)[]) {
+    if (!SYNC_KEYS.has(key) && !(key in next)) patch[key] = undefined;
+  }
+  useStore.getState().updateProfile(profile.id, patch);
+}
+
 /** Reads a picked file's text; `null` when it is read, the reason when it is not. */
 export async function loadGameProfileText(text: string): Promise<string | null> {
   const result = readGameProfile(text);
@@ -20,7 +49,10 @@ export async function loadGameProfileText(text: string): Promise<string | null> 
   }
   useUiStore.getState().setGameError(null);
   useUiStore.getState().setGameHeadline(null);
-  useUiStore.getState().setGameProfile({ hash: await hashProfileText(text), profile: result.profile });
+  const profileId = selectActiveProfile(useStore.getState())?.id;
+  const hash = await hashProfileText(text);
+  if (profileId === undefined) return null;
+  useUiStore.getState().setGameProfile({ hash, profileId, profile: result.profile });
   return null;
 }
 
@@ -29,10 +61,10 @@ export async function loadGameProfileText(text: string): Promise<string | null> 
  * dismissed (by hash only), or nothing differs.
  */
 export function pendingImport(
-  read: { hash: string; profile: Parameters<typeof planImport>[0] } | null,
+  read: Read | null,
   saved: Profile | undefined,
 ): { hash: string; plan: ImportPlan } | null {
-  if (read === null || saved === undefined) return null;
+  if (read === null || saved === undefined || read.profileId !== saved.id) return null;
   const memory = saved.settings.gameImport;
   if (memory?.importedHash === read.hash || memory?.dismissedHash === read.hash) return null;
   const plan = planImport(read.profile, saved);
@@ -46,16 +78,19 @@ export function applyPending(
 ): void {
   const profile = selectActiveProfile(useStore.getState());
   if (profile === undefined) return;
+  // The hash is remembered only when everything on offer was applied: a partial Apply leaves the rest offered.
+  const whole = only === undefined || pending.plan.changes.every((change) => only.includes(change.id));
   const { profile: next, undo } = applyImport(profile, pending.plan, {
-    hash: pending.hash,
+    importedAt: new Date().toISOString(),
+    ...(whole ? { hash: pending.hash } : {}),
     ...(only === undefined ? {} : { only }),
   });
   // The snapshot lives with the profile (it survives a reload); this Apply replaces the previous one.
   const settings = {
     ...next.settings,
-    gameImport: { ...next.settings.gameImport, importedAt: new Date().toISOString(), undo },
+    gameImport: { ...next.settings.gameImport, undo },
   };
-  useStore.getState().updateProfile(profile.id, { sources: next.sources, settings });
+  persist(profile, { ...next, settings });
   useUiStore.setState({ gameApplyAuto: auto });
   useUiStore.getState().setGameUndo(undo);
 }
@@ -64,7 +99,7 @@ export function applyPending(
 const autoApplied = new Set<string>();
 
 /** B-89: with Auto apply on, applies a read profile that differs, once per hash; the toast offers Undo. */
-export function autoApplyIfOn(read: { hash: string; profile: Parameters<typeof planImport>[0] }): void {
+export function autoApplyIfOn(read: Read): void {
   const saved = selectActiveProfile(useStore.getState());
   if (saved?.settings.gameImport?.autoApply !== true || autoApplied.has(read.hash)) return;
   const pending = pendingImport(read, saved);
@@ -96,8 +131,8 @@ export function undoLast(): void {
     const { undo: _used, autoApply: _old, ...kept } = restored.settings.gameImport ?? {};
     const memory = autoApply === undefined ? kept : { ...kept, autoApply };
     const { gameImport: _kept, ...rest } = restored.settings;
-    useStore.getState().updateProfile(profile.id, {
-      sources: restored.sources,
+    persist(profile, {
+      ...restored,
       settings: Object.keys(memory).length === 0 ? rest : { ...rest, gameImport: memory },
     });
   }

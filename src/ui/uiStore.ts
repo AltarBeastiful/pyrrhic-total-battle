@@ -32,8 +32,8 @@ export interface UiState {
   pendingReport: string | null;
   setPendingReport: (text: string | null) => void;
   /** The game profile last read (picked file; the extension later), with its hash. In memory only: the profile is never saved (ADR-0010). */
-  gameProfile: { hash: string; profile: GameProfile } | null;
-  setGameProfile: (read: { hash: string; profile: GameProfile } | null) => void;
+  gameProfile: { hash: string; profileId: string; profile: GameProfile } | null;
+  setGameProfile: (read: { hash: string; profileId: string; profile: GameProfile } | null) => void;
   /** Why the last picked game profile file could not be read; shown by the banner. */
   gameError: string | null;
   setGameError: (message: string | null) => void;

@@ -2,10 +2,10 @@ import { z } from 'zod';
 
 import type { GameProfile } from './types';
 
-const techSchema = z.object({ id: z.number(), name: z.string().catch(''), level: z.number().catch(0) });
+const techSchema = z.object({ id: z.number(), name: z.string().catch(''), level: z.number() });
 const groupSchema = z.object({
   id: z.string(),
-  branches: z.array(z.object({ techs: z.array(techSchema).catch([]) })).catch([]),
+  branches: z.array(z.object({ techs: z.array(techSchema).default([]) })).default([]),
 });
 const fileSchema = z.object({
   format: z.enum(['tb-trees-v1', 'tb-trees-v2']),

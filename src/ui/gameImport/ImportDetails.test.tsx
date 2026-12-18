@@ -5,7 +5,7 @@
  */
 import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { inventedProfileText, KNOWN_LEVELS, KNOWN_TALENTS } from '@/gameImport/fixtures';
 import { CATEGORIES } from '@/gameImport/registry';
@@ -131,4 +131,22 @@ test('Details lists one row per change of every category in the merged registry'
   expect(rows).toEqual(expected.map((c) => c.id));
   for (const change of expected)
     expect(within(dialog).getByRole('checkbox', { name: change.label })).toBeTruthy();
+});
+
+test('two not-applied lines with the same id are both listed without a duplicate-key warning', async () => {
+  const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const twin = { research: [{ id: 999_999, level: 2 }, { id: 999_999, level: 3 }, ...KNOWN_LEVELS.research] };
+  const { dialog } = await openDetails(inventedProfileText({ ...KNOWN_LEVELS, ...twin }));
+  const warning = within(dialog).getByRole('region', { name: 'Not applied' });
+  expect(warning.textContent?.match(/tech 999999/g)).toHaveLength(2);
+  const keyWarnings = spy.mock.calls.filter((call) => String(call[0]).includes('same key'));
+  spy.mockRestore();
+  expect(keyWarnings).toHaveLength(0);
+});
+
+test('a double-damage-only change shows its scope in the details', async () => {
+  const { dialog } = await openDetails(inventedProfileText({ talents: [{ id: 25015, level: 1 }] }));
+  const row = within(dialog).getByRole('checkbox', { name: 'Hero talents' }).closest('[data-change]')!;
+  expect(row.textContent).toContain('+1');
+  expect(row.textContent).toMatch(/double damage/i);
 });
