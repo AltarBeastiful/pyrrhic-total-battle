@@ -31,7 +31,9 @@ function Delta({ points }: { points: number }) {
 export function ImportBanner() {
   const read = useUiStore((state) => state.gameProfile);
   const undo = useUiStore((state) => state.gameUndo);
-  const [details, setDetails] = useState(false);
+  const details = useUiStore((state) => state.gameDetailsOpen);
+  const setDetails = useUiStore((state) => state.setGameDetailsOpen);
+  const auto = useUiStore((state) => state.gameApplyAuto);
   const error = useUiStore((state) => state.gameError);
   const headline = useUiStore((state) => state.gameHeadline);
   const saved = useStore(selectActiveProfile);
@@ -122,6 +124,7 @@ export function ImportBanner() {
       )}
       {undo !== null && savedUndo(saved) !== undefined && closed !== undo && (
         <UndoToast
+          auto={auto}
           onClose={() => {
             setClosed(undo);
           }}
@@ -131,7 +134,7 @@ export function ImportBanner() {
   );
 }
 
-function UndoToast({ onClose }: { onClose: () => void }) {
+function UndoToast({ onClose, auto }: { onClose: () => void; auto: boolean }) {
   useEffect(() => {
     const timer = setTimeout(onClose, TOAST_MS);
     return () => {
@@ -148,7 +151,7 @@ function UndoToast({ onClose }: { onClose: () => void }) {
       style={{ position: 'fixed', insetInline: 'auto 16px', bottom: 88, zIndex: 400 }}
     >
       <Group gap="sm" wrap="nowrap">
-        <Text size="sm">Game account applied.</Text>
+        <Text size="sm">{auto ? 'Game account applied automatically.' : 'Game account applied.'}</Text>
         <Button size="xs" variant="default" onClick={undoLast}>
           Undo
         </Button>

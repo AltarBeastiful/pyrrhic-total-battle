@@ -15,6 +15,7 @@ import { applyUpdate, isUpdateReady, subscribeToUpdate } from '@/pwa/register';
 import { POOL_LINE_DEFAULTS, THEMES, type PoolLineDefault, type Theme } from '@/state/schema';
 import { selectActiveProfile, selectTheme, useStore } from '@/state/store';
 
+import { useUiStore } from '../uiStore';
 import { loadGameProfileText, savedUndo, undoLast } from '../gameImport/session';
 import { AppMenu, type AppMenuEntry, type AppMenuSection } from '../kit';
 import { LazySurface } from '../lazy';
@@ -66,8 +67,10 @@ export function MainMenu() {
 
   const [dialog, setDialog] = useState<DialogKind | null>(null);
   const gameFile = useRef<HTMLInputElement>(null);
+  const extension = useUiStore((state) => state.gameExtension);
 
   if (profile === undefined) return null;
+  const lastImport = profile.settings.gameImport?.importedAt;
 
   const close = (): void => {
     setDialog(null);
@@ -152,6 +155,27 @@ export function MainMenu() {
           icon: <FileUp size={ICON} aria-hidden />,
           onSelect: () => {
             gameFile.current?.click();
+          },
+        },
+        {
+          kind: 'note' as const,
+          id: 'game-extension',
+          label: extension ? 'Extension detected' : 'Extension not detected',
+        },
+        {
+          kind: 'note' as const,
+          id: 'game-last-import',
+          label: `Last import: ${lastImport === undefined ? 'never' : new Date(lastImport).toLocaleString()}`,
+        },
+        {
+          kind: 'switch' as const,
+          id: 'game-auto-apply',
+          label: 'Auto apply',
+          checked: profile.settings.gameImport?.autoApply === true,
+          onChange: (autoApply: boolean) => {
+            updateProfile(profile.id, (current) => ({
+              settings: { ...current.settings, gameImport: { ...current.settings.gameImport, autoApply } },
+            }));
           },
         },
         ...(savedUndo(profile) === undefined

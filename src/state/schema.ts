@@ -453,6 +453,10 @@ export const profileSettingsSchema = z.object({
     .object({
       importedHash: z.string().optional(),
       dismissedHash: z.string().optional(),
+      /** When the last Apply happened (B-89, ISO time); shown under "Game account". */
+      importedAt: z.string().optional(),
+      /** Auto apply (B-89): a changed extension profile is applied at once, with a toast and Undo. Off unless true. */
+      autoApply: z.boolean().optional(),
       /** What Undo puts back after the last Apply (B-82); kept with the profile, dropped by the next Apply. */
       undo: z
         .object({

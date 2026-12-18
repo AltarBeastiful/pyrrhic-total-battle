@@ -8,7 +8,7 @@ related: ['[[B-80-player-profile-import]]', '[[0010-player-profile-import-from-t
 
 # B-89 Title-bar sync icon, extension status and Auto apply
 
-Status: `ready-for-agent`. Spec: B-80. Decisions: ADR-0010. Rules: CLAUDE.md (game data and the profile are separate; nothing applied silently; the game wins; tests use invented profiles; never Apply on the owner's own account). Standing criteria: benchmark does not regress; typecheck, lint, `pnpm format:check`, `data:check`, tests and build pass; UI follows `docs/design-rules.md`.
+Status: `done`. Spec: B-80. Decisions: ADR-0010. Rules: CLAUDE.md (game data and the profile are separate; nothing applied silently; the game wins; tests use invented profiles; never Apply on the owner's own account). Standing criteria: benchmark does not regress; typecheck, lint, `pnpm format:check`, `data:check`, tests and build pass; UI follows `docs/design-rules.md`.
 
 **Blocked by:** B-82 and B-88.
 
@@ -18,7 +18,7 @@ A sync icon appears in the title bar only when the extension is detected; a dot 
 
 ## Acceptance criteria
 
-- [ ] Auto apply off never applies; on applies once per hash and offers Undo each time.
-- [ ] The icon is absent without the extension; the dot follows the difference.
-- [ ] Layout checks at 1400x900 and 390x844, light and dark, with the icon in the title bar.
-- [ ] The switch's state is saved with the profile.
+- [x] Auto apply off never applies; on applies once per hash and offers Undo each time.
+- [x] The icon is absent without the extension; the dot follows the difference.
+- [x] Layout checks at 1400x900 and 390x844, light and dark, with the icon in the title bar.
+- [x] The switch's state is saved with the profile.

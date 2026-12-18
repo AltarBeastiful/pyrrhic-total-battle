@@ -129,3 +129,59 @@ test('Apply stores the extension hash with the saved profile, so the same hash i
   fromExtension({ type: 'crypt-companion:changed', meta: meta('h3') });
   expect(requested('crypt-companion:request-profile')).toBe(false);
 });
+
+// ---- B-89: Auto apply ----------------------------------------------------------------------------------
+const setAutoApply = (on: boolean) => {
+  const id = selectActiveProfile(useStore.getState())!.id;
+  useStore.getState().updateProfile(id, (p) => ({
+    settings: { ...p.settings, gameImport: { ...p.settings.gameImport, autoApply: on } },
+  }));
+};
+const memory = () => selectActiveProfile(useStore.getState())!.settings.gameImport;
+const sourcesText = () => JSON.stringify(selectActiveProfile(useStore.getState())!.sources);
+const incoming = (hash: string) =>
+  fromExtension({ type: 'crypt-companion:profile', profile: profileObject(), meta: meta(hash) });
+
+test('Auto apply is off by default: a changed profile shows the banner and applies nothing', async () => {
+  renderWithTheme(<ImportBanner />);
+  const before = sourcesText();
+  expect(memory()?.autoApply).not.toBe(true);
+  incoming('a1');
+  await waitFor(() => expect(banner()).toBeTruthy());
+  expect(sourcesText()).toBe(before);
+  expect(memory()?.importedHash).toBeUndefined();
+});
+
+test('Auto apply on applies a changed hash once, with a toast and Undo each time', async () => {
+  const { default: userEvent } = await import('@testing-library/user-event');
+  const user = userEvent.setup();
+  renderWithTheme(<ImportBanner />);
+  setAutoApply(true);
+  const before = sourcesText();
+  incoming('a1');
+  await waitFor(() => expect(memory()?.importedHash).toBe('a1'));
+  expect(sourcesText()).not.toBe(before);
+  expect(memory()?.importedAt).toBeTruthy();
+  expect(banner()).toBeNull();
+  const toast = await screen.findByRole('status');
+  expect(toast.textContent).toContain('applied');
+
+  // The same hash again changes nothing and raises no second toast.
+  const applied = sourcesText();
+  incoming('a1');
+  expect(sourcesText()).toBe(applied);
+
+  // Undo puts it back, and the same hash is not applied a second time behind the player's back.
+  await user.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(sourcesText()).toBe(before);
+  expect(memory()?.autoApply).toBe(true);
+  fromExtension({ type: 'crypt-companion:changed', meta: meta('a1') });
+  incoming('a1');
+  await waitFor(() => expect(banner()).toBeTruthy());
+  expect(sourcesText()).toBe(before);
+
+  // Another hash is applied again, with its own toast and Undo.
+  incoming('a2');
+  await waitFor(() => expect(memory()?.importedHash).toBe('a2'));
+  expect(await screen.findByRole('button', { name: 'Undo' })).toBeTruthy();
+});

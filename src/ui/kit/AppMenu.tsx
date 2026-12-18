@@ -6,7 +6,7 @@
  * The menu is declared as data rather than as children so the shell cannot invent a shape: every
  * entry is one of three kinds and each kind has one appearance.
  */
-import { Menu, SegmentedControl, Text, VisuallyHidden } from '@mantine/core';
+import { Menu, SegmentedControl, Switch, Text, VisuallyHidden } from '@mantine/core';
 import type { ReactNode } from 'react';
 
 export interface AppMenuAction {
@@ -31,6 +31,15 @@ export interface AppMenuSegment {
   options: { value: string; label: ReactNode }[];
 }
 
+/** An on/off setting (B-89): the menu stays open when it is flipped. */
+export interface AppMenuSwitch {
+  kind: 'switch';
+  id: string;
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}
+
 /** A line of status the menu reports and nothing can be pressed on. */
 export interface AppMenuNote {
   kind: 'note';
@@ -38,7 +47,7 @@ export interface AppMenuNote {
   label: string;
 }
 
-export type AppMenuEntry = AppMenuAction | AppMenuSegment | AppMenuNote;
+export type AppMenuEntry = AppMenuAction | AppMenuSegment | AppMenuSwitch | AppMenuNote;
 
 export interface AppMenuSection {
   id: string;
@@ -83,6 +92,17 @@ export function AppMenu({ label, trigger, sections, width = 240 }: AppMenuProps)
                   <Text key={entry.id} size="xs" c="dimmed" px="sm" py={6} role="status">
                     {entry.label}
                   </Text>
+                ) : entry.kind === 'switch' ? (
+                  <Menu.Item key={entry.id} component="div" closeMenuOnClick={false}>
+                    <Switch
+                      size="sm"
+                      label={entry.label}
+                      checked={entry.checked}
+                      onChange={(event) => {
+                        entry.onChange(event.currentTarget.checked);
+                      }}
+                    />
+                  </Menu.Item>
                 ) : entry.kind === 'segment' ? (
                   <Menu.Item key={entry.id} component="div" closeMenuOnClick={false}>
                     <Text size="xs" c="dimmed" mb={4}>

@@ -8,6 +8,7 @@ import { readGameProfile } from '@/gameImport/read';
 import { selectActiveProfile, useStore } from '@/state/store';
 
 import { useUiStore } from '../uiStore';
+import { autoApplyIfOn } from './session';
 
 interface ExtensionMeta {
   hash: string;
@@ -56,6 +57,7 @@ export function startExtensionBridge(win: Window): () => void {
         ui.setGameError(null);
         ui.setGameHeadline(meta.text === '' ? null : meta.text);
         ui.setGameProfile({ hash: meta.hash, profile: result.profile });
+        autoApplyIfOn({ hash: meta.hash, profile: result.profile });
         break;
       }
       default:
