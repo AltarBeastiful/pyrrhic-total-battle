@@ -129,6 +129,24 @@ test('the full scope keeps every family, so the calculator reads as it always di
   }
 });
 
+test('Frames and skins is a permanent entry like the others, with the names it was filled from in its note', () => {
+  const profile = useStore.getState().doc.profiles[0]!;
+  useStore.getState().updateProfile(profile.id, (p) => ({
+    ...p,
+    sources: {
+      ...p.sources,
+      permanent: p.sources.permanent.map((entry) =>
+        entry.builtin === 'framesAndSkins'
+          ? { ...entry, strength: { army: 7.5 }, note: 'Primus Palus' }
+          : entry,
+      ),
+    },
+  }));
+  renderWithTheme(<Squad captains={3} scope={FULL_SCOPE} onSetup={() => {}} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Edit Frames and skins' }));
+  expect(screen.getAllByText(/Primus Palus/).length).toBeGreaterThan(0);
+});
+
 test('a counting scope draws the named permanent sources as switches, and its extras beside them', () => {
   const toggled: [string, boolean][] = [];
   const on = new Set(['hallOfFame', 'talents']);

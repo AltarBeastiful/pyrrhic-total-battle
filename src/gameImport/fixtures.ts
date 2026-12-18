@@ -29,6 +29,8 @@ export interface InventedProfile {
   fame?: InventedTech[];
   /** `undefined` leaves the clan group out, as an extension that has not read the clan screen does. */
   clan?: InventedTech[];
+  /** Ids of the owned frames and skins (`appearances`); `undefined` leaves the section out. */
+  appearances?: number[];
 }
 
 /** The text of an invented `tb-trees-v2` profile file. */
@@ -43,12 +45,17 @@ export function inventedProfileText(spec: InventedProfile = {}): string {
     format: spec.format ?? 'tb-trees-v2',
     readAt: '2026-12-01T10:00:00.000Z',
     groups,
+    ...(spec.appearances === undefined
+      ? {}
+      : {
+          appearances: spec.appearances.map((id) => ({ id, kind: 'frame', name: `look ${id}`, effects: [] })),
+        }),
     datasets: {},
   });
 }
 
 /** Research at known levels: the totals per entry are worked by hand in `plan.test.ts`. */
-export const KNOWN_LEVELS: Required<Omit<InventedProfile, 'format'>> = {
+export const KNOWN_LEVELS: Required<Omit<InventedProfile, 'format' | 'appearances'>> = {
   research: [
     { id: 1700, level: 3 }, // Army strength I: army strength +1.5
     { id: 1701, level: 2 }, // Army health I: army health +1

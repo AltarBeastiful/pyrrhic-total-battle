@@ -32,7 +32,7 @@ import { UNIT_FAMILIES } from '../engine/types';
 import type { Method, Objective, RecoveryMode } from '../engine/types';
 
 /** Bumped whenever a stored shape changes; every bump needs a `migrations[n]` entry and a fixture test. */
-export const SCHEMA_VERSION = 29;
+export const SCHEMA_VERSION = 30;
 
 // ---- Small building blocks -----------------------------------------------------------------------
 export const bonusKeySchema = z.enum(BONUS_KEYS);
@@ -121,6 +121,7 @@ export const BUILTIN_PERMANENT_SOURCES = [
   'heroTalents',
   'hallOfFame',
   'customization',
+  'framesAndSkins',
   'armyModernization',
   'monstersBoost',
   'clanTechnologies',
@@ -159,6 +160,8 @@ export const permanentSourceSchema = z.object({
   health: bonusMapSchema,
   strength: bonusMapSchema,
   special: specialMapSchema.optional(),
+  /** What the entry was filled from, in words (the owned frames and skins of the game import, B-87). */
+  note: z.string().optional(),
 });
 
 export const captainEntrySchema = z.object({

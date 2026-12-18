@@ -1393,4 +1393,35 @@ describe('migrateProfile', () => {
       expect(migrateProfile(JSON.parse(JSON.stringify(once)) as Record<string, unknown>, 28)).toEqual(once);
     });
   });
+
+  describe('v29 → v30: the permanent source "Frames and skins" (B-87)', () => {
+    const v29Doc = (): Record<string, unknown> => {
+      const doc = JSON.parse(JSON.stringify(newRoot('device'))) as Record<string, unknown>;
+      const profile = (doc.profiles as { sources: { permanent: { builtin?: string }[] } }[])[0]!;
+      profile.sources.permanent = profile.sources.permanent.filter((row) => row.builtin !== 'framesAndSkins');
+      return { ...doc, schemaVersion: 29 };
+    };
+
+    it('adds the empty entry and keeps the typed Customization', () => {
+      const migrated = migrate(v29Doc());
+      expect(migrated.schemaVersion).toBe(SCHEMA_VERSION);
+      const rows = migrated.profiles[0]!.sources.permanent;
+      expect(rows.filter((row) => row.builtin === 'framesAndSkins')).toEqual([
+        {
+          id: 'framesAndSkins',
+          name: 'Frames and skins',
+          builtin: 'framesAndSkins',
+          health: {},
+          strength: {},
+        },
+      ]);
+      expect(rows.some((row) => row.builtin === 'customization')).toBe(true);
+    });
+
+    it('upgrades an exported v29 profile once', () => {
+      const profile = (v29Doc().profiles as Record<string, unknown>[])[0]!;
+      const once = migrateProfile(profile, 29);
+      expect(migrateProfile(JSON.parse(JSON.stringify(once)) as Record<string, unknown>, 29)).toEqual(once);
+    });
+  });
 });
