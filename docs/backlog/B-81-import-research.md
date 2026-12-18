@@ -2,13 +2,13 @@
 type: reference
 title: "B-81 First import, end to end: research, Hall of Fame, clan"
 created: 2026-12-18
-tags: [backlog, profile-import, ready-for-agent]
+tags: [backlog, profile-import, done]
 related: ['[[B-80-player-profile-import]]', '[[0010-player-profile-import-from-the-game]]']
 ---
 
 # B-81 First import, end to end: research, Hall of Fame, clan
 
-Status: `ready-for-agent`. Spec: B-80. Decisions: ADR-0010. Rules: CLAUDE.md (game data and the profile are separate; nothing applied silently; the game wins; tests use invented profiles; never Apply on the owner's own account). Standing criteria: benchmark does not regress; typecheck, lint, `pnpm format:check`, `data:check`, tests and build pass; UI follows `docs/design-rules.md`.
+Status: `done`. Spec: B-80. Decisions: ADR-0010. Rules: CLAUDE.md (game data and the profile are separate; nothing applied silently; the game wins; tests use invented profiles; never Apply on the owner's own account). Standing criteria: benchmark does not regress; typecheck, lint, `pnpm format:check`, `data:check`, tests and build pass; UI follows `docs/design-rules.md`.
 
 **Blocked by:** B-76.
 
@@ -20,9 +20,9 @@ This is the tracer bullet: it creates the profile reader (the game profile forma
 
 ## Acceptance criteria
 
-- [ ] Fixtures are invented. A profile with research at known levels gives the expected totals per scope in each entry; a profile that matches the saved bonuses shows no banner.
-- [ ] Entries and fields outside research, Hall of Fame and clan are never touched.
-- [ ] A profile without the clan group leaves the saved Clan technologies unchanged.
-- [ ] A research id the built-in data does not know changes nothing and is kept in the plan as not applied (not shown yet).
-- [ ] Apply then Undo returns the saved profile byte-identical; Dismiss is remembered by hash only.
-- [ ] Banner at 1400x900 and 390x844, light and dark; the figures carry sign and arrow, colour only second.
+- [x] Fixtures are invented. A profile with research at known levels gives the expected totals per scope in each entry; a profile that matches the saved bonuses shows no banner.
+- [x] Entries and fields outside research, Hall of Fame and clan are never touched.
+- [x] A profile without the clan group leaves the saved Clan technologies unchanged.
+- [x] A research id the built-in data does not know changes nothing and is kept in the plan as not applied (not shown yet).
+- [x] Apply then Undo returns the saved profile byte-identical; Dismiss is remembered by hash only.
+- [x] Banner at 1400x900 and 390x844, light and dark; the figures carry sign and arrow, colour only second.
