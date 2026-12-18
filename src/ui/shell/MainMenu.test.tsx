@@ -94,3 +94,33 @@ test('the Game account section picks a profile file and the app reads it', async
     expect(useUiStore.getState().gameProfile?.profile.format).toBe('tb-trees-v2');
   });
 });
+
+test('Game account shows the extension status and the last import, and Auto apply is a switch saved with the profile', async () => {
+  const { useUiStore } = await import('../uiStore');
+  useUiStore.setState({ gameExtension: false });
+  const user = userEvent.setup();
+  const menu = await openMenu();
+  expect(within(menu).getByText('Extension not detected')).toBeTruthy();
+  expect(within(menu).getByText('Last import: never')).toBeTruthy();
+  const auto = within(menu).getByRole('switch', { name: 'Auto apply' });
+  expect(auto).toHaveProperty('checked', false);
+  await user.click(auto);
+  await waitFor(() => {
+    expect(useStore.getState().doc.profiles[0]?.settings.gameImport?.autoApply).toBe(true);
+  });
+  await user.click(within(menu).getByRole('switch', { name: 'Auto apply' }));
+  await waitFor(() => {
+    expect(useStore.getState().doc.profiles[0]?.settings.gameImport?.autoApply).toBe(false);
+  });
+});
+
+test('Game account says the extension is detected and when the last import happened', async () => {
+  const { useUiStore } = await import('../uiStore');
+  useUiStore.setState({ gameExtension: true });
+  useStore.getState().updateProfile(useStore.getState().doc.profiles[0]!.id, (p) => ({
+    settings: { ...p.settings, gameImport: { importedAt: '2026-12-18T10:30:00.000Z' } },
+  }));
+  const menu = await openMenu();
+  expect(within(menu).getByText('Extension detected')).toBeTruthy();
+  expect(within(menu).getByText(/^Last import: .*2026/)).toBeTruthy();
+});

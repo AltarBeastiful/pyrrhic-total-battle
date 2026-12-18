@@ -39,7 +39,11 @@ export function pendingImport(
   return plan.changes.length === 0 ? null : { hash: read.hash, plan };
 }
 
-export function applyPending(pending: { hash: string; plan: ImportPlan }, only?: readonly string[]): void {
+export function applyPending(
+  pending: { hash: string; plan: ImportPlan },
+  only?: readonly string[],
+  auto = false,
+): void {
   const profile = selectActiveProfile(useStore.getState());
   if (profile === undefined) return;
   const { profile: next, undo } = applyImport(profile, pending.plan, {
@@ -47,9 +51,26 @@ export function applyPending(pending: { hash: string; plan: ImportPlan }, only?:
     ...(only === undefined ? {} : { only }),
   });
   // The snapshot lives with the profile (it survives a reload); this Apply replaces the previous one.
-  const settings = { ...next.settings, gameImport: { ...next.settings.gameImport, undo } };
+  const settings = {
+    ...next.settings,
+    gameImport: { ...next.settings.gameImport, importedAt: new Date().toISOString(), undo },
+  };
   useStore.getState().updateProfile(profile.id, { sources: next.sources, settings });
+  useUiStore.setState({ gameApplyAuto: auto });
   useUiStore.getState().setGameUndo(undo);
+}
+
+/** Hashes Auto apply has already handled in this session: one hash is applied once, even after an Undo. */
+const autoApplied = new Set<string>();
+
+/** B-89: with Auto apply on, applies a read profile that differs, once per hash; the toast offers Undo. */
+export function autoApplyIfOn(read: { hash: string; profile: Parameters<typeof planImport>[0] }): void {
+  const saved = selectActiveProfile(useStore.getState());
+  if (saved?.settings.gameImport?.autoApply !== true || autoApplied.has(read.hash)) return;
+  const pending = pendingImport(read, saved);
+  if (pending === null) return;
+  autoApplied.add(read.hash);
+  applyPending(pending, undefined, true);
 }
 
 export function dismissPending(hash: string): void {
@@ -70,7 +91,10 @@ export function undoLast(): void {
   const undo = savedUndo(profile);
   if (profile !== undefined && undo !== undefined) {
     const restored = undoImport(profile, undo);
-    const { undo: _used, ...memory } = restored.settings.gameImport ?? {};
+    // The switch is the player's setting, not part of what Apply changed: Undo never flips it.
+    const autoApply = profile.settings.gameImport?.autoApply;
+    const { undo: _used, autoApply: _old, ...kept } = restored.settings.gameImport ?? {};
+    const memory = autoApply === undefined ? kept : { ...kept, autoApply };
     const { gameImport: _kept, ...rest } = restored.settings;
     useStore.getState().updateProfile(profile.id, {
       sources: restored.sources,

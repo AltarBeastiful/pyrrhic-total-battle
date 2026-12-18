@@ -44,6 +44,11 @@ export interface UiState {
   gameExtension: boolean;
   setGameExtension: (detected: boolean) => void;
   /** What Undo puts back after the last Apply, while its toast is up (B-82 keeps it across a reload). */
+  /** The details window of the import is open (the banner's Details button and the title-bar icon open it). */
+  gameDetailsOpen: boolean;
+  setGameDetailsOpen: (open: boolean) => void;
+  /** The last Apply was automatic (B-89): the toast says so. */
+  gameApplyAuto: boolean;
   gameUndo: UndoSnapshot | null;
   setGameUndo: (undo: UndoSnapshot | null) => void;
   /** True between an edit and the debounced write that follows it. */
@@ -86,6 +91,11 @@ export const useUiStore = create<UiState>()((set) => ({
   setGameExtension: (gameExtension) => {
     set({ gameExtension });
   },
+  gameDetailsOpen: false,
+  setGameDetailsOpen: (gameDetailsOpen) => {
+    set({ gameDetailsOpen });
+  },
+  gameApplyAuto: false,
   gameUndo: null,
   setGameUndo: (gameUndo) => {
     set({ gameUndo });
