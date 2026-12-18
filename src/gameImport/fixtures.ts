@@ -27,6 +27,8 @@ export interface InventedProfile {
   format?: string;
   research?: InventedTech[];
   fame?: InventedTech[];
+  /** Hero talent ranks: the game's talent ids (25xxx). */
+  talents?: InventedTech[];
   /** `undefined` leaves the clan group out, as an extension that has not read the clan screen does. */
   clan?: InventedTech[];
 }
@@ -35,7 +37,7 @@ export interface InventedProfile {
 export function inventedProfileText(spec: InventedProfile = {}): string {
   const groups = [
     group('research', spec.research ?? []),
-    group('talents', []),
+    group('talents', spec.talents ?? []),
     group('fame', spec.fame ?? []),
     ...(spec.clan === undefined ? [] : [group('clan', spec.clan)]),
   ];
@@ -48,7 +50,7 @@ export function inventedProfileText(spec: InventedProfile = {}): string {
 }
 
 /** Research at known levels: the totals per entry are worked by hand in `plan.test.ts`. */
-export const KNOWN_LEVELS: Required<Omit<InventedProfile, 'format'>> = {
+export const KNOWN_LEVELS: Required<Omit<InventedProfile, 'format' | 'talents'>> = {
   research: [
     { id: 1700, level: 3 }, // Army strength I: army strength +1.5
     { id: 1701, level: 2 }, // Army health I: army health +1
@@ -61,3 +63,14 @@ export const KNOWN_LEVELS: Required<Omit<InventedProfile, 'format'>> = {
   ],
   clan: [{ id: 10103, level: 3 }], // Siege engines' health I: engineers health +3
 };
+
+/** Talent ranks at known values: the totals are worked by hand in `talents.test.ts`. */
+export const KNOWN_TALENTS: InventedTech[] = [
+  { id: 25030, level: 20 }, // Monsters' strength II, max rank: monster strength +45
+  { id: 25014, level: 2 }, // Monsters' strength I: monster strength +1
+  { id: 25007, level: 3 }, // Monsters' health I: monster health +1.5
+  { id: 25015, level: 1 }, // Chance for monsters to deal double damage I: +1
+  { id: 25031, level: 1 }, // ... II: +2
+  { id: 25011, level: 1 }, // Chance for guardsmen to deal double damage I: +1
+  { id: 25005, level: 4 }, // Monsters' march speed I: no battle effect, rank still held
+];

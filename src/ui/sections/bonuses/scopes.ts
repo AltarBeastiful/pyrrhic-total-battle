@@ -25,7 +25,17 @@ const ARMY_MODERNIZATION_KEYS = ['army', 'melee', 'ranged', 'mounted', 'flying',
 const RACE_KEYS = ['beast', 'giant', 'elemental', 'dragon'] as const;
 
 export const PERMANENT_SCOPE: Record<string, BonusKeyScope | undefined> = {
-  heroTalents: { health: HERO_TALENT_KEYS, strength: HERO_TALENT_KEYS, special: [] },
+  heroTalents: {
+    health: HERO_TALENT_KEYS,
+    strength: HERO_TALENT_KEYS,
+    // The double-damage talents (B-83): the game import fills them, so the form shows them.
+    special: [
+      'guardsmenDoubleDamageChance',
+      'specialistsDoubleDamageChance',
+      'engineersDoubleDamageChance',
+      'monstersDoubleDamageChance',
+    ],
+  },
   hallOfFame: { health: ['army'], strength: ['army'], special: [] },
   otherArenaBonus: { health: ['army'], strength: ['army'], special: [] },
   armyModernization: { health: ARMY_MODERNIZATION_KEYS, strength: ARMY_MODERNIZATION_KEYS, special: [] },
