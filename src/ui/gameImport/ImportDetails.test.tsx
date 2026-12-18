@@ -7,7 +7,8 @@ import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 
-import { inventedProfileText, KNOWN_LEVELS } from '@/gameImport/fixtures';
+import { inventedProfileText, KNOWN_LEVELS, KNOWN_TALENTS } from '@/gameImport/fixtures';
+import { CATEGORIES } from '@/gameImport/registry';
 import { newRoot } from '@/state/defaults';
 import { createMemoryAdapter } from '@/state/storage';
 import { loadStore, selectActiveProfile, useStore } from '@/state/store';
@@ -116,4 +117,18 @@ test('the Undo goes when the next import is applied', async () => {
   expect(entry('clanTechnologies').health).toEqual({ engineers: 3 });
   expect(entry('hallOfFame').strength).toEqual({ army: 2 });
   expect(selectActiveProfile(useStore.getState())!.settings.gameImport?.undo).toBeUndefined();
+});
+
+test('Details lists one row per change of every category in the merged registry', async () => {
+  const text = inventedProfileText({ ...KNOWN_LEVELS, talents: KNOWN_TALENTS, appearances: [] });
+  const { dialog } = await openDetails(text);
+  const game = useUiStore.getState().gameProfile!.profile;
+  const expected = CATEGORIES.flatMap(
+    (c) => c.plan({ game, saved: selectActiveProfile(useStore.getState())! }).changes,
+  );
+  const rows = [...dialog.querySelectorAll('[data-change]')].map((el) => el.getAttribute('data-change'));
+  expect(expected.length).toBeGreaterThanOrEqual(4);
+  expect(rows).toEqual(expected.map((c) => c.id));
+  for (const change of expected)
+    expect(within(dialog).getByRole('checkbox', { name: change.label })).toBeTruthy();
 });
