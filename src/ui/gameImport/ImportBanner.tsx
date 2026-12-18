@@ -13,7 +13,8 @@ import { selectActiveProfile, useStore } from '@/state/store';
 
 import { useUiStore } from '../uiStore';
 import { startExtensionBridge } from './extensionBridge';
-import { applyPending, dismissPending, pendingImport, undoLast } from './session';
+import { ImportDetails } from './ImportDetails';
+import { applyPending, dismissPending, pendingImport, savedUndo, undoLast } from './session';
 
 /** How long the Undo toast stays up; the snapshot itself stays until the next import. */
 const TOAST_MS = 12_000;
@@ -30,6 +31,7 @@ function Delta({ points }: { points: number }) {
 export function ImportBanner() {
   const read = useUiStore((state) => state.gameProfile);
   const undo = useUiStore((state) => state.gameUndo);
+  const [details, setDetails] = useState(false);
   const error = useUiStore((state) => state.gameError);
   const headline = useUiStore((state) => state.gameHeadline);
   const saved = useStore(selectActiveProfile);
@@ -87,6 +89,15 @@ export function ImportBanner() {
                 size="xs"
                 variant="default"
                 onClick={() => {
+                  setDetails(true);
+                }}
+              >
+                Details
+              </Button>
+              <Button
+                size="xs"
+                variant="default"
+                onClick={() => {
                   dismissPending(pending.hash);
                 }}
               >
@@ -96,7 +107,20 @@ export function ImportBanner() {
           </Stack>
         </Alert>
       )}
-      {undo !== null && closed !== undo && (
+      {pending !== null && (
+        <ImportDetails
+          opened={details}
+          plan={pending.plan}
+          onClose={() => {
+            setDetails(false);
+          }}
+          onApply={(only) => {
+            applyPending(pending, only);
+            setDetails(false);
+          }}
+        />
+      )}
+      {undo !== null && savedUndo(saved) !== undefined && closed !== undo && (
         <UndoToast
           onClose={() => {
             setClosed(undo);

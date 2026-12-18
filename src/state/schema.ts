@@ -450,7 +450,23 @@ export const profileSettingsSchema = z.object({
   poolLineRule: z.enum(POOL_LINE_RULES),
   /** What the game-profile import remembers (B-81): hashes of profiles, never the profile itself. Absent until one is picked. */
   gameImport: z
-    .object({ importedHash: z.string().optional(), dismissedHash: z.string().optional() })
+    .object({
+      importedHash: z.string().optional(),
+      dismissedHash: z.string().optional(),
+      /** What Undo puts back after the last Apply (B-82); kept with the profile, dropped by the next Apply. */
+      undo: z
+        .object({
+          profileId: z.string(),
+          restores: z.array(
+            z.object({
+              path: z.array(z.union([z.string(), z.number(), z.object({ id: z.string() })])),
+              present: z.boolean(),
+              value: z.unknown().optional(),
+            }),
+          ),
+        })
+        .optional(),
+    })
     .optional(),
 });
 export type ProfileSettings = z.infer<typeof profileSettingsSchema>;
