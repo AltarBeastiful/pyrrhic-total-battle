@@ -23,7 +23,7 @@ function tidy<K extends string>(map: Partial<Record<K, number>> | undefined): Pa
 }
 
 /** The sum of research levels' totals, per scope. */
-export function sumLevels(levels: ResearchLevel[]): Figures {
+export function sumLevels(levels: Pick<ResearchLevel, 'strength' | 'health' | 'special'>[]): Figures {
   const strength: BonusMap = {};
   const health: BonusMap = {};
   const special: SpecialMap = {};
