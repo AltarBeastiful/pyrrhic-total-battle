@@ -7,14 +7,15 @@
  * a segmented row or a section heading, and each kind has one appearance.
  */
 import { ActionIcon, useMantineColorScheme } from '@mantine/core';
-import { Download, Info, Menu, RefreshCw } from 'lucide-react';
-import { lazy, useState, useSyncExternalStore } from 'react';
+import { Download, FileUp, Info, Menu, RefreshCw } from 'lucide-react';
+import { lazy, useRef, useState, useSyncExternalStore } from 'react';
 
 import { isInstallAvailable, promptInstall, subscribeToInstall } from '@/pwa/install';
 import { applyUpdate, isUpdateReady, subscribeToUpdate } from '@/pwa/register';
 import { POOL_LINE_DEFAULTS, THEMES, type PoolLineDefault, type Theme } from '@/state/schema';
 import { selectActiveProfile, selectTheme, useStore } from '@/state/store';
 
+import { loadGameProfileText } from '../gameImport/session';
 import { AppMenu, type AppMenuEntry, type AppMenuSection } from '../kit';
 import { LazySurface } from '../lazy';
 
@@ -64,6 +65,7 @@ export function MainMenu() {
   const updateReady = useSyncExternalStore(subscribeToUpdate, isUpdateReady, () => false);
 
   const [dialog, setDialog] = useState<DialogKind | null>(null);
+  const gameFile = useRef<HTMLInputElement>(null);
 
   if (profile === undefined) return null;
 
@@ -139,11 +141,38 @@ export function MainMenu() {
         },
       ],
     },
+    {
+      id: 'game-account',
+      title: 'Game account',
+      entries: [
+        {
+          id: 'import-game-profile',
+          label: 'Import game profile',
+          description: 'Pick the profile file the Crypt Companion saved',
+          icon: <FileUp size={ICON} aria-hidden />,
+          onSelect: () => {
+            gameFile.current?.click();
+          },
+        },
+      ],
+    },
     { id: 'app', title: 'Pyrrhic', entries: appEntries },
   ];
 
   return (
     <>
+      <input
+        ref={gameFile}
+        type="file"
+        accept="application/json,.json"
+        aria-label="Game profile file"
+        hidden
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = '';
+          if (file) void file.text().then(loadGameProfileText);
+        }}
+      />
       <AppMenu
         label="Menu"
         width={260}

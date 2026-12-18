@@ -445,6 +445,10 @@ export type PoolLineRule = (typeof POOL_LINE_RULES)[number];
 export const profileSettingsSchema = z.object({
   poolLine: z.enum(POOL_LINE_DEFAULTS),
   poolLineRule: z.enum(POOL_LINE_RULES),
+  /** What the game-profile import remembers (B-81): hashes of profiles, never the profile itself. Absent until one is picked. */
+  gameImport: z
+    .object({ importedHash: z.string().optional(), dismissedHash: z.string().optional() })
+    .optional(),
 });
 export type ProfileSettings = z.infer<typeof profileSettingsSchema>;
 

@@ -1,0 +1,47 @@
+import type { Profile } from '@/state/schema';
+
+import { readAt, writeAt } from './paths';
+import type { ImportPlan, UndoSnapshot, Write } from './types';
+
+export interface ApplyOptions {
+  /** Hash of the profile applied; stored with the saved profile so the same file never asks again. */
+  hash?: string;
+  /** Category ids ticked; absent = all. */
+  only?: readonly string[];
+}
+
+/**
+ * The one apply function: performs the ticked changes and returns the new profile and the undo snapshot, which
+ * holds the previous value of exactly the paths written. Pure.
+ */
+export function applyImport(
+  saved: Profile,
+  plan: ImportPlan,
+  options: ApplyOptions = {},
+): { profile: Profile; undo: UndoSnapshot } {
+  const writes: Write[] = plan.changes
+    .filter((change) => options.only === undefined || options.only.includes(change.id))
+    .flatMap((change) => change.writes);
+  if (options.hash !== undefined) {
+    writes.push({
+      path: ['settings', 'gameImport'],
+      value: { ...saved.settings.gameImport, importedHash: options.hash },
+    });
+  }
+  const restores: UndoSnapshot['restores'] = [];
+  let profile = saved;
+  for (const write of writes) {
+    restores.push({ path: write.path, ...readAt(profile, write.path) });
+    profile = writeAt(profile, write.path, write.value);
+  }
+  return { profile, undo: { profileId: saved.id, restores } };
+}
+
+/** Puts back what Apply replaced, newest write first. */
+export function undoImport(profile: Profile, undo: UndoSnapshot): Profile {
+  let result = profile;
+  for (const restore of [...undo.restores].reverse()) {
+    result = writeAt(result, restore.path, restore.present ? restore.value : undefined);
+  }
+  return result;
+}
