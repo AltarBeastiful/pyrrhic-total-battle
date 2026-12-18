@@ -88,5 +88,5 @@ export interface ImportPlan {
 /** What Undo needs: the previous value of every path Apply wrote (`present: false` = the key did not exist). */
 export interface UndoSnapshot {
   profileId: string;
-  restores: { path: PathSegment[]; present: boolean; value: unknown }[];
+  restores: { path: PathSegment[]; present: boolean; value?: unknown }[];
 }

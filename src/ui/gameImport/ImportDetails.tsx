@@ -1,0 +1,159 @@
+/**
+ * The details window behind the banner's Details button (B-82, ADR-0010): every category the profile touches with
+ * its icon, current and new bonus (arrow and sign first, colour second: rule 24), a tick each (all ticked) and a
+ * spoiler for the scopes. The lines the built-in data cannot place are listed as not applied and never written.
+ * One fixed box (rules 3, 22): the window keeps its size whatever the content.
+ */
+import { Box, Button, Checkbox, Group, Spoiler, Stack, Text } from '@mantine/core';
+import { FlaskConical, Package, PawPrint, Shield, Swords, Trophy, TriangleAlert } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+
+import { pointsOf, signed } from '@/gameImport/figures';
+import type { CategoryChange, Figures, ImportPlan } from '@/gameImport/types';
+
+import { Dialog } from '../kit';
+
+const ICON = 16;
+
+/** One glyph per category id; a category a later ticket adds without one gets the plain box. */
+const ICONS: Record<string, ReactNode> = {
+  armyModernization: <Swords size={ICON} aria-hidden />,
+  monstersBoost: <PawPrint size={ICON} aria-hidden />,
+  hallOfFame: <Trophy size={ICON} aria-hidden />,
+  clanTechnologies: <Shield size={ICON} aria-hidden />,
+  research: <FlaskConical size={ICON} aria-hidden />,
+};
+
+const words = (key: string): string =>
+  key
+    .replace(/([A-Z])/g, ' $1')
+    .toLowerCase()
+    .replace(/^./, (c) => c.toUpperCase());
+
+const arrowOf = (delta: number): string => (delta > 0 ? '▲' : delta < 0 ? '▼' : '▬');
+
+/** Each scope that moves: `Army strength  +1 → +3`. */
+function scopeLines(change: CategoryChange): { key: string; text: string }[] {
+  const lines: { key: string; text: string }[] = [];
+  const kinds: [string, keyof Pick<Figures, 'strength' | 'health'>][] = [
+    ['strength', 'strength'],
+    ['health', 'health'],
+  ];
+  for (const [kind, field] of kinds) {
+    const scopes = new Set([...Object.keys(change.current[field]), ...Object.keys(change.next[field])]);
+    for (const scope of scopes) {
+      const was = (change.current[field] as Record<string, number | undefined>)[scope] ?? 0;
+      const now = (change.next[field] as Record<string, number | undefined>)[scope] ?? 0;
+      if (was !== now)
+        lines.push({
+          key: `${kind}-${scope}`,
+          text: `${words(scope)} ${kind}  ${signed(was)} → ${signed(now)}`,
+        });
+    }
+  }
+  return lines;
+}
+
+export interface ImportDetailsProps {
+  opened: boolean;
+  onClose: () => void;
+  plan: ImportPlan;
+  /** Applies the ticked categories only. */
+  onApply: (only: string[]) => void;
+}
+
+export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsProps) {
+  const [unticked, setUnticked] = useState<ReadonlySet<string>>(new Set());
+  const ticked = plan.changes.filter((c) => !unticked.has(c.id)).map((c) => c.id);
+
+  return (
+    <Dialog
+      opened={opened}
+      onClose={onClose}
+      title="Game account details"
+      size="lg"
+      fixed
+      footer={
+        <Group justify="flex-end" gap="xs">
+          <Button variant="default" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button
+            disabled={ticked.length === 0}
+            onClick={() => {
+              onApply(ticked);
+            }}
+          >
+            Apply {ticked.length} of {plan.changes.length}
+          </Button>
+        </Group>
+      }
+    >
+      <Stack gap="md">
+        <Stack gap="sm">
+          {plan.changes.map((change) => {
+            const from = pointsOf(change.current);
+            const to = pointsOf(change.next);
+            const lines = scopeLines(change);
+            return (
+              <Box key={change.id} data-change={change.id}>
+                <Group gap="sm" wrap="nowrap" align="center">
+                  <Checkbox
+                    aria-label={change.label}
+                    checked={!unticked.has(change.id)}
+                    onChange={(event) => {
+                      const next = new Set(unticked);
+                      if (event.currentTarget.checked) next.delete(change.id);
+                      else next.add(change.id);
+                      setUnticked(next);
+                    }}
+                  />
+                  <span aria-hidden style={{ display: 'inline-flex' }}>
+                    {ICONS[change.id] ?? <Package size={ICON} aria-hidden />}
+                  </span>
+                  <Text size="sm" style={{ flex: 1 }}>
+                    {change.label}
+                  </Text>
+                  <Text size="sm" fw={600} {...(to < from ? { c: 'danger' } : {})}>
+                    {arrowOf(to - from)} {signed(from)} → {signed(to)} pts
+                  </Text>
+                </Group>
+                {lines.length > 0 && (
+                  <Spoiler maxHeight={44} showLabel="Show scopes" hideLabel="Hide scopes" ml={52} mt={4}>
+                    <Stack gap={2}>
+                      {lines.map((line) => (
+                        <Text key={line.key} size="xs" c="dimmed">
+                          {line.text}
+                        </Text>
+                      ))}
+                    </Stack>
+                  </Spoiler>
+                )}
+              </Box>
+            );
+          })}
+        </Stack>
+        {plan.notApplied.length > 0 && (
+          <Stack gap={2} role="region" aria-label="Not applied">
+            <Group gap="xs">
+              <TriangleAlert size={ICON} aria-hidden />
+              <Text size="sm" fw={600}>
+                Not applied
+              </Text>
+            </Group>
+            <Spoiler maxHeight={66} showLabel="Show all" hideLabel="Show less">
+              <Stack gap={2}>
+                {plan.notApplied.map((line) => (
+                  <Text key={`${line.category}-${String(line.id)}`} size="xs" c="dimmed">
+                    {line.name || `#${String(line.id)}`} ·{' '}
+                    {line.reason === 'level' ? 'level beyond the data' : 'unknown to the data'}
+                  </Text>
+                ))}
+              </Stack>
+            </Spoiler>
+          </Stack>
+        )}
+      </Stack>
+    </Dialog>
+  );
+}

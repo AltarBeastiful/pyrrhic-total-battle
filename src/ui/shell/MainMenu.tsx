@@ -7,7 +7,7 @@
  * a segmented row or a section heading, and each kind has one appearance.
  */
 import { ActionIcon, useMantineColorScheme } from '@mantine/core';
-import { Download, FileUp, Info, Menu, RefreshCw } from 'lucide-react';
+import { Download, FileUp, Info, Menu, RefreshCw, Undo2 } from 'lucide-react';
 import { lazy, useRef, useState, useSyncExternalStore } from 'react';
 
 import { isInstallAvailable, promptInstall, subscribeToInstall } from '@/pwa/install';
@@ -15,7 +15,7 @@ import { applyUpdate, isUpdateReady, subscribeToUpdate } from '@/pwa/register';
 import { POOL_LINE_DEFAULTS, THEMES, type PoolLineDefault, type Theme } from '@/state/schema';
 import { selectActiveProfile, selectTheme, useStore } from '@/state/store';
 
-import { loadGameProfileText } from '../gameImport/session';
+import { loadGameProfileText, savedUndo, undoLast } from '../gameImport/session';
 import { AppMenu, type AppMenuEntry, type AppMenuSection } from '../kit';
 import { LazySurface } from '../lazy';
 
@@ -154,6 +154,17 @@ export function MainMenu() {
             gameFile.current?.click();
           },
         },
+        ...(savedUndo(profile) === undefined
+          ? []
+          : [
+              {
+                id: 'undo-game-import',
+                label: 'Undo last import',
+                description: 'Put back what the last Apply changed',
+                icon: <Undo2 size={ICON} aria-hidden />,
+                onSelect: undoLast,
+              },
+            ]),
       ],
     },
     { id: 'app', title: 'Pyrrhic', entries: appEntries },

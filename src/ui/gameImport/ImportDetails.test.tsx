@@ -1,0 +1,119 @@
+// @vitest-environment jsdom
+/**
+ * B-82: the details window behind the banner's Details button, and an Undo that lives with the saved profile.
+ * Driven the way a player does it; the profiles are invented (CLAUDE.md).
+ */
+import { cleanup, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, expect, test } from 'vitest';
+
+import { inventedProfileText, KNOWN_LEVELS } from '@/gameImport/fixtures';
+import { newRoot } from '@/state/defaults';
+import { createMemoryAdapter } from '@/state/storage';
+import { loadStore, selectActiveProfile, useStore } from '@/state/store';
+
+import { renderWithTheme } from '../kit/testRender';
+import { MainMenu } from '../shell/MainMenu';
+import { useUiStore } from '../uiStore';
+import { ImportBanner } from './ImportBanner';
+import { loadGameProfileText, undoLast } from './session';
+
+beforeEach(() => {
+  useStore.getState().replaceDocument(newRoot());
+  useUiStore.setState({ gameProfile: null, gameUndo: null });
+});
+afterEach(cleanup);
+
+const saved = (): string => {
+  const { sources, settings } = selectActiveProfile(useStore.getState())!;
+  return JSON.stringify({ sources, settings });
+};
+const entry = (builtin: string) =>
+  selectActiveProfile(useStore.getState())!.sources.permanent.find((p) => p.builtin === builtin)!;
+
+/** Closes the app and opens it again: the document goes through storage, the in-memory state is gone. */
+function reload() {
+  cleanup();
+  const adapter = createMemoryAdapter(JSON.stringify(useStore.getState().doc));
+  useStore.getState().replaceDocument(loadStore(adapter));
+  useUiStore.setState({ gameProfile: null, gameUndo: null });
+}
+
+const WITH_UNKNOWN = { ...KNOWN_LEVELS, research: [...KNOWN_LEVELS.research, { id: 999_999, level: 2 }] };
+
+async function openDetails(text = inventedProfileText(WITH_UNKNOWN)) {
+  const user = userEvent.setup();
+  renderWithTheme(<ImportBanner />);
+  await loadGameProfileText(text);
+  await user.click(await screen.findByRole('button', { name: 'Details' }));
+  return { user, dialog: await screen.findByRole('dialog') };
+}
+
+test('Details lists every category with current and new bonus, all ticked, and the lines it cannot place', async () => {
+  const { dialog } = await openDetails();
+  for (const label of ['Army modernization', 'Hall of Fame', 'Clan technologies']) {
+    const box = within(dialog).getByRole('checkbox', { name: label });
+    expect(box).toHaveProperty('checked', true);
+  }
+  // Hall of Fame: 0 now, army strength 2 + army health 1 after.
+  const row = within(dialog).getByRole('checkbox', { name: 'Hall of Fame' }).closest('[data-change]')!;
+  expect(row.textContent).toMatch(/▲/);
+  expect(row.textContent).toContain('±0');
+  expect(row.textContent).toContain('+3');
+  const warning = within(dialog).getByRole('region', { name: 'Not applied' });
+  expect(warning.textContent).toContain('tech 999999');
+});
+
+test('un-ticking a category leaves it unchanged after Apply, and not-applied lines are never written', async () => {
+  const before = saved();
+  const { user, dialog } = await openDetails();
+  await user.click(within(dialog).getByRole('checkbox', { name: 'Hall of Fame' }));
+  await user.click(within(dialog).getByRole('button', { name: /^Apply/ }));
+  expect(entry('hallOfFame').strength).toEqual({});
+  expect(entry('clanTechnologies').health).toEqual({ engineers: 3 });
+  expect(saved()).not.toBe(before);
+  expect(JSON.stringify(useStore.getState().doc)).not.toContain('999999');
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+});
+
+test('Apply is off while nothing is ticked', async () => {
+  const { user, dialog } = await openDetails(inventedProfileText({ fame: KNOWN_LEVELS.fame }));
+  await user.click(within(dialog).getByRole('checkbox', { name: 'Hall of Fame' }));
+  expect(within(dialog).getByRole('button', { name: /^Apply/ })).toHaveProperty('disabled', true);
+});
+
+test('Undo survives a reload, restores exactly what Apply changed, and is gone once used', async () => {
+  const before = saved();
+  const { user, dialog } = await openDetails();
+  await user.click(within(dialog).getByRole('checkbox', { name: 'Clan technologies' }));
+  await user.click(within(dialog).getByRole('button', { name: /^Apply/ }));
+  const applied = saved();
+  expect(applied).not.toBe(before);
+
+  reload();
+  renderWithTheme(<MainMenu />);
+  await user.click(screen.getByRole('button', { name: 'Menu' }));
+  await user.click(await screen.findByRole('menuitem', { name: /^Undo last import/ }));
+  expect(entry('hallOfFame').strength).toEqual({});
+  expect(entry('clanTechnologies').health).toEqual({});
+  expect(saved()).toBe(before);
+
+  await user.click(screen.getByRole('button', { name: 'Menu' }));
+  await screen.findByRole('menu');
+  expect(screen.queryByRole('menuitem', { name: /^Undo last import/ })).toBeNull();
+});
+
+test('the Undo goes when the next import is applied', async () => {
+  const user = userEvent.setup();
+  renderWithTheme(<ImportBanner />);
+  await loadGameProfileText(inventedProfileText(KNOWN_LEVELS));
+  await user.click(await screen.findByRole('button', { name: 'Apply' }));
+  expect(selectActiveProfile(useStore.getState())!.settings.gameImport?.undo).toBeDefined();
+  await loadGameProfileText(inventedProfileText({ ...KNOWN_LEVELS, fame: [{ id: 800, level: 5 }] }));
+  await user.click(await screen.findByRole('button', { name: 'Apply' }));
+  // The new snapshot holds only what this second Apply changed, not the first one's writes.
+  undoLast();
+  expect(entry('clanTechnologies').health).toEqual({ engineers: 3 });
+  expect(entry('hallOfFame').strength).toEqual({ army: 2 });
+  expect(selectActiveProfile(useStore.getState())!.settings.gameImport?.undo).toBeUndefined();
+});
