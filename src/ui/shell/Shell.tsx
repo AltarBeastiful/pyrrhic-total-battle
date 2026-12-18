@@ -36,6 +36,7 @@ import { lazy, useEffect, useRef, useState } from 'react';
 import { selectTheme, useStore } from '@/state/store';
 import { amount, MarchFoot, restoreLastResult } from '@/ui/sections/march';
 
+import { ImportBanner } from '../gameImport/ImportBanner';
 import { LazySurface } from '../lazy';
 import { initResultPersistence, useResultStore } from '../resultStore';
 import { SECTIONS } from '../sections';
@@ -154,6 +155,7 @@ export function Shell() {
    */
   const setup = (
     <Stack gap="lg">
+      <ImportBanner />
       {SETUP.map(({ id, Component }) => (
         <Component key={id} />
       ))}

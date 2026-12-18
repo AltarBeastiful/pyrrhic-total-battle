@@ -1,0 +1,63 @@
+/**
+ * Invented game profiles for the import tests (never a real export, CLAUDE.md). Ids are the game's own research
+ * ids from the built-in table; the levels are made up. The worked totals are written in the tests as literals.
+ */
+export interface InventedTech {
+  id: number;
+  level: number;
+}
+
+const group = (id: string, techs: InventedTech[]) => ({
+  id,
+  title: id,
+  learned: techs.reduce((sum, t) => sum + t.level, 0),
+  levels: 0,
+  branches: [
+    {
+      id: 1,
+      name: 'branch',
+      learned: 0,
+      levels: 0,
+      techs: techs.map((t) => ({ id: t.id, name: `tech ${t.id}`, level: t.level, maxLevel: 180 })),
+    },
+  ],
+});
+
+export interface InventedProfile {
+  format?: string;
+  research?: InventedTech[];
+  fame?: InventedTech[];
+  /** `undefined` leaves the clan group out, as an extension that has not read the clan screen does. */
+  clan?: InventedTech[];
+}
+
+/** The text of an invented `tb-trees-v2` profile file. */
+export function inventedProfileText(spec: InventedProfile = {}): string {
+  const groups = [
+    group('research', spec.research ?? []),
+    group('talents', []),
+    group('fame', spec.fame ?? []),
+    ...(spec.clan === undefined ? [] : [group('clan', spec.clan)]),
+  ];
+  return JSON.stringify({
+    format: spec.format ?? 'tb-trees-v2',
+    readAt: '2026-12-01T10:00:00.000Z',
+    groups,
+    datasets: {},
+  });
+}
+
+/** Research at known levels: the totals per entry are worked by hand in `plan.test.ts`. */
+export const KNOWN_LEVELS: Required<Omit<InventedProfile, 'format'>> = {
+  research: [
+    { id: 1700, level: 3 }, // Army strength I: army strength +1.5
+    { id: 1701, level: 2 }, // Army health I: army health +1
+    { id: 1702, level: 2 }, // Ranged units' strength I: ranged strength +1
+    { id: 5102, level: 5 }, // Beasts' strength I: beast strength +3
+  ],
+  fame: [
+    { id: 800, level: 4 }, // army strength +2
+    { id: 801, level: 2 }, // army health +1
+  ],
+  clan: [{ id: 10103, level: 3 }], // Siege engines' health I: engineers health +3
+};

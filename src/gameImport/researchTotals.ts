@@ -1,0 +1,70 @@
+import { research } from '@/data';
+import type { ResearchGroup, ResearchLevel } from '@/data/types';
+import type { Profile } from '@/state/schema';
+
+import { figuresOf, sameFigures, sumLevels } from './figures';
+import type { CategoryChange, CategoryContext, CategoryResult, NotAppliedLine, Write } from './types';
+
+/** An entry of the permanent sources one research group is written into. */
+export interface ResearchTarget {
+  entry: 'armyModernization' | 'monstersBoost' | 'hallOfFame' | 'clanTechnologies';
+  label: string;
+  /** The table's research group whose techs belong to this entry. */
+  tableGroup: ResearchGroup;
+}
+
+const TABLE = new Map(research.map((record) => [record.id, record]));
+
+const entryField = (profile: Profile, builtin: string) =>
+  profile.sources.permanent.find((p) => p.builtin === builtin);
+
+/**
+ * The shared work of the research-like categories (research, Hall of Fame, clan): the techs of one profile group,
+ * their levels turned into totals with the built-in table, one permanent entry each. A profile without the group
+ * plans nothing (the saved entry stays); the game wins for the entry when it has the group.
+ */
+export function planResearchGroup(
+  { game, saved }: CategoryContext,
+  groupId: string,
+  targets: ResearchTarget[],
+): CategoryResult {
+  const group = game.groups.find((g) => g.id === groupId);
+  if (group === undefined) return { changes: [], notApplied: [] };
+
+  const notApplied: NotAppliedLine[] = [];
+  const levels = new Map<ResearchTarget['entry'], ResearchLevel[]>(targets.map((t) => [t.entry, []]));
+  for (const tech of group.techs) {
+    if (tech.level <= 0) continue;
+    const record = TABLE.get(tech.id);
+    const target = targets.find((t) => t.tableGroup === record?.group);
+    if (record === undefined || target === undefined) {
+      notApplied.push({ category: groupId, id: tech.id, name: tech.name, reason: 'unknown' });
+      continue;
+    }
+    const level = record.levels[tech.level - 1];
+    if (level === undefined) {
+      notApplied.push({ category: groupId, id: tech.id, name: tech.name, reason: 'level' });
+      continue;
+    }
+    levels.get(target.entry)?.push(level);
+  }
+
+  const changes: CategoryChange[] = [];
+  for (const target of targets) {
+    const entry = entryField(saved, target.entry);
+    if (entry === undefined) continue;
+    const next = sumLevels(levels.get(target.entry) ?? []);
+    const current = figuresOf(entry);
+    if (sameFigures(current, next)) continue;
+    const at = ['sources', 'permanent', { id: entry.id }];
+    const writes: Write[] = [
+      { path: [...at, 'strength'], value: next.strength },
+      { path: [...at, 'health'], value: next.health },
+    ];
+    if (next.special !== undefined || entry.special !== undefined) {
+      writes.push({ path: [...at, 'special'], value: next.special });
+    }
+    changes.push({ id: target.entry, label: target.label, current, next, writes });
+  }
+  return { changes, notApplied };
+}

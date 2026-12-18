@@ -10,6 +10,7 @@ import { create } from 'zustand';
 import type { StoreApi } from 'zustand';
 
 import type { TalentTree } from '@/data/types';
+import type { GameProfile, UndoSnapshot } from '@/gameImport/types';
 import type { SharePayload } from '@/share/codec';
 import type { StorageAdapter } from '@/state/storage';
 import { useStore, type StoreState } from '@/state/store';
@@ -30,6 +31,15 @@ export interface UiState {
   /** A battle report's text waiting in the import dialog (B-52: dropped on the March, or picked from the menu). */
   pendingReport: string | null;
   setPendingReport: (text: string | null) => void;
+  /** The game profile last read (picked file; the extension later), with its hash. In memory only: the profile is never saved (ADR-0010). */
+  gameProfile: { hash: string; profile: GameProfile } | null;
+  setGameProfile: (read: { hash: string; profile: GameProfile } | null) => void;
+  /** Why the last picked game profile file could not be read; shown by the banner. */
+  gameError: string | null;
+  setGameError: (message: string | null) => void;
+  /** What Undo puts back after the last Apply, while its toast is up (B-82 keeps it across a reload). */
+  gameUndo: UndoSnapshot | null;
+  setGameUndo: (undo: UndoSnapshot | null) => void;
   /** True between an edit and the debounced write that follows it. */
   dirty: boolean;
   lastSavedAt: number | null;
@@ -53,6 +63,18 @@ export const useUiStore = create<UiState>()((set) => ({
   pendingReport: null,
   setPendingReport: (text) => {
     set({ pendingReport: text });
+  },
+  gameProfile: null,
+  setGameProfile: (gameProfile) => {
+    set({ gameProfile });
+  },
+  gameError: null,
+  setGameError: (gameError) => {
+    set({ gameError });
+  },
+  gameUndo: null,
+  setGameUndo: (gameUndo) => {
+    set({ gameUndo });
   },
   dirty: false,
   lastSavedAt: null,

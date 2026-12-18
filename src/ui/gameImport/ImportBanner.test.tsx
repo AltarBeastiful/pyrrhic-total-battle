@@ -1,0 +1,88 @@
+// @vitest-environment jsdom
+/**
+ * B-81: the banner above the battle form. Driven the way a player does it: a profile file is read, the banner
+ * says what differs, Apply fills the entries and offers Undo, Dismiss is remembered by the profile's hash.
+ */
+import { cleanup, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, expect, test } from 'vitest';
+
+import { inventedProfileText, KNOWN_LEVELS } from '@/gameImport/fixtures';
+import { newRoot } from '@/state/defaults';
+import { selectActiveProfile, useStore } from '@/state/store';
+
+import { renderWithTheme } from '../kit/testRender';
+import { useUiStore } from '../uiStore';
+import { ImportBanner } from './ImportBanner';
+import { loadGameProfileText } from './session';
+
+beforeEach(() => {
+  useStore.getState().replaceDocument(newRoot());
+  useUiStore.setState({ gameProfile: null, gameUndo: null });
+});
+afterEach(cleanup);
+
+/** The saved bonuses and settings as bytes; the sync stamps (`rev`, `updatedAt`) move with any edit, Undo included. */
+const saved = (): string => {
+  const { sources, settings } = selectActiveProfile(useStore.getState())!;
+  return JSON.stringify({ sources, settings });
+};
+
+const entry = (builtin: string) =>
+  selectActiveProfile(useStore.getState())!.sources.permanent.find((p) => p.builtin === builtin)!;
+
+async function show(text = inventedProfileText(KNOWN_LEVELS)) {
+  renderWithTheme(<ImportBanner />);
+  expect(await loadGameProfileText(text)).toBeNull();
+}
+
+test('nothing shows until a profile is read, and nothing shows when nothing differs', async () => {
+  renderWithTheme(<ImportBanner />);
+  expect(screen.queryByRole('region', { name: /game account/i })).toBeNull();
+  await loadGameProfileText(inventedProfileText());
+  expect(screen.queryByRole('region', { name: /game account/i })).toBeNull();
+});
+
+test('a differing profile shows the changes with sign and arrow, and Apply fills the entries', async () => {
+  const user = userEvent.setup();
+  await show();
+  const banner = await screen.findByRole('region', { name: /game account/i });
+  expect(banner.textContent).toContain('Hall of Fame');
+  expect(banner.textContent).toMatch(/▲\s*\+3/); // Hall of Fame: army strength 2 + army health 1
+  await user.click(screen.getByRole('button', { name: 'Apply' }));
+  expect(entry('hallOfFame').strength).toEqual({ army: 2 });
+  expect(entry('clanTechnologies').health).toEqual({ engineers: 3 });
+  expect(screen.queryByRole('region', { name: /game account/i })).toBeNull();
+});
+
+test('Undo after Apply puts the saved profile back byte-identical', async () => {
+  const user = userEvent.setup();
+  const before = saved();
+  await show();
+  await user.click(await screen.findByRole('button', { name: 'Apply' }));
+  expect(saved()).not.toBe(before);
+  await user.click(await screen.findByRole('button', { name: 'Undo' }));
+  expect(saved()).toBe(before);
+});
+
+test('Dismiss hides the banner for that exact profile; a different profile brings it back', async () => {
+  const user = userEvent.setup();
+  await show();
+  await user.click(await screen.findByRole('button', { name: 'Dismiss' }));
+  expect(screen.queryByRole('region', { name: /game account/i })).toBeNull();
+  expect(Object.keys(selectActiveProfile(useStore.getState())!.settings.gameImport ?? {})).toEqual([
+    'dismissedHash',
+  ]);
+
+  await loadGameProfileText(inventedProfileText(KNOWN_LEVELS)); // the same file again: still hidden
+  expect(screen.queryByRole('region', { name: /game account/i })).toBeNull();
+
+  await loadGameProfileText(inventedProfileText({ ...KNOWN_LEVELS, fame: [{ id: 800, level: 5 }] }));
+  await waitFor(() => expect(screen.getByRole('region', { name: /game account/i })).toBeTruthy());
+});
+
+test('a file that is not a game profile says so and shows no banner', async () => {
+  renderWithTheme(<ImportBanner />);
+  expect(await loadGameProfileText('{"hello":1}')).toMatch(/not a Total Battle profile/);
+  expect(screen.queryByRole('region', { name: /game account/i })).toBeNull();
+});

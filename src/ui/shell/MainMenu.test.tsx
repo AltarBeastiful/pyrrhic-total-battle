@@ -80,3 +80,17 @@ test('the pool line row opens on Neither and writes the pools a Generate opens w
   });
   expect(screen.getByRole('menu')).toBeTruthy();
 });
+
+test('the Game account section picks a profile file and the app reads it', async () => {
+  const { useUiStore } = await import('../uiStore');
+  const { inventedProfileText, KNOWN_LEVELS } = await import('@/gameImport/fixtures');
+  useUiStore.setState({ gameProfile: null, gameError: null });
+  const user = userEvent.setup();
+  const menu = await openMenu();
+  expect(within(menu).getByRole('menuitem', { name: /^Import game profile/ })).toBeTruthy();
+  const file = new File([inventedProfileText(KNOWN_LEVELS)], 'profile.json', { type: 'application/json' });
+  await user.upload(screen.getByLabelText('Game profile file'), file);
+  await waitFor(() => {
+    expect(useUiStore.getState().gameProfile?.profile.format).toBe('tb-trees-v2');
+  });
+});
