@@ -1,0 +1,93 @@
+import { captains as table } from '@/data';
+import type { CaptainRecord } from '@/data/types';
+import { captainValue } from '@/state/derive';
+import type { Profile } from '@/state/schema';
+
+import { asRecord, normalName, profileList, sumContributions, wholeNumber } from '../accountLists';
+import { sameFigures } from '../figures';
+import type { Category, Figures, NotAppliedLine } from '../types';
+
+type Entry = Profile['sources']['captains'][number];
+
+const BY_NAME = new Map(table.map((record) => [normalName(record.name), record]));
+/** In-game stars run 1..7; Pyrrhic's own convention indexes the table's ladder from the first star. */
+const MAX_GAME_STARS = 7;
+
+/** What a list of captains gives in all, on any kind of march (the restriction `onlyOn` is a caveat, not a filter). */
+function figuresOf(entries: Pick<Entry, 'captainId' | 'level' | 'star'>[]): Figures {
+  return sumContributions(
+    entries.flatMap((entry) => {
+      const record: CaptainRecord | undefined = table.find((r) => r.id === entry.captainId);
+      if (record === undefined) return [];
+      const one = (progression: CaptainRecord['health']) =>
+        progression === undefined
+          ? {}
+          : { [progression.key]: captainValue(progression, entry.level, entry.star) };
+      return [
+        {
+          health: one(record.health),
+          strength: one(record.strength),
+          ...(record.special === undefined
+            ? {}
+            : { special: { [record.special.key]: captainValue(record.special, entry.level, entry.star) } }),
+        },
+      ];
+    }),
+  );
+}
+
+export const category: Category = {
+  order: 300,
+  plan: ({ game, saved }) => {
+    const list = profileList(game, 'captains');
+    if (list === undefined) return { changes: [], notApplied: [] };
+
+    const notApplied: NotAppliedLine[] = [];
+    const next: Entry[] = [];
+    const used = new Set<string>();
+    for (const item of list) {
+      const row = asRecord(item);
+      const id = wholeNumber(row?.id);
+      const name = typeof row?.name === 'string' ? row.name : '';
+      const level = wholeNumber(row?.level);
+      const stars = wholeNumber(row?.stars);
+      const line = { category: 'captains', id: id ?? name, name: name || `captain ${id ?? '?'}` };
+      const record = BY_NAME.get(normalName(name));
+      if (record === undefined) {
+        notApplied.push({ ...line, reason: 'unknown' });
+        continue;
+      }
+      if (level === undefined || level < 0 || stars === undefined || stars < 1 || stars > MAX_GAME_STARS) {
+        notApplied.push({ ...line, reason: 'level' });
+        continue;
+      }
+      // The saved entry of the same captain keeps its id, so a setup that selected it still does.
+      const kept = saved.sources.captains.find((e) => e.captainId === record.id && !used.has(e.id));
+      const entry: Entry = {
+        id: kept?.id ?? `import-${record.id}`,
+        captainId: record.id,
+        level,
+        star: stars - 1,
+      };
+      used.add(entry.id);
+      next.push(entry);
+    }
+
+    const current = figuresOf(saved.sources.captains);
+    const after = figuresOf(next);
+    const same = JSON.stringify(saved.sources.captains) === JSON.stringify(next);
+    if (same && sameFigures(current, after)) return { changes: [], notApplied };
+    return {
+      changes: [
+        {
+          id: 'captains',
+          label: 'Captains',
+          current,
+          next: after,
+          writes: [{ path: ['sources', 'captains'], value: next }],
+        },
+      ],
+      notApplied,
+    };
+  },
+};
