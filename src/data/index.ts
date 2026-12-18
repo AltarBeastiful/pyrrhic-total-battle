@@ -10,7 +10,9 @@ import battleSelectionJson from './tables/battleSelection.json';
 import capacitiesJson from './tables/capacities.json';
 import dragonsJson from './tables/dragons.json';
 import captainsJson from './tables/captains.json';
+import customizationsJson from './tables/customizations.json';
 import equipmentJson from './tables/equipment.json';
+import equipmentAliasesJson from './tables/equipmentAliases.json';
 import eventsJson from './tables/events.json';
 import heroesJson from './tables/heroes.json';
 import mercenariesJson from './tables/mercenaries.json';
@@ -34,6 +36,8 @@ import type {
   CaptainRecord,
   Category,
   DataVersion,
+  CustomizationRecord,
+  EquipmentPiece,
   EquipmentRecord,
   EventRecord,
   Group,
@@ -43,6 +47,7 @@ import type {
   OrderTables,
   OtherPillRecord,
   Pool,
+  Quality,
   Race,
   StrengthAgainstMap,
   ResearchRecord,
@@ -67,7 +72,33 @@ export const troops = table<TroopRecord[]>(troopsJson);
 export const monsters = table<MonsterRecord[]>(monstersJson);
 export const mercenaries = table<MercenaryRecord[]>(mercenariesJson);
 export const captains = table<CaptainRecord[]>(captainsJson);
-export const equipment = table<EquipmentRecord[]>(equipmentJson);
+/**
+ * Pyrrhic's equipment sets at each quality (`equipmentAliases.json`): what saved profiles name, what the calculator
+ * totals, and the game piece each quality stands for (`gameIds`).
+ */
+export const equipment = table<EquipmentRecord[]>(equipmentAliasesJson);
+/** The game's own equipment pieces by game id, built by `pnpm data:fetch` (B-76). */
+export const equipmentPieces = table<EquipmentPiece[]>(equipmentJson);
+/** The game's frames, skins and clan appearances, built by `pnpm data:fetch` (B-76). */
+export const customizations = table<CustomizationRecord[]>(customizationsJson);
+
+const pieceById = new Map(equipmentPieces.map((piece) => [piece.id, piece]));
+const setById = new Map(equipment.map((set) => [set.id, set]));
+
+/** The game piece with this id, if the snapshot has it. */
+export const equipmentPieceById = (gameId: number): EquipmentPiece | undefined => pieceById.get(gameId);
+
+/**
+ * The game id a saved equipment entry stands for. An old Pyrrhic set id (`guardsmens-courage`) resolves, at the same
+ * quality, to the game piece its alias names; a game id (`'4002'`) resolves to itself when that piece exists at that
+ * quality. Anything else, or a quality the game has no equal piece for, is `undefined`: it is never guessed.
+ */
+export function resolveEquipmentId(equipmentId: string, quality: Quality): number | undefined {
+  const set = setById.get(equipmentId);
+  if (set !== undefined) return set.gameIds?.[quality];
+  const piece = /^\d+$/.test(equipmentId) ? pieceById.get(Number(equipmentId)) : undefined;
+  return piece?.quality === quality ? piece.id : undefined;
+}
 export const artifacts = table<ArtifactRecord[]>(artifactsJson);
 export const dragons = table<DragonRecord[]>(dragonsJson);
 export const capacities = table<CapacityTable>(capacitiesJson);

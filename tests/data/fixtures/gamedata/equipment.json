@@ -1,0 +1,271 @@
+{
+  "dataset": "equipment",
+  "schema_version": 1,
+  "game_data": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "data": {
+    "items": {
+      "4002": {
+        "id": 4002,
+        "name": "Invented Hammer",
+        "slot": "weapon",
+        "quality": 3,
+        "quality_name": "uncommon",
+        "set_id": 1,
+        "set_position": 1,
+        "max_durability": 10,
+        "effect_id": 10002,
+        "effects": [
+          {
+            "stat": "UNIT_POWER",
+            "label": "unit_power",
+            "unit_group": "g1",
+            "flat": 0,
+            "factor": 1.05,
+            "percent": 5.0,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_HEALTH",
+            "label": "unit_health",
+            "unit_group": "g1",
+            "flat": 0,
+            "factor": 1.05,
+            "percent": 5.0,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_CRIT",
+            "label": "unit_crit",
+            "unit_group": "g1",
+            "flat": 0,
+            "factor": 1.003,
+            "percent": 0.3,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_POWER",
+            "label": "unit_power",
+            "unit_group": "g3",
+            "flat": 0,
+            "factor": 1.05,
+            "percent": 5.0,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_HEALTH",
+            "label": "unit_health",
+            "unit_group": "g3",
+            "flat": 0,
+            "factor": 1.05,
+            "percent": 5.0,
+            "condition": null
+          },
+          {
+            "stat": "MARCH_SPEED",
+            "label": "march_speed",
+            "unit_group": null,
+            "flat": 0,
+            "factor": 1.03,
+            "percent": 3.0,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_LOAD_CAPACITY",
+            "label": "unit_load_capacity",
+            "unit_group": "g1",
+            "flat": 0,
+            "factor": 1.02,
+            "percent": 2.0,
+            "condition": null
+          }
+        ],
+        "shown": []
+      },
+      "4001": {
+        "id": 4001,
+        "name": "Invented Hammer",
+        "slot": "weapon",
+        "quality": 2,
+        "quality_name": "common",
+        "set_id": 1,
+        "set_position": 1,
+        "max_durability": 10,
+        "effect_id": 10001,
+        "effects": [
+          {
+            "stat": "UNIT_POWER",
+            "label": "unit_power",
+            "unit_group": "g1",
+            "flat": 0,
+            "factor": 1.03,
+            "percent": 3.0,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_HEALTH",
+            "label": "unit_health",
+            "unit_group": "g1",
+            "flat": 0,
+            "factor": 1.03,
+            "percent": 3.0,
+            "condition": null
+          }
+        ],
+        "shown": []
+      },
+      "4010": {
+        "id": 4010,
+        "name": "Invented Crown",
+        "slot": "helmet",
+        "quality": 3,
+        "quality_name": "uncommon",
+        "set_id": 1,
+        "set_position": 2,
+        "max_durability": 10,
+        "effect_id": 10010,
+        "effects": [
+          {
+            "stat": "UNIT_POWER",
+            "label": "unit_power",
+            "unit_group": "g2",
+            "flat": 0,
+            "factor": 1.03,
+            "percent": 3.0,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_POWER",
+            "label": "unit_power",
+            "unit_group": "g2",
+            "flat": 0,
+            "factor": 1.015,
+            "percent": 1.5,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_POWER",
+            "label": "unit_power",
+            "unit_group": "g9",
+            "flat": 0,
+            "factor": 1.07,
+            "percent": 7.0,
+            "condition": null
+          }
+        ],
+        "shown": []
+      },
+      "4020": {
+        "id": 4020,
+        "name": "Invented Charm",
+        "slot": "universal",
+        "quality": 1,
+        "quality_name": "poor",
+        "set_id": null,
+        "set_position": null,
+        "max_durability": 10,
+        "effect_id": 10020,
+        "effects": [
+          {
+            "stat": "UNIT_POWER",
+            "label": "unit_power",
+            "unit_group": null,
+            "flat": 0,
+            "factor": 1.02,
+            "percent": 2.0,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_HEALTH",
+            "label": "unit_health",
+            "unit_group": null,
+            "flat": 0,
+            "factor": 1.02,
+            "percent": 2.0,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_CRIT",
+            "label": "unit_crit",
+            "unit_group": null,
+            "flat": 0,
+            "factor": 1.001,
+            "percent": 0.1,
+            "condition": null
+          }
+        ],
+        "shown": []
+      },
+      "4030": {
+        "id": 4030,
+        "name": "Invented Boots",
+        "slot": "foot",
+        "quality": 1,
+        "quality_name": "poor",
+        "set_id": 2,
+        "set_position": 4,
+        "max_durability": 10,
+        "effect_id": 10030,
+        "effects": [
+          {
+            "stat": "MARCH_SPEED",
+            "label": "march_speed",
+            "unit_group": null,
+            "flat": 0,
+            "factor": 1.05,
+            "percent": 5.0,
+            "condition": null
+          },
+          {
+            "stat": "UNIT_POWER_EPIC_MONSTERS",
+            "label": "unit_power_epic_monsters",
+            "unit_group": "g1",
+            "flat": 0,
+            "factor": 1.09,
+            "percent": 9.0,
+            "condition": null
+          }
+        ],
+        "shown": []
+      },
+      "4040": {
+        "id": 4040,
+        "name": "Invented Cuirass",
+        "slot": "body",
+        "quality": 1,
+        "quality_name": "poor",
+        "set_id": 2,
+        "set_position": 3,
+        "max_durability": 10,
+        "effect_id": 10040,
+        "effects": [
+          {
+            "stat": "UNIT_CRIT",
+            "label": "unit_crit",
+            "unit_group": "g9",
+            "flat": 0,
+            "factor": 1.004,
+            "percent": 0.4,
+            "condition": null
+          }
+        ],
+        "shown": []
+      }
+    },
+    "sets": {
+      "1": {
+        "id": 1,
+        "name": "Invented Set"
+      },
+      "2": {
+        "id": 2,
+        "name": "Other Set"
+      }
+    },
+    "unit_groups": {
+      "g1": [1, 2, 9],
+      "g2": [21, 30],
+      "g3": [71, 72, 73],
+      "g9": [5, 6, 7]
+    }
+  }
+}

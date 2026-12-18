@@ -25,6 +25,7 @@ import {
   customMercenaryToUnit,
   dragons as dragonTable,
   equipment as equipmentTable,
+  equipmentPieces as equipmentPieceTable,
   events as eventTable,
   getUnits,
   heroes as heroTable,
@@ -44,6 +45,7 @@ import type {
   CaptainRecord,
   Category,
   DragonRow,
+  EquipmentPiece,
   EquipmentRecord,
   EventRecord,
   Group,
@@ -83,6 +85,8 @@ import type {
 export interface DeriveTables {
   captains: readonly CaptainRecord[];
   equipment: readonly EquipmentRecord[];
+  /** The game's own pieces by id; an entry whose id is not one of `equipment` is read here (B-76). */
+  equipmentPieces?: readonly EquipmentPiece[];
   artifacts: readonly ArtifactRecord[];
   titles: readonly TitleRecord[];
   heroes: readonly HeroRecord[];
@@ -94,6 +98,7 @@ export interface DeriveTables {
 export const DEFAULT_TABLES: DeriveTables = {
   captains: captainTable,
   equipment: equipmentTable,
+  equipmentPieces: equipmentPieceTable,
   artifacts: artifactTable,
   titles: titleTable,
   heroes: heroTable,
@@ -357,12 +362,16 @@ export function resolveSources(
   // Equipment: the quality row of the piece plus the gem / enchant values typed on top.
   for (const entry of activeEntries(sources.equipment, active.equipment)) {
     const record = byId(tables.equipment, entry.equipmentId);
+    const piece =
+      record === undefined && /^\d+$/.test(entry.equipmentId)
+        ? tables.equipmentPieces?.find((candidate) => candidate.id === Number(entry.equipmentId))
+        : undefined;
     const value = draft();
-    addContribution(value, record?.byQuality[entry.quality]);
+    addContribution(value, record?.byQuality[entry.quality] ?? piece);
     addInto(value.health, entry.extra?.health);
     addInto(value.strength, entry.extra?.strength);
     addInto(value.special, entry.extra?.special);
-    const name = record?.name ?? entry.equipmentId;
+    const name = record?.name ?? piece?.name ?? entry.equipmentId;
     const id = nextId(`equipment:${entry.equipmentId}`, entry.id);
     out.push(toSource(id, `${name} (${titleCase(entry.quality)})`, 'equipment', value));
   }

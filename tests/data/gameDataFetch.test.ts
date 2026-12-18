@@ -1,0 +1,160 @@
+/**
+ * `pnpm data:fetch` (B-76): the crypts server's equipment and customizations datasets become two tables.
+ * The tests read a small INVENTED copy of the server's answer from `fixtures/gamedata/`; nothing here calls the
+ * server, and neither does CI.
+ */
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import {
+  convertCustomizations,
+  convertEquipment,
+  fetchGameData,
+  type GameDataset,
+  type ScopeTable,
+} from '../../scripts/data-fetch.ts';
+import { validateTable } from '../../src/data/schema.ts';
+
+const FIXTURES = path.join(import.meta.dirname, 'fixtures', 'gamedata');
+const read = async (name: string): Promise<unknown> =>
+  JSON.parse(await readFile(path.join(FIXTURES, `${name}.json`), 'utf8'));
+
+/** The fixture's unit lists, known the way the real ones are: by size, first unit and last unit. */
+const SCOPES: ScopeTable = {
+  '3:1:9': 'guardsmen',
+  '2:21:30': 'specialist',
+  '3:71:73': 'monster',
+};
+
+const BASE = 'https://server.invalid/api/gamedata';
+const served: Record<string, string> = {
+  [`${BASE}/latest.json`]: 'latest',
+  [`${BASE}/datasets/equipment/latest.json`]: 'equipment',
+  [`${BASE}/datasets/customizations/latest.json`]: 'customizations',
+};
+const requested: string[] = [];
+const get = async (url: string): Promise<unknown> => {
+  requested.push(url);
+  const name = served[url];
+  if (name === undefined) throw new Error(`unexpected request ${url}`);
+  return read(name);
+};
+
+describe('equipment', () => {
+  it('reads the uncommon hammer 4002 as strength 5 and health 5 on every scope the data names', async () => {
+    const { rows } = convertEquipment((await read('equipment')) as GameDataset, SCOPES);
+    const hammer = rows.find((piece) => piece.id === 4002);
+    expect(hammer).toEqual({
+      id: 4002,
+      name: 'Invented Hammer',
+      slot: 'weapon',
+      quality: 'uncommon',
+      setId: 1,
+      setName: 'Invented Set',
+      health: { guardsmen: 5, monster: 5 },
+      strength: { guardsmen: 5, monster: 5 },
+      special: { guardsmenDoubleDamageChance: 0.3 },
+    });
+  });
+
+  it('adds effects on the same scope, and reads no unit list as the whole army', async () => {
+    const { rows } = convertEquipment((await read('equipment')) as GameDataset, SCOPES);
+    expect(rows.find((piece) => piece.id === 4010)?.strength).toEqual({ specialist: 4.5 });
+    expect(rows.find((piece) => piece.id === 4020)).toEqual({
+      id: 4020,
+      name: 'Invented Charm',
+      slot: 'universal',
+      quality: 'poor',
+      health: { army: 2 },
+      strength: { army: 2 },
+      special: { doubleDamageChance: 0.1 },
+    });
+  });
+
+  it('drops the stats the app does not total, and pieces left with nothing', async () => {
+    const { rows } = convertEquipment((await read('equipment')) as GameDataset, SCOPES);
+    expect(rows.map((piece) => piece.id)).toEqual([4001, 4002, 4010, 4020]);
+  });
+
+  it('reports a unit list that matches no scope instead of guessing, and a crit with no home', async () => {
+    const { unmapped } = convertEquipment((await read('equipment')) as GameDataset, SCOPES);
+    expect(unmapped).toEqual([
+      { group: 'g9', units: '3:5:7', stat: 'UNIT_CRIT', pieces: 1 },
+      { group: 'g9', units: '3:5:7', stat: 'UNIT_POWER', pieces: 1 },
+    ]);
+  });
+
+  it('writes tables that pass the table schema', async () => {
+    const { rows } = convertEquipment((await read('equipment')) as GameDataset, SCOPES);
+    expect(validateTable('equipment.json', rows)).toEqual([]);
+  });
+});
+
+describe('customizations', () => {
+  it('keeps every frame and skin, with its additive bonus where it has one', async () => {
+    const { rows, unmapped } = convertCustomizations((await read('customizations')) as GameDataset, SCOPES);
+    expect(rows).toEqual([
+      { id: 1, kind: 'frame', name: 'Plain' },
+      { id: 7, kind: 'frame', name: 'Gilded', health: { army: 1 }, strength: { army: 1 } },
+      { id: 8, kind: 'city', name: 'Guard Skin', strength: { guardsmen: 2 } },
+    ]);
+    expect(unmapped).toEqual([{ group: 'g9', units: '3:5:7', stat: 'UNIT_POWER', pieces: 1 }]);
+    expect(validateTable('customizations.json', rows)).toEqual([]);
+  });
+});
+
+describe('the fetch', () => {
+  it('reads the index and the two datasets with GET and nothing else', async () => {
+    requested.length = 0;
+    await fetchGameData({ base: BASE, get, scopes: SCOPES });
+    expect(requested).toEqual([
+      `${BASE}/latest.json`,
+      `${BASE}/datasets/equipment/latest.json`,
+      `${BASE}/datasets/customizations/latest.json`,
+    ]);
+  });
+
+  it('records the build, the hash and the schema versions it read', async () => {
+    const { version } = await fetchGameData({ base: BASE, get, scopes: SCOPES });
+    expect(version).toEqual({
+      build: '2026-01-01-ffffffffffff',
+      hash: 'f'.repeat(64),
+      schemas: { customizations: 2, equipment: 1 },
+    });
+  });
+
+  it('refuses a schema version the converter does not know', async () => {
+    const changed: typeof get = async (url) => {
+      const answer = (await get(url)) as { schema_version?: number; datasets?: Record<string, unknown> };
+      if (url.endsWith('/datasets/equipment/latest.json')) return { ...answer, schema_version: 2 };
+      return answer;
+    };
+    await expect(fetchGameData({ base: BASE, get: changed, scopes: SCOPES })).rejects.toThrow(
+      /equipment.*schema 2.*knows 1/s,
+    );
+  });
+
+  it('writes the same bytes on a second run', async () => {
+    const { writeGameData } = await import('../../scripts/data-fetch.ts');
+    const run = async () => {
+      const dir = await mkdtemp(path.join(os.tmpdir(), 'pyrrhic-fetch-'));
+      await writeFile(
+        path.join(dir, 'version.json'),
+        await readFile(path.join(import.meta.dirname, '../../src/data/tables/version.json'), 'utf8'),
+      );
+      await writeGameData(await fetchGameData({ base: BASE, get, scopes: SCOPES }), dir);
+      return Promise.all(
+        ['equipment.json', 'customizations.json', 'version.json'].map((file) =>
+          readFile(path.join(dir, file), 'utf8'),
+        ),
+      );
+    };
+    const first = await run();
+    expect(first[0]).toContain('"id": 4002');
+    expect(first[2]).toContain('2026-01-01-ffffffffffff');
+    expect(await run()).toEqual(first);
+  });
+});

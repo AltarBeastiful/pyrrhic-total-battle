@@ -1,0 +1,2395 @@
+[
+  {
+    "id": 1,
+    "kind": "frame",
+    "name": "Standard"
+  },
+  {
+    "id": 2,
+    "kind": "frame",
+    "name": "Annihilator"
+  },
+  {
+    "id": 3,
+    "kind": "frame",
+    "name": "Triumphant"
+  },
+  {
+    "id": 4,
+    "kind": "frame",
+    "name": "Pretender"
+  },
+  {
+    "id": 5,
+    "kind": "frame",
+    "name": "Luxury"
+  },
+  {
+    "id": 6,
+    "kind": "frame",
+    "name": "Centurion"
+  },
+  {
+    "id": 7,
+    "kind": "frame",
+    "name": "Spooky"
+  },
+  {
+    "id": 8,
+    "kind": "frame",
+    "name": "Christmas"
+  },
+  {
+    "id": 9,
+    "kind": "city",
+    "name": "Player's City"
+  },
+  {
+    "id": 10,
+    "kind": "city",
+    "name": "Solar Spear"
+  },
+  {
+    "id": 11,
+    "kind": "city",
+    "name": "Shelter of the Gods"
+  },
+  {
+    "id": 12,
+    "kind": "city",
+    "name": "Forbidden City"
+  },
+  {
+    "id": 13,
+    "kind": "city",
+    "name": "Citadel of Harmony"
+  },
+  {
+    "id": 14,
+    "kind": "city",
+    "name": "Treasure of the Celestial Empire"
+  },
+  {
+    "id": 15,
+    "kind": "city",
+    "name": "The Raja's Palace"
+  },
+  {
+    "id": 16,
+    "kind": "city",
+    "name": "Frost Fortress"
+  },
+  {
+    "id": 17,
+    "kind": "city",
+    "name": "Flaming Bastion"
+  },
+  {
+    "id": 18,
+    "kind": "city",
+    "name": "King's City"
+  },
+  {
+    "id": 19,
+    "kind": "frame",
+    "name": "Easter"
+  },
+  {
+    "id": 20,
+    "kind": "city",
+    "name": "Dragonslayers' Fortress"
+  },
+  {
+    "id": 21,
+    "kind": "city",
+    "name": "Shadow Palace"
+  },
+  {
+    "id": 22,
+    "kind": "frame",
+    "name": "Alchemical"
+  },
+  {
+    "id": 23,
+    "kind": "frame",
+    "name": "Feather"
+  },
+  {
+    "id": 24,
+    "kind": "frame",
+    "name": "Hellas"
+  },
+  {
+    "id": 25,
+    "kind": "frame",
+    "name": "Terrifying"
+  },
+  {
+    "id": 26,
+    "kind": "frame",
+    "name": "VIP"
+  },
+  {
+    "id": 27,
+    "kind": "frame",
+    "name": "Frosty"
+  },
+  {
+    "id": 28,
+    "kind": "frame",
+    "name": "Flowery"
+  },
+  {
+    "id": 29,
+    "kind": "city",
+    "name": "Fortress of Triumph",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 30,
+    "kind": "frame",
+    "name": "Victorious"
+  },
+  {
+    "id": 31,
+    "kind": "city",
+    "name": "Fortress of Victory",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 32,
+    "kind": "frame",
+    "name": "Undefeated"
+  },
+  {
+    "id": 33,
+    "kind": "city",
+    "name": "Fortress of Battle",
+    "health": {
+      "army": 10
+    },
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 34,
+    "kind": "city",
+    "name": "Conqueror's Fortress",
+    "health": {
+      "army": 25
+    },
+    "strength": {
+      "army": 25
+    }
+  },
+  {
+    "id": 35,
+    "kind": "city",
+    "name": "Fortress of Might",
+    "health": {
+      "army": 5
+    },
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 36,
+    "kind": "frame",
+    "name": "Imperial"
+  },
+  {
+    "id": 37,
+    "kind": "frame",
+    "name": "Decocted"
+  },
+  {
+    "id": 38,
+    "kind": "frame",
+    "name": "Majestic"
+  },
+  {
+    "id": 39,
+    "kind": "city",
+    "name": "Woodland Fortress",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 40,
+    "kind": "frame",
+    "name": "Knightly"
+  },
+  {
+    "id": 41,
+    "kind": "city",
+    "name": "Fortress of Freedom",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 42,
+    "kind": "frame",
+    "name": "Crimson Order Adept"
+  },
+  {
+    "id": 43,
+    "kind": "city",
+    "name": "Fortress of Glory",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 44,
+    "kind": "frame",
+    "name": "Crimson Order Master",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 45,
+    "kind": "frame",
+    "name": "Dragon"
+  },
+  {
+    "id": 46,
+    "kind": "frame",
+    "name": "Dragon Master",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 47,
+    "kind": "city",
+    "name": "Dragon Fortress",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 48,
+    "kind": "frame",
+    "name": "Pumpkin"
+  },
+  {
+    "id": 49,
+    "kind": "city",
+    "name": "Pumpkin Fortress",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 50,
+    "kind": "frame",
+    "name": "Pumpkin Lord",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 51,
+    "kind": "frame",
+    "name": "Wolven"
+  },
+  {
+    "id": 52,
+    "kind": "frame",
+    "name": "Wolf Lord",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 53,
+    "kind": "city",
+    "name": "Wolf's Fortress",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 54,
+    "kind": "frame",
+    "name": "Antique"
+  },
+  {
+    "id": 55,
+    "kind": "frame",
+    "name": "Fabled Legend",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 56,
+    "kind": "city",
+    "name": "Fortress of Legends",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 57,
+    "kind": "frame",
+    "name": "Bamboo"
+  },
+  {
+    "id": 58,
+    "kind": "frame",
+    "name": "Hero of the East",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 59,
+    "kind": "city",
+    "name": "Emperor's Fortress",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 60,
+    "kind": "frame",
+    "name": "Festive"
+  },
+  {
+    "id": 61,
+    "kind": "frame",
+    "name": "Blizzard Master",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 62,
+    "kind": "frame",
+    "name": "Marine"
+  },
+  {
+    "id": 63,
+    "kind": "frame",
+    "name": "Conqueror of the Seas",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 64,
+    "kind": "city",
+    "name": "Underwater Fortress",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 65,
+    "kind": "frame",
+    "name": "Spring"
+  },
+  {
+    "id": 66,
+    "kind": "frame",
+    "name": "Great Awakener",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 67,
+    "kind": "city",
+    "name": "Spring Fortress",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 68,
+    "kind": "frame",
+    "name": "Joys of Spring"
+  },
+  {
+    "id": 69,
+    "kind": "frame",
+    "name": "Lycanthrope Hunter",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 70,
+    "kind": "frame",
+    "name": "Magical"
+  },
+  {
+    "id": 71,
+    "kind": "frame",
+    "name": "Lord of Magic",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 72,
+    "kind": "city",
+    "name": "Magical Fortress",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 73,
+    "kind": "frame",
+    "name": "Union"
+  },
+  {
+    "id": 74,
+    "kind": "frame",
+    "name": "Hero of the Union",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 75,
+    "kind": "city",
+    "name": "Union Fortress",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 76,
+    "kind": "clan_capital",
+    "name": "Clan Capital"
+  },
+  {
+    "id": 77,
+    "kind": "clan_capital",
+    "name": "Union Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 78,
+    "kind": "frame",
+    "name": "Crystal"
+  },
+  {
+    "id": 79,
+    "kind": "frame",
+    "name": "Great Miner",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 80,
+    "kind": "city",
+    "name": "Crystal Fortress",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 81,
+    "kind": "clan_capital",
+    "name": "Prospectors' Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 82,
+    "kind": "frame",
+    "name": "Samurai"
+  },
+  {
+    "id": 83,
+    "kind": "frame",
+    "name": "Fruity"
+  },
+  {
+    "id": 84,
+    "kind": "frame",
+    "name": "Kasambo Slayer",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 85,
+    "kind": "frame",
+    "name": "Summer"
+  },
+  {
+    "id": 86,
+    "kind": "frame",
+    "name": "Summer Conqueror",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 87,
+    "kind": "city",
+    "name": "Sand Fortress",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 88,
+    "kind": "clan_capital",
+    "name": "Oasis Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 89,
+    "kind": "frame",
+    "name": "Runic"
+  },
+  {
+    "id": 90,
+    "kind": "frame",
+    "name": "Rune Lord",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 91,
+    "kind": "city",
+    "name": "Viking Fortress",
+    "strength": {
+      "army": 25
+    }
+  },
+  {
+    "id": 92,
+    "kind": "frame",
+    "name": "Ancient"
+  },
+  {
+    "id": 93,
+    "kind": "frame",
+    "name": "Tomb Raider",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 94,
+    "kind": "city",
+    "name": "Mayan Fortress",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 95,
+    "kind": "clan_capital",
+    "name": "Ancient Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 96,
+    "kind": "frame",
+    "name": "Pirate"
+  },
+  {
+    "id": 97,
+    "kind": "frame",
+    "name": "Great Corsair",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 98,
+    "kind": "city",
+    "name": "Pirate Fortress",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 99,
+    "kind": "clan_capital",
+    "name": "Pirate Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 100,
+    "kind": "frame",
+    "name": "Vampiric"
+  },
+  {
+    "id": 101,
+    "kind": "frame",
+    "name": "Lord of Darkness",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 102,
+    "kind": "city",
+    "name": "Fortress of Night",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 103,
+    "kind": "clan_capital",
+    "name": "Capital of Darkness",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 110,
+    "kind": "frame",
+    "name": "Ghostly"
+  },
+  {
+    "id": 111,
+    "kind": "frame",
+    "name": "Supreme Sorcerer",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 112,
+    "kind": "city",
+    "name": "Jack's Castle",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 113,
+    "kind": "frame",
+    "name": "Fairy-Tale"
+  },
+  {
+    "id": 114,
+    "kind": "frame",
+    "name": "Hero of the Carnival",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 115,
+    "kind": "city",
+    "name": "Fairy-Tale Fortress",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 116,
+    "kind": "clan_capital",
+    "name": "Carnival Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 117,
+    "kind": "frame",
+    "name": "Summoner"
+  },
+  {
+    "id": 118,
+    "kind": "frame",
+    "name": "Master of Summoning",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 119,
+    "kind": "city",
+    "name": "Summoner's Fortress",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 120,
+    "kind": "clan_capital",
+    "name": "Summoners' Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 121,
+    "kind": "frame",
+    "name": "Guardian of Festivities"
+  },
+  {
+    "id": 122,
+    "kind": "frame",
+    "name": "Overlord of Winter",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 123,
+    "kind": "frame",
+    "name": "Overseer of the North"
+  },
+  {
+    "id": 124,
+    "kind": "frame",
+    "name": "Northern Lord",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 125,
+    "kind": "city",
+    "name": "City of Ice",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 126,
+    "kind": "clan_capital",
+    "name": "Ice Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 127,
+    "kind": "frame",
+    "name": "Mushroom Gatherer"
+  },
+  {
+    "id": 128,
+    "kind": "frame",
+    "name": "Mushroom Hunter",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 129,
+    "kind": "city",
+    "name": "Mushroom Town",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 130,
+    "kind": "clan_capital",
+    "name": "Mushroom Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 131,
+    "kind": "frame",
+    "name": "Scandinavia"
+  },
+  {
+    "id": 132,
+    "kind": "frame",
+    "name": "Ice Goddess",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 133,
+    "kind": "city",
+    "name": "Hjölgard",
+    "strength": {
+      "army": 25
+    }
+  },
+  {
+    "id": 134,
+    "kind": "frame",
+    "name": "Nature Dweller"
+  },
+  {
+    "id": 135,
+    "kind": "frame",
+    "name": "Guardian of Nature",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 136,
+    "kind": "city",
+    "name": "City of Nature",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 137,
+    "kind": "clan_capital",
+    "name": "Nature's Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 138,
+    "kind": "frame",
+    "name": "Easter Bunny"
+  },
+  {
+    "id": 139,
+    "kind": "frame",
+    "name": "Wild Heart",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 140,
+    "kind": "frame",
+    "name": "Ruin Explorer"
+  },
+  {
+    "id": 141,
+    "kind": "frame",
+    "name": "Guardian of Ruins",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 142,
+    "kind": "city",
+    "name": "Millennial Town",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 143,
+    "kind": "clan_capital",
+    "name": "Millennial Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 144,
+    "kind": "frame",
+    "name": "Dragon Disciple"
+  },
+  {
+    "id": 145,
+    "kind": "frame",
+    "name": "Dragon's Heir",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 146,
+    "kind": "city",
+    "name": "Dragon's Rest",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 147,
+    "kind": "clan_capital",
+    "name": "Dragonhearth",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 148,
+    "kind": "frame",
+    "name": "Halfling"
+  },
+  {
+    "id": 149,
+    "kind": "frame",
+    "name": "Famous Halfling",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 150,
+    "kind": "city",
+    "name": "Halfling City",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 151,
+    "kind": "clan_capital",
+    "name": "Halfling Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 152,
+    "kind": "frame",
+    "name": "Desert Dweller"
+  },
+  {
+    "id": 153,
+    "kind": "frame",
+    "name": "Desert Overlord",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 154,
+    "kind": "city",
+    "name": "Feline City",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 155,
+    "kind": "clan_capital",
+    "name": "Feline Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 156,
+    "kind": "frame",
+    "name": "Oasis Guard"
+  },
+  {
+    "id": 157,
+    "kind": "frame",
+    "name": "Master of Mirages",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 158,
+    "kind": "city",
+    "name": "Mirage",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 159,
+    "kind": "clan_capital",
+    "name": "Capital of Time",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 160,
+    "kind": "frame",
+    "name": "Spectral Guardian"
+  },
+  {
+    "id": 161,
+    "kind": "frame",
+    "name": "Potion Brewer"
+  },
+  {
+    "id": 162,
+    "kind": "frame",
+    "name": "Kitsune Tamer",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 163,
+    "kind": "frame",
+    "name": "Forest Guardian"
+  },
+  {
+    "id": 164,
+    "kind": "frame",
+    "name": "Forest Overlord",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 165,
+    "kind": "city",
+    "name": "Hunter's Domain",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 166,
+    "kind": "clan_capital",
+    "name": "Hunters' Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 167,
+    "kind": "frame",
+    "name": "Night Dweller"
+  },
+  {
+    "id": 168,
+    "kind": "frame",
+    "name": "Master Vampire",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 169,
+    "kind": "city",
+    "name": "Vampire's Castle",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 170,
+    "kind": "clan_capital",
+    "name": "Vampires' Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 171,
+    "kind": "frame",
+    "name": "Haunted Horror"
+  },
+  {
+    "id": 172,
+    "kind": "frame",
+    "name": "Night Magic",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 173,
+    "kind": "city",
+    "name": "Witch's House",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 174,
+    "kind": "frame",
+    "name": "Kitsune Disciple"
+  },
+  {
+    "id": 175,
+    "kind": "frame",
+    "name": "Kitsune's Heir",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 176,
+    "kind": "city",
+    "name": "Kitsune City",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 177,
+    "kind": "clan_capital",
+    "name": "Kitsune Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 178,
+    "kind": "frame",
+    "name": "Nomad"
+  },
+  {
+    "id": 179,
+    "kind": "frame",
+    "name": "Nomad Elder",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 180,
+    "kind": "city",
+    "name": "Nomads' Encampment",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 181,
+    "kind": "clan_capital",
+    "name": "Nomads' Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 182,
+    "kind": "frame",
+    "name": "Guardian of Christmas"
+  },
+  {
+    "id": 183,
+    "kind": "frame",
+    "name": "Blizzard Tamer",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 184,
+    "kind": "frame",
+    "name": "Acolyte of the Winds"
+  },
+  {
+    "id": 185,
+    "kind": "frame",
+    "name": "Master of the Winds",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 186,
+    "kind": "city",
+    "name": "City of the Winds",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 187,
+    "kind": "clan_capital",
+    "name": "Capital of the Winds",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 188,
+    "kind": "frame",
+    "name": "Devotee of the Turtle"
+  },
+  {
+    "id": 189,
+    "kind": "frame",
+    "name": "Heir of the Turtle",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 190,
+    "kind": "city",
+    "name": "Turtle City",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 191,
+    "kind": "clan_capital",
+    "name": "Turtle Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 192,
+    "kind": "frame",
+    "name": "Sky Dweller"
+  },
+  {
+    "id": 193,
+    "kind": "frame",
+    "name": "Sky Lord",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 194,
+    "kind": "city",
+    "name": "Heavenly City",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 195,
+    "kind": "clan_capital",
+    "name": "Heavenly Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 196,
+    "kind": "frame",
+    "name": "Rising Guardsmen"
+  },
+  {
+    "id": 197,
+    "kind": "frame",
+    "name": "Elite Guardsmen",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 198,
+    "kind": "city",
+    "name": "Knights' Stronghold",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 199,
+    "kind": "frame",
+    "name": "Legacy of Triumph"
+  },
+  {
+    "id": 1000,
+    "kind": "frame",
+    "name": "Spirit of Nature"
+  },
+  {
+    "id": 1001,
+    "kind": "frame",
+    "name": "Ancient Guardian",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 1002,
+    "kind": "city",
+    "name": "Woodland Stronghold",
+    "strength": {
+      "army": 25
+    }
+  },
+  {
+    "id": 1003,
+    "kind": "frame",
+    "name": "Call of the Grove"
+  },
+  {
+    "id": 1004,
+    "kind": "frame",
+    "name": "Forest of Oblivion",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 1005,
+    "kind": "city",
+    "name": "Forest Harmony",
+    "strength": {
+      "army": 25
+    }
+  },
+  {
+    "id": 888000,
+    "kind": "frame",
+    "name": "Dynastic Majesty"
+  },
+  {
+    "id": 888001,
+    "kind": "frame",
+    "name": "Emerald Spirit",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 888002,
+    "kind": "city",
+    "name": "Pagoda of Eternal Scales",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 889000,
+    "kind": "frame",
+    "name": "Festive Basket"
+  },
+  {
+    "id": 889001,
+    "kind": "frame",
+    "name": "Spring Radiance",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 889002,
+    "kind": "city",
+    "name": "Painted Egg Kingdom",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 1000000,
+    "kind": "frame",
+    "name": "Conqueror of Olympus",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 1000001,
+    "kind": "frame",
+    "name": "Carnival Partygoer"
+  },
+  {
+    "id": 1000002,
+    "kind": "frame",
+    "name": "Carnival Leader",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 1000003,
+    "kind": "city",
+    "name": "Carnival City",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 1000004,
+    "kind": "clan_capital",
+    "name": "Fairground Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 1000005,
+    "kind": "frame",
+    "name": "Villager"
+  },
+  {
+    "id": 1000006,
+    "kind": "frame",
+    "name": "Village Elder",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 1000007,
+    "kind": "city",
+    "name": "Hidden Village",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 1000008,
+    "kind": "clan_capital",
+    "name": "Hidden Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 1000009,
+    "kind": "frame",
+    "name": "Novice Blacksmith"
+  },
+  {
+    "id": 1000010,
+    "kind": "frame",
+    "name": "Master Blacksmith",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 1000011,
+    "kind": "city",
+    "name": "Lava City",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 1000012,
+    "kind": "clan_capital",
+    "name": "Lava Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 1000013,
+    "kind": "frame",
+    "name": "Apprentice Horologist"
+  },
+  {
+    "id": 1000014,
+    "kind": "frame",
+    "name": "Master Horologist",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 1000015,
+    "kind": "city",
+    "name": "City of Gears",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 1000016,
+    "kind": "clan_capital",
+    "name": "Capital of Gears",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 1000017,
+    "kind": "frame",
+    "name": "Student"
+  },
+  {
+    "id": 1000018,
+    "kind": "frame",
+    "name": "Professor",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 1000019,
+    "kind": "city",
+    "name": "Academic City",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 1000020,
+    "kind": "clan_capital",
+    "name": "Academic Capital",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 8888000,
+    "kind": "frame",
+    "name": "Shadow Step"
+  },
+  {
+    "id": 8888001,
+    "kind": "frame",
+    "name": "Festival Flame",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 8888002,
+    "kind": "city",
+    "name": "Echo of Edo",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 8888003,
+    "kind": "frame",
+    "name": "Enchanted Grove",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 8888004,
+    "kind": "city",
+    "name": "Forest Frontier",
+    "strength": {
+      "army": 25
+    }
+  },
+  {
+    "id": 10000000,
+    "kind": "frame",
+    "name": "Deckhand"
+  },
+  {
+    "id": 10000001,
+    "kind": "frame",
+    "name": "Admiral",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000002,
+    "kind": "city",
+    "name": "Nautical City",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000003,
+    "kind": "clan_capital",
+    "name": "Nautical Capital",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000008,
+    "kind": "frame",
+    "name": "Dark Oracle",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000009,
+    "kind": "frame",
+    "name": "Webspinner"
+  },
+  {
+    "id": 10000010,
+    "kind": "frame",
+    "name": "Nightweaver",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000011,
+    "kind": "city",
+    "name": "Arachnid's Nest",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000012,
+    "kind": "clan_capital",
+    "name": "Broodmother's Lair",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000013,
+    "kind": "frame",
+    "name": "Gravebound Glory"
+  },
+  {
+    "id": 10000014,
+    "kind": "frame",
+    "name": "Spectral Splendor",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000015,
+    "kind": "city",
+    "name": "Frostveil Manor",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000016,
+    "kind": "frame",
+    "name": "Sylvan"
+  },
+  {
+    "id": 10000017,
+    "kind": "frame",
+    "name": "Alfar",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000018,
+    "kind": "city",
+    "name": "Twilight Forest",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000019,
+    "kind": "clan_capital",
+    "name": "Mystic Grove",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000020,
+    "kind": "city",
+    "name": "Omen's Reach",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000021,
+    "kind": "frame",
+    "name": "Enchanted Grove",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000022,
+    "kind": "city",
+    "name": "Forest Frontier",
+    "strength": {
+      "army": 25
+    }
+  },
+  {
+    "id": 10000023,
+    "kind": "frame",
+    "name": "Snowborne"
+  },
+  {
+    "id": 10000024,
+    "kind": "frame",
+    "name": "Hearthtide",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000025,
+    "kind": "city",
+    "name": "Wintermere",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000026,
+    "kind": "clan_capital",
+    "name": "Frosthold",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000027,
+    "kind": "frame",
+    "name": "Winter's Veil"
+  },
+  {
+    "id": 10000028,
+    "kind": "frame",
+    "name": "Glimmering Frost",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000029,
+    "kind": "city",
+    "name": "Frozen Haven",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000030,
+    "kind": "frame",
+    "name": "Chi Diviner"
+  },
+  {
+    "id": 10000031,
+    "kind": "frame",
+    "name": "Master of Dual Chi",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000032,
+    "kind": "city",
+    "name": "Origin of Balance",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000033,
+    "kind": "clan_capital",
+    "name": "Zenith of Balance",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000034,
+    "kind": "frame",
+    "name": "King's Hand"
+  },
+  {
+    "id": 10000035,
+    "kind": "frame",
+    "name": "King's Grace",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000036,
+    "kind": "city",
+    "name": "Regalis",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000037,
+    "kind": "clan_capital",
+    "name": "Excalion",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000038,
+    "kind": "frame",
+    "name": "Moonlit Jade"
+  },
+  {
+    "id": 10000039,
+    "kind": "frame",
+    "name": "Lunar Crown",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000040,
+    "kind": "city",
+    "name": "Moon Festival Haven",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000041,
+    "kind": "frame",
+    "name": "Azurite"
+  },
+  {
+    "id": 10000042,
+    "kind": "frame",
+    "name": "Amethyst",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000043,
+    "kind": "city",
+    "name": "Cerulean",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000044,
+    "kind": "clan_capital",
+    "name": "Crysalis",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000045,
+    "kind": "frame",
+    "name": "Chronicler"
+  },
+  {
+    "id": 10000046,
+    "kind": "frame",
+    "name": "Master Archivist",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000047,
+    "kind": "city",
+    "name": "Qarifa",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000048,
+    "kind": "clan_capital",
+    "name": "Ilmara",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000049,
+    "kind": "frame",
+    "name": "Bunnybound Bliss"
+  },
+  {
+    "id": 10000050,
+    "kind": "frame",
+    "name": "Blooming Hope",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000051,
+    "kind": "city",
+    "name": "Blooming Dominion",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000052,
+    "kind": "frame",
+    "name": "Thrixian"
+  },
+  {
+    "id": 10000053,
+    "kind": "frame",
+    "name": "Vespid",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000054,
+    "kind": "city",
+    "name": "Carapaxia",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000055,
+    "kind": "clan_capital",
+    "name": "Insectra",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000056,
+    "kind": "city",
+    "name": "Olympus City",
+    "strength": {
+      "army": 25
+    }
+  },
+  {
+    "id": 10000058,
+    "kind": "frame",
+    "name": "Primus Palus",
+    "strength": {
+      "army": 7.5
+    }
+  },
+  {
+    "id": 10000059,
+    "kind": "city",
+    "name": "Campus Igni",
+    "strength": {
+      "army": 20
+    }
+  },
+  {
+    "id": 10000060,
+    "kind": "frame",
+    "name": "Soloist"
+  },
+  {
+    "id": 10000061,
+    "kind": "frame",
+    "name": "Maestro",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000062,
+    "kind": "city",
+    "name": "Euphonia",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000063,
+    "kind": "clan_capital",
+    "name": "Harmonia",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000064,
+    "kind": "frame",
+    "name": "Nature’s Grace",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000065,
+    "kind": "city",
+    "name": "Canopy Keep",
+    "strength": {
+      "army": 25
+    }
+  },
+  {
+    "id": 10000066,
+    "kind": "frame",
+    "name": "Sanctuary Guardian"
+  },
+  {
+    "id": 10000067,
+    "kind": "frame",
+    "name": "Kirin's Heir",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000068,
+    "kind": "city",
+    "name": "Sanctuary of Kirin",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000069,
+    "kind": "frame",
+    "name": "Stormguard"
+  },
+  {
+    "id": 10000070,
+    "kind": "frame",
+    "name": "Technomancer",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000071,
+    "kind": "city",
+    "name": "Stormforge",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000072,
+    "kind": "clan_capital",
+    "name": "Aetherforge",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000073,
+    "kind": "frame",
+    "name": "Castle Drapery"
+  },
+  {
+    "id": 10000074,
+    "kind": "frame",
+    "name": "Portal of Dice",
+    "strength": {
+      "army": 7.5
+    }
+  },
+  {
+    "id": 10000075,
+    "kind": "city",
+    "name": "Fortress of Fortune",
+    "strength": {
+      "army": 20
+    }
+  },
+  {
+    "id": 10000076,
+    "kind": "frame",
+    "name": "Forgotten One"
+  },
+  {
+    "id": 10000077,
+    "kind": "frame",
+    "name": "Silent One",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000078,
+    "kind": "city",
+    "name": "Eterna",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000079,
+    "kind": "clan_capital",
+    "name": "Lost Sanctuary",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000080,
+    "kind": "frame",
+    "name": "Highborn"
+  },
+  {
+    "id": 10000081,
+    "kind": "frame",
+    "name": "Everguard",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000082,
+    "kind": "city",
+    "name": "Skybound Hold",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000083,
+    "kind": "clan_capital",
+    "name": "Skyward Bastion",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000084,
+    "kind": "frame",
+    "name": "Petalborn"
+  },
+  {
+    "id": 10000085,
+    "kind": "frame",
+    "name": "Deepbloom",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000086,
+    "kind": "city",
+    "name": "Lotus Court",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000087,
+    "kind": "clan_capital",
+    "name": "Eternal Lotus",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000088,
+    "kind": "frame",
+    "name": "Master Gardener"
+  },
+  {
+    "id": 10000089,
+    "kind": "frame",
+    "name": "Grand Botanist",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000090,
+    "kind": "city",
+    "name": "Verdant Court",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000091,
+    "kind": "clan_capital",
+    "name": "Emerald Throne",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000092,
+    "kind": "frame",
+    "name": "Haunted Gateway"
+  },
+  {
+    "id": 10000093,
+    "kind": "frame",
+    "name": "Pumpkin Portal",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000094,
+    "kind": "city",
+    "name": "All-Seeing Keep",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000095,
+    "kind": "frame",
+    "name": "Nature's Crown",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000096,
+    "kind": "city",
+    "name": "Enchanted Haven",
+    "strength": {
+      "army": 25
+    }
+  },
+  {
+    "id": 10000097,
+    "kind": "frame",
+    "name": "Strategist"
+  },
+  {
+    "id": 10000098,
+    "kind": "frame",
+    "name": "Tactician",
+    "health": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000099,
+    "kind": "city",
+    "name": "Ludovia",
+    "health": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000100,
+    "kind": "clan_capital",
+    "name": "Obsidia",
+    "strength": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000101,
+    "kind": "frame",
+    "name": "Winter Grandeur"
+  },
+  {
+    "id": 10000102,
+    "kind": "frame",
+    "name": "Nutcracker Parade",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000103,
+    "kind": "city",
+    "name": "Christmas Wonderland",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000104,
+    "kind": "frame",
+    "name": "Golden Chance"
+  },
+  {
+    "id": 10000105,
+    "kind": "frame",
+    "name": "Serpent's Gambit",
+    "strength": {
+      "army": 7.5
+    }
+  },
+  {
+    "id": 10000106,
+    "kind": "city",
+    "name": "Azada's Domain",
+    "strength": {
+      "army": 20
+    }
+  },
+  {
+    "id": 10000107,
+    "kind": "frame",
+    "name": "Ice Sentry"
+  },
+  {
+    "id": 10000108,
+    "kind": "frame",
+    "name": "Beacon Master",
+    "strength": {
+      "army": 2.5
+    }
+  },
+  {
+    "id": 10000109,
+    "kind": "city",
+    "name": "Polaris",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000110,
+    "kind": "clan_capital",
+    "name": "Glaciaris",
+    "health": {
+      "army": 10
+    }
+  },
+  {
+    "id": 10000115,
+    "kind": "frame",
+    "name": "Fortune’s Gateway"
+  },
+  {
+    "id": 10000116,
+    "kind": "frame",
+    "name": "Genie’s Gambit",
+    "strength": {
+      "army": 7.5
+    }
+  },
+  {
+    "id": 10000117,
+    "kind": "city",
+    "name": "Azada’s Palace",
+    "strength": {
+      "army": 20
+    }
+  },
+  {
+    "id": 10000132,
+    "kind": "frame",
+    "name": "Essayist"
+  },
+  {
+    "id": 10000133,
+    "kind": "frame",
+    "name": "Novelist",
+    "strength": {
+      "army": 5
+    }
+  },
+  {
+    "id": 10000134,
+    "kind": "city",
+    "name": "Memoira",
+    "strength": {
+      "army": 10
+    }
+  }
+]

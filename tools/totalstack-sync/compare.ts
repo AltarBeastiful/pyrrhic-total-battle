@@ -1019,9 +1019,16 @@ export function naturalCompare(a: string, b: string): number {
 export async function readOurTables(tablesDir = TABLES_DIR): Promise<Map<TableName, JsonObject[]>> {
   const out = new Map<TableName, JsonObject[]>();
   for (const file of COMPARED_TABLES) {
-    const text = await readFile(path.join(tablesDir, file), 'utf8');
+    // TotalStack's equipment is sets by quality, which is our `equipmentAliases.json`; `equipment.json` is the game's pieces (B-76).
+    const onDisk = file === 'equipment.json' ? 'equipmentAliases.json' : file;
+    const text = await readFile(path.join(tablesDir, onDisk), 'utf8');
     const value = JSON.parse(text) as Json;
-    if (Array.isArray(value)) out.set(file, value.filter(isObject));
+    // `gameIds` is ours alone: TotalStack has no game ids.
+    if (Array.isArray(value))
+      out.set(
+        file,
+        value.filter(isObject).map(({ gameIds: _gameIds, ...row }) => row),
+      );
     else if (isObject(value)) out.set(file, [{ id: 'temple', ...value }]);
   }
   return out;

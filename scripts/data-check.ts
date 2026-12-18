@@ -6,7 +6,9 @@
  * the code can fix the JSON from the message alone. Cross-table integrity (ids, tiers, kill orders) is
  * checked by `src/data/data.test.ts`, which `pnpm test` runs.
  */
+import { KNOWN_SCHEMAS } from './data-fetch.ts';
 import { inspectAllTables } from './data-tables.ts';
+import type { DataVersion } from '../src/data/types.ts';
 
 const reports = await inspectAllTables();
 const problems: string[] = [];
@@ -18,6 +20,18 @@ for (const report of reports) {
       `${report.file}: not in canonical form (key order, sorting or indentation) — run \`pnpm data:format\``,
     );
   }
+}
+
+// A snapshot built on another schema than the converter knows is a warning, not a failure: the tables still pass.
+const version = JSON.parse(
+  reports.find((report) => report.file === 'version.json')?.text ?? '{}',
+) as Partial<DataVersion>;
+const snapshot = version.gameData?.schemas ?? {};
+for (const [dataset, known] of Object.entries(KNOWN_SCHEMAS)) {
+  if (snapshot[dataset] !== known)
+    process.stderr.write(
+      `data:check warning — ${dataset}: the snapshot is on schema ${snapshot[dataset] ?? 'none'}, the converter knows ${known} (scripts/data-fetch.ts)\n`,
+    );
 }
 
 if (problems.length > 0) {

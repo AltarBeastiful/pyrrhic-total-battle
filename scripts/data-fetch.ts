@@ -1,0 +1,313 @@
+/**
+ * `pnpm data:fetch` (B-76, ADR-0010): rebuilds `equipment.json` and `customizations.json` from the crypts server's
+ * game-data datasets, and records the build and hash it read in `version.json`. This is the only place the app's
+ * tooling talks to the server, it only sends GET requests to the public game-data endpoints, and neither the tests
+ * nor CI ever run it: the snapshot is committed.
+ *
+ * Stat mapping: UNIT_POWER is strength, UNIT_HEALTH health, UNIT_CRIT the double-damage chance. Every other stat
+ * (speeds, storage, rewards...) is dropped. An effect names a unit list (`unit_group`, a key of the dataset's
+ * `unit_groups`; none means the whole army). A list is read as one of Pyrrhic's 13 scope keys only when it is exactly
+ * a list the app knows (`SCOPES`, by size, first unit and last unit). Any other list is never guessed: the script
+ * prints it and what it would have carried.
+ */
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
+import { canonicalText, TABLES_DIR } from './data-tables.ts';
+import type {
+  BonusKey,
+  CustomizationRecord,
+  CustomizationKind,
+  DataVersion,
+  EquipmentPiece,
+  EquipmentSlot,
+  GameDataVersion,
+  Quality,
+  SpecialKey,
+} from '../src/data/types.ts';
+import { CUSTOMIZATION_KINDS, EQUIPMENT_SLOTS, QUALITIES } from '../src/data/types.ts';
+
+/** The public endpoint the datasets are read from. */
+export const GAME_DATA_BASE = 'https://crypts.92.5.91.253.sslip.io/api/gamedata';
+
+/** The schema version of each dataset this converter reads. A dataset on another version stops the fetch. */
+export const KNOWN_SCHEMAS: Readonly<Record<string, number>> = { customizations: 2, equipment: 1 };
+
+/** A unit list, known as `<number of units>:<first unit id>:<last unit id>`, and the scope key it is. */
+export type ScopeTable = Record<string, BonusKey>;
+
+/**
+ * The game's unit lists, read off the 2026-12-18 snapshot and checked against the item labels ("Guardsmen's
+ * strength", "Specialists' health"...). The app's unit tables carry no game unit ids, so the lists are known here.
+ * There is no exact list for `monster`: the game's mercenary list mixes monsters and guardsmen.
+ */
+export const SCOPES: ScopeTable = {
+  '780:1:888903': 'army',
+  '135:1:888903': 'guardsmen',
+  '61:21:5070': 'specialist',
+  '16:16:5003': 'engineers',
+  '260:6:47525': 'melee',
+  '176:1:47526': 'ranged',
+  '171:11:8890000': 'mounted',
+  '124:31:46063': 'flying',
+  '110:31:4133': 'beast',
+  '69:119:4134': 'elemental',
+  '30:105:4128': 'giant',
+  '30:113:4135': 'dragon',
+};
+
+/** The double-damage key of each scope that has one. */
+const CRIT_KEYS: Partial<Record<BonusKey, SpecialKey>> = {
+  army: 'doubleDamageChance',
+  guardsmen: 'guardsmenDoubleDamageChance',
+  specialist: 'specialistsDoubleDamageChance',
+  engineers: 'engineersDoubleDamageChance',
+  monster: 'monstersDoubleDamageChance',
+};
+
+interface GameEffect {
+  stat: string;
+  unit_group: string | null;
+  percent: number;
+  condition: string | null;
+}
+interface GameItem {
+  id: number;
+  name: string;
+  slot?: string;
+  quality_name?: string;
+  kind?: string;
+  set_id?: number | null;
+  effects: GameEffect[];
+}
+/** One dataset as the server serves it: an envelope around `data`. */
+export interface GameDataset {
+  dataset: string;
+  schema_version: number;
+  game_data: string;
+  data: {
+    items: Record<string, GameItem>;
+    sets?: Record<string, { id: number; name: string }>;
+    unit_groups: Record<string, number[]>;
+  };
+}
+
+/** What a unit list or a stat carried that the tables have no place for. */
+export interface Unmapped {
+  group: string;
+  /** `<count>:<first>:<last>` of the unit list. */
+  units: string;
+  stat: string;
+  /** How many records carry it. */
+  pieces: number;
+}
+
+interface Figures {
+  health?: Partial<Record<BonusKey, number>>;
+  strength?: Partial<Record<BonusKey, number>>;
+  special?: Partial<Record<SpecialKey, number>>;
+}
+
+const signature = (units: number[]): string => `${units.length}:${units[0]}:${units[units.length - 1]}`;
+const round = (value: number): number => Math.round(value * 1e6) / 1e6;
+
+/** Reads the effects of one record into figures, and notes what it could not place. */
+function figuresOf(
+  item: GameItem,
+  unitGroups: GameDataset['data']['unit_groups'],
+  scopes: ScopeTable,
+  unmapped: Map<string, Set<number>>,
+): Figures {
+  const out: Figures = {};
+  const note = (group: string, units: string, stat: string) => {
+    const key = `${group}\u0000${units}\u0000${stat}`;
+    const seen = unmapped.get(key) ?? new Set<number>();
+    seen.add(item.id);
+    unmapped.set(key, seen);
+  };
+  for (const effect of item.effects) {
+    if (effect.stat !== 'UNIT_POWER' && effect.stat !== 'UNIT_HEALTH' && effect.stat !== 'UNIT_CRIT')
+      continue;
+    const group = effect.unit_group;
+    let key: BonusKey | undefined = 'army';
+    let units = 'army';
+    if (group !== null) {
+      const list = unitGroups[group];
+      if (list === undefined)
+        throw new Error(`${item.name} (${item.id}): unit list ${group} is not in the dataset`);
+      units = signature(list);
+      key = scopes[units];
+    }
+    if (key === undefined || effect.condition !== null) {
+      note(
+        group ?? 'army',
+        effect.condition !== null ? `${units} when ${effect.condition}` : units,
+        effect.stat,
+      );
+      continue;
+    }
+    if (effect.stat === 'UNIT_CRIT') {
+      const special = CRIT_KEYS[key];
+      if (special === undefined) {
+        note(group ?? 'army', units, effect.stat);
+        continue;
+      }
+      out.special = { ...out.special, [special]: round((out.special?.[special] ?? 0) + effect.percent) };
+    } else {
+      const stat = effect.stat === 'UNIT_POWER' ? 'strength' : 'health';
+      out[stat] = { ...out[stat], [key]: round((out[stat]?.[key] ?? 0) + effect.percent) };
+    }
+  }
+  return out;
+}
+
+const report = (unmapped: Map<string, Set<number>>): Unmapped[] =>
+  [...unmapped.entries()]
+    .map(([key, ids]) => {
+      const [group, units, stat] = key.split('\u0000') as [string, string, string];
+      return { group, units, stat, pieces: ids.size };
+    })
+    .sort((a, b) => a.group.localeCompare(b.group) || a.stat.localeCompare(b.stat));
+
+const isEmpty = (figures: Figures): boolean =>
+  figures.health === undefined && figures.strength === undefined && figures.special === undefined;
+
+/** The game's pieces that give a health, strength or double-damage figure, by id. */
+export function convertEquipment(
+  dataset: GameDataset,
+  scopes: ScopeTable = SCOPES,
+): { rows: EquipmentPiece[]; unmapped: Unmapped[] } {
+  const unmapped = new Map<string, Set<number>>();
+  const rows: EquipmentPiece[] = [];
+  for (const item of Object.values(dataset.data.items)) {
+    const figures = figuresOf(item, dataset.data.unit_groups, scopes, unmapped);
+    if (isEmpty(figures)) continue;
+    const slot = item.slot as EquipmentSlot;
+    const quality = item.quality_name as Quality;
+    if (!EQUIPMENT_SLOTS.includes(slot))
+      throw new Error(`${item.name} (${item.id}): unknown slot ${item.slot}`);
+    if (!QUALITIES.includes(quality))
+      throw new Error(`${item.name} (${item.id}): unknown quality ${item.quality_name}`);
+    const setId = item.set_id ?? undefined;
+    const setName = setId === undefined ? undefined : dataset.data.sets?.[String(setId)]?.name;
+    if (setId !== undefined && setName === undefined)
+      throw new Error(`${item.name} (${item.id}): unknown set ${setId}`);
+    rows.push({
+      id: item.id,
+      name: item.name,
+      slot,
+      quality,
+      ...(setId === undefined || setName === undefined ? {} : { setId, setName }),
+      ...figures,
+    });
+  }
+  return { rows: rows.sort((a, b) => a.id - b.id), unmapped: report(unmapped) };
+}
+
+/** Every frame, skin and clan appearance, with the bonus it gives where it gives one. */
+export function convertCustomizations(
+  dataset: GameDataset,
+  scopes: ScopeTable = SCOPES,
+): { rows: CustomizationRecord[]; unmapped: Unmapped[] } {
+  const unmapped = new Map<string, Set<number>>();
+  const rows: CustomizationRecord[] = [];
+  for (const item of Object.values(dataset.data.items)) {
+    const kind = item.kind as CustomizationKind;
+    if (!CUSTOMIZATION_KINDS.includes(kind))
+      throw new Error(`${item.name} (${item.id}): unknown kind ${item.kind}`);
+    rows.push({
+      id: item.id,
+      kind,
+      name: item.name,
+      ...figuresOf(item, dataset.data.unit_groups, scopes, unmapped),
+    });
+  }
+  return { rows: rows.sort((a, b) => a.id - b.id), unmapped: report(unmapped) };
+}
+
+export interface FetchedGameData {
+  equipment: EquipmentPiece[];
+  customizations: CustomizationRecord[];
+  version: GameDataVersion;
+  unmapped: { equipment: Unmapped[]; customizations: Unmapped[] };
+}
+
+interface IndexAnswer {
+  build: string;
+  game_data: string;
+  datasets: Record<string, { url: string; schema_version: number }>;
+}
+
+/** Reads the index and the two datasets. `get` must issue a plain GET of the url it is given and nothing else. */
+export async function fetchGameData(options: {
+  base?: string;
+  get: (url: string) => Promise<unknown>;
+  scopes?: ScopeTable;
+}): Promise<FetchedGameData> {
+  const base = options.base ?? GAME_DATA_BASE;
+  const index = (await options.get(`${base}/latest.json`)) as IndexAnswer;
+  const read = async (name: string): Promise<GameDataset> => {
+    const entry = index.datasets[name];
+    if (entry === undefined) throw new Error(`the index lists no dataset ${name}`);
+    const url = new URL(entry.url, base);
+    if (url.origin !== new URL(base).origin)
+      throw new Error(`dataset ${name} is served from ${url.origin}, not ${base}`);
+    const dataset = (await options.get(url.href)) as GameDataset;
+    const known = KNOWN_SCHEMAS[name];
+    if (dataset.schema_version !== known || entry.schema_version !== known)
+      throw new Error(
+        `dataset ${name} is on schema ${dataset.schema_version}, the converter knows ${known}: update scripts/data-fetch.ts before refreshing`,
+      );
+    if (dataset.game_data !== index.game_data)
+      throw new Error(`dataset ${name} is from another game-data hash than the index`);
+    return dataset;
+  };
+  const equipment = convertEquipment(await read('equipment'), options.scopes);
+  const customizations = convertCustomizations(await read('customizations'), options.scopes);
+  return {
+    equipment: equipment.rows,
+    customizations: customizations.rows,
+    version: { build: index.build, hash: index.game_data, schemas: { ...KNOWN_SCHEMAS } },
+    unmapped: { equipment: equipment.unmapped, customizations: customizations.unmapped },
+  };
+}
+
+/** Writes the two tables and the build and hash into `version.json`, in canonical form. */
+export async function writeGameData(data: FetchedGameData, dir: string = TABLES_DIR): Promise<void> {
+  const versionPath = path.join(dir, 'version.json');
+  const version = JSON.parse(await readFile(versionPath, 'utf8')) as DataVersion;
+  await writeFile(
+    path.join(dir, 'equipment.json'),
+    await canonicalText('equipment.json', data.equipment as never),
+  );
+  await writeFile(
+    path.join(dir, 'customizations.json'),
+    await canonicalText('customizations.json', data.customizations as never),
+  );
+  await writeFile(
+    versionPath,
+    await canonicalText('version.json', { ...version, gameData: data.version } as never),
+  );
+}
+
+async function main() {
+  const data = await fetchGameData({
+    get: async (url) => {
+      const response = await fetch(url, { method: 'GET' });
+      if (!response.ok) throw new Error(`${url}: ${response.status}`);
+      return response.json();
+    },
+  });
+  await writeGameData(data);
+  console.warn(
+    `equipment.json: ${data.equipment.length} pieces, customizations.json: ${data.customizations.length} items, build ${data.version.build}`,
+  );
+  for (const [table, rows] of Object.entries(data.unmapped)) {
+    for (const row of rows)
+      console.warn(
+        `${table}: dropped ${row.stat} on unit list ${row.group} (${row.units}), ${row.pieces} record(s): no scope key matches exactly`,
+      );
+  }
+}
+
+if (process.argv[1]?.endsWith('data-fetch.ts')) await main();

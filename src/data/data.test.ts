@@ -31,7 +31,10 @@ import {
   dragons,
   captains,
   customMercenaryToUnit,
+  customizations,
   equipment,
+  equipmentPieces,
+  resolveEquipmentId,
   events,
   getUnits,
   heroes,
@@ -58,7 +61,9 @@ const TABLES: Record<TableFile, unknown> = {
   'capacities.json': capacities,
   'captains.json': captains,
   'dragons.json': dragons,
-  'equipment.json': equipment,
+  'customizations.json': customizations,
+  'equipment.json': equipmentPieces,
+  'equipmentAliases.json': equipment,
   'events.json': events,
   'heroes.json': heroes,
   'mercenaries.json': mercenaries,
@@ -131,6 +136,64 @@ describe('schemas', () => {
   it('declares a data version and a verification date', () => {
     expect(version.dataVersion).toBeGreaterThan(0);
     expect(version.verifiedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+// ---- 1b. Game data (B-76) --------------------------------------------------------------------------------
+describe('game data snapshot (B-76)', () => {
+  it('records the build and hash the snapshot was read at, with the schema versions', () => {
+    expect(version.gameData?.build).toMatch(/^\d{4}-\d{2}-\d{2}-[0-9a-f]{12}$/);
+    expect(version.gameData?.schemas).toEqual({ customizations: 2, equipment: 1 });
+  });
+
+  it('keeps unique game ids, and every piece of a set names the same set', () => {
+    expect(new Set(equipmentPieces.map((piece) => piece.id)).size).toBe(equipmentPieces.length);
+    const names = new Map<number, string | undefined>();
+    for (const piece of equipmentPieces) {
+      if (piece.setId === undefined) continue;
+      expect(names.get(piece.setId) ?? piece.setName).toBe(piece.setName);
+      names.set(piece.setId, piece.setName);
+    }
+    expect(new Set(customizations.map((item) => item.id)).size).toBe(customizations.length);
+  });
+
+  it('reads the uncommon hammer 4002 as strength 5, health 5 and 0.3 double damage on the guardsmen', () => {
+    const hammer = equipmentPieces.find((piece) => piece.id === 4002);
+    expect(hammer?.quality).toBe('uncommon');
+    expect(hammer?.health).toEqual({ guardsmen: 5 });
+    expect(hammer?.strength).toEqual({ guardsmen: 5 });
+    expect(hammer?.special).toEqual({ guardsmenDoubleDamageChance: 0.3 });
+  });
+
+  describe('old equipment ids resolve to game ids', () => {
+    it('resolves a Pyrrhic set at a quality to a game piece of that quality', () => {
+      expect(resolveEquipmentId('guardsmens-courage', 'uncommon')).toBe(4002);
+      for (const set of equipment) {
+        for (const [quality, gameId] of Object.entries(set.gameIds ?? {})) {
+          const piece = equipmentPieces.find((candidate) => candidate.id === gameId);
+          expect(piece?.quality, `${set.id} ${quality}`).toBe(quality);
+        }
+      }
+    });
+
+    it('gives the figures the set had, quality by quality, wherever an alias exists', () => {
+      for (const set of equipment) {
+        for (const [quality, gameId] of Object.entries(set.gameIds ?? {})) {
+          const ours = set.byQuality[quality as Quality];
+          const piece = equipmentPieces.find((candidate) => candidate.id === gameId);
+          expect(piece?.health ?? {}, `${set.id} ${quality}`).toEqual(ours?.health ?? {});
+          expect(piece?.strength ?? {}, `${set.id} ${quality}`).toEqual(ours?.strength ?? {});
+          expect(piece?.special ?? {}, `${set.id} ${quality}`).toEqual(ours?.special ?? {});
+        }
+      }
+    });
+
+    it('resolves a game id to itself at its own quality, and never guesses', () => {
+      expect(resolveEquipmentId('4002', 'uncommon')).toBe(4002);
+      expect(resolveEquipmentId('4002', 'rare')).toBeUndefined();
+      expect(resolveEquipmentId('not-a-piece', 'rare')).toBeUndefined();
+      expect(resolveEquipmentId('skillful-engineer', 'rare')).toBeUndefined();
+    });
   });
 });
 

@@ -320,6 +320,18 @@ describe('resolveSources — equipment', () => {
     expect(piece?.matchup).toEqual([{ attacker: 'melee', target: 'mounted', value: 30 }]);
   });
 
+  it('reads an entry that names a game piece by its game id (B-76)', () => {
+    const { profile, setup } = fixture();
+    profile.sources.equipment = [{ id: 'e1', equipmentId: '4002', quality: 'uncommon' }];
+    setup.active.equipment = ['e1'];
+
+    const piece = sourceById(resolveSources(profile, setup), 'equipment:4002');
+    expect(piece?.label).toBe('Glorious Hammer of the Gladiator (Uncommon)');
+    expect(piece?.health).toEqual({ guardsmen: 5 });
+    expect(piece?.strength).toEqual({ guardsmen: 5 });
+    expect(piece?.special).toEqual({ guardsmenDoubleDamageChance: 0.3 });
+  });
+
   it('uses the quality actually selected', () => {
     const { profile, setup } = fixture();
     profile.sources.equipment = [{ id: 'e1', equipmentId: 'emerald-guardian', quality: 'legendary' }];

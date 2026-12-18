@@ -67,6 +67,14 @@ function contribution(value: Json): Json {
   return out;
 }
 
+/** The health, strength and special maps of a record that sits among other fields, each in the declared key order. */
+function contributionKeys(out: JsonObject): JsonObject {
+  if ('health' in out) out.health = order(out.health as Json, BONUS_KEYS);
+  if ('strength' in out) out.strength = order(out.strength as Json, BONUS_KEYS);
+  if ('special' in out) out.special = order(out.special as Json, SPECIAL_KEYS);
+  return out;
+}
+
 /** An artifact's level or star rows: rows by number, each row's keys in the declared order. */
 function artifactRows(value: Json): Json {
   const out = byNumericKey(value);
@@ -174,11 +182,30 @@ const SHAPES: Record<TableFile, (value: Json) => Json> = {
     return out;
   },
   'equipment.json': (value) => {
-    const out = order(value, ['id', 'name', 'byQuality']) as JsonObject;
+    const out = order(value, [
+      'id',
+      'name',
+      'slot',
+      'quality',
+      'setId',
+      'setName',
+      'health',
+      'strength',
+      'special',
+    ]) as JsonObject;
+    return contributionKeys(out);
+  },
+  'customizations.json': (value) => {
+    const out = order(value, ['id', 'kind', 'name', 'health', 'strength', 'special']) as JsonObject;
+    return contributionKeys(out);
+  },
+  'equipmentAliases.json': (value) => {
+    const out = order(value, ['id', 'name', 'byQuality', 'gameIds']) as JsonObject;
     const byQuality = order(out.byQuality as Json, QUALITIES) as JsonObject;
     for (const quality of Object.keys(byQuality))
       byQuality[quality] = contribution(byQuality[quality] as Json);
     out.byQuality = byQuality;
+    if ('gameIds' in out) out.gameIds = order(out.gameIds as Json, QUALITIES);
     return out;
   },
   'artifacts.json': (value) => {
@@ -258,7 +285,15 @@ const SHAPES: Record<TableFile, (value: Json) => Json> = {
   },
   'orders.json': (value) => order(value, ['troops', 'monsters', 'captains']),
   'battleSelection.json': (value) => order(value, ['source', 'troops', 'monsters']),
-  'version.json': (value) => order(value, ['dataVersion', 'verifiedOn', 'notes']),
+  'version.json': (value) => {
+    const out = order(value, ['dataVersion', 'verifiedOn', 'notes', 'gameData']) as JsonObject;
+    if ('gameData' in out) {
+      const gameData = order(out.gameData as Json, ['build', 'hash', 'schemas']) as JsonObject;
+      gameData.schemas = order(gameData.schemas as Json, Object.keys(gameData.schemas as JsonObject).sort());
+      out.gameData = gameData;
+    }
+    return out;
+  },
 };
 
 /** `archer-2` before `archer-10`: digits compare as numbers, everything else as text. */

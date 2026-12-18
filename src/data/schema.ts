@@ -14,6 +14,8 @@ import { z } from 'zod';
 import {
   BONUS_KEYS,
   CATEGORIES,
+  CUSTOMIZATION_KINDS,
+  EQUIPMENT_SLOTS,
   GROUPS,
   MARCH_TYPES,
   QUALITIES,
@@ -39,6 +41,8 @@ import type {
   DragonLevel,
   DragonRecord,
   DragonRow,
+  CustomizationRecord,
+  EquipmentPiece,
   EquipmentRecord,
   EventRecord,
   HeroRecord,
@@ -199,7 +203,29 @@ export const equipmentSchema = z.strictObject({
   id,
   name,
   byQuality: z.partialRecord(quality, bonusContributionSchema),
+  gameIds: z.partialRecord(quality, z.int().positive()).optional(),
 }) satisfies z.ZodType<Loose<EquipmentRecord>>;
+
+export const equipmentPieceSchema = z.strictObject({
+  id: z.int().positive(),
+  name,
+  slot: z.enum(EQUIPMENT_SLOTS),
+  quality,
+  setId: z.int().positive().optional(),
+  setName: name.optional(),
+  health: bonusMapSchema.optional(),
+  strength: bonusMapSchema.optional(),
+  special: specialMapSchema.optional(),
+}) satisfies z.ZodType<Loose<EquipmentPiece>>;
+
+export const customizationSchema = z.strictObject({
+  id: z.int().positive(),
+  kind: z.enum(CUSTOMIZATION_KINDS),
+  name,
+  health: bonusMapSchema.optional(),
+  strength: bonusMapSchema.optional(),
+  special: specialMapSchema.optional(),
+}) satisfies z.ZodType<Loose<CustomizationRecord>>;
 
 const artifactRowSchema = z.strictObject({
   health: bonusMapSchema.optional(),
@@ -348,6 +374,13 @@ export const versionSchema = z.strictObject({
   dataVersion: z.int().positive(),
   verifiedOn: z.iso.date(),
   notes: z.string().min(1),
+  gameData: z
+    .strictObject({
+      build: z.string().min(1),
+      hash: z.string().regex(/^[0-9a-f]{64}$/),
+      schemas: z.record(z.string(), z.int().positive()),
+    })
+    .optional(),
 }) satisfies z.ZodType<Loose<DataVersion>>;
 
 // ---- Whole-table schemas -------------------------------------------------------------------------
@@ -355,7 +388,9 @@ export const troopsTableSchema = z.array(troopSchema);
 export const monstersTableSchema = z.array(monsterSchema);
 export const mercenariesTableSchema = z.array(mercenarySchema);
 export const captainsTableSchema = z.array(captainSchema);
-export const equipmentTableSchema = z.array(equipmentSchema);
+export const equipmentTableSchema = z.array(equipmentPieceSchema);
+export const equipmentAliasesTableSchema = z.array(equipmentSchema);
+export const customizationsTableSchema = z.array(customizationSchema);
 const dragonRowSchema = z.strictObject({
   health: bonusMapSchema.optional(),
   strength: bonusMapSchema.optional(),
@@ -405,7 +440,9 @@ export const TABLE_SCHEMAS = {
   'capacities.json': capacitiesSchema,
   'captains.json': captainsTableSchema,
   'dragons.json': dragonsTableSchema,
+  'customizations.json': customizationsTableSchema,
   'equipment.json': equipmentTableSchema,
+  'equipmentAliases.json': equipmentAliasesTableSchema,
   'events.json': eventsTableSchema,
   'heroes.json': heroesTableSchema,
   'mercenaries.json': mercenariesTableSchema,
