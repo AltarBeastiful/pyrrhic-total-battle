@@ -19,6 +19,7 @@ export async function loadGameProfileText(text: string): Promise<string | null> 
     return result.reason;
   }
   useUiStore.getState().setGameError(null);
+  useUiStore.getState().setGameHeadline(null);
   useUiStore.getState().setGameProfile({ hash: await hashProfileText(text), profile: result.profile });
   return null;
 }

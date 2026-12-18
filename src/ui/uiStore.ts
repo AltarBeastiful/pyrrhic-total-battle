@@ -37,6 +37,12 @@ export interface UiState {
   /** Why the last picked game profile file could not be read; shown by the banner. */
   gameError: string | null;
   setGameError: (message: string | null) => void;
+  /** The extension's own sentence about what changed (B-88), the banner's headline; `null` for a picked file. */
+  gameHeadline: string | null;
+  setGameHeadline: (text: string | null) => void;
+  /** True once the Crypt Companion extension has spoken on this page (B-88); B-89 shows the sync icon from it. */
+  gameExtension: boolean;
+  setGameExtension: (detected: boolean) => void;
   /** What Undo puts back after the last Apply, while its toast is up (B-82 keeps it across a reload). */
   gameUndo: UndoSnapshot | null;
   setGameUndo: (undo: UndoSnapshot | null) => void;
@@ -71,6 +77,14 @@ export const useUiStore = create<UiState>()((set) => ({
   gameError: null,
   setGameError: (gameError) => {
     set({ gameError });
+  },
+  gameHeadline: null,
+  setGameHeadline: (gameHeadline) => {
+    set({ gameHeadline });
+  },
+  gameExtension: false,
+  setGameExtension: (gameExtension) => {
+    set({ gameExtension });
   },
   gameUndo: null,
   setGameUndo: (gameUndo) => {
