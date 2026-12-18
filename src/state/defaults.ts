@@ -77,6 +77,7 @@ export const SOURCE_LABELS: Record<BuiltinPermanentSource | 'talents' | 'dragon'
   heroTalents: 'Hero Talents',
   hallOfFame: 'Hall of Fame',
   customization: 'Customization',
+  framesAndSkins: 'Frames and skins',
   armyModernization: 'Army Modernization',
   monstersBoost: 'Monsters Boost',
   clanTechnologies: 'Clan Technologies',

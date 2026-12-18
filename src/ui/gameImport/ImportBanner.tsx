@@ -12,6 +12,7 @@ import { pointsOf, signed } from '@/gameImport/figures';
 import { selectActiveProfile, useStore } from '@/state/store';
 
 import { useUiStore } from '../uiStore';
+import { startExtensionBridge } from './extensionBridge';
 import { ImportDetails } from './ImportDetails';
 import { applyPending, dismissPending, pendingImport, savedUndo, undoLast } from './session';
 
@@ -32,9 +33,11 @@ export function ImportBanner() {
   const undo = useUiStore((state) => state.gameUndo);
   const [details, setDetails] = useState(false);
   const error = useUiStore((state) => state.gameError);
+  const headline = useUiStore((state) => state.gameHeadline);
   const saved = useStore(selectActiveProfile);
   const pending = pendingImport(read, saved);
   const [closed, setClosed] = useState<UndoSnapshot | null>(null);
+  useEffect(() => startExtensionBridge(window), []);
 
   return (
     <>
@@ -58,7 +61,11 @@ export function ImportBanner() {
           aria-label="Game account"
           color="brass"
           variant="light"
-          title="Your game account differs from your saved bonuses"
+          title={
+            headline === null
+              ? 'Your game account differs from your saved bonuses'
+              : `Game account: ${headline}`
+          }
         >
           <Stack gap="xs">
             <Stack gap={2}>
