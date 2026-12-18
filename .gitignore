@@ -20,3 +20,6 @@ tools/theorycraft/out/232-the-march-horizon-full.md
 kernel/build/
 
 .maestro/playbooks/Working/
+
+# A real game profile read by the extension (ADR-0010): never committed
+total-battle-profile*.json
