@@ -8,7 +8,7 @@ related: ['[[B-80-player-profile-import]]', '[[0010-player-profile-import-from-t
 
 # B-83 Import hero talents
 
-Status: `ready-for-agent`. Spec: B-80. Decisions: ADR-0010. Rules: CLAUDE.md (game data and the profile are separate; nothing applied silently; the game wins; tests use invented profiles; never Apply on the owner's own account). Standing criteria: benchmark does not regress; typecheck, lint, `pnpm format:check`, `data:check`, tests and build pass; UI follows `docs/design-rules.md`.
+Status: `done`. Spec: B-80. Decisions: ADR-0010. Rules: CLAUDE.md (game data and the profile are separate; nothing applied silently; the game wins; tests use invented profiles; never Apply on the owner's own account). Standing criteria: benchmark does not regress; typecheck, lint, `pnpm format:check`, `data:check`, tests and build pass; UI follows `docs/design-rules.md`.
 
 **Blocked by:** B-81.
 
@@ -18,6 +18,6 @@ The profile's captain talents set the hero talent ranks, and the Hero talents en
 
 ## Acceptance criteria
 
-- [ ] With an invented profile of known ranks, the ranks and the Hero talents total match the table's sums per scope.
-- [ ] A rank or talent the table does not know is listed as not applied.
-- [ ] Applying and undoing restores ranks and entry exactly; the talent planner's goals and overrides are untouched.
+- [x] With an invented profile of known ranks, the ranks and the Hero talents total match the table's sums per scope.
+- [x] A rank or talent the table does not know is listed as not applied.
+- [x] Applying and undoing restores ranks and entry exactly; the talent planner's goals and overrides are untouched.
