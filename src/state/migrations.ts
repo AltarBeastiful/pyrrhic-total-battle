@@ -540,6 +540,24 @@ export function dropTypedVip(profile: Record<string, unknown>): Record<string, u
   return { ...profile, sources: rest };
 }
 
+/** `29 → 30` for one profile (B-87): the permanent sources gain the empty "Frames and skins" row. */
+export function addFramesAndSkins(profile: Record<string, unknown>): Record<string, unknown> {
+  const sources = profile.sources;
+  if (!isPlainObject(sources) || !Array.isArray(sources.permanent)) return profile;
+  if (sources.permanent.some((row) => isPlainObject(row) && row.builtin === 'framesAndSkins')) return profile;
+  const row = {
+    id: 'framesAndSkins',
+    name: 'Frames and skins',
+    builtin: 'framesAndSkins',
+    health: {},
+    strength: {},
+  };
+  const at = sources.permanent.findIndex((r) => isPlainObject(r) && r.builtin === 'customization');
+  const permanent = [...sources.permanent];
+  permanent.splice(at === -1 ? permanent.length : at + 1, 0, row);
+  return { ...profile, sources: { ...sources, permanent } };
+}
+
 function migrateProfiles(doc: Record<string, unknown>, step: Migration): unknown {
   if (!Array.isArray(doc.profiles)) return doc.profiles;
   return doc.profiles.map((profile) => (isPlainObject(profile) ? step(profile) : profile));
@@ -602,6 +620,7 @@ export const migrations: MigrationTable = {
   26: (doc) => ({ ...doc, schemaVersion: 27, profiles: migrateProfiles(doc, addArenaEnemy) }),
   27: (doc) => ({ ...doc, schemaVersion: 28, profiles: migrateProfiles(doc, dropArenaStackCap) }),
   28: (doc) => ({ ...doc, schemaVersion: 29, profiles: migrateProfiles(doc, dropTypedVip) }),
+  29: (doc) => ({ ...doc, schemaVersion: 30, profiles: migrateProfiles(doc, addFramesAndSkins) }),
 };
 
 /**
@@ -642,6 +661,7 @@ export const profileMigrations: MigrationTable = {
   26: addArenaEnemy,
   27: dropArenaStackCap,
   28: dropTypedVip,
+  29: addFramesAndSkins,
 };
 /**
  * A saved stack carries a *whole setup*, so `3 → 4`, `4 → 5`, `5 → 6` and `7 → 8` reach inside it: the
@@ -681,6 +701,7 @@ export const savedStackMigrations: MigrationTable = {
   26: identity,
   27: identity,
   28: identity,
+  29: identity,
 };
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

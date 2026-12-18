@@ -581,6 +581,8 @@ export const PERMANENT_WHERE: Record<string, string> = {
   hallOfFame: 'City → Hall of Fame: the army bonuses the building lists on its info panel.',
   customization:
     'Profile → Customization: frames, portraits and city looks that carry an army bonus. A negative figure is allowed here, to correct a total the game screens do not explain.',
+  framesAndSkins:
+    'Profile → Customization → the frames and skins you own that carry a bonus: filled by the game import, never typed. The names are listed under the figures.',
   armyModernization: 'Academy → Research → the Army Modernization branch totals.',
   monstersBoost: 'Academy → Research → the Monsters branch, one line per race.',
   clanTechnologies: 'Clan → Technologies: the army lines your clan has already researched.',

@@ -5,7 +5,7 @@
  * They differ in one line of wording and in whether the row can be named or deleted, so the grid
  * editors share one shell here.
  */
-import { Group, NumberInput, Stack, TextInput } from '@mantine/core';
+import { Group, NumberInput, Stack, Text, TextInput } from '@mantine/core';
 
 import { removePermanentSource, removeSourceEntry, updateSources } from '@/state/actions/bonuses';
 import type { Profile, ProfileSources } from '@/state/schema';
@@ -71,6 +71,7 @@ export function PermanentSheet({ profile, entryId, summary, onClose }: FreeFormP
             }}
           />
         )}
+        {entry.note !== undefined && entry.note !== '' && <Text size="sm">{entry.note}</Text>}
         <BonusKeyGrid
           value={readBonusValues(entry)}
           {...(scope === undefined ? {} : { scope })}
