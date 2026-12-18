@@ -3,12 +3,12 @@ type: reference
 title: "B-80 Spec: import the player's account from the game"
 created: 2026-12-18
 tags: [backlog, spec, profile-import, ready-for-agent]
-related: ['[[B-76-game-data-fetch]]', '[[B-77-profile-import-plan]]', '[[B-78-profile-import-ui]]', '[[B-79-profile-import-extension]]', '[[0010-player-profile-import-from-the-game]]', '[[B-75-report-bonus-drift]]']
+related: ['[[B-76-game-data-fetch]]', '[[B-81-import-research]]', '[[B-82-import-details]]', '[[B-88-import-extension]]', '[[B-89-import-sync-icon-auto-apply]]', '[[B-90-import-final-check]]', '[[0010-player-profile-import-from-the-game]]', '[[B-75-report-bonus-drift]]']
 ---
 
 # B-80 Spec: import the player's account from the game
 
-Status: `ready-for-agent`. Tickets: B-76, B-77, B-78, B-79 (in that order). Decisions: ADR-0010. Supersedes B-73 (research pickers) and B-74 (report fills research): the forms stay and are filled with bonus totals instead.
+Status: `ready-for-agent`. Tickets: B-76 (game data), then B-81 to B-90 (B-77 to B-79 were retired before any work; they were layers, not slices). Decisions: ADR-0010. Supersedes B-73 (research pickers) and B-74 (report fills research): the forms stay and are filled with bonus totals instead.
 
 ## Problem Statement
 
@@ -82,6 +82,10 @@ Pyrrhic reads my game account, from a file I pick or automatically from the exte
 - Per-troop-type customization health and the unexplained hidden bonuses of the battle reports.
 - Replacing the research forms with level pickers (B-73, B-74 superseded; maybe later).
 - Changing the extension itself.
+
+## Tickets
+
+B-76 game data, then: B-81 first import (research, Hall of Fame, clan; creates the plan and apply seam); B-82 details window and persistent Undo; B-83 talents; B-84 captains, VIP, dragon, titles; B-85 artifacts; B-86 owned equipment; B-87 frames and skins; B-88 extension hand-off; B-89 title-bar icon, status and Auto apply; B-90 final check and docs. B-83 to B-87 can run in parallel after B-81. Undo snapshots are stored with the profile so they survive a reload. Equipment imports every owned piece, whoever wears it.
 
 ## Further Notes
 

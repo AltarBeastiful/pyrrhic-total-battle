@@ -3,7 +3,7 @@ type: reference
 title: "B-76 Game data: fetch and build the crypts datasets into the app"
 created: 2026-12-18
 tags: [backlog, game-data, profile-import, ready-for-agent]
-related: ['[[B-77-profile-import-plan]]', '[[0010-player-profile-import-from-the-game]]']
+related: ['[[B-81-import-research]]', '[[0010-player-profile-import-from-the-game]]']
 ---
 
 # B-76 Game data: fetch and build the crypts datasets into the app
