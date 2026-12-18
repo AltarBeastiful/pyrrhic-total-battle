@@ -168,10 +168,43 @@ export const QUALITIES = [
   'godlike',
 ] as const;
 export type Quality = (typeof QUALITIES)[number];
+/**
+ * A Pyrrhic equipment set at each quality: the figures the calculator totals for one piece of it (`byQuality`, kept
+ * by hand, with the matchup lines the game data does not carry) and the game piece each quality stands for (`gameIds`,
+ * B-76). Saved profiles name equipment by `id`; the alias table is what lets them resolve to game ids.
+ */
 export interface EquipmentRecord {
   id: string;
   name: string;
   byQuality: Partial<Record<Quality, BonusContribution>>;
+  /** The game's piece ids at the same quality (`equipment.json`). Absent where the game data has no equal piece. */
+  gameIds?: Partial<Record<Quality, number>>;
+}
+
+export const EQUIPMENT_SLOTS = ['weapon', 'helmet', 'body', 'foot', 'universal'] as const;
+export type EquipmentSlot = (typeof EQUIPMENT_SLOTS)[number];
+
+/**
+ * One piece of equipment as the game lists it (B-76, built by `pnpm data:fetch`): its game id, the quality it is, the
+ * set it belongs to (grouping only: a set adds no bonus) and the figures the app totals, in percent.
+ */
+export interface EquipmentPiece extends Pick<BonusContribution, 'health' | 'strength' | 'special'> {
+  id: number;
+  name: string;
+  slot: EquipmentSlot;
+  quality: Quality;
+  setId?: number;
+  setName?: string;
+}
+
+export const CUSTOMIZATION_KINDS = ['frame', 'city', 'clan_capital'] as const;
+export type CustomizationKind = (typeof CUSTOMIZATION_KINDS)[number];
+
+/** A frame, a skin or a clan appearance, with the additive bonus it gives (none for most). */
+export interface CustomizationRecord extends Pick<BonusContribution, 'health' | 'strength' | 'special'> {
+  id: number;
+  kind: CustomizationKind;
+  name: string;
 }
 
 /**
@@ -351,6 +384,17 @@ export interface DataVersion {
   dataVersion: number;
   verifiedOn: string; // ISO date
   notes: string;
+  /** The crypts game-data snapshot `equipment.json` and `customizations.json` were built from (B-76). */
+  gameData?: GameDataVersion;
+}
+
+export interface GameDataVersion {
+  /** The server's build id, e.g. `2026-12-18-c5d9eba7334a`. */
+  build: string;
+  /** The server's hash of the whole game data. */
+  hash: string;
+  /** The schema version of each dataset the tables were built from. */
+  schemas: Record<string, number>;
 }
 
 /** Default kill orders (first to die first), used by the custom-order editor as its starting list. */

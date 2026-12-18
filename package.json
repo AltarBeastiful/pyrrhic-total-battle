@@ -23,6 +23,7 @@
     "data:format": "node scripts/data-format.ts",
     "data:check": "node scripts/data-check.ts",
     "data:talents": "node scripts/talents-convert.ts",
+    "data:fetch": "node scripts/data-fetch.ts",
     "data:research": "node scripts/research-convert.ts",
     "data:artifacts": "node scripts/artifacts-convert.ts",
     "data:dragons": "node scripts/dragons-convert.ts",

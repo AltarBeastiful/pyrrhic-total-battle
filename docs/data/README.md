@@ -34,7 +34,9 @@ kept, marked `againstPlayers`, and apply in Prime Arena only. The march calculat
 | `monsters.json`   | Dominance monsters                                         | Unit sheet in the Lair                                       |
 | `mercenaries.json`| Authority mercenaries                                      | Unit sheet in the Mercenary Camp                             |
 | `captains.json`   | Captain health / strength / special progressions           | Captain screen, level and star rows                          |
-| `equipment.json`  | Equipment pieces, bonuses per quality                      | Equipment item popup, quality by quality                     |
+| `equipment.json`  | The game's equipment pieces by game id (generated, B-76)   | Equipment item popup (rebuilt by `pnpm data:fetch`)          |
+| `equipmentAliases.json` | Pyrrhic's equipment sets by quality, and the game piece each stands for | Equipment item popup, quality by quality |
+| `customizations.json` | Frames, skins and clan appearances (generated, B-76)  | Profile and clan appearance screens (rebuilt by `pnpm data:fetch`) |
 | `artifacts.json`  | Artifacts: what each level and star step gives (generated) | Artifact popup (rebuilt from the game export)                |
 | `capacities.json` | What a captain and the hero lead at each level (generated) | Captain and hero screens (rebuilt from the game export)      |
 | `titles.json`     | Titles and their army bonuses                              | Titles screen                                                |
@@ -60,6 +62,35 @@ only nodes the game places on a tree: 63, 71, 49 and 54 nodes, 4 319 ranks. Ten 
 nodes with no place and no effect are left out. `values[r - 1]` is the total bonus in percent at rank `r`
 (a negative figure is a price cut), `costs[r - 1]` the talent points that rank costs, `parents` the nodes that
 must hold a rank first, `levelGate` the hero level the first rank needs.
+
+### Game data from the crypts server (`equipment.json`, `customizations.json`, B-76)
+
+Built, not hand-edited: `pnpm data:fetch` reads the public game-data index
+(`https://crypts.92.5.91.253.sslip.io/api/gamedata/latest.json`, GET only) and the datasets `equipment` (schema 1)
+and `customizations` (schema 2), and rewrites both tables, the same bytes on a second run. It records the server's
+`build` and `game_data` hash, and the schema version of each dataset, in `version.json` (`gameData`). The snapshot is
+committed: the app never calls the server, and neither do the tests nor CI ([ADR-0010](../decisions/0010-player-profile-import-from-the-game.md)).
+To refresh, run `pnpm data:fetch`, then `pnpm data:check` and the tests, and commit the three files.
+
+- `equipment.json`: one record per game piece that gives an army figure, keyed by game id (`id`, a number): `name`,
+  `slot`, `quality` (`poor` to `godlike`), `setId` and `setName` (grouping only: a set adds no bonus) and the figures in
+  percent, `health`, `strength` and `special`. The same piece at each quality has its own id (4002 is the uncommon
+  hammer of the set that 4001 begins). Pieces with no army figure are left out.
+- `customizations.json`: every frame, skin (`city`) and clan appearance (`clan_capital`), with `health` and `strength`
+  where it gives one (additive percent). Kept whole so they can be counted.
+- Stats: UNIT_POWER is strength, UNIT_HEALTH health, UNIT_CRIT the double-damage chance (`doubleDamageChance`,
+  `guardsmenDoubleDamageChance`...). Speeds, storage, rewards and the other stats are dropped.
+- Scope: an effect without a unit list is the whole army. A unit list is one of the 13 keys only when it is exactly a
+  list the script knows (`SCOPES` in `scripts/data-fetch.ts`, by size, first and last unit id); the app's unit tables
+  carry no game unit ids, so the lists are written there. A list that matches no key (a guardsmen category, the
+  mercenaries, the Prime Arena pairs) or a double-damage chance on a key with no `special` of its own is **not guessed**:
+  the script prints it with the number of records it would have carried, and the figure is left out.
+- `equipmentAliases.json` keeps the old Pyrrhic sets (`guardsmens-courage`...) that saved profiles name, with the figures
+  the calculator totals (including the matchup lines the game data does not carry) and `gameIds`, the game piece each
+  quality stands for. `resolveEquipmentId(id, quality)` turns an old id, at the same quality, into a game id; a game id
+  resolves to itself. `skillful-engineer` and `warrior-of-ragnarok` have no equal game piece yet and no `gameIds`.
+- `pnpm data:check` validates the shape and warns when the schema versions in `version.json` differ from what the
+  script knows. A dataset on another schema stops `data:fetch` before it writes anything.
 
 ### Research (`research.json`)
 
