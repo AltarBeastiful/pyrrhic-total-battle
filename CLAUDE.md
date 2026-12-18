@@ -13,8 +13,11 @@ Read `CONTRIBUTING.md`, `docs/design-rules.md` and the ADRs in `docs/decisions/`
   their share URLs (they carry tokens). Tests use invented fixtures.
 - **The game wins**: the import replaces what the profile contains, touches nothing else, and never guesses an id it does
   not know (it lists it as not applied).
-- **Nothing is applied silently**: the banner and its details window show current and new bonus per category; Apply is
-  undoable. Auto apply is a setting under "Game account", off by default.
+- **Nothing is applied silently**: the banner and its details window show current and new bonus per category, with a tick
+  per category; Apply is undoable, and the Undo is kept with the profile until the next Apply. Auto apply is a setting
+  under "Game account", off by default; it acts only on a delivery from the extension, with a toast and Undo.
+- Profile files are ignored by git (`total-battle-profile*.json`); the import code (`src/gameImport/`) is pure, and
+  its tests use the invented profiles in `src/gameImport/fixtures*.ts`. Known gaps are listed in B-80, "Final check".
 - Do not enter secrets, and never Apply an import on the owner's own signed-in account while testing.
 
 ## Working rules

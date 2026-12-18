@@ -2,13 +2,13 @@
 type: reference
 title: "B-80 Spec: import the player's account from the game"
 created: 2026-12-18
-tags: [backlog, spec, profile-import, ready-for-agent]
+tags: [backlog, spec, profile-import, done]
 related: ['[[B-76-game-data-fetch]]', '[[B-81-import-research]]', '[[B-82-import-details]]', '[[B-88-import-extension]]', '[[B-89-import-sync-icon-auto-apply]]', '[[B-90-import-final-check]]', '[[0010-player-profile-import-from-the-game]]', '[[B-75-report-bonus-drift]]']
 ---
 
 # B-80 Spec: import the player's account from the game
 
-Status: `ready-for-agent`. Tickets: B-76 (game data), then B-81 to B-90 (B-77 to B-79 were retired before any work; they were layers, not slices). Decisions: ADR-0010. Supersedes B-73 (research pickers) and B-74 (report fills research): the forms stay and are filled with bonus totals instead.
+Status: `done`, with the known gaps listed under "Final check" (B-90). Tickets: B-76 (game data), then B-81 to B-90 (B-77 to B-79 were retired before any work; they were layers, not slices). Decisions: ADR-0010. Supersedes B-73 (research pickers) and B-74 (report fills research): the forms stay and are filled with bonus totals instead.
 
 ## Problem Statement
 
@@ -92,3 +92,66 @@ B-76 game data, then: B-81 first import (research, Hall of Fame, clan; creates t
 - Known facts from the owner's account used to shape this: the frame Primus Palus gives +7.5 strength; the Hall of Fame was upgraded after the 17 Dec fight (profile level 35, report level 30); the profile's "Monsters' strength II" talent at level 20 is missing from the saved ranks.
 - The extension, its schema and its protocol are in the `tb-analyze` repo (`extension/README.md`, `extension/profile.schema.json`).
 - Never commit the owner's exports or any share URL; never Apply an import on the owner's own account during testing.
+
+## Final check (B-90)
+
+### Final tickets
+
+B-76 game data (`pnpm data:fetch`), B-81 first import (research, Hall of Fame, clan; the plan and apply seam), B-82 details window and persistent Undo, B-83 talents, B-84 captains, VIP, dragon, titles, B-85 artifacts, B-86 owned equipment, B-87 frames and skins, B-88 extension hand-off, B-89 title-bar icon, status and Auto apply, B-90 this check. B-77 to B-79 were retired.
+
+### Coverage of the user stories
+
+Paths are under `src/`. Tests drive the pure plan/apply seam with invented profiles (`gameImport/fixtures*.ts`).
+
+| # | Story | Covered by |
+| - | ----- | ---------- |
+| 1 | Pick a profile file | `ui/shell/MainMenu.test.tsx` (Game account picks a file); `ui/gameImport/ImportBanner.test.tsx` (file read, wrong file refused) |
+| 2 | Extension read noticed by itself | `ui/gameImport/extensionBridge.test.tsx` (meta on load and focus, changed hash asks for the profile) |
+| 3 | Banner when the account differs | `ImportBanner.test.tsx` (nothing shows until a profile is read or when nothing differs; differing profile shows) |
+| 4 | Short lines with arrow and sign | `ImportBanner.test.tsx` (`▲ +3`) |
+| 5 | Details button | `ui/gameImport/ImportDetails.test.tsx`, `SyncButton.test.tsx` (click opens the details), `e2e/importDetails.spec.ts` |
+| 6 | Every category with current and new bonus | `ImportDetails.test.tsx` (every category in the merged registry) |
+| 7 | Colour hints and icons, never colour alone | `ImportDetails.test.tsx` (arrow `▲` in the row text); icons are `aria-hidden` in `ImportDetails.tsx`. Colour is not asserted: reviewed by reading only |
+| 8 | Long categories folded behind a spoiler | Not tested: Mantine's Spoiler needs layout heights that jsdom does not have; `e2e/importDetails.spec.ts` only checks that the window keeps its size |
+| 9 | A tick per category, all ticked | `ImportDetails.test.tsx` (all ticked; un-ticked stays unchanged; Apply off with none ticked) |
+| 10 | Apply on the banner and in the details | `ImportBanner.test.tsx` (banner), `ImportDetails.test.tsx` (details) |
+| 11 | Dismiss for that exact profile | `ImportBanner.test.tsx`, `extensionBridge.test.tsx` (dismissed hash quiet, another hash brings it back) |
+| 12 | Undo toast after Apply | `ImportBanner.test.tsx` (Undo puts the profile back byte-identical) |
+| 13 | Undo after a reload until the next import | `ImportDetails.test.tsx` (survives a reload; goes when the next import is applied) |
+| 14 | Undo restores exactly what Apply changed | `gameImport/plan.test.ts`, `account.test.ts`, `artifacts.test.ts`, `equipment.test.ts`, `frames.test.ts`, `categories/talents.test.ts` (Apply then Undo byte-identical, per category) |
+| 15 | The game wins | `plan.test.ts`, `talents.test.ts`, `artifacts.test.ts`, `equipment.test.ts`, `frames.test.ts` (a line the game no longer has leaves the form) |
+| 16 | Everything not in the profile left alone | `plan.test.ts` (nothing outside research, Hall of Fame, clan), `frames.test.ts` (Customization), `talents.test.ts` (planner settings), `account.test.ts` |
+| 17 | Research levels to bonus totals | `plan.test.ts` |
+| 18 | Hero talent ranks, incl. missing talents | `categories/talents.test.ts` |
+| 19 | Captains, stars, artifacts and rolled lines, titles, VIP, dragon | `account.test.ts`, `artifacts.test.ts` (titles: owned list only, see gaps) |
+| 20 | Owned equipment by game id, ticks kept, new unticked | `equipment.test.ts` |
+| 21 | Frames and skins as one total with names in a note | `frames.test.ts` |
+| 22 | No clan technologies leaves the saved ones | `plan.test.ts` |
+| 23 | Unknown lines listed as not applied with a warning | `plan.test.ts`, `account.test.ts`, `artifacts.test.ts`, `equipment.test.ts`, `frames.test.ts`, `talents.test.ts`; `ImportDetails.test.tsx` (the "Not applied" region) |
+| 24 | Settings "Game account": button, status, last import | `ui/shell/MainMenu.test.tsx` |
+| 25 | Title-bar icon only with the extension, dot on difference | `ui/gameImport/SyncButton.test.tsx`, `e2e/importDetails.spec.ts` |
+| 26 | Auto apply switch, off by default | `MainMenu.test.tsx` (switch saved with the profile), `extensionBridge.test.tsx` (off applies nothing) |
+| 27 | Toast with Undo on every Auto apply | `extensionBridge.test.tsx` |
+| 28 | Never applied without consent | `extensionBridge.test.tsx` (a delivery only shows the banner unless Auto apply is on), `ImportBanner.test.tsx` |
+| 29 | Game data fetched by a script, committed as a snapshot | `tests/data/gameDataFetch.test.ts` (converter on invented datasets; no network), `pnpm data:check` |
+| 30 | Profile and game data kept separate | By construction (the profile is never read from `src/data/tables/`; the tables carry no account values) and `.gitignore` for `total-battle-profile*.json`. No automated test |
+| 31 | Messages only from the page's own window and origin | `extensionBridge.test.tsx` (another origin or window is ignored) |
+| 32 | Invented profiles only | All the tests above use `gameImport/fixtures*.ts` |
+| 33 | Old string equipment ids keep working | `equipment.test.ts` (an old id the profile still owns keeps its entry and tick), `data/data.test.ts`, `share/codec.test.ts` |
+| 34 | Quiet when nothing differs | `ImportBanner.test.tsx`, `extensionBridge.test.tsx`, and "plans no change" in each category test |
+
+Not done or not proven by a test: story 8 (spoiler), story 7 (colour only reviewed), story 30 (no automated guard).
+
+### Known gaps
+
+- **Titles**: `titles.json` has no game ids, so the numeric title ids of a profile are not applied; they are listed as not applied (the owned list is left as it is).
+- **CopyToBattle drops `special`**: copying the hero talents total to the battle form (`ui/sections/talents/CopyToBattle.tsx`) does not carry the double-damage chances, so imported chances are cleared there.
+- **Undo is cleared on the next Apply**, not when a new file is read: after reading another file the previous Undo is still offered until something is applied.
+- **Auto apply runs only on extension deliveries**, not when a file is picked (a picked file always shows the banner).
+- **A layering slip**: `gameImport/categories/artifacts.category.ts` imports `humanizeOption` from a UI module (`ui/sections/bonuses/labels`).
+- The Hall of Fame tech "Melee units' strength I" (id 802) is not in `research.json` and is listed as not applied.
+
+### Read-only run (2026-12-18)
+
+The planner was run (no Apply, nothing written, the output kept out of the repo) on a game profile file read on 2026-12-18 and the owner's saved profile of 2026-12-17. Known facts reproduced: the Hall of Fame at profile level 35 matches the saved entry (nothing to change); the frame Primus Palus gives army strength +7.5; the talent Monsters' strength II goes from rank 0 to 20. Other differences found, all consistent with "the game wins": five talents saved at rank 1 that the game holds at 0 (four double-damage chances, one crypt cost), three talents (two Economy at 20, one crypt) set differently; equipment guardsmen strength 18 to 10 (the owned pieces replace the ticked ones; ten piece ids the data does not know are listed, not guessed); captains, dragon and artifacts differ; many research, clan and artifact ids not in the built-in data are listed as not applied (economy and non-army techs by design, and newer artifacts).
+

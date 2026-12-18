@@ -30,13 +30,19 @@ Two different things are involved and must never be mixed:
 5. **Nothing is applied silently.** A banner above the battle form says the profile differs, with a short summary, Details
    and Apply; the details window lists every category with current and new bonus and a tick per category. Apply keeps the
    previous values for a one-step Undo. **Auto apply** is a separate setting, off by default, under Settings, "Game account";
-   with it on, the import is applied at once with a toast and Undo.
+   with it on, a delivery from the extension is applied at once with a toast and Undo (a picked file always shows the
+   banner). The Undo is stored with the profile, survives a reload and is replaced by the next Apply.
 6. **Tests use invented profiles**, never a real export.
 
 ## Consequences
 
 - Equipment is keyed by the game's ids; the old string ids stay as aliases so saved equipment keeps working.
 - A profile and the data it was read against carry a build marker; an id newer than the built-in data shows as not applied.
+- Planning and applying are two pure functions over a registry of categories (`src/gameImport/`): one file per category,
+  one undo snapshot of exactly the fields Apply wrote. A profile whose hash equals the stored one plans nothing.
+- Known gaps at the end of the work (B-80, "Final check"): numeric title ids are not applied (`titles.json` has no game
+  ids), CopyToBattle drops `special`, the Undo is cleared by the next Apply and not by a file read, and the artifacts
+  category imports a label helper from a UI module.
 - A new `Game account` settings section and a title-bar sync icon exist only when the extension is detected.
 
 ## Options rejected
