@@ -56,8 +56,10 @@ export function startExtensionBridge(win: Window): () => void {
         }
         ui.setGameError(null);
         ui.setGameHeadline(meta.text === '' ? null : meta.text);
-        ui.setGameProfile({ hash: meta.hash, profile: result.profile });
-        autoApplyIfOn({ hash: meta.hash, profile: result.profile });
+        const profileId = selectActiveProfile(useStore.getState())?.id;
+        if (profileId === undefined) break;
+        ui.setGameProfile({ hash: meta.hash, profileId, profile: result.profile });
+        autoApplyIfOn({ hash: meta.hash, profileId, profile: result.profile });
         break;
       }
       default:

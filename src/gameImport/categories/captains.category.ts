@@ -5,7 +5,7 @@ import type { Profile } from '@/state/schema';
 
 import { asRecord, normalName, profileList, sumContributions, wholeNumber } from '../accountLists';
 import { sameFigures } from '../figures';
-import type { Category, Figures, NotAppliedLine } from '../types';
+import type { Category, Figures, NotAppliedLine, Write } from '../types';
 
 type Entry = Profile['sources']['captains'][number];
 
@@ -45,6 +45,13 @@ export const category: Category = {
     const notApplied: NotAppliedLine[] = [];
     const next: Entry[] = [];
     const used = new Set<string>();
+    const taken = new Set(saved.sources.captains.map((e) => e.id));
+    const freshId = (base: string): string => {
+      let id = base;
+      for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
+      taken.add(id);
+      return id;
+    };
     for (const item of list) {
       const row = asRecord(item);
       const id = wholeNumber(row?.id);
@@ -64,7 +71,7 @@ export const category: Category = {
       // The saved entry of the same captain keeps its id, so a setup that selected it still does.
       const kept = saved.sources.captains.find((e) => e.captainId === record.id && !used.has(e.id));
       const entry: Entry = {
-        id: kept?.id ?? `import-${record.id}`,
+        id: kept?.id ?? freshId(`import-${record.id}`),
         captainId: record.id,
         level,
         star: stars - 1,
@@ -77,16 +84,20 @@ export const category: Category = {
     const after = figuresOf(next);
     const same = JSON.stringify(saved.sources.captains) === JSON.stringify(next);
     if (same && sameFigures(current, after)) return { changes: [], notApplied };
+    // A setup that selected a captain who left the list is cleared of it, like unticked equipment; Undo restores.
+    const writes: Write[] = [{ path: ['sources', 'captains'], value: next }];
+    const keptIds = new Set(next.map((e) => e.id));
+    const clear = (path: Write['path'], selected: string[]) => {
+      const kept = selected.filter(
+        (id) => keptIds.has(id) || !saved.sources.captains.some((e) => e.id === id),
+      );
+      if (kept.length !== selected.length)
+        writes.push({ path: [...path, 'active', 'captains'], value: kept });
+    };
+    for (const setup of saved.setups) clear(['setups', { id: setup.id }], setup.active.captains);
+    clear(['primeArena', 'setup'], saved.primeArena.setup.active.captains);
     return {
-      changes: [
-        {
-          id: 'captains',
-          label: 'Captains',
-          current,
-          next: after,
-          writes: [{ path: ['sources', 'captains'], value: next }],
-        },
-      ],
+      changes: [{ id: 'captains', label: 'Captains', current, next: after, writes }],
       notApplied,
     };
   },

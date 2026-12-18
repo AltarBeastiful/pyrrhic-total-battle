@@ -57,10 +57,14 @@ const sorted = (f: Figures): unknown => [entries(f.strength), entries(f.health),
 const entries = (m: Record<string, number | undefined>): [string, number | undefined][] =>
   Object.entries(m).sort(([x], [y]) => x.localeCompare(y));
 
-/** The headline of a bonus in points: every strength and health scope added. Details show the scopes. */
+/** The headline of a bonus in points: every strength, health and special (double damage) scope added. Details show the scopes. */
 export const pointsOf = (f: Figures): number =>
   clean(
-    [...Object.values(f.strength), ...Object.values(f.health)].reduce<number>((sum, v) => sum + (v ?? 0), 0),
+    [
+      ...Object.values(f.strength),
+      ...Object.values(f.health),
+      ...Object.values(f.special ?? {}),
+    ].reduce<number>((sum, v) => sum + (v ?? 0), 0),
   );
 
 /** `+3`, `-1.5`, `±0`: at most two decimals, the sign always written. */
