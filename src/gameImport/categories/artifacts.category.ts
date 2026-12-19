@@ -1,7 +1,8 @@
 /**
  * B-85: the profile's artifacts replace the saved ones. A profile artifact is `{ id, level, stars, name, lines }`
  * (`stars` in the in-game notation, a line `{ effectId, text, value, rarity }`). The built-in table has no game
- * ids, so an artifact is found by its name and a line by its text and rarity: the option whose sentence it is, in
+ * ids, so an artifact is found by its name and a line by its text and rarity: the option whose game sentence it is
+ * (`artifactSentences.ts`, not the calculator's label), in
  * the rarity the game rolled. Anything the table cannot place is listed, never guessed.
  */
 import { artifacts as artifactTable } from '@/data';
@@ -13,8 +14,8 @@ import { artifactBonus } from '@/state/derive';
 import { uuid } from '@/state/defaults';
 import { ARTIFACT_LINES } from '@/state/schema';
 import type { ArtifactLine, ProfileSources } from '@/state/schema';
-import { humanizeOption } from '@/ui/sections/bonuses/labels';
 
+import { gameSentence } from '../artifactSentences';
 import { figuresOf, sumLevels } from '../figures';
 import type { Category, CategoryChange, NotAppliedLine } from '../types';
 
@@ -28,7 +29,10 @@ function lineOf(record: ArtifactRecord, raw: unknown): ArtifactLine {
   if (!isRecord(raw) || typeof raw.text !== 'string' || typeof raw.rarity !== 'string') return null;
   const rarity = ARTIFACT_RARITIES.find((r) => r === raw.rarity?.toString().toLowerCase());
   if (rarity === undefined) return null;
-  const options = record.randomOptions.filter((o) => plain(humanizeOption(o.id)) === plain(String(raw.text)));
+  const options = record.randomOptions.filter((o) => {
+    const sentence = gameSentence(o.id);
+    return sentence !== null && plain(sentence) === plain(String(raw.text));
+  });
   const [option, ...others] = options;
   return option === undefined || others.length > 0 ? null : { option: option.id, rarity };
 }
