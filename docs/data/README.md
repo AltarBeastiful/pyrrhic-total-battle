@@ -134,7 +134,7 @@ effect" from "unknown": `quiet` (no army effect: economy, speeds, Monsters III a
 `clanFort` (the clan's Fortifications techs, reinforcements and fortifications only, with the level the game names:
 the n-th repeat of a name is level 3 + n - 1). The hero-ability trees are `talents.json` and in neither table.
 
-`pnpm data:research [path]` (the hand-built converter of the recon dump) is superseded: rebuilt from the 2026-12-18 dataset, `pnpm data:fetch` gives the same `research.json` byte for byte. Keeping or deleting the script is an open owner call (`docs/research/import-gaps-2026-12-19.md`).
+The hand-built `pnpm data:research` converter of the recon dump was deleted (owner, 2026-12-19): `pnpm data:fetch` rebuilds the same `research.json` byte for byte from the 2026-12-18 dataset.
 
 The import reads `researchKnown.json` for the outcomes of an id it cannot place: a `quiet` id reads "no effect" (folded in the details window, not counted by the banner); a `noScope` id reads "no scope" with its unit count and stays a gap; an `elsewhere` id reads "other realm", quiet but labelled apart (an owner decision); a `clanFort` id is quiet and named with its level; an id in none of the tables is "unknown" and listed as not applied, as before.
 

@@ -1,6 +1,6 @@
 /**
- * Research built from the crypts server's hosted `talents` dataset (B-95, B-91 phase 2). It replaces the hand-built
- * `research-convert.ts` (see that file): the dataset is read the way the game writes it, tech by tech, and nothing
+ * Research built from the crypts server's hosted `talents` dataset (B-95, B-91 phase 2).
+ * It replaces the hand-built `research-convert.ts` (deleted, B-95): the dataset is read the way the game writes it, tech by tech, and nothing
  * is typed by hand.
  *
  * Per level a tech carries an effect id and coefficients: the stat, the unit ids it acts on, and B, which is

@@ -38,7 +38,7 @@ Built by default where a default was needed; nothing below is applied without an
 - **Branch 28 and the `duel_battler_group` realm assumption.** The converter treats a branch shut by `!IsCurrentRealm(...)` or `!IsCurrentRealmInGroup(...)` as figures for another realm, and the Clan Duel branches 27 and 28 as shut outside a realm group. Confirm that the account's realm is not one of those.
 - **Dog and Punching Bag.** The server gives -1 %, their text says -10 %, TotalStack has -10. The table follows the server. Which is right in game?
 - **Strike-two-squads.** For techs the converter reads the chance from the effect's scale coefficient in tenths of a percent (5 is +0.5 %); for titles it reads the description text with a strict pattern. Check one of each against the in-game text.
-- **`pnpm data:research`.** Superseded: `pnpm data:fetch` gives the same table byte for byte. Keep the script as a reference or delete it?
+- **`pnpm data:research`.** Deleted by the owner on 2026-12-19; `pnpm data:fetch` gives the same table byte for byte.
 
 ## Pyrrhic-side work still open
 
