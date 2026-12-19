@@ -99,6 +99,12 @@ function techOf(row: ResearchRecord) {
       ...Object.entries(level.health ?? {}).map(([key, pct]) =>
         coeff('UNIT_HEALTH', unitsOf(key as BonusKey), Math.round(10000 + pct * 100)),
       ),
+      ...Object.entries(level.againstPlayers?.strength ?? {}).map(([key, pct]) =>
+        coeff('UNIT_POWER_PVP', unitsOf(key as BonusKey), Math.round(10000 + pct * 100)),
+      ),
+      ...Object.entries(level.againstPlayers?.health ?? {}).map(([key, pct]) =>
+        coeff('UNIT_HEALTH_PVP', unitsOf(key as BonusKey), Math.round(10000 + pct * 100)),
+      ),
       ...Object.entries(level.special ?? {}).map(([key, pct]) =>
         coeff(
           'UNIT_DOUBLE_TURN_PROBABILITY',
@@ -162,8 +168,24 @@ describe('matching by effect, never by name', () => {
     );
     expect(result.rows.map((row) => row.id)).toEqual([800, 801]);
     expect(result.rows[0]?.levels).toEqual([{ effectId: 80000, strength: { army: 0.5 } }]);
+    // (No against-players coefficient in this invented set, so no against-players figure.)
     expect(result.rows[1]?.levels).toEqual([{ effectId: 80100, health: { army: 0.5 } }]);
     expect(result.known.quiet).toContain(802);
+  });
+
+  it('keeps what a tech gives against other players apart, at its own value (Hall of Fame 800, 801)', () => {
+    const army = unitsOf('army');
+    const { rows, dropped } = build(
+      branch(10, [
+        hall(800, 'S', ['UNIT_POWER', army, 19000], ['UNIT_POWER_PVP', army, 19300]),
+        hall(801, 'H', ['UNIT_HEALTH', army, 19000], ['UNIT_HEALTH_PVP', army, 19300]),
+      ]),
+    );
+    expect(rows.map((row) => row.levels)).toEqual([
+      [{ effectId: 80000, strength: { army: 90 }, againstPlayers: { strength: { army: 93 } } }],
+      [{ effectId: 80100, health: { army: 90 }, againstPlayers: { health: { army: 93 } } }],
+    ]);
+    expect(dropped).toEqual({});
   });
 
   it('reads B as one ten-thousandth per level: 10050 is +0.5 %, 10033 is +0.33 %', () => {
@@ -419,6 +441,18 @@ describe('the committed tables', () => {
   it('keep Hall of Fame 800 (strength) and 801 (health) rows, and no row for 802', () => {
     const hall = research.filter((row) => row.group === 'hallOfFame').map((row) => row.id);
     expect(hall).toEqual([800, 801]);
+  });
+
+  it('give every Hall of Fame level its against-players figure, and no army total names two levels', () => {
+    for (const row of research.filter((r) => r.group === 'hallOfFame')) {
+      const stat = row.id === 800 ? 'strength' : 'health';
+      const army = row.levels.map((level) => level[stat]?.army ?? 0);
+      expect(army.every((value, i) => value > (army[i - 1] ?? 0))).toBe(true);
+      expect(row.levels.every((level) => level.againstPlayers?.[stat]?.army !== undefined)).toBe(true);
+    }
+    // The two figures differ at the top, so one is never read for the other.
+    const top = research.find((r) => r.id === 800)!.levels.at(-1)!;
+    expect([top.strength?.army, top.againstPlayers?.strength?.army]).toEqual([250, 360]);
   });
 
   it('list no tech twice: a row is not also a known id', () => {

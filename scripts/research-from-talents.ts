@@ -14,6 +14,9 @@
  * Clan Capital / Clan Fort techs with their level. The import uses it to tell a gap from a quiet line (B-96), and to
  * label such a line by its branch and by the stats it carries besides army strength and health.
  *
+ * What a tech gives against other players (UNIT_POWER_PVP, UNIT_HEALTH_PVP: Hall of Fame 800 and 801) is kept
+ * apart, as `againstPlayers`, at the game's own value: it parts from the army figure at the higher levels.
+ *
  * A stat, a branch or an effect the converter does not know and that could change an army figure throws, naming
  * the tech, so a changed game cannot slip through as a wrong table.
  */
@@ -43,19 +46,23 @@ const FIRST_FORT_LEVEL = 3;
 /** The hero-ability trees are `talents.json`, not research. */
 const HERO_TYPE = 'heroAbility';
 
-const ARMY_STATS = new Set(['UNIT_POWER', 'UNIT_HEALTH', 'UNIT_DOUBLE_TURN_PROBABILITY', 'UNIT_CRIT']);
+const PVP_STATS: Record<string, 'strength' | 'health'> = {
+  UNIT_POWER_PVP: 'strength',
+  UNIT_HEALTH_PVP: 'health',
+};
+const ARMY_STATS = new Set([
+  'UNIT_POWER',
+  'UNIT_HEALTH',
+  'UNIT_DOUBLE_TURN_PROBABILITY',
+  'UNIT_CRIT',
+  ...Object.keys(PVP_STATS),
+]);
 /** Effect type ids the hosted dataset gives no name, seen on no army stat (type 122: tech 27000, branch 27). A new nameless id stops the build. */
 const NAMELESS_TYPES_SEEN = new Set([122]);
 /** A branch shut unless the realm is one named realm or realm group (Modernization II, Clan Duel): its figures are for another realm. */
 const OTHER_REALM_BRANCH = /^!IsCurrentRealm(InGroup)?\(/;
-/** Unit stats that change no figure the app totals: against players, damage blocking, load, march time. */
-const IGNORED_UNIT_STATS = new Set([
-  'UNIT_BLOCK_PROBABILITY',
-  'UNIT_HEALTH_PVP',
-  'UNIT_LOAD_CAPACITY',
-  'UNIT_MAX_MARCH_TIME',
-  'UNIT_POWER_PVP',
-]);
+/** Unit stats that change no figure the app totals: damage blocking, load, march time. */
+const IGNORED_UNIT_STATS = new Set(['UNIT_BLOCK_PROBABILITY', 'UNIT_LOAD_CAPACITY', 'UNIT_MAX_MARCH_TIME']);
 
 const TWO_SQUADS: Partial<Record<BonusKey, SpecialKey>> = {
   beast: 'beastsStrikeTwoSquadsChance',
@@ -156,9 +163,11 @@ function convertLevel(
       out.special = { ...out.special, [special]: C / 10 };
     } else {
       if (C !== 0) fail(tech, `${typeName} has a scale`);
-      const stat = typeName === 'UNIT_POWER' ? 'strength' : 'health';
+      const against = PVP_STATS[typeName];
+      const stat = against ?? (typeName === 'UNIT_POWER' ? 'strength' : 'health');
+      const into = against === undefined ? out : (out.againstPlayers ??= {});
       // B is 10000 plus one ten-thousandth per percent point: 10050 is +0.5 %.
-      out[stat] = { ...out[stat], [key]: (B - 10000) / 100 };
+      into[stat] = { ...into[stat], [key]: (B - 10000) / 100 };
     }
   }
   return out;

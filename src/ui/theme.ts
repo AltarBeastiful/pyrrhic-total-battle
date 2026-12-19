@@ -239,6 +239,8 @@ export const theme: MantineThemeOverride = createTheme({
     TextInput: { defaultProps: { size: 'sm' } },
     Select: { defaultProps: { size: 'sm' } },
     NumberInput: {
+      // A field's sentence is at the caption size, not the 11 px Mantine writes on the element (as `Switch`).
+      styles: { description: { fontSize: 'var(--mantine-font-size-xs)' } },
       defaultProps: {
         size: 'sm',
         hideControls: true,

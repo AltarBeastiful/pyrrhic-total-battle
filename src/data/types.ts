@@ -372,6 +372,8 @@ export type ResearchGroup = (typeof RESEARCH_GROUPS)[number];
 /** One level of a research: the game's effect id and the total bonus at that level (percent). */
 export interface ResearchLevel extends Pick<BonusContribution, 'health' | 'strength' | 'special'> {
   effectId: number;
+  /** What the game gives against other players, on top of the figures above: Prime Arena only (Hall of Fame). */
+  againstPlayers?: Pick<BonusContribution, 'health' | 'strength'>;
 }
 
 /** A research or clan technology that changes an army figure (B-72). `levels[n - 1]` is level `n`. */

@@ -74,8 +74,30 @@ describe('research items', () => {
       },
     };
     expect(itemsOf(planOf(KNOWN_LEVELS, edited), 'hallOfFame')).toEqual([
-      { kind: 'now', place: 'Hall of Fame', name: 'Army health', to: '2' },
+      { kind: 'now', place: 'Hall of Fame', name: 'Army health · +1% more against other players', to: '2' },
     ]);
+  });
+});
+
+describe('Hall of Fame against other players', () => {
+  test('an imported level carries what it gives against other players, per item', () => {
+    const plan = planOf(
+      {
+        fame: [
+          { id: 800, level: 180 },
+          { id: 801, level: 1 },
+        ],
+      },
+      saved,
+    );
+    expect(itemsOf(plan, 'hallOfFame').map((item) => item.name)).toEqual([
+      'Army strength · +360% more against other players',
+      'Army health · +0.5% more against other players',
+    ]);
+    // The entry holds the army totals alone; the Arena reads the rest from them.
+    const after = applyImport(saved, plan).profile;
+    const hall = after.sources.permanent.find((p) => p.builtin === 'hallOfFame')!;
+    expect([hall.strength, hall.health]).toEqual([{ army: 250 }, { army: 0.5 }]);
   });
 });
 

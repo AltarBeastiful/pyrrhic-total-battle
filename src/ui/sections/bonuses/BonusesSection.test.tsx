@@ -772,6 +772,25 @@ test('a permanent source is on while something is recorded in it, and its gear o
   expect((chip as HTMLInputElement).checked).toBe(true);
 });
 
+test('the Hall of Fame form says under each field what that total adds against other players', () => {
+  renderWithTheme(<BonusesSection />);
+  openGroup('Permanent');
+  fireEvent.click(within(card()).getByRole('button', { name: 'Edit Hall of Fame' }));
+  const sheet = screen.getByRole('dialog');
+  const said = (field: string) =>
+    within(sheet).getByRole('textbox', { name: field }).getAttribute('aria-describedby') === null
+      ? ''
+      : (document.getElementById(
+          within(sheet).getByRole('textbox', { name: field }).getAttribute('aria-describedby')!,
+        )?.textContent ?? '');
+
+  expect(said('Army health')).toBe('Prime Arena, against players: —');
+  typeNumber(sheet, 'Army health', '250');
+  expect(said('Army health')).toBe('Prime Arena, against players: +360% more');
+  typeNumber(sheet, 'Army strength', '249');
+  expect(said('Army strength')).toBe('Prime Arena, against players: no level gives this total');
+});
+
 test('Customization takes a negative figure, to correct a total the game screens do not explain', () => {
   renderWithTheme(<BonusesSection />);
   openGroup('Permanent');

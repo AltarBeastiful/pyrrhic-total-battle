@@ -9,1080 +9,1980 @@
         "effectId": 53000,
         "strength": {
           "army": 0.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 0.5
+          }
         }
       },
       {
         "effectId": 53001,
         "strength": {
           "army": 1
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 1
+          }
         }
       },
       {
         "effectId": 53002,
         "strength": {
           "army": 1.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 1.5
+          }
         }
       },
       {
         "effectId": 53003,
         "strength": {
           "army": 2
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 2
+          }
         }
       },
       {
         "effectId": 53004,
         "strength": {
           "army": 2.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 2.5
+          }
         }
       },
       {
         "effectId": 53005,
         "strength": {
           "army": 3
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 3
+          }
         }
       },
       {
         "effectId": 53006,
         "strength": {
           "army": 3.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 3.5
+          }
         }
       },
       {
         "effectId": 53007,
         "strength": {
           "army": 4
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 4
+          }
         }
       },
       {
         "effectId": 53008,
         "strength": {
           "army": 4.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 4.5
+          }
         }
       },
       {
         "effectId": 53009,
         "strength": {
           "army": 5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 5
+          }
         }
       },
       {
         "effectId": 53010,
         "strength": {
           "army": 6
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 6
+          }
         }
       },
       {
         "effectId": 53011,
         "strength": {
           "army": 7
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 7
+          }
         }
       },
       {
         "effectId": 53012,
         "strength": {
           "army": 8
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 8
+          }
         }
       },
       {
         "effectId": 53013,
         "strength": {
           "army": 9
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 9
+          }
         }
       },
       {
         "effectId": 53014,
         "strength": {
           "army": 10
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 10
+          }
         }
       },
       {
         "effectId": 53015,
         "strength": {
           "army": 11
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 11
+          }
         }
       },
       {
         "effectId": 53016,
         "strength": {
           "army": 12
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 12
+          }
         }
       },
       {
         "effectId": 53017,
         "strength": {
           "army": 13
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 13
+          }
         }
       },
       {
         "effectId": 53018,
         "strength": {
           "army": 14
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 14
+          }
         }
       },
       {
         "effectId": 53019,
         "strength": {
           "army": 15
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 15
+          }
         }
       },
       {
         "effectId": 53020,
         "strength": {
           "army": 15.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 15.75
+          }
         }
       },
       {
         "effectId": 53021,
         "strength": {
           "army": 16.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 16.5
+          }
         }
       },
       {
         "effectId": 53022,
         "strength": {
           "army": 17.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 17.25
+          }
         }
       },
       {
         "effectId": 53023,
         "strength": {
           "army": 18
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 18
+          }
         }
       },
       {
         "effectId": 53024,
         "strength": {
           "army": 18.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 18.75
+          }
         }
       },
       {
         "effectId": 53025,
         "strength": {
           "army": 19.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 19.5
+          }
         }
       },
       {
         "effectId": 53026,
         "strength": {
           "army": 20.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 20.25
+          }
         }
       },
       {
         "effectId": 53027,
         "strength": {
           "army": 21
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 21
+          }
         }
       },
       {
         "effectId": 53028,
         "strength": {
           "army": 21.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 21.75
+          }
         }
       },
       {
         "effectId": 53029,
         "strength": {
           "army": 22.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 22.5
+          }
         }
       },
       {
         "effectId": 53030,
         "strength": {
           "army": 23.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 23.25
+          }
         }
       },
       {
         "effectId": 53031,
         "strength": {
           "army": 24
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 24
+          }
         }
       },
       {
         "effectId": 53032,
         "strength": {
           "army": 24.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 24.75
+          }
         }
       },
       {
         "effectId": 53033,
         "strength": {
           "army": 25.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 25.5
+          }
         }
       },
       {
         "effectId": 53034,
         "strength": {
           "army": 26.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 26.25
+          }
         }
       },
       {
         "effectId": 53035,
         "strength": {
           "army": 27
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 27
+          }
         }
       },
       {
         "effectId": 53036,
         "strength": {
           "army": 27.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 27.75
+          }
         }
       },
       {
         "effectId": 53037,
         "strength": {
           "army": 28.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 28.5
+          }
         }
       },
       {
         "effectId": 53038,
         "strength": {
           "army": 29.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 29.25
+          }
         }
       },
       {
         "effectId": 53039,
         "strength": {
           "army": 30
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 30
+          }
         }
       },
       {
         "effectId": 53040,
         "strength": {
           "army": 30.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 30.75
+          }
         }
       },
       {
         "effectId": 53041,
         "strength": {
           "army": 31.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 31.5
+          }
         }
       },
       {
         "effectId": 53042,
         "strength": {
           "army": 32.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 32.25
+          }
         }
       },
       {
         "effectId": 53043,
         "strength": {
           "army": 33
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 33
+          }
         }
       },
       {
         "effectId": 53044,
         "strength": {
           "army": 33.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 33.75
+          }
         }
       },
       {
         "effectId": 53045,
         "strength": {
           "army": 34.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 34.5
+          }
         }
       },
       {
         "effectId": 53046,
         "strength": {
           "army": 35.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 35.25
+          }
         }
       },
       {
         "effectId": 53047,
         "strength": {
           "army": 36
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 36
+          }
         }
       },
       {
         "effectId": 53048,
         "strength": {
           "army": 36.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 36.75
+          }
         }
       },
       {
         "effectId": 53049,
         "strength": {
           "army": 37.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 37.5
+          }
         }
       },
       {
         "effectId": 53050,
         "strength": {
           "army": 38.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 38.25
+          }
         }
       },
       {
         "effectId": 53051,
         "strength": {
           "army": 39
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 39
+          }
         }
       },
       {
         "effectId": 53052,
         "strength": {
           "army": 39.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 39.75
+          }
         }
       },
       {
         "effectId": 53053,
         "strength": {
           "army": 40.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 40.5
+          }
         }
       },
       {
         "effectId": 53054,
         "strength": {
           "army": 41.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 41.25
+          }
         }
       },
       {
         "effectId": 53055,
         "strength": {
           "army": 42
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 42
+          }
         }
       },
       {
         "effectId": 53056,
         "strength": {
           "army": 42.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 42.75
+          }
         }
       },
       {
         "effectId": 53057,
         "strength": {
           "army": 43.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 43.5
+          }
         }
       },
       {
         "effectId": 53058,
         "strength": {
           "army": 44.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 44.25
+          }
         }
       },
       {
         "effectId": 53059,
         "strength": {
           "army": 45
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 45
+          }
         }
       },
       {
         "effectId": 53060,
         "strength": {
           "army": 46
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 46
+          }
         }
       },
       {
         "effectId": 53061,
         "strength": {
           "army": 47
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 47
+          }
         }
       },
       {
         "effectId": 53062,
         "strength": {
           "army": 48
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 48
+          }
         }
       },
       {
         "effectId": 53063,
         "strength": {
           "army": 49
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 49
+          }
         }
       },
       {
         "effectId": 53064,
         "strength": {
           "army": 50
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 50
+          }
         }
       },
       {
         "effectId": 53065,
         "strength": {
           "army": 51
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 51
+          }
         }
       },
       {
         "effectId": 53066,
         "strength": {
           "army": 52
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 52
+          }
         }
       },
       {
         "effectId": 53067,
         "strength": {
           "army": 53
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 53
+          }
         }
       },
       {
         "effectId": 53068,
         "strength": {
           "army": 54
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 54
+          }
         }
       },
       {
         "effectId": 53069,
         "strength": {
           "army": 55
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 55
+          }
         }
       },
       {
         "effectId": 53070,
         "strength": {
           "army": 56
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 56
+          }
         }
       },
       {
         "effectId": 53071,
         "strength": {
           "army": 57
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 57
+          }
         }
       },
       {
         "effectId": 53072,
         "strength": {
           "army": 58
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 58
+          }
         }
       },
       {
         "effectId": 53073,
         "strength": {
           "army": 59
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 59
+          }
         }
       },
       {
         "effectId": 53074,
         "strength": {
           "army": 60
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 60
+          }
         }
       },
       {
         "effectId": 53075,
         "strength": {
           "army": 61
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 61
+          }
         }
       },
       {
         "effectId": 53076,
         "strength": {
           "army": 62
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 62
+          }
         }
       },
       {
         "effectId": 53077,
         "strength": {
           "army": 63
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 63
+          }
         }
       },
       {
         "effectId": 53078,
         "strength": {
           "army": 64
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 64
+          }
         }
       },
       {
         "effectId": 53079,
         "strength": {
           "army": 65
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 65
+          }
         }
       },
       {
         "effectId": 53080,
         "strength": {
           "army": 66.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 66.25
+          }
         }
       },
       {
         "effectId": 53081,
         "strength": {
           "army": 67.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 67.5
+          }
         }
       },
       {
         "effectId": 53082,
         "strength": {
           "army": 68.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 68.75
+          }
         }
       },
       {
         "effectId": 53083,
         "strength": {
           "army": 70
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 70
+          }
         }
       },
       {
         "effectId": 53084,
         "strength": {
           "army": 71.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 71.25
+          }
         }
       },
       {
         "effectId": 53085,
         "strength": {
           "army": 72.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 72.5
+          }
         }
       },
       {
         "effectId": 53086,
         "strength": {
           "army": 73.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 73.75
+          }
         }
       },
       {
         "effectId": 53087,
         "strength": {
           "army": 75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 75
+          }
         }
       },
       {
         "effectId": 53088,
         "strength": {
           "army": 76.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 76.25
+          }
         }
       },
       {
         "effectId": 53089,
         "strength": {
           "army": 77.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 77.5
+          }
         }
       },
       {
         "effectId": 53090,
         "strength": {
           "army": 78.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 78.75
+          }
         }
       },
       {
         "effectId": 53091,
         "strength": {
           "army": 80
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 80
+          }
         }
       },
       {
         "effectId": 53092,
         "strength": {
           "army": 81.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 81.25
+          }
         }
       },
       {
         "effectId": 53093,
         "strength": {
           "army": 82.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 82.5
+          }
         }
       },
       {
         "effectId": 53094,
         "strength": {
           "army": 83.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 83.75
+          }
         }
       },
       {
         "effectId": 53095,
         "strength": {
           "army": 85
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 85
+          }
         }
       },
       {
         "effectId": 53096,
         "strength": {
           "army": 86.25
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 86.25
+          }
         }
       },
       {
         "effectId": 53097,
         "strength": {
           "army": 87.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 87.5
+          }
         }
       },
       {
         "effectId": 53098,
         "strength": {
           "army": 88.75
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 88.75
+          }
         }
       },
       {
         "effectId": 53099,
         "strength": {
           "army": 90
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 90
+          }
         }
       },
       {
         "effectId": 53100,
         "strength": {
           "army": 91.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 93
+          }
         }
       },
       {
         "effectId": 53101,
         "strength": {
           "army": 93
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 96
+          }
         }
       },
       {
         "effectId": 53102,
         "strength": {
           "army": 94.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 99
+          }
         }
       },
       {
         "effectId": 53103,
         "strength": {
           "army": 96
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 102
+          }
         }
       },
       {
         "effectId": 53104,
         "strength": {
           "army": 97.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 105
+          }
         }
       },
       {
         "effectId": 53105,
         "strength": {
           "army": 99
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 108
+          }
         }
       },
       {
         "effectId": 53106,
         "strength": {
           "army": 100.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 111
+          }
         }
       },
       {
         "effectId": 53107,
         "strength": {
           "army": 102
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 114
+          }
         }
       },
       {
         "effectId": 53108,
         "strength": {
           "army": 103.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 117
+          }
         }
       },
       {
         "effectId": 53109,
         "strength": {
           "army": 105
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 120
+          }
         }
       },
       {
         "effectId": 53110,
         "strength": {
           "army": 106.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 123
+          }
         }
       },
       {
         "effectId": 53111,
         "strength": {
           "army": 108
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 126
+          }
         }
       },
       {
         "effectId": 53112,
         "strength": {
           "army": 109.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 129
+          }
         }
       },
       {
         "effectId": 53113,
         "strength": {
           "army": 111
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 132
+          }
         }
       },
       {
         "effectId": 53114,
         "strength": {
           "army": 112.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 135
+          }
         }
       },
       {
         "effectId": 53115,
         "strength": {
           "army": 114
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 138
+          }
         }
       },
       {
         "effectId": 53116,
         "strength": {
           "army": 115.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 141
+          }
         }
       },
       {
         "effectId": 53117,
         "strength": {
           "army": 117
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 144
+          }
         }
       },
       {
         "effectId": 53118,
         "strength": {
           "army": 118.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 147
+          }
         }
       },
       {
         "effectId": 53119,
         "strength": {
           "army": 120
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 150
+          }
         }
       },
       {
         "effectId": 53120,
         "strength": {
           "army": 122
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 154
+          }
         }
       },
       {
         "effectId": 53121,
         "strength": {
           "army": 124
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 158
+          }
         }
       },
       {
         "effectId": 53122,
         "strength": {
           "army": 126
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 162
+          }
         }
       },
       {
         "effectId": 53123,
         "strength": {
           "army": 128
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 166
+          }
         }
       },
       {
         "effectId": 53124,
         "strength": {
           "army": 130
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 170
+          }
         }
       },
       {
         "effectId": 53125,
         "strength": {
           "army": 132
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 174
+          }
         }
       },
       {
         "effectId": 53126,
         "strength": {
           "army": 134
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 178
+          }
         }
       },
       {
         "effectId": 53127,
         "strength": {
           "army": 136
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 182
+          }
         }
       },
       {
         "effectId": 53128,
         "strength": {
           "army": 138
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 186
+          }
         }
       },
       {
         "effectId": 53129,
         "strength": {
           "army": 140
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 190
+          }
         }
       },
       {
         "effectId": 53130,
         "strength": {
           "army": 142
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 194
+          }
         }
       },
       {
         "effectId": 53131,
         "strength": {
           "army": 144
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 198
+          }
         }
       },
       {
         "effectId": 53132,
         "strength": {
           "army": 146
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 202
+          }
         }
       },
       {
         "effectId": 53133,
         "strength": {
           "army": 148
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 206
+          }
         }
       },
       {
         "effectId": 53134,
         "strength": {
           "army": 150
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 210
+          }
         }
       },
       {
         "effectId": 53135,
         "strength": {
           "army": 152
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 214
+          }
         }
       },
       {
         "effectId": 53136,
         "strength": {
           "army": 154
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 218
+          }
         }
       },
       {
         "effectId": 53137,
         "strength": {
           "army": 156
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 222
+          }
         }
       },
       {
         "effectId": 53138,
         "strength": {
           "army": 158
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 226
+          }
         }
       },
       {
         "effectId": 53139,
         "strength": {
           "army": 160
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 230
+          }
         }
       },
       {
         "effectId": 53140,
         "strength": {
           "army": 161.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 232.5
+          }
         }
       },
       {
         "effectId": 53141,
         "strength": {
           "army": 163
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 235
+          }
         }
       },
       {
         "effectId": 53142,
         "strength": {
           "army": 164.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 237.5
+          }
         }
       },
       {
         "effectId": 53143,
         "strength": {
           "army": 166
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 240
+          }
         }
       },
       {
         "effectId": 53144,
         "strength": {
           "army": 167.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 242.5
+          }
         }
       },
       {
         "effectId": 53145,
         "strength": {
           "army": 169
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 245
+          }
         }
       },
       {
         "effectId": 53146,
         "strength": {
           "army": 170.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 247.5
+          }
         }
       },
       {
         "effectId": 53147,
         "strength": {
           "army": 172
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 250
+          }
         }
       },
       {
         "effectId": 53148,
         "strength": {
           "army": 173.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 252.5
+          }
         }
       },
       {
         "effectId": 53149,
         "strength": {
           "army": 175
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 255
+          }
         }
       },
       {
         "effectId": 53150,
         "strength": {
           "army": 176.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 257.5
+          }
         }
       },
       {
         "effectId": 53151,
         "strength": {
           "army": 178
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 260
+          }
         }
       },
       {
         "effectId": 53152,
         "strength": {
           "army": 179.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 262.5
+          }
         }
       },
       {
         "effectId": 53153,
         "strength": {
           "army": 181
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 265
+          }
         }
       },
       {
         "effectId": 53154,
         "strength": {
           "army": 182.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 267.5
+          }
         }
       },
       {
         "effectId": 53155,
         "strength": {
           "army": 184
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 270
+          }
         }
       },
       {
         "effectId": 53156,
         "strength": {
           "army": 185.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 272.5
+          }
         }
       },
       {
         "effectId": 53157,
         "strength": {
           "army": 187
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 275
+          }
         }
       },
       {
         "effectId": 53158,
         "strength": {
           "army": 188.5
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 277.5
+          }
         }
       },
       {
         "effectId": 53159,
         "strength": {
           "army": 190
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 280
+          }
         }
       },
       {
         "effectId": 53160,
         "strength": {
           "army": 193
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 284
+          }
         }
       },
       {
         "effectId": 53161,
         "strength": {
           "army": 196
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 288
+          }
         }
       },
       {
         "effectId": 53162,
         "strength": {
           "army": 199
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 292
+          }
         }
       },
       {
         "effectId": 53163,
         "strength": {
           "army": 202
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 296
+          }
         }
       },
       {
         "effectId": 53164,
         "strength": {
           "army": 205
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 300
+          }
         }
       },
       {
         "effectId": 53165,
         "strength": {
           "army": 208
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 304
+          }
         }
       },
       {
         "effectId": 53166,
         "strength": {
           "army": 211
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 308
+          }
         }
       },
       {
         "effectId": 53167,
         "strength": {
           "army": 214
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 312
+          }
         }
       },
       {
         "effectId": 53168,
         "strength": {
           "army": 217
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 316
+          }
         }
       },
       {
         "effectId": 53169,
         "strength": {
           "army": 220
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 320
+          }
         }
       },
       {
         "effectId": 53170,
         "strength": {
           "army": 223
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 324
+          }
         }
       },
       {
         "effectId": 53171,
         "strength": {
           "army": 226
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 328
+          }
         }
       },
       {
         "effectId": 53172,
         "strength": {
           "army": 229
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 332
+          }
         }
       },
       {
         "effectId": 53173,
         "strength": {
           "army": 232
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 336
+          }
         }
       },
       {
         "effectId": 53174,
         "strength": {
           "army": 235
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 340
+          }
         }
       },
       {
         "effectId": 53175,
         "strength": {
           "army": 238
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 344
+          }
         }
       },
       {
         "effectId": 53176,
         "strength": {
           "army": 241
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 348
+          }
         }
       },
       {
         "effectId": 53177,
         "strength": {
           "army": 244
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 352
+          }
         }
       },
       {
         "effectId": 53178,
         "strength": {
           "army": 247
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 356
+          }
         }
       },
       {
         "effectId": 53179,
         "strength": {
           "army": 250
+        },
+        "againstPlayers": {
+          "strength": {
+            "army": 360
+          }
         }
       }
     ]
@@ -1097,1080 +1997,1980 @@
         "effectId": 54000,
         "health": {
           "army": 0.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 0.5
+          }
         }
       },
       {
         "effectId": 54001,
         "health": {
           "army": 1
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 1
+          }
         }
       },
       {
         "effectId": 54002,
         "health": {
           "army": 1.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 1.5
+          }
         }
       },
       {
         "effectId": 54003,
         "health": {
           "army": 2
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 2
+          }
         }
       },
       {
         "effectId": 54004,
         "health": {
           "army": 2.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 2.5
+          }
         }
       },
       {
         "effectId": 54005,
         "health": {
           "army": 3
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 3
+          }
         }
       },
       {
         "effectId": 54006,
         "health": {
           "army": 3.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 3.5
+          }
         }
       },
       {
         "effectId": 54007,
         "health": {
           "army": 4
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 4
+          }
         }
       },
       {
         "effectId": 54008,
         "health": {
           "army": 4.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 4.5
+          }
         }
       },
       {
         "effectId": 54009,
         "health": {
           "army": 5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 5
+          }
         }
       },
       {
         "effectId": 54010,
         "health": {
           "army": 6
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 6
+          }
         }
       },
       {
         "effectId": 54011,
         "health": {
           "army": 7
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 7
+          }
         }
       },
       {
         "effectId": 54012,
         "health": {
           "army": 8
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 8
+          }
         }
       },
       {
         "effectId": 54013,
         "health": {
           "army": 9
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 9
+          }
         }
       },
       {
         "effectId": 54014,
         "health": {
           "army": 10
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 10
+          }
         }
       },
       {
         "effectId": 54015,
         "health": {
           "army": 11
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 11
+          }
         }
       },
       {
         "effectId": 54016,
         "health": {
           "army": 12
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 12
+          }
         }
       },
       {
         "effectId": 54017,
         "health": {
           "army": 13
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 13
+          }
         }
       },
       {
         "effectId": 54018,
         "health": {
           "army": 14
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 14
+          }
         }
       },
       {
         "effectId": 54019,
         "health": {
           "army": 15
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 15
+          }
         }
       },
       {
         "effectId": 54020,
         "health": {
           "army": 15.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 15.75
+          }
         }
       },
       {
         "effectId": 54021,
         "health": {
           "army": 16.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 16.5
+          }
         }
       },
       {
         "effectId": 54022,
         "health": {
           "army": 17.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 17.25
+          }
         }
       },
       {
         "effectId": 54023,
         "health": {
           "army": 18
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 18
+          }
         }
       },
       {
         "effectId": 54024,
         "health": {
           "army": 18.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 18.75
+          }
         }
       },
       {
         "effectId": 54025,
         "health": {
           "army": 19.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 19.5
+          }
         }
       },
       {
         "effectId": 54026,
         "health": {
           "army": 20.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 20.25
+          }
         }
       },
       {
         "effectId": 54027,
         "health": {
           "army": 21
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 21
+          }
         }
       },
       {
         "effectId": 54028,
         "health": {
           "army": 21.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 21.75
+          }
         }
       },
       {
         "effectId": 54029,
         "health": {
           "army": 22.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 22.5
+          }
         }
       },
       {
         "effectId": 54030,
         "health": {
           "army": 23.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 23.25
+          }
         }
       },
       {
         "effectId": 54031,
         "health": {
           "army": 24
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 24
+          }
         }
       },
       {
         "effectId": 54032,
         "health": {
           "army": 24.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 24.75
+          }
         }
       },
       {
         "effectId": 54033,
         "health": {
           "army": 25.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 25.5
+          }
         }
       },
       {
         "effectId": 54034,
         "health": {
           "army": 26.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 26.25
+          }
         }
       },
       {
         "effectId": 54035,
         "health": {
           "army": 27
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 27
+          }
         }
       },
       {
         "effectId": 54036,
         "health": {
           "army": 27.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 27.75
+          }
         }
       },
       {
         "effectId": 54037,
         "health": {
           "army": 28.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 28.5
+          }
         }
       },
       {
         "effectId": 54038,
         "health": {
           "army": 29.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 29.25
+          }
         }
       },
       {
         "effectId": 54039,
         "health": {
           "army": 30
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 30
+          }
         }
       },
       {
         "effectId": 54040,
         "health": {
           "army": 30.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 30.75
+          }
         }
       },
       {
         "effectId": 54041,
         "health": {
           "army": 31.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 31.5
+          }
         }
       },
       {
         "effectId": 54042,
         "health": {
           "army": 32.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 32.25
+          }
         }
       },
       {
         "effectId": 54043,
         "health": {
           "army": 33
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 33
+          }
         }
       },
       {
         "effectId": 54044,
         "health": {
           "army": 33.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 33.75
+          }
         }
       },
       {
         "effectId": 54045,
         "health": {
           "army": 34.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 34.5
+          }
         }
       },
       {
         "effectId": 54046,
         "health": {
           "army": 35.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 35.25
+          }
         }
       },
       {
         "effectId": 54047,
         "health": {
           "army": 36
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 36
+          }
         }
       },
       {
         "effectId": 54048,
         "health": {
           "army": 36.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 36.75
+          }
         }
       },
       {
         "effectId": 54049,
         "health": {
           "army": 37.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 37.5
+          }
         }
       },
       {
         "effectId": 54050,
         "health": {
           "army": 38.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 38.25
+          }
         }
       },
       {
         "effectId": 54051,
         "health": {
           "army": 39
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 39
+          }
         }
       },
       {
         "effectId": 54052,
         "health": {
           "army": 39.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 39.75
+          }
         }
       },
       {
         "effectId": 54053,
         "health": {
           "army": 40.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 40.5
+          }
         }
       },
       {
         "effectId": 54054,
         "health": {
           "army": 41.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 41.25
+          }
         }
       },
       {
         "effectId": 54055,
         "health": {
           "army": 42
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 42
+          }
         }
       },
       {
         "effectId": 54056,
         "health": {
           "army": 42.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 42.75
+          }
         }
       },
       {
         "effectId": 54057,
         "health": {
           "army": 43.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 43.5
+          }
         }
       },
       {
         "effectId": 54058,
         "health": {
           "army": 44.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 44.25
+          }
         }
       },
       {
         "effectId": 54059,
         "health": {
           "army": 45
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 45
+          }
         }
       },
       {
         "effectId": 54060,
         "health": {
           "army": 46
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 46
+          }
         }
       },
       {
         "effectId": 54061,
         "health": {
           "army": 47
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 47
+          }
         }
       },
       {
         "effectId": 54062,
         "health": {
           "army": 48
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 48
+          }
         }
       },
       {
         "effectId": 54063,
         "health": {
           "army": 49
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 49
+          }
         }
       },
       {
         "effectId": 54064,
         "health": {
           "army": 50
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 50
+          }
         }
       },
       {
         "effectId": 54065,
         "health": {
           "army": 51
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 51
+          }
         }
       },
       {
         "effectId": 54066,
         "health": {
           "army": 52
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 52
+          }
         }
       },
       {
         "effectId": 54067,
         "health": {
           "army": 53
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 53
+          }
         }
       },
       {
         "effectId": 54068,
         "health": {
           "army": 54
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 54
+          }
         }
       },
       {
         "effectId": 54069,
         "health": {
           "army": 55
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 55
+          }
         }
       },
       {
         "effectId": 54070,
         "health": {
           "army": 56
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 56
+          }
         }
       },
       {
         "effectId": 54071,
         "health": {
           "army": 57
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 57
+          }
         }
       },
       {
         "effectId": 54072,
         "health": {
           "army": 58
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 58
+          }
         }
       },
       {
         "effectId": 54073,
         "health": {
           "army": 59
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 59
+          }
         }
       },
       {
         "effectId": 54074,
         "health": {
           "army": 60
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 60
+          }
         }
       },
       {
         "effectId": 54075,
         "health": {
           "army": 61
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 61
+          }
         }
       },
       {
         "effectId": 54076,
         "health": {
           "army": 62
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 62
+          }
         }
       },
       {
         "effectId": 54077,
         "health": {
           "army": 63
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 63
+          }
         }
       },
       {
         "effectId": 54078,
         "health": {
           "army": 64
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 64
+          }
         }
       },
       {
         "effectId": 54079,
         "health": {
           "army": 65
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 65
+          }
         }
       },
       {
         "effectId": 54080,
         "health": {
           "army": 66.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 66.25
+          }
         }
       },
       {
         "effectId": 54081,
         "health": {
           "army": 67.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 67.5
+          }
         }
       },
       {
         "effectId": 54082,
         "health": {
           "army": 68.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 68.75
+          }
         }
       },
       {
         "effectId": 54083,
         "health": {
           "army": 70
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 70
+          }
         }
       },
       {
         "effectId": 54084,
         "health": {
           "army": 71.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 71.25
+          }
         }
       },
       {
         "effectId": 54085,
         "health": {
           "army": 72.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 72.5
+          }
         }
       },
       {
         "effectId": 54086,
         "health": {
           "army": 73.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 73.75
+          }
         }
       },
       {
         "effectId": 54087,
         "health": {
           "army": 75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 75
+          }
         }
       },
       {
         "effectId": 54088,
         "health": {
           "army": 76.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 76.25
+          }
         }
       },
       {
         "effectId": 54089,
         "health": {
           "army": 77.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 77.5
+          }
         }
       },
       {
         "effectId": 54090,
         "health": {
           "army": 78.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 78.75
+          }
         }
       },
       {
         "effectId": 54091,
         "health": {
           "army": 80
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 80
+          }
         }
       },
       {
         "effectId": 54092,
         "health": {
           "army": 81.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 81.25
+          }
         }
       },
       {
         "effectId": 54093,
         "health": {
           "army": 82.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 82.5
+          }
         }
       },
       {
         "effectId": 54094,
         "health": {
           "army": 83.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 83.75
+          }
         }
       },
       {
         "effectId": 54095,
         "health": {
           "army": 85
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 85
+          }
         }
       },
       {
         "effectId": 54096,
         "health": {
           "army": 86.25
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 86.25
+          }
         }
       },
       {
         "effectId": 54097,
         "health": {
           "army": 87.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 87.5
+          }
         }
       },
       {
         "effectId": 54098,
         "health": {
           "army": 88.75
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 88.75
+          }
         }
       },
       {
         "effectId": 54099,
         "health": {
           "army": 90
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 90
+          }
         }
       },
       {
         "effectId": 54100,
         "health": {
           "army": 91.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 93
+          }
         }
       },
       {
         "effectId": 54101,
         "health": {
           "army": 93
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 96
+          }
         }
       },
       {
         "effectId": 54102,
         "health": {
           "army": 94.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 99
+          }
         }
       },
       {
         "effectId": 54103,
         "health": {
           "army": 96
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 102
+          }
         }
       },
       {
         "effectId": 54104,
         "health": {
           "army": 97.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 105
+          }
         }
       },
       {
         "effectId": 54105,
         "health": {
           "army": 99
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 108
+          }
         }
       },
       {
         "effectId": 54106,
         "health": {
           "army": 100.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 111
+          }
         }
       },
       {
         "effectId": 54107,
         "health": {
           "army": 102
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 114
+          }
         }
       },
       {
         "effectId": 54108,
         "health": {
           "army": 103.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 117
+          }
         }
       },
       {
         "effectId": 54109,
         "health": {
           "army": 105
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 120
+          }
         }
       },
       {
         "effectId": 54110,
         "health": {
           "army": 106.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 123
+          }
         }
       },
       {
         "effectId": 54111,
         "health": {
           "army": 108
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 126
+          }
         }
       },
       {
         "effectId": 54112,
         "health": {
           "army": 109.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 129
+          }
         }
       },
       {
         "effectId": 54113,
         "health": {
           "army": 111
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 132
+          }
         }
       },
       {
         "effectId": 54114,
         "health": {
           "army": 112.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 135
+          }
         }
       },
       {
         "effectId": 54115,
         "health": {
           "army": 114
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 138
+          }
         }
       },
       {
         "effectId": 54116,
         "health": {
           "army": 115.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 141
+          }
         }
       },
       {
         "effectId": 54117,
         "health": {
           "army": 117
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 144
+          }
         }
       },
       {
         "effectId": 54118,
         "health": {
           "army": 118.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 147
+          }
         }
       },
       {
         "effectId": 54119,
         "health": {
           "army": 120
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 150
+          }
         }
       },
       {
         "effectId": 54120,
         "health": {
           "army": 122
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 154
+          }
         }
       },
       {
         "effectId": 54121,
         "health": {
           "army": 124
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 158
+          }
         }
       },
       {
         "effectId": 54122,
         "health": {
           "army": 126
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 162
+          }
         }
       },
       {
         "effectId": 54123,
         "health": {
           "army": 128
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 166
+          }
         }
       },
       {
         "effectId": 54124,
         "health": {
           "army": 130
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 170
+          }
         }
       },
       {
         "effectId": 54125,
         "health": {
           "army": 132
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 174
+          }
         }
       },
       {
         "effectId": 54126,
         "health": {
           "army": 134
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 178
+          }
         }
       },
       {
         "effectId": 54127,
         "health": {
           "army": 136
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 182
+          }
         }
       },
       {
         "effectId": 54128,
         "health": {
           "army": 138
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 186
+          }
         }
       },
       {
         "effectId": 54129,
         "health": {
           "army": 140
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 190
+          }
         }
       },
       {
         "effectId": 54130,
         "health": {
           "army": 142
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 194
+          }
         }
       },
       {
         "effectId": 54131,
         "health": {
           "army": 144
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 198
+          }
         }
       },
       {
         "effectId": 54132,
         "health": {
           "army": 146
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 202
+          }
         }
       },
       {
         "effectId": 54133,
         "health": {
           "army": 148
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 206
+          }
         }
       },
       {
         "effectId": 54134,
         "health": {
           "army": 150
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 210
+          }
         }
       },
       {
         "effectId": 54135,
         "health": {
           "army": 152
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 214
+          }
         }
       },
       {
         "effectId": 54136,
         "health": {
           "army": 154
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 218
+          }
         }
       },
       {
         "effectId": 54137,
         "health": {
           "army": 156
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 222
+          }
         }
       },
       {
         "effectId": 54138,
         "health": {
           "army": 158
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 226
+          }
         }
       },
       {
         "effectId": 54139,
         "health": {
           "army": 160
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 230
+          }
         }
       },
       {
         "effectId": 54140,
         "health": {
           "army": 161.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 232.5
+          }
         }
       },
       {
         "effectId": 54141,
         "health": {
           "army": 163
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 235
+          }
         }
       },
       {
         "effectId": 54142,
         "health": {
           "army": 164.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 237.5
+          }
         }
       },
       {
         "effectId": 54143,
         "health": {
           "army": 166
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 240
+          }
         }
       },
       {
         "effectId": 54144,
         "health": {
           "army": 167.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 242.5
+          }
         }
       },
       {
         "effectId": 54145,
         "health": {
           "army": 169
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 245
+          }
         }
       },
       {
         "effectId": 54146,
         "health": {
           "army": 170.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 247.5
+          }
         }
       },
       {
         "effectId": 54147,
         "health": {
           "army": 172
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 250
+          }
         }
       },
       {
         "effectId": 54148,
         "health": {
           "army": 173.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 252.5
+          }
         }
       },
       {
         "effectId": 54149,
         "health": {
           "army": 175
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 255
+          }
         }
       },
       {
         "effectId": 54150,
         "health": {
           "army": 176.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 257.5
+          }
         }
       },
       {
         "effectId": 54151,
         "health": {
           "army": 178
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 260
+          }
         }
       },
       {
         "effectId": 54152,
         "health": {
           "army": 179.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 262.5
+          }
         }
       },
       {
         "effectId": 54153,
         "health": {
           "army": 181
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 265
+          }
         }
       },
       {
         "effectId": 54154,
         "health": {
           "army": 182.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 267.5
+          }
         }
       },
       {
         "effectId": 54155,
         "health": {
           "army": 184
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 270
+          }
         }
       },
       {
         "effectId": 54156,
         "health": {
           "army": 185.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 272.5
+          }
         }
       },
       {
         "effectId": 54157,
         "health": {
           "army": 187
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 275
+          }
         }
       },
       {
         "effectId": 54158,
         "health": {
           "army": 188.5
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 277.5
+          }
         }
       },
       {
         "effectId": 54159,
         "health": {
           "army": 190
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 280
+          }
         }
       },
       {
         "effectId": 54160,
         "health": {
           "army": 193
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 284
+          }
         }
       },
       {
         "effectId": 54161,
         "health": {
           "army": 196
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 288
+          }
         }
       },
       {
         "effectId": 54162,
         "health": {
           "army": 199
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 292
+          }
         }
       },
       {
         "effectId": 54163,
         "health": {
           "army": 202
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 296
+          }
         }
       },
       {
         "effectId": 54164,
         "health": {
           "army": 205
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 300
+          }
         }
       },
       {
         "effectId": 54165,
         "health": {
           "army": 208
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 304
+          }
         }
       },
       {
         "effectId": 54166,
         "health": {
           "army": 211
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 308
+          }
         }
       },
       {
         "effectId": 54167,
         "health": {
           "army": 214
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 312
+          }
         }
       },
       {
         "effectId": 54168,
         "health": {
           "army": 217
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 316
+          }
         }
       },
       {
         "effectId": 54169,
         "health": {
           "army": 220
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 320
+          }
         }
       },
       {
         "effectId": 54170,
         "health": {
           "army": 223
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 324
+          }
         }
       },
       {
         "effectId": 54171,
         "health": {
           "army": 226
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 328
+          }
         }
       },
       {
         "effectId": 54172,
         "health": {
           "army": 229
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 332
+          }
         }
       },
       {
         "effectId": 54173,
         "health": {
           "army": 232
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 336
+          }
         }
       },
       {
         "effectId": 54174,
         "health": {
           "army": 235
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 340
+          }
         }
       },
       {
         "effectId": 54175,
         "health": {
           "army": 238
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 344
+          }
         }
       },
       {
         "effectId": 54176,
         "health": {
           "army": 241
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 348
+          }
         }
       },
       {
         "effectId": 54177,
         "health": {
           "army": 244
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 352
+          }
         }
       },
       {
         "effectId": 54178,
         "health": {
           "army": 247
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 356
+          }
         }
       },
       {
         "effectId": 54179,
         "health": {
           "army": 250
+        },
+        "againstPlayers": {
+          "health": {
+            "army": 360
+          }
         }
       }
     ]

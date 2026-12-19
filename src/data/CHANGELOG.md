@@ -8,6 +8,10 @@ How to read a line: **what changed** — how it was verified.
 
 ## v2 — 2026-11-27
 
+- **Hall of Fame against other players** (2026-12-19, build `c5d9eba7334a`) — every level of `research.json` 800 and
+  801 carries `againstPlayers` strength or health; it counts in Prime Arena only. No existing value or id changed,
+  so no bump. Verified by `researchFromTalents.test.ts`.
+
 - **Titles against other players, and what has no row** (2026-12-19, build `c5d9eba7334a`) — `titles.json` carries
   `againstPlayers` strength and health on 29 titles (20 with nothing else); it counts in Prime Arena only.
   `researchKnown.json` gains `labels` (branch and stats of each id), and the new `itemsKnown.json` lists the

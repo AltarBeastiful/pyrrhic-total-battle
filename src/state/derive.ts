@@ -30,6 +30,7 @@ import {
   getUnits,
   heroes as heroTable,
   otherPills as otherPillTable,
+  research as researchTable,
   findTitle,
   titles as titleTable,
   vip as vipTable,
@@ -313,6 +314,29 @@ export function titleWorth(record: TitleRecord, marchType: SetupMarchType): Bonu
   return marchType === 'arena' ? (record.againstPlayers ?? {}) : record.bonus;
 }
 
+// ---- Hall of Fame ----------------------------------------------------------------------------------
+/**
+ * What the Hall of Fame gives against other players, read back from the army totals its entry holds. Each of its
+ * two lines is one tech whose army figure rises with every level, so a total names its level (typed or imported
+ * alike). A total no level gives names none, and nothing is counted for it.
+ */
+export function hallOfFameAgainstPlayers(
+  entry: Pick<BonusContribution, 'health' | 'strength'>,
+): Pick<BonusContribution, 'health' | 'strength'> {
+  const out: Pick<BonusContribution, 'health' | 'strength'> = {};
+  for (const stat of ['health', 'strength'] as const) {
+    const total = entry[stat]?.army;
+    if (total === undefined) continue;
+    for (const record of researchTable) {
+      if (record.group !== 'hallOfFame') continue;
+      const level = record.levels.find((one) => Math.abs((one[stat]?.army ?? 0) - total) < 1e-6);
+      const against = level?.againstPlayers?.[stat];
+      if (against !== undefined) out[stat] = against;
+    }
+  }
+  return out;
+}
+
 // ---- VIP -------------------------------------------------------------------------------------------
 /** The table row of the account's VIP level, or `undefined` when the game table has none. */
 export function vipRow(profile: Profile, tables: DeriveTables = DEFAULT_TABLES) {
@@ -348,6 +372,9 @@ export function resolveSources(
     addInto(value.health, entry.health);
     addInto(value.strength, entry.strength);
     addInto(value.special, entry.special);
+    if (setup.marchType === 'arena' && entry.builtin === 'hallOfFame') {
+      addContribution(value, hallOfFameAgainstPlayers(entry));
+    }
     out.push(toSource(nextId(`permanent:${entry.id}`), entry.name || entry.id, 'permanent', value));
   }
 

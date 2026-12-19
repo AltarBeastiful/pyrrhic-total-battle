@@ -54,6 +54,15 @@ function lineName(record: ResearchRecord): string {
   return gives.length === 0 ? record.name : gives.join(' · ');
 }
 
+/** A line at one level: its name, then what that level gives against other players (Prime Arena only). */
+function levelName(record: ResearchRecord, level: number | undefined): string {
+  const against = level === undefined ? undefined : record.levels[level - 1]?.againstPlayers;
+  const figures = [...Object.values(against?.strength ?? {}), ...Object.values(against?.health ?? {})];
+  const name = lineName(record);
+  if (figures.length === 0) return name;
+  return `${name} · ${figures.map((value) => `+${String(value)}%`).join(', ')} more against other players`;
+}
+
 /** An id with no research row: what the hosted game data says it is (B-95), `unknown` when it does not know. */
 function placeOther(category: string, id: number, name: string): { quiet: boolean; line: NotAppliedLine } {
   const label = LABEL_OF.get(id);
@@ -107,7 +116,10 @@ function techItems(
   current: Figures,
   next: Figures,
 ): ChangeItem[] {
-  const item = (record: ResearchRecord) => ({ place: record.tree, name: lineName(record) });
+  const item = (record: ResearchRecord) => ({
+    place: record.tree,
+    name: levelName(record, now[String(record.id)]),
+  });
   if (stored !== undefined && records.some((r) => stored[String(r.id)] !== undefined)) {
     const moved = records.flatMap((record): ChangeItem[] => {
       const from = stored[String(record.id)] ?? 0;

@@ -17,6 +17,7 @@ import {
   titleIds,
   titles as titleTable,
 } from '@/data';
+import { hallOfFameAgainstPlayers } from '@/state/derive';
 import type { BattleSetup, BuiltinPermanentSource, Profile } from '@/state/schema';
 
 import { chipValue, describeContribution, rowLines, rowValue } from './labels';
@@ -143,7 +144,14 @@ export function permanentChips(profile: Profile): PermanentChipRow[] {
       value: chipValue(entry, 1).text,
       isCustom: entry.builtin === undefined,
       ...(entry.builtin === undefined ? {} : { builtin: entry.builtin }),
-      lines: describeContribution(entry),
+      lines: [
+        ...describeContribution(entry),
+        ...(entry.builtin === 'hallOfFame'
+          ? describeContribution(hallOfFameAgainstPlayers(entry)).map(
+              (line) => `${line}, Prime Arena against players`,
+            )
+          : []),
+      ],
       unnamed: entry.name === '',
     }))
     .sort((a, b) => Number(a.unnamed) - Number(b.unnamed) || a.name.localeCompare(b.name))

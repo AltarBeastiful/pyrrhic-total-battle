@@ -8,6 +8,7 @@
 import { Group, NumberInput, Stack, Text, TextInput } from '@mantine/core';
 
 import { removePermanentSource, removeSourceEntry, updateSources } from '@/state/actions/bonuses';
+import { hallOfFameAgainstPlayers } from '@/state/derive';
 import type { Profile, ProfileSources } from '@/state/schema';
 
 import { BonusKeyGrid } from './BonusKeyGrid';
@@ -26,6 +27,17 @@ export interface FreeFormProps {
   onClose: () => void;
 }
 
+/** The line under a Hall of Fame field: what its total adds against other players. */
+function againstPlayersNote(total: number | undefined, against: number | undefined): string {
+  const said =
+    total === undefined
+      ? '—'
+      : against === undefined
+        ? 'no level gives this total'
+        : `+${String(against)}% more`;
+  return `Prime Arena, against players: ${said}`;
+}
+
 /** One of the eight builtin permanent editors, or a permanent row you added yourself. */
 export function PermanentSheet({ profile, entryId, summary, onClose }: FreeFormProps & { entryId: string }) {
   const entry = profile.sources.permanent.find((candidate) => candidate.id === entryId);
@@ -40,6 +52,9 @@ export function PermanentSheet({ profile, entryId, summary, onClose }: FreeFormP
   };
 
   const scope = entry.builtin === undefined ? undefined : PERMANENT_SCOPE[entry.builtin];
+
+  // The Hall of Fame's fields each say what their total also gives in the Prime Arena.
+  const against = entry.builtin === 'hallOfFame' ? hallOfFameAgainstPlayers(entry) : undefined;
 
   return (
     <SourceSheet
@@ -76,6 +91,12 @@ export function PermanentSheet({ profile, entryId, summary, onClose }: FreeFormP
           value={readBonusValues(entry)}
           {...(scope === undefined ? {} : { scope })}
           allowNegative={entry.builtin === 'customization'}
+          {...(against === undefined
+            ? {}
+            : {
+                describe: (bucket, key) =>
+                  key === 'army' ? againstPlayersNote(entry[bucket].army, against[bucket]?.army) : undefined,
+              })}
           onChange={(next) => {
             patch((current) => applyBonusValues(current, next));
           }}

@@ -23,9 +23,10 @@ exports of the game's own data (see [Artifacts](#artifacts-artifactsjson),
 [Capacities](#capacities-capacitiesjson) and [Talents](#talents-talentsjson)).
 
 Player-versus-player values (everything the game labels "against players") are **not** kept: Pyrrhic is an
-epic-monster calculator and PvP is out of scope. The exceptions: **artifact**, **dragon** and **title** strength
-and health against other players are kept, marked `againstPlayers`, and apply in Prime Arena only. The march
-calculator ignores them. In the Arena a title counts that part alone, never its plain bonus.
+epic-monster calculator and PvP is out of scope. The exceptions: **artifact**, **dragon**, **title** and **Hall of
+Fame** strength and health against other players are kept, marked `againstPlayers`, and apply in Prime Arena only.
+The march calculator ignores them. In the Arena a title counts that part alone, never its plain bonus; the Hall of
+Fame counts both.
 
 ## The tables
 
@@ -136,7 +137,10 @@ tech speed and hero leadership, so it carries no army bonus; 800 (strength) and 
 `research.json` holds every tech that changes army strength, army health or a monster race's "strike two squads"
 chance: 52 of Army modernization, 28 of Monsters boost, 20 clan technologies (the game's Allies branch) and the
 2 army lines of the captains' Hall of Fame. `levels[n - 1]` is level `n`: the game's `effectId` (what a battle
-report names) and the total bonus at that level, on the app's bonus keys. A unit list is a scope only when its member
+report names) and the total bonus at that level, on the app's bonus keys. What a tech gives against other players
+(800 and 801, on top of the army figure and higher than it from the upper levels) is the level's `againstPlayers`.
+A profile stores only the Hall of Fame's army totals: each rises with every level, so the total names the level and
+the Arena reads the against-players figure from it (`hallOfFameAgainstPlayers`); a total no level gives adds none. A unit list is a scope only when its member
 ids are exactly a known list (`scripts/game-unit-lists.ts`). A stat or branch the converter does not know and that
 could change an army figure stops the build, naming the tech; stats left out are counted by name in the fetch output.
 

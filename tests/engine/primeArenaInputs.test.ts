@@ -133,9 +133,9 @@ describe('primeArenaInputs', () => {
     expect(totals.strength.mounted).toBe(60);
     expect(totals.health.mounted).toBe(50);
     expect(totals.strength.melee).toBe(60);
-    // dragon 7 + Hall of Fame 4; clan technologies and custom are out
-    expect(totals.strength.army).toBe(11);
-    expect(totals.health.army).toBe(8);
+    // dragon 7 + Hall of Fame 4 and 4 more against players; clan technologies and custom are out
+    expect(totals.strength.army).toBe(15);
+    expect(totals.health.army).toBe(11); // dragon 5 + Hall of Fame 3 and 3
     // talents come from the rank table, not from the typed Hero Talents row
     expect(totals.strength.specialist).toBe(1);
   });
@@ -173,7 +173,7 @@ describe('primeArenaInputs', () => {
     const out = primeArenaInputs(base({ profile, setup }));
     expect(out.sources.map((s) => s.kind)).not.toContain('custom');
     expect(out.sources.map((s) => s.kind)).not.toContain('title');
-    expect(out.totals.strength.army).toBe(11);
+    expect(out.totals.strength.army).toBe(15);
   });
 
   it('counts artifact bonuses against other players, in the same bracket as the others', () => {
@@ -184,8 +184,8 @@ describe('primeArenaInputs', () => {
     ];
     const setup = squad({ artifacts: ['crown', 'blades'] });
     const { totals } = primeArenaInputs(base({ profile, setup }));
-    expect(totals.strength.army).toBe(11 + 71 + 42); // dragon and Hall of Fame, then the two artifacts
-    expect(totals.health.army).toBe(8 + 71 + 42);
+    expect(totals.strength.army).toBe(15 + 71 + 42); // dragon and Hall of Fame, then the two artifacts
+    expect(totals.health.army).toBe(11 + 71 + 42);
     expect(totals.special.strikeTwoSquadsChance).toBe(1.1);
 
     // The calculator reads the same artifacts without what they give against other players.
@@ -258,15 +258,15 @@ describe('primeArenaInputs', () => {
     );
     const { totals } = primeArenaInputs(base({ profile }));
     expect(totals.strength.melee).toBe(60 + 5); // equipment + Monuments
-    expect(totals.health.army).toBe(8 + 2); // dragon + Hall of Fame + Monuments
+    expect(totals.health.army).toBe(11 + 2); // dragon + Hall of Fame + Monuments
     expect(totals.health.mounted).toBe(50 + 6); // captain + Personal Technologies
-    expect(totals.strength.army).toBe(11 + 3);
+    expect(totals.strength.army).toBe(15 + 3);
     const off = primeArenaInputs(
       base({ profile, toggles: { monuments: false, personalTechnologies: false } }),
     );
     expect(off.totals.strength.melee).toBe(60);
     expect(off.totals.health.mounted).toBe(50);
-    expect(off.totals.strength.army).toBe(11);
+    expect(off.totals.strength.army).toBe(15);
   });
 
   /** The account with its Army Modernization, Monsters Boost and other Arena bonus rows typed. */

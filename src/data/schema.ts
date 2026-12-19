@@ -371,6 +371,9 @@ export const researchSchema = z.strictObject({
         health: bonusMapSchema.optional(),
         strength: bonusMapSchema.optional(),
         special: specialMapSchema.optional(),
+        againstPlayers: z
+          .strictObject({ health: bonusMapSchema.optional(), strength: bonusMapSchema.optional() })
+          .optional(),
       }),
     )
     .min(1),

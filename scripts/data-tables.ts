@@ -261,9 +261,17 @@ const SHAPES: Record<TableFile, (value: Json) => Json> = {
   },
   'research.json': (value) => {
     const out = order(value, ['id', 'name', 'tree', 'group', 'levels']) as JsonObject;
-    out.levels = (out.levels as Json[]).map((level) =>
-      order(contribution(level), ['effectId', 'health', 'strength', 'special']),
-    );
+    out.levels = (out.levels as Json[]).map((level) => {
+      const row = order(contribution(level), [
+        'effectId',
+        'health',
+        'strength',
+        'special',
+        'againstPlayers',
+      ]) as JsonObject;
+      if ('againstPlayers' in row) row.againstPlayers = contribution(row.againstPlayers as Json);
+      return row;
+    });
     return out;
   },
   'itemsKnown.json': (value) => order(value, ['artifacts', 'equipment', 'captains']),

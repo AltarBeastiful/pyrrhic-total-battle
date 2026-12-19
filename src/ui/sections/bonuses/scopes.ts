@@ -8,8 +8,8 @@
  * - Monsters Boost: the four races, strength and health, and "strike two squads" per race. The
  *   "chance to block a strike" lines have no special key yet.
  *
- * - Hall of Fame: Army strength and Army health. Its third line, health against players, is not
- *   modelled: battles here are against monsters and crypts.
+ * - Hall of Fame: Army strength and Army health. What each also gives against other players is read from the
+ *   typed total (`hallOfFameAgainstPlayers`), not typed.
  *
  * - Other Arena bonus (B-46): what the game counts in the arena and the app has no source for, army only.
  *

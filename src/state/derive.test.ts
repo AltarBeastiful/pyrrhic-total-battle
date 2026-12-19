@@ -547,6 +547,37 @@ describe('resolveSources — artifacts', () => {
   });
 });
 
+describe('Hall of Fame against other players', () => {
+  // The top level: 250 % army, and 360 % more against other players. A total between two levels names none.
+  const hallOn = (marchType: SetupMarchType, figures: { strength: number; health: number }) => {
+    const { profile, setup } = fixture();
+    for (const row of profile.sources.permanent) {
+      if (row.builtin !== 'hallOfFame' && row.builtin !== 'monuments') continue;
+      row.strength = { army: figures.strength };
+      row.health = { army: figures.health };
+    }
+    const sources = resolveSources(profile, { ...setup, marchType });
+    const of = (builtin: string) => {
+      const row = profile.sources.permanent.find((p) => p.builtin === builtin)!;
+      const source = sourceById(sources, `permanent:${row.id}`)!;
+      return [source.strength?.army, source.health?.army];
+    };
+    return { hall: of('hallOfFame'), monuments: of('monuments') };
+  };
+
+  it('counts in the Arena only, added to the army figure, for Hall of Fame alone', () => {
+    const top = { strength: 250, health: 250 };
+    for (const marchType of ['unspecified', 'solo', 'group', 'epic'] as const) {
+      expect(hallOn(marchType, top).hall).toEqual([250, 250]);
+    }
+    expect(hallOn('arena', top)).toEqual({ hall: [610, 610], monuments: [250, 250] });
+  });
+
+  it('counts nothing for a typed total no level gives', () => {
+    expect(hallOn('arena', { strength: 249, health: 250 }).hall).toEqual([249, 610]);
+  });
+});
+
 describe('events', () => {
   it("overrides the enemy formation and adds the event's strength", () => {
     const { profile, setup } = fixture();

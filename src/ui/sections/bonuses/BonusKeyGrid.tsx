@@ -44,6 +44,8 @@ export interface BonusKeyGridProps {
   scope?: BonusKeyScope;
   /** Health and strength fields accept a negative figure: a correction for a total the game screens do not explain. */
   allowNegative?: boolean;
+  /** A line under one field, saying what its figure also gives. */
+  describe?: (bucket: 'health' | 'strength', key: BonusKey) => string | undefined;
 }
 
 /** Sets or clears one key; an empty field removes the key instead of storing a 0. */
@@ -58,7 +60,7 @@ function setKey<K extends string>(
   return next;
 }
 
-export function BonusKeyGrid({ value, onChange, scope, allowNegative = false }: BonusKeyGridProps) {
+export function BonusKeyGrid({ value, onChange, scope, allowNegative = false, describe }: BonusKeyGridProps) {
   const shown = <K extends string>(
     all: readonly K[],
     allowed: readonly K[] | undefined,
@@ -70,6 +72,7 @@ export function BonusKeyGrid({ value, onChange, scope, allowNegative = false }: 
       key={`${bucket}-${key}`}
       label={`${BONUS_LABELS[key]} ${bucket}`}
       leftSection={<Glyph kind={BONUS_KEY_GLYPHS[key]} />}
+      description={describe?.(bucket, key)}
       allowEmpty
       allowDecimal
       allowNegative={allowNegative}

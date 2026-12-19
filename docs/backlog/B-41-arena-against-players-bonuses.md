@@ -22,6 +22,11 @@ A title's strength and health against other players count in Prime Arena only, b
 own Titles fold with those titles alone; a title's plain bonus never counts there. The march lists titles that
 only give something against players under "Against other players, not counted".
 
+## Hall of Fame (2026-12-19, owner approved)
+
+Hall of Fame 800 and 801 also give army strength and health against other players: counted in Prime Arena only, on
+top of the army figure, read from the typed or imported total. The form says it under each field.
+
 ## Acceptance criteria
 
 - [ ] The converter carries the against-other-players level and star effects, marked as such.
