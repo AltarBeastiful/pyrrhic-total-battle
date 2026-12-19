@@ -36,6 +36,7 @@ const served: Record<string, string> = {
   [`${BASE}/latest.json`]: 'latest',
   [`${BASE}/datasets/equipment/latest.json`]: 'equipment',
   [`${BASE}/datasets/customizations/latest.json`]: 'customizations',
+  [`${BASE}/datasets/talents/latest.json`]: 'talents',
 };
 const requested: string[] = [];
 const get = async (url: string): Promise<unknown> => {
@@ -164,13 +165,14 @@ describe('customizations', () => {
 });
 
 describe('the fetch', () => {
-  it('reads the index and the two datasets with GET and nothing else', async () => {
+  it('reads the index and the three datasets with GET and nothing else', async () => {
     requested.length = 0;
     await fetchGameData({ base: BASE, get, scopes: SCOPES });
     expect(requested).toEqual([
       `${BASE}/latest.json`,
       `${BASE}/datasets/equipment/latest.json`,
       `${BASE}/datasets/customizations/latest.json`,
+      `${BASE}/datasets/talents/latest.json`,
     ]);
   });
 
@@ -179,7 +181,7 @@ describe('the fetch', () => {
     expect(version).toEqual({
       build: '2026-01-01-ffffffffffff',
       hash: 'f'.repeat(64),
-      schemas: { customizations: 2, equipment: 1 },
+      schemas: { customizations: 2, equipment: 1, talents: 1 },
     });
   });
 
@@ -194,6 +196,64 @@ describe('the fetch', () => {
     );
   });
 
+  it('builds research and the known ids from the talents dataset, matched by exact unit ids', async () => {
+    const data = await fetchGameData({ base: BASE, get, scopes: SCOPES });
+    expect(data.research).toEqual([
+      {
+        id: 1701,
+        name: 'Invented guardsmen strength',
+        tree: 'Army modernization',
+        group: 'armyModernization',
+        levels: [{ effectId: 17010, strength: { guardsmen: 0.5 } }],
+      },
+    ]);
+    expect(data.researchKnown).toEqual({
+      quiet: [802, 6000],
+      noScope: [{ id: 1706, units: [3] }],
+      elsewhere: [],
+      clanFort: [],
+    });
+    expect(data.researchReport.dropped).toEqual({ BUILDING_UPGRADE_SPEED: 1, HERO_LEADERSHIP: 1 });
+  });
+
+  it('refuses a talents dataset from another origin, another schema or another hash', async () => {
+    const changed =
+      (change: (answer: Record<string, unknown>) => Record<string, unknown>): typeof get =>
+      async (url) => {
+        const answer = (await get(url)) as Record<string, unknown>;
+        return url.endsWith('/datasets/talents/latest.json') ? change(answer) : answer;
+      };
+    await expect(
+      fetchGameData({
+        base: BASE,
+        get: changed((answer) => ({ ...answer, schema_version: 2 })),
+        scopes: SCOPES,
+      }),
+    ).rejects.toThrow(/talents.*schema 2.*knows 1/s);
+    await expect(
+      fetchGameData({
+        base: BASE,
+        get: changed((answer) => ({ ...answer, game_data: 'e'.repeat(64) })),
+        scopes: SCOPES,
+      }),
+    ).rejects.toThrow(/talents.*another game-data hash/);
+    const elsewhere: typeof get = async (url) => {
+      const answer = (await get(url)) as { datasets?: Record<string, { url: string }> };
+      if (!url.endsWith('/latest.json') || url.includes('/datasets/') || answer.datasets === undefined)
+        return answer;
+      return {
+        ...answer,
+        datasets: {
+          ...answer.datasets,
+          talents: { ...answer.datasets['talents'], url: 'https://other.invalid/talents.json' },
+        },
+      };
+    };
+    await expect(fetchGameData({ base: BASE, get: elsewhere, scopes: SCOPES })).rejects.toThrow(
+      /talents.*other\.invalid/,
+    );
+  });
+
   it('writes the same bytes on a second run', async () => {
     const { writeGameData } = await import('../../scripts/data-fetch.ts');
     const run = async () => {
@@ -204,14 +264,17 @@ describe('the fetch', () => {
       );
       await writeGameData(await fetchGameData({ base: BASE, get, scopes: SCOPES }), dir);
       return Promise.all(
-        ['equipment.json', 'customizations.json', 'version.json'].map((file) =>
-          readFile(path.join(dir, file), 'utf8'),
+        ['equipment.json', 'customizations.json', 'research.json', 'researchKnown.json', 'version.json'].map(
+          (file) => readFile(path.join(dir, file), 'utf8'),
         ),
       );
     };
     const first = await run();
     expect(first[0]).toContain('"id": 4002');
-    expect(first[2]).toContain('2026-01-01-ffffffffffff');
+    expect(first[2]).toContain('"id": 1701');
+    expect(first[3]).toContain('"quiet"');
+    expect(first[4]).toContain('2026-01-01-ffffffffffff');
+    expect(first[4]).toContain('"talents": 1');
     expect(await run()).toEqual(first);
   });
 });

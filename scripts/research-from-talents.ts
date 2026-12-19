@@ -1,0 +1,246 @@
+/**
+ * Research built from the crypts server's hosted `talents` dataset (B-95, B-91 phase 2). It replaces the hand-built
+ * `research-convert.ts` (see that file): the dataset is read the way the game writes it, tech by tech, and nothing
+ * is typed by hand.
+ *
+ * Per level a tech carries an effect id and coefficients: the stat, the unit ids it acts on, and B, which is
+ * 10000 plus one ten-thousandth per percent point (10050 is +0.5 %). A figure is matched by its effect (stat and
+ * exact unit ids), never by the tech's name: the Hall of Fame row labelled "Melee units' strength I" (802) acts on
+ * building speed, tech speed and hero leadership, so it carries no army bonus.
+ *
+ * Besides the rows (`research.json`) the build says what else the game knows, as ids only (`researchKnown.json`):
+ * quiet techs (no army effect, such as Monsters III and IV), techs with an army effect on a unit list the app has
+ * no scope for (scouts, fortifications), techs whose army effect counts elsewhere or in another realm, and the
+ * Clan Capital / Clan Fort techs with their level. The import uses it to tell a gap from a quiet line (B-96).
+ *
+ * A stat, a branch or an effect the converter does not know and that could change an army figure throws, naming
+ * the tech, so a changed game cannot slip through as a wrong table.
+ */
+import type {
+  BonusKey,
+  ResearchGroup,
+  ResearchKnown,
+  ResearchLevel,
+  ResearchRecord,
+  SpecialKey,
+} from '../src/data/types.ts';
+
+/** The branches that fill the table. Branch 10 has no name in the dataset: it is the captains' Hall of Fame. */
+const BRANCHES: Record<number, { tree: string; group: ResearchGroup }> = {
+  6: { tree: 'Army modernization', group: 'armyModernization' },
+  10: { tree: 'Hall of Fame', group: 'hallOfFame' },
+  13: { tree: 'Allies', group: 'clan' },
+  16: { tree: 'Monsters boost', group: 'monstersBoost' },
+};
+
+/** VIP: its army figures are `vip.json`. */
+const VIP_BRANCH = 0;
+/** The clan's Fortifications branch: its army figures count for reinforcements and fortifications only. */
+const CLAN_FORT_BRANCH = 22;
+/** The first Clan Capital level the Fortifications branch holds; each repeat of a name is the next level. */
+const FIRST_FORT_LEVEL = 3;
+/** The hero-ability trees are `talents.json`, not research. */
+const HERO_TYPE = 'heroAbility';
+
+const ARMY_STATS = new Set(['UNIT_POWER', 'UNIT_HEALTH', 'UNIT_DOUBLE_TURN_PROBABILITY', 'UNIT_CRIT']);
+/** Unit stats that change no figure the app totals: against players, damage blocking, load, march time. */
+const IGNORED_UNIT_STATS = new Set([
+  'UNIT_BLOCK_PROBABILITY',
+  'UNIT_HEALTH_PVP',
+  'UNIT_LOAD_CAPACITY',
+  'UNIT_MAX_MARCH_TIME',
+  'UNIT_POWER_PVP',
+]);
+
+const TWO_SQUADS: Partial<Record<BonusKey, SpecialKey>> = {
+  beast: 'beastsStrikeTwoSquadsChance',
+  elemental: 'elementalsStrikeTwoSquadsChance',
+  dragon: 'dragonsStrikeTwoSquadsChance',
+  giant: 'giantsStrikeTwoSquadsChance',
+};
+
+interface Coeff {
+  typeName: string;
+  affectedIds: number[] | null;
+  condition: string | null;
+  A: number;
+  B: number;
+  C: number;
+}
+interface Tech {
+  id: number;
+  name: string;
+  levels: { level: number; effectId: number; effect: { coeffs: Coeff[] } }[];
+}
+interface Branch {
+  id: number;
+  type?: string | null;
+  techs: Tech[];
+}
+/** The `talents` dataset as the server serves it: an envelope around the game's tech branches. */
+export interface TalentsDataset {
+  dataset: string;
+  schema_version: number;
+  game_data: string;
+  data: { branches: Branch[] };
+}
+
+/** What a tech carried that the table has no place for. `units` is the member count of the unit list. */
+export interface UnplacedFigure {
+  id: number;
+  name: string;
+  stat: string;
+  units: number;
+}
+
+export interface ResearchBuild {
+  rows: ResearchRecord[];
+  known: ResearchKnown;
+  /** Army figures left out because their unit list is no scope the app knows, on techs that are rows too. */
+  unplaced: UnplacedFigure[];
+  /** Stats left out because they change no army figure, counted by name (coefficients). */
+  dropped: Record<string, number>;
+}
+
+/** A unit list known by its exact member ids (as `data-fetch.ts` keys its scopes), and the scope key it is. */
+export type ScopeTable = Record<string, BonusKey>;
+
+/** The identity of a unit list: its member ids, sorted, without repeats. */
+const memberKey = (units: readonly number[]): string => [...new Set(units)].sort((a, b) => a - b).join(',');
+
+function fail(tech: Tech, why: string): never {
+  throw new Error(`research ${tech.id} (${tech.name}): ${why}`);
+}
+
+const unitsOf = (coeff: Coeff): number[] => coeff.affectedIds ?? [];
+
+/** The figures of one level the app totals, and the figures on a unit list it has no scope for. */
+function convertLevel(
+  tech: Tech,
+  coeffs: Coeff[],
+  scopes: ScopeTable,
+  unplaced: Map<string, UnplacedFigure>,
+): Omit<ResearchLevel, 'effectId'> {
+  const out: Omit<ResearchLevel, 'effectId'> = {};
+  for (const coeff of coeffs) {
+    const { typeName, condition, A, B, C } = coeff;
+    if (!ARMY_STATS.has(typeName)) continue;
+    if (typeName === 'UNIT_CRIT') fail(tech, `unknown stat ${typeName}`);
+    const ids = unitsOf(coeff);
+    if (ids.length === 0) fail(tech, `${typeName} names no units`);
+    if (condition !== 'Enabled()' || A !== 0) fail(tech, `${typeName} has a condition or an offset`);
+    const key = scopes[memberKey(ids)];
+    if (key === undefined) {
+      unplaced.set(`${typeName}:${ids.length}`, {
+        id: tech.id,
+        name: tech.name,
+        stat: typeName,
+        units: ids.length,
+      });
+      continue;
+    }
+    if (typeName === 'UNIT_DOUBLE_TURN_PROBABILITY') {
+      const special = TWO_SQUADS[key];
+      if (special === undefined || B !== 0) fail(tech, 'strike two squads of an unknown shape');
+      // C counts tenths of a percent: 5 is +0.5 %.
+      out.special = { ...out.special, [special]: C / 10 };
+    } else {
+      if (C !== 0) fail(tech, `${typeName} has a scale`);
+      const stat = typeName === 'UNIT_POWER' ? 'strength' : 'health';
+      // B is 10000 plus one ten-thousandth per percent point: 10050 is +0.5 %.
+      out[stat] = { ...out[stat], [key]: (B - 10000) / 100 };
+    }
+  }
+  return out;
+}
+
+const shape = (level: Omit<ResearchLevel, 'effectId'>): string =>
+  JSON.stringify(level, (_, value: unknown) => (typeof value === 'number' ? 0 : value));
+
+const byId = <T extends { id: number }>(a: T, b: T): number => a.id - b.id;
+
+/** Reads the dataset into research rows, the ids the game knows, and a count of what was left out. */
+export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): ResearchBuild {
+  const rows: ResearchRecord[] = [];
+  const known: ResearchKnown = { quiet: [], noScope: [], elsewhere: [], clanFort: [] };
+  const unplacedAll: UnplacedFigure[] = [];
+  const dropped: Record<string, number> = {};
+  const seenIds = new Set<number>();
+
+  for (const branch of dataset.data.branches) {
+    if (branch.type === HERO_TYPE) continue;
+    const place = BRANCHES[branch.id];
+    const fortLevels = new Map<string, number>();
+    for (const tech of [...branch.techs].sort(byId)) {
+      if (seenIds.has(tech.id)) fail(tech, `appears in two branches`);
+      seenIds.add(tech.id);
+      tech.levels.forEach((level, index) => {
+        if (level.level !== index + 1) fail(tech, `level ${level.level} out of place`);
+      });
+
+      for (const level of tech.levels) {
+        for (const { typeName } of level.effect.coeffs) {
+          if (ARMY_STATS.has(typeName)) continue;
+          if (typeName.startsWith('UNIT_') && !IGNORED_UNIT_STATS.has(typeName))
+            fail(tech, `unknown stat ${typeName}`);
+          dropped[typeName] = (dropped[typeName] ?? 0) + 1;
+        }
+      }
+      const armyCoeffs = tech.levels.flatMap((level) =>
+        level.effect.coeffs.filter(({ typeName }) => ARMY_STATS.has(typeName)),
+      );
+
+      if (branch.id === CLAN_FORT_BRANCH && tech.name.includes('%level%')) {
+        const repeat = fortLevels.get(tech.name) ?? 0;
+        fortLevels.set(tech.name, repeat + 1);
+        known.clanFort.push({ id: tech.id, level: FIRST_FORT_LEVEL + repeat });
+        continue;
+      }
+      if (armyCoeffs.length === 0) {
+        known.quiet.push(tech.id);
+        continue;
+      }
+      if (branch.id === VIP_BRANCH) {
+        known.elsewhere.push(tech.id);
+        continue;
+      }
+      if (place === undefined) {
+        // Outside the branches that fill the table: an army figure counts only if it is for another realm.
+        if (armyCoeffs.every(({ condition }) => condition !== 'Enabled()')) {
+          known.elsewhere.push(tech.id);
+          continue;
+        }
+        fail(tech, `an army bonus in branch ${branch.id}, which has no group`);
+      }
+
+      const unplaced = new Map<string, UnplacedFigure>();
+      const levels = tech.levels.map((level) => ({
+        effectId: level.effectId,
+        ...convertLevel(tech, level.effect.coeffs, scopes, unplaced),
+      }));
+      const shapes = new Set(levels.map(({ effectId: _, ...figures }) => shape(figures)));
+      if (shapes.size > 1) fail(tech, 'its levels change different stats');
+      const placed = !shapes.has('{}');
+      unplacedAll.push(...unplaced.values());
+      if (!placed) {
+        known.noScope.push({
+          id: tech.id,
+          units: [...new Set([...unplaced.values()].map(({ units }) => units))].sort((a, b) => a - b),
+        });
+        continue;
+      }
+      rows.push({ id: tech.id, name: tech.name, ...place, levels });
+    }
+  }
+
+  known.quiet.sort((a, b) => a - b);
+  known.elsewhere.sort((a, b) => a - b);
+  known.noScope.sort(byId);
+  known.clanFort.sort(byId);
+  return {
+    rows: rows.sort(byId),
+    known,
+    unplaced: unplacedAll.sort((a, b) => a.id - b.id || a.stat.localeCompare(b.stat)),
+    dropped: Object.fromEntries(Object.entries(dropped).sort(([a], [b]) => a.localeCompare(b))),
+  };
+}

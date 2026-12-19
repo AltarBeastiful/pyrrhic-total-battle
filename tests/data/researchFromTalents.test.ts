@@ -1,0 +1,365 @@
+/**
+ * Research rebuilt from the hosted `talents` dataset (B-95). The tests read INVENTED datasets shaped like the
+ * server's answer; nothing here calls the server. The one table-driven test rebuilds every research row we
+ * already had from a dataset made out of that row, and the result must equal the row to the unit.
+ * When a local copy of the hosted dataset is named by `HOSTED_TALENTS`, the committed tables are rebuilt from it.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+
+import { describe, expect, it } from 'vitest';
+
+import { SCOPES } from '../../scripts/data-fetch.ts';
+import { SCOPE_UNITS } from '../../scripts/game-unit-lists.ts';
+import { convertTalents, type TalentsDataset } from '../../scripts/research-from-talents.ts';
+import { research, researchKnown } from '../../src/data/index.ts';
+import { validateTable } from '../../src/data/schema.ts';
+import type { BonusKey, ResearchGroup, ResearchRecord } from '../../src/data/types.ts';
+
+const unitsOf = (key: BonusKey): number[] => [...SCOPE_UNITS[key as keyof typeof SCOPE_UNITS]];
+const range = (first: number, length: number) => Array.from({ length }, (_, i) => first + i);
+const SCOUTS = range(26, 14);
+
+interface Coeff {
+  typeName: string;
+  affectedIds: number[];
+  condition: string;
+  A: number;
+  B: number;
+  C: number;
+}
+const coeff = (
+  typeName: string,
+  affectedIds: number[],
+  B: number,
+  C = 0,
+  condition = 'Enabled()',
+): Coeff => ({
+  typeName,
+  affectedIds,
+  condition,
+  A: 0,
+  B,
+  C,
+});
+const tech = (id: number, name: string, ...levels: Coeff[][]) => techWith(id, name, levels, []);
+const techWith = (id: number, name: string, levels: Coeff[][], effectIds: number[]) => ({
+  id,
+  name,
+  maxLevel: levels.length,
+  levels: levels.map((coeffs, i) => {
+    const effectId = effectIds[i] ?? id * 100 + i;
+    return { level: i + 1, effectId, effect: { id: effectId, coeffs } };
+  }),
+});
+const branch = (id: number, techs: ReturnType<typeof tech>[], type: string | null = 'tech') => ({
+  id,
+  type,
+  techs,
+});
+const dataset = (...branches: ReturnType<typeof branch>[]): TalentsDataset => ({
+  dataset: 'talents',
+  schema_version: 1,
+  game_data: 'f'.repeat(64),
+  data: { branches },
+});
+
+const build = (...branches: ReturnType<typeof branch>[]) => convertTalents(dataset(...branches), SCOPES);
+
+// ---- Every existing research row, rebuilt from a dataset made out of it ----------------------------
+const BRANCH_OF: Record<ResearchGroup, number> = {
+  armyModernization: 6,
+  hallOfFame: 10,
+  clan: 13,
+  monstersBoost: 16,
+};
+const TWO_SQUAD_SCOPE: Record<string, BonusKey> = {
+  beastsStrikeTwoSquadsChance: 'beast',
+  elementalsStrikeTwoSquadsChance: 'elemental',
+  dragonsStrikeTwoSquadsChance: 'dragon',
+  giantsStrikeTwoSquadsChance: 'giant',
+};
+
+/** The dataset's tech for a row: B is 10000 plus one ten-thousandth per percent point. */
+function techOf(row: ResearchRecord) {
+  return techWith(
+    row.id,
+    row.name,
+    row.levels.map((level) => [
+      ...Object.entries(level.strength ?? {}).map(([key, pct]) =>
+        coeff('UNIT_POWER', unitsOf(key as BonusKey), Math.round(10000 + pct * 100)),
+      ),
+      ...Object.entries(level.health ?? {}).map(([key, pct]) =>
+        coeff('UNIT_HEALTH', unitsOf(key as BonusKey), Math.round(10000 + pct * 100)),
+      ),
+      ...Object.entries(level.special ?? {}).map(([key, pct]) =>
+        coeff(
+          'UNIT_DOUBLE_TURN_PROBABILITY',
+          unitsOf(TWO_SQUAD_SCOPE[key] as BonusKey),
+          0,
+          Math.round(pct * 10),
+        ),
+      ),
+    ]),
+    row.levels.map((level) => level.effectId),
+  );
+}
+
+describe('the rows we already had', () => {
+  it('covers every group, so the table-driven test leaves nothing out', () => {
+    expect(new Set(research.map((row) => row.group))).toEqual(new Set(Object.keys(BRANCH_OF)));
+  });
+
+  it.each(research.map((row) => [`${row.id} ${row.name}`, row] as const))(
+    '%s: the per-level bonus equals the old one to the unit',
+    (_, row) => {
+      const { rows } = build(branch(BRANCH_OF[row.group], [techOf(row)]));
+      expect(rows).toEqual([row]);
+    },
+  );
+
+  it('rebuilds the whole committed table from the whole fixture, and nothing else is a row', () => {
+    const branches = Object.entries(BRANCH_OF).map(([group, id]) =>
+      branch(id, research.filter((row) => row.group === group).map(techOf)),
+    );
+    expect(build(...branches).rows).toEqual(research);
+  });
+});
+
+describe('matching by effect, never by name', () => {
+  const hall = (id: number, name: string, ...stats: [string, number[], number][]) =>
+    tech(
+      id,
+      name,
+      stats.map(([stat, units, B]) => coeff(stat, units, B)),
+    );
+
+  it('keeps 800 strength and 801 health, and gives 802 (building speed, tech speed, leadership) no army bonus', () => {
+    const army = unitsOf('army');
+    const result = build(
+      branch(
+        10,
+        [
+          hall(800, "Ranged units' strength I", ['UNIT_POWER', army, 10050], ['HERO_MASTERY', [], 10010]),
+          hall(801, "Mounted units' strength I", ['UNIT_HEALTH', army, 10050], ['HERO_DOMINANCE', [], 10010]),
+          hall(
+            802,
+            "Melee units' strength I",
+            ['BUILDING_UPGRADE_SPEED', [], 10010],
+            ['FACTORY_TECH_SPEED', [], 10010],
+            ['HERO_LEADERSHIP', [], 10010],
+          ),
+        ],
+        null,
+      ),
+    );
+    expect(result.rows.map((row) => row.id)).toEqual([800, 801]);
+    expect(result.rows[0]?.levels).toEqual([{ effectId: 80000, strength: { army: 0.5 } }]);
+    expect(result.rows[1]?.levels).toEqual([{ effectId: 80100, health: { army: 0.5 } }]);
+    expect(result.known.quiet).toContain(802);
+  });
+
+  it('reads B as one ten-thousandth per level: 10050 is +0.5 %, 10033 is +0.33 %', () => {
+    const { rows } = build(
+      branch(6, [
+        tech(
+          1,
+          'Melee',
+          [coeff('UNIT_POWER', unitsOf('melee'), 10050)],
+          [coeff('UNIT_POWER', unitsOf('melee'), 10083)],
+        ),
+        tech(2, 'Melee 2', [coeff('UNIT_POWER', unitsOf('melee'), 10033)]),
+      ]),
+    );
+    expect(rows[0]?.levels.map((level) => level.strength)).toEqual([{ melee: 0.5 }, { melee: 0.83 }]);
+    expect(rows[1]?.levels[0]?.strength).toEqual({ melee: 0.33 });
+  });
+});
+
+describe('what the game knows besides the rows', () => {
+  it('knows a tech whose effect is empty and carries nothing: Monsters III and IV', () => {
+    const { rows, known } = build(
+      branch(15, [tech(6000, 'Monsters III', []), tech(5000, 'Monsters IV', [])]),
+    );
+    expect(rows).toEqual([]);
+    expect(known.quiet).toEqual([5000, 6000]);
+  });
+
+  it('knows a tech with only economy stats as quiet, and counts the stats it left out by name', () => {
+    const { known, dropped } = build(
+      branch(3, [
+        tech(10, 'Farms', [coeff('MINE_PRODUCTION_SPEED', [2], 10100), coeff('STORAGE_BOOST', [], 10100)]),
+        tech(11, 'More farms', [coeff('MINE_PRODUCTION_SPEED', [2], 10200)]),
+      ]),
+    );
+    expect(known.quiet).toEqual([10, 11]);
+    expect(dropped).toEqual({ MINE_PRODUCTION_SPEED: 2, STORAGE_BOOST: 1 });
+  });
+
+  it('counts a unit list with no scope key, with its member count, and does not drop it silently', () => {
+    const result = build(
+      branch(6, [
+        tech(1706, "Scouts' strength I", [coeff('UNIT_POWER', SCOUTS, 10100)]),
+        tech(1711, "Scouts' health I", [coeff('UNIT_HEALTH', SCOUTS, 10100)]),
+      ]),
+    );
+    expect(result.rows).toEqual([]);
+    expect(result.known.noScope).toEqual([
+      { id: 1706, units: [14] },
+      { id: 1711, units: [14] },
+    ]);
+    expect(result.unplaced).toEqual([
+      { id: 1706, name: "Scouts' strength I", stat: 'UNIT_POWER', units: 14 },
+      { id: 1711, name: "Scouts' health I", stat: 'UNIT_HEALTH', units: 14 },
+    ]);
+  });
+
+  it('reports a figure on no-scope units even when the tech also has a row figure', () => {
+    const { rows, known, unplaced } = build(
+      branch(6, [
+        tech(7, 'Mixed', [coeff('UNIT_POWER', unitsOf('melee'), 10100), coeff('UNIT_POWER', SCOUTS, 10100)]),
+      ]),
+    );
+    expect(rows.map((row) => row.id)).toEqual([7]);
+    expect(rows[0]?.levels[0]).toEqual({ effectId: 700, strength: { melee: 1 } });
+    expect(known.noScope).toEqual([]);
+    expect(unplaced).toEqual([{ id: 7, name: 'Mixed', stat: 'UNIT_POWER', units: 14 }]);
+  });
+
+  it('never confuses two lists with the same size and ends: one swapped member is no scope', () => {
+    const ranged = unitsOf('ranged');
+    const lookalike = [...ranged.slice(0, 10), 99999, ...ranged.slice(11)];
+    expect(lookalike).toHaveLength(ranged.length);
+    expect([lookalike[0], lookalike.at(-1)]).toEqual([ranged[0], ranged.at(-1)]);
+    const result = build(
+      branch(6, [
+        tech(1, 'Real ranged', [coeff('UNIT_POWER', ranged, 10100)]),
+        tech(2, 'Lookalike', [coeff('UNIT_POWER', lookalike, 10100)]),
+      ]),
+    );
+    expect(result.rows.map((row) => row.id)).toEqual([1]);
+    expect(result.known.noScope).toEqual([{ id: 2, units: [ranged.length] }]);
+  });
+
+  it('knows VIP, and another realm only, as counted elsewhere', () => {
+    const { rows, known } = build(
+      branch(0, [tech(1000, 'VIP', [coeff('UNIT_POWER', unitsOf('army'), 10100)])], null),
+      branch(9, [
+        tech(9000, 'Skylands', [coeff('UNIT_POWER', unitsOf('ranged'), 10100, 0, 'IsCurrentRealm(85)')]),
+      ]),
+    );
+    expect(rows).toEqual([]);
+    expect(known.elsewhere).toEqual([1000, 9000]);
+  });
+
+  it('shows the Clan Fort techs with their level, in the order of their ids', () => {
+    const { known, rows } = build(
+      branch(22, [
+        tech(44, 'Ballistae %level%', []),
+        tech(30, 'Ballistae %level%', []),
+        tech(47, 'Strength of reinforcements %level%', [coeff('UNIT_POWER', unitsOf('army'), 10100)]),
+        tech(33, 'Strength of reinforcements %level%', [coeff('UNIT_POWER', unitsOf('army'), 10100)]),
+        tech(37, 'Ballistae %level%', []),
+      ]),
+    );
+    expect(rows).toEqual([]);
+    expect(known.clanFort).toEqual([
+      { id: 30, level: 3 },
+      { id: 33, level: 3 },
+      { id: 37, level: 4 },
+      { id: 44, level: 5 },
+      { id: 47, level: 4 },
+    ]);
+    expect(known.quiet).toEqual([]);
+  });
+
+  it('leaves the hero-ability trees to talents.json', () => {
+    const { rows, known } = build(
+      branch(18, [tech(25000, 'Hero', [coeff('UNIT_POWER', unitsOf('army'), 10100)])], 'heroAbility'),
+    );
+    expect(rows).toEqual([]);
+    expect(Object.values(known).flat()).toEqual([]);
+  });
+});
+
+describe('a changed game stops the build', () => {
+  it('refuses an unknown unit stat, naming the tech', () => {
+    expect(() => build(branch(6, [tech(99, 'Odd', [coeff('UNIT_LUCK', unitsOf('melee'), 10100)])]))).toThrow(
+      /99 \(Odd\).*UNIT_LUCK/,
+    );
+  });
+
+  it('refuses an army bonus in a branch that has no group', () => {
+    expect(() => build(branch(3, [tech(99, 'Odd', [coeff('UNIT_POWER', unitsOf('melee'), 10100)])]))).toThrow(
+      /Odd.*branch 3/,
+    );
+  });
+
+  it('refuses a figure with an offset, a scale or a condition in a table branch', () => {
+    const melee = unitsOf('melee');
+    const bad = (extra: Coeff) => () => build(branch(6, [tech(99, 'Odd', [extra])]));
+    expect(bad({ ...coeff('UNIT_POWER', melee, 10100), A: 5 })).toThrow(/Odd.*offset/);
+    expect(bad(coeff('UNIT_POWER', melee, 10100, 3))).toThrow(/Odd.*scale/);
+    expect(bad(coeff('UNIT_POWER', melee, 10100, 0, 'IsCurrentRealm(85)'))).toThrow(/Odd.*condition/);
+  });
+
+  it('refuses levels that change different stats', () => {
+    expect(() =>
+      build(
+        branch(6, [
+          tech(
+            99,
+            'Odd',
+            [coeff('UNIT_POWER', unitsOf('melee'), 10100)],
+            [coeff('UNIT_HEALTH', unitsOf('melee'), 10100)],
+          ),
+        ]),
+      ),
+    ).toThrow(/Odd.*different stats/);
+  });
+});
+
+describe('the committed tables', () => {
+  it('pass their schemas', () => {
+    expect(validateTable('research.json', research)).toEqual([]);
+    expect(validateTable('researchKnown.json', researchKnown)).toEqual([]);
+  });
+
+  it('know the ids the ticket names: Monsters III and IV quiet, Hall of Fame 802 quiet, scouts with their count', () => {
+    expect(researchKnown.quiet).toEqual(expect.arrayContaining([5000, 6000, 802]));
+    expect(researchKnown.noScope).toEqual(
+      expect.arrayContaining([
+        { id: 1706, units: [14] },
+        { id: 1711, units: [14] },
+        { id: 10105, units: [14] },
+      ]),
+    );
+  });
+
+  it('keep Hall of Fame 800 (strength) and 801 (health) rows, and no row for 802', () => {
+    const hall = research.filter((row) => row.group === 'hallOfFame').map((row) => row.id);
+    expect(hall).toEqual([800, 801]);
+  });
+
+  it('list no tech twice: a row is not also a known id', () => {
+    const ids = [
+      ...research.map((row) => row.id),
+      ...researchKnown.quiet,
+      ...researchKnown.noScope.map((row) => row.id),
+      ...researchKnown.elsewhere,
+      ...researchKnown.clanFort.map((row) => row.id),
+    ];
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+const HOSTED = process.env['HOSTED_TALENTS'];
+describe.skipIf(HOSTED === undefined || !existsSync(HOSTED))(
+  'against a local copy of the hosted dataset',
+  () => {
+    it('rebuilds the committed research table and known ids exactly', () => {
+      const rebuilt = convertTalents(JSON.parse(readFileSync(HOSTED!, 'utf8')) as TalentsDataset, SCOPES);
+      expect(rebuilt.rows).toEqual(research);
+      expect(rebuilt.known).toEqual(researchKnown);
+    });
+  },
+);

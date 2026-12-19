@@ -19,6 +19,7 @@
     "scripts/plan-baseline-review.ts",
     "scripts/talents-convert.ts",
     "scripts/research-convert.ts",
+    "scripts/research-from-talents.ts",
     "scripts/artifacts-convert.ts",
     "scripts/capacities-convert.ts",
     "scripts/dragons-convert.ts",
