@@ -145,7 +145,12 @@ describe('schemas', () => {
 describe('game data snapshot (B-76)', () => {
   it('records the build and hash the snapshot was read at, with the schema versions', () => {
     expect(version.gameData?.build).toMatch(/^\d{4}-\d{2}-\d{2}-[0-9a-f]{12}$/);
-    expect(version.gameData?.schemas).toEqual({ customizations: 2, equipment: 1, titles: 1 });
+    expect(version.gameData?.schemas).toEqual({
+      customizations: 2,
+      equipment: 1,
+      talents: 1,
+      titles: 1,
+    });
   });
 
   it('keeps unique game ids, and every piece of a set names the same set', () => {

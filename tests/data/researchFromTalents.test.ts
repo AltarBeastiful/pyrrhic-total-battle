@@ -20,7 +20,8 @@ const range = (first: number, length: number) => Array.from({ length }, (_, i) =
 const SCOUTS = range(26, 14);
 
 interface Coeff {
-  typeName: string;
+  typeName: string | null;
+  type?: number;
   affectedIds: number[];
   condition: string;
   A: number;
@@ -51,9 +52,15 @@ const techWith = (id: number, name: string, levels: Coeff[][], effectIds: number
     return { level: i + 1, effectId, effect: { id: effectId, coeffs } };
   }),
 });
-const branch = (id: number, techs: ReturnType<typeof tech>[], type: string | null = 'tech') => ({
+const branch = (
+  id: number,
+  techs: ReturnType<typeof tech>[],
+  type: string | null = 'tech',
+  conditionDisabled: string | null = null,
+) => ({
   id,
   type,
+  conditionDisabled,
   techs,
 });
 const dataset = (...branches: ReturnType<typeof branch>[]): TalentsDataset => ({
@@ -193,6 +200,47 @@ describe('what the game knows besides the rows', () => {
     );
     expect(known.quiet).toEqual([10, 11]);
     expect(dropped).toEqual({ MINE_PRODUCTION_SPEED: 2, STORAGE_BOOST: 1 });
+  });
+
+  it('knows a tech whose effect has a type id and no name (hosted type 122) as quiet, and counts it by id', () => {
+    const nameless = { ...coeff('', [9291010, 9301010], 10500), typeName: null, type: 122 };
+    const { known, dropped, rows } = build(branch(27, [tech(27000, 'Odd', [nameless], [nameless])]));
+    expect(rows).toEqual([]);
+    expect(known.quiet).toEqual([27000]);
+    expect(dropped).toEqual({ 'type 122': 2 });
+  });
+
+  it('counts a nameless effect beside an army figure without losing the figure', () => {
+    const nameless = { ...coeff('', [9291010], 10500), typeName: null, type: 122 };
+    const { rows, dropped } = build(
+      branch(6, [tech(40, 'Mixed', [nameless, coeff('UNIT_POWER', unitsOf('melee'), 10100)])]),
+    );
+    expect(rows.map((r) => r.id)).toEqual([40]);
+    expect(dropped).toEqual({ 'type 122': 1 });
+  });
+
+  it('refuses a nameless effect of a type id nobody has seen, naming the tech', () => {
+    const nameless = { ...coeff('', unitsOf('melee'), 10100), typeName: null, type: 999 };
+    expect(() => build(branch(6, [tech(99, 'Odd', [nameless])]))).toThrow(/99 \(Odd\).*type 999/);
+  });
+
+  it('counts the figures of a branch shut outside one realm group (Clan Duel, branch 28) as elsewhere', () => {
+    const { known, rows } = build(
+      branch(
+        28,
+        [tech(30000, "Ranged units' strength I", [coeff('UNIT_POWER', unitsOf('ranged'), 10100)])],
+        'tech',
+        '!IsCurrentRealmInGroup("duel_battler_group")',
+      ),
+    );
+    expect(rows).toEqual([]);
+    expect(known.elsewhere).toEqual([30000]);
+  });
+
+  it('still refuses an Enabled() army bonus in a branch with no group and no realm condition', () => {
+    expect(() =>
+      build(branch(28, [tech(30000, 'Odd', [coeff('UNIT_POWER', unitsOf('ranged'), 10100)])], 'tech', null)),
+    ).toThrow(/Odd.*branch 28/);
   });
 
   it('counts a unit list with no scope key, with its member count, and does not drop it silently', () => {

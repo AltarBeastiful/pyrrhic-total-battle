@@ -8,6 +8,7 @@
     "schemas": {
       "customizations": 2,
       "equipment": 1,
+      "talents": 1,
       "titles": 1
     }
   }

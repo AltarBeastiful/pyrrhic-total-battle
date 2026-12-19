@@ -43,6 +43,10 @@ const FIRST_FORT_LEVEL = 3;
 const HERO_TYPE = 'heroAbility';
 
 const ARMY_STATS = new Set(['UNIT_POWER', 'UNIT_HEALTH', 'UNIT_DOUBLE_TURN_PROBABILITY', 'UNIT_CRIT']);
+/** Effect type ids the hosted dataset gives no name, seen on no army stat (type 122: tech 27000, branch 27). A new nameless id stops the build. */
+const NAMELESS_TYPES_SEEN = new Set([122]);
+/** A branch shut unless the realm is one named realm or realm group (Modernization II, Clan Duel): its figures are for another realm. */
+const OTHER_REALM_BRANCH = /^!IsCurrentRealm(InGroup)?\(/;
 /** Unit stats that change no figure the app totals: against players, damage blocking, load, march time. */
 const IGNORED_UNIT_STATS = new Set([
   'UNIT_BLOCK_PROBABILITY',
@@ -60,7 +64,9 @@ const TWO_SQUADS: Partial<Record<BonusKey, SpecialKey>> = {
 };
 
 interface Coeff {
-  typeName: string;
+  /** The hosted dataset gives some effect types an id and no name (`null`). */
+  type?: number;
+  typeName: string | null;
   affectedIds: number[] | null;
   condition: string | null;
   A: number;
@@ -75,6 +81,8 @@ interface Tech {
 interface Branch {
   id: number;
   type?: string | null;
+  /** The game's condition that shuts the branch, e.g. `!IsCurrentRealm(85)`; absent or null when the branch is open. */
+  conditionDisabled?: string | null;
   techs: Tech[];
 }
 /** The `talents` dataset as the server serves it: an envelope around the game's tech branches. */
@@ -124,7 +132,7 @@ function convertLevel(
   const out: Omit<ResearchLevel, 'effectId'> = {};
   for (const coeff of coeffs) {
     const { typeName, condition, A, B, C } = coeff;
-    if (!ARMY_STATS.has(typeName)) continue;
+    if (typeName === null || !ARMY_STATS.has(typeName)) continue;
     if (typeName === 'UNIT_CRIT') fail(tech, `unknown stat ${typeName}`);
     const ids = unitsOf(coeff);
     if (ids.length === 0) fail(tech, `${typeName} names no units`);
@@ -179,7 +187,13 @@ export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): Res
       });
 
       for (const level of tech.levels) {
-        for (const { typeName } of level.effect.coeffs) {
+        for (const { typeName, type } of level.effect.coeffs) {
+          if (typeName === null || typeName === undefined) {
+            if (type === undefined || !NAMELESS_TYPES_SEEN.has(type))
+              fail(tech, `has an effect with no name and type ${type}`);
+            dropped[`type ${type}`] = (dropped[`type ${type}`] ?? 0) + 1;
+            continue;
+          }
           if (ARMY_STATS.has(typeName)) continue;
           if (typeName.startsWith('UNIT_') && !IGNORED_UNIT_STATS.has(typeName))
             fail(tech, `unknown stat ${typeName}`);
@@ -187,7 +201,7 @@ export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): Res
         }
       }
       const armyCoeffs = tech.levels.flatMap((level) =>
-        level.effect.coeffs.filter(({ typeName }) => ARMY_STATS.has(typeName)),
+        level.effect.coeffs.filter(({ typeName }) => typeName !== null && ARMY_STATS.has(typeName)),
       );
 
       if (branch.id === CLAN_FORT_BRANCH && tech.name.includes('%level%')) {
@@ -206,7 +220,8 @@ export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): Res
       }
       if (place === undefined) {
         // Outside the branches that fill the table: an army figure counts only if it is for another realm.
-        if (armyCoeffs.every(({ condition }) => condition !== 'Enabled()')) {
+        const otherRealm = OTHER_REALM_BRANCH.test(branch.conditionDisabled ?? '');
+        if (otherRealm || armyCoeffs.every(({ condition }) => condition !== 'Enabled()')) {
           known.elsewhere.push(tech.id);
           continue;
         }
