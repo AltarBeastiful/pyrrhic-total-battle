@@ -8,7 +8,7 @@ related: ['[[B-80-player-profile-import]]', '[[0010-player-profile-import-from-t
 
 # B-90 Final check and docs
 
-Status: `done` except the last box (CI and Pages on main, after the merge). Spec: B-80. Decisions: ADR-0010. Rules: CLAUDE.md (game data and the profile are separate; nothing applied silently; the game wins; tests use invented profiles; never Apply on the owner's own account). Standing criteria: benchmark does not regress; typecheck, lint, `pnpm format:check`, `data:check`, tests and build pass; UI follows `docs/design-rules.md`.
+Status: `done`. Spec: B-80. Decisions: ADR-0010. Rules: CLAUDE.md (game data and the profile are separate; nothing applied silently; the game wins; tests use invented profiles; never Apply on the owner's own account). Standing criteria: benchmark does not regress; typecheck, lint, `pnpm format:check`, `data:check`, tests and build pass; UI follows `docs/design-rules.md`.
 
 **Blocked by:** B-82 to B-89.
 
@@ -21,4 +21,4 @@ The whole feature is verified against the spec and its documentation is current.
 - [x] Every user story of B-80 is covered by a test or a screenshot, or is listed as not done (table and gaps in B-80, "Final check").
 - [x] The read-only run reports exactly the known differences and nothing unexpected; its output is not committed. (Known differences reproduced; the extra differences are listed in B-80 and are the game winning.)
 - [x] CLAUDE.md and ADR-0010 match what was built; the data README describes `pnpm data:fetch` and `pnpm data:check`.
-- [ ] CI and the Pages deploy pass on main. (Not proven here: this branch is not merged.)
+- [x] CI and the Pages deploy pass on main (c452001, 2026-12-19).
