@@ -25,6 +25,7 @@
     "scripts/dragons-convert.ts",
     "scripts/data-tables.ts",
     "scripts/data-fetch.ts",
+    "scripts/equipment-census.ts",
     "scripts/game-unit-lists.ts"
   ]
 }
