@@ -305,6 +305,14 @@ export function artifactCapacity(record: ArtifactRecord, entry: ArtifactState): 
   return value;
 }
 
+/**
+ * What a title gives on this kind of march. In the Prime Arena only what it gives against other players counts
+ * (B-41's gate): a title's plain bonus is no arena source. Every other march reads the plain bonus alone.
+ */
+export function titleWorth(record: TitleRecord, marchType: SetupMarchType): BonusContribution {
+  return marchType === 'arena' ? (record.againstPlayers ?? {}) : record.bonus;
+}
+
 // ---- VIP -------------------------------------------------------------------------------------------
 /** The table row of the account's VIP level, or `undefined` when the game table has none. */
 export function vipRow(profile: Profile, tables: DeriveTables = DEFAULT_TABLES) {
@@ -391,8 +399,11 @@ export function resolveSources(
   for (const id of active.titles) {
     const record = findTitle(tables.titles, id);
     if (!record) continue;
+    const worth = titleWorth(record, setup.marchType);
+    // In the Arena a title with nothing against other players is no source at all.
+    if (setup.marchType === 'arena' && record.againstPlayers === undefined) continue;
     const value = draft();
-    addContribution(value, record.bonus);
+    addContribution(value, worth);
     out.push(toSource(nextId(`title:${id}`), record.name, 'title', value));
   }
 

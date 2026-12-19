@@ -189,6 +189,30 @@ test('a scouts tech is a gap with its unit count; an other-realm tech is folded 
   );
 });
 
+test('quiet and gap research lines are labelled by tree, and quiet ones by what they give', async () => {
+  const text = inventedProfileText({
+    ...KNOWN_LEVELS,
+    research: [...KNOWN_LEVELS.research, { id: 1706, level: 1 }],
+    fame: [...KNOWN_LEVELS.fame, { id: 802, level: 1, name: 'Invented hall line' }],
+  });
+  const { dialog } = await openDetails(text);
+  const quiet = within(dialog).getByRole('region', { name: 'No battle effect' });
+  const hall = within(quiet).getByRole('list', { name: 'Hall of Fame' });
+  expect(hall.textContent).toContain('Building speed · research speed · leadership');
+  expect(hall.textContent).not.toContain('Invented hall line');
+  const gaps = within(dialog).getByRole('region', { name: 'Not applied' });
+  expect(within(gaps).getByRole('list', { name: 'Army modernization' }).textContent).toContain(
+    '14 units, no scope',
+  );
+});
+
+test('Hall of Fame changes are named by what they give', async () => {
+  const { dialog } = await openDetails(inventedProfileText(KNOWN_LEVELS));
+  const row = within(dialog).getByRole('checkbox', { name: 'Hall of Fame' }).closest('[data-change]')!;
+  expect(row.textContent).toMatch(/Army strength|Army health/);
+  expect(row.textContent).not.toMatch(/units' (strength|health)/i);
+});
+
 test('nothing is folded: scope lines and quiet lines are in the dialog with no show/hide buttons', async () => {
   const text = inventedAccountText({ titles: [2] }, WITH_UNKNOWN);
   const { dialog } = await openDetails(text);

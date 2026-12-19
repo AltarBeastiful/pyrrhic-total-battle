@@ -43,6 +43,7 @@ import {
   orders,
   otherPills,
   research as researchNodes,
+  itemsKnown,
   researchKnown,
   talents,
   temple,
@@ -72,6 +73,7 @@ const TABLES: Record<TableFile, unknown> = {
   'orders.json': orders,
   'otherPills.json': otherPills,
   'research.json': researchNodes,
+  'itemsKnown.json': itemsKnown,
   'researchKnown.json': researchKnown,
   'talents.json': talents,
   'temple.json': temple,
@@ -148,6 +150,8 @@ describe('game data snapshot (B-76)', () => {
     expect(version.gameData?.schemas).toEqual({
       customizations: 3,
       equipment: 2,
+      heroes: 1,
+      heroes_artifacts: 1,
       talents: 1,
       titles: 2,
     });

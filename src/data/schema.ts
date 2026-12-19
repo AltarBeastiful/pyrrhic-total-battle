@@ -49,6 +49,7 @@ import type {
   MatchupBonus,
   MercenaryRecord,
   ResearchKnown,
+  ItemsKnown,
   ResearchRecord,
   MonsterRecord,
   OrderTables,
@@ -275,6 +276,9 @@ export const titleSchema = z.strictObject({
   name,
   aliases: z.array(id).min(1).optional(),
   bonus: bonusContributionSchema,
+  againstPlayers: z
+    .strictObject({ health: bonusMapSchema.optional(), strength: bonusMapSchema.optional() })
+    .optional(),
 }) satisfies z.ZodType<Loose<TitleRecord>>;
 
 export const heroSchema = z.strictObject({
@@ -377,7 +381,24 @@ export const researchKnownSchema = z.strictObject({
   noScope: z.array(z.strictObject({ id: gameId, units: z.array(z.int().positive()).min(1) })),
   elsewhere: z.array(gameId),
   clanFort: z.array(z.strictObject({ id: gameId, level: z.int().positive() })),
+  labels: z.array(
+    z.strictObject({ tree: name, gives: z.array(name).min(1).optional(), ids: z.array(gameId).min(1) }),
+  ),
 }) satisfies z.ZodType<Loose<ResearchKnown>>;
+
+const gives = z.array(name).min(1).optional();
+const unitCounts = z.array(z.int().positive()).min(1).optional();
+export const itemsKnownSchema = z.strictObject({
+  artifacts: z.array(z.strictObject({ name, gives, units: unitCounts })),
+  equipment: z.array(
+    z.strictObject({
+      gives,
+      units: unitCounts,
+      pieces: z.array(z.strictObject({ id: z.int().positive(), name })).min(1),
+    }),
+  ),
+  captains: z.array(z.int().positive()),
+}) satisfies z.ZodType<Loose<ItemsKnown>>;
 
 export const versionSchema = z.strictObject({
   dataVersion: z.int().positive(),
@@ -459,6 +480,7 @@ export const TABLE_SCHEMAS = {
   'orders.json': ordersSchema,
   'otherPills.json': otherPillsTableSchema,
   'research.json': researchTableSchema,
+  'itemsKnown.json': itemsKnownSchema,
   'researchKnown.json': researchKnownSchema,
   'talents.json': talentsTableSchema,
   'temple.json': templeSchema,

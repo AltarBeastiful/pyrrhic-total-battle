@@ -111,7 +111,8 @@ test('seeding clones the active march, keeps five captains, and leaves the exclu
     equipment: ['e1'],
     artifacts: ['a1'],
     dragon: true,
-    titles: [],
+    // The march's titles come along: the arena counts what they give against other players.
+    titles: ['baron'],
     hero: false,
     events: [],
     vip: false,

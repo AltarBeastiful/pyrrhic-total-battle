@@ -16,6 +16,7 @@ import path from 'node:path';
 import { SCOPE_UNITS } from './game-unit-lists.ts';
 import { canonicalText, TABLES_DIR } from './data-tables.ts';
 import { convertTitles, type ConvertedTitles } from './titles-convert.ts';
+import { convertItemsKnown, type ArtifactsDataset, type HeroesDataset } from './items-known-convert.ts';
 import { convertTalents, type ResearchBuild, type TalentsDataset } from './research-from-talents.ts';
 import type {
   BonusKey,
@@ -25,6 +26,7 @@ import type {
   EquipmentPiece,
   EquipmentSlot,
   GameDataVersion,
+  ItemsKnown,
   ResearchKnown,
   ResearchRecord,
   Quality,
@@ -40,6 +42,8 @@ export const GAME_DATA_BASE = 'https://crypts.92.5.91.253.sslip.io/api/gamedata'
 export const KNOWN_SCHEMAS: Readonly<Record<string, number>> = {
   customizations: 3,
   equipment: 2,
+  heroes: 1,
+  heroes_artifacts: 1,
   talents: 1,
   titles: 2,
 };
@@ -235,6 +239,7 @@ export interface FetchedGameData {
   /** Research and the ids the game knows besides it, built from the `talents` dataset (B-95). */
   research: ResearchRecord[];
   researchKnown: ResearchKnown;
+  itemsKnown: ItemsKnown;
   researchReport: Pick<ResearchBuild, 'unplaced' | 'dropped'>;
   version: GameDataVersion;
   unmapped: { equipment: Unmapped[]; customizations: Unmapped[]; titles: Unmapped[] };
@@ -255,6 +260,8 @@ export async function fetchGameData(options: {
   scopes?: ScopeTable;
   /** The committed titles table: its hand-entered ids become aliases of the game ids. */
   previousTitles?: readonly TitleRecord[];
+  /** The artifact table's names: the artifacts the data knows besides them go to `itemsKnown.json`. */
+  artifactNames?: readonly string[];
 }): Promise<FetchedGameData> {
   const base = options.base ?? GAME_DATA_BASE;
   const index = (await options.get(`${base}/latest.json`)) as IndexAnswer;
@@ -274,14 +281,23 @@ export async function fetchGameData(options: {
       throw new Error(`dataset ${name} is from another game-data hash than the index`);
     return dataset;
   };
-  const equipment = convertEquipment(await read('equipment'), options.scopes);
+  const equipmentData = await read('equipment');
+  const equipment = convertEquipment(equipmentData, options.scopes);
   const customizations = convertCustomizations(await read('customizations'), options.scopes);
   const titles = convertTitles(await read('titles'), options.previousTitles, options.scopes);
   const talents = convertTalents(
     (await read('talents')) as unknown as TalentsDataset,
     options.scopes ?? SCOPES,
   );
+  const itemsKnown = convertItemsKnown({
+    artifacts: (await read('heroes_artifacts')) as unknown as ArtifactsDataset,
+    heroes: (await read('heroes')) as unknown as HeroesDataset,
+    equipment: equipmentData,
+    artifactNames: options.artifactNames ?? [],
+    equipmentIds: new Set(equipment.rows.map((row) => row.id)),
+  });
   return {
+    itemsKnown,
     equipment: equipment.rows,
     customizations: customizations.rows,
     titles: titles.rows,
@@ -316,6 +332,10 @@ export async function writeGameData(data: FetchedGameData, dir: string = TABLES_
     await canonicalText('research.json', data.research as never),
   );
   await writeFile(
+    path.join(dir, 'itemsKnown.json'),
+    await canonicalText('itemsKnown.json', data.itemsKnown as never),
+  );
+  await writeFile(
     path.join(dir, 'researchKnown.json'),
     await canonicalText('researchKnown.json', data.researchKnown as never),
   );
@@ -329,8 +349,12 @@ async function main() {
   const previousTitles = JSON.parse(
     await readFile(path.join(TABLES_DIR, 'titles.json'), 'utf8'),
   ) as TitleRecord[];
+  const artifacts = JSON.parse(await readFile(path.join(TABLES_DIR, 'artifacts.json'), 'utf8')) as {
+    name: string;
+  }[];
   const data = await fetchGameData({
     previousTitles,
+    artifactNames: artifacts.map((artifact) => artifact.name),
     get: async (url) => {
       const response = await fetch(url, { method: 'GET' });
       if (!response.ok) throw new Error(`${url}: ${response.status}`);

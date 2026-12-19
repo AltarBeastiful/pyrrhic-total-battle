@@ -5,7 +5,7 @@
  * (`artifactSentences.ts`, not the calculator's label), in
  * the rarity the game rolled. Anything the table cannot place is listed, never guessed.
  */
-import { artifacts as artifactTable } from '@/data';
+import { artifacts as artifactTable, itemsKnown } from '@/data';
 import { ARTIFACT_RARITIES } from '@/data/types';
 import type { ArtifactRecord, ArtifactRow } from '@/data/types';
 import { artifactRecordOf } from '@/report/artifacts';
@@ -110,6 +110,7 @@ export const category: Category = {
     if (!Array.isArray(owned)) return { changes: [], notApplied: [] };
 
     const notApplied: NotAppliedLine[] = [];
+    const quiet: NotAppliedLine[] = [];
     const reuse = [...saved.sources.artifacts];
     const entries: Entry[] = [];
     for (const raw of owned) {
@@ -118,7 +119,17 @@ export const category: Category = {
       const name = typeof raw.name === 'string' ? raw.name : String(id);
       const record = artifactRecordOf(name);
       if (record === undefined) {
-        notApplied.push({ category: 'artifacts', id, name, reason: 'unknown' });
+        const line = { category: 'artifacts', id, name };
+        const known = itemsKnown.artifacts.find((one) => plain(one.name) === plain(name));
+        if (known === undefined) notApplied.push({ ...line, reason: 'unknown' });
+        else if (known.units !== undefined)
+          notApplied.push({ ...line, reason: 'no scope', units: known.units });
+        else
+          quiet.push({
+            ...line,
+            reason: 'no effect',
+            ...(known.gives === undefined ? {} : { gives: known.gives }),
+          });
         continue;
       }
       const level = typeof raw.level === 'number' ? raw.level : 0;
@@ -149,7 +160,7 @@ export const category: Category = {
       });
     }
 
-    if (shape(entries) === shape(saved.sources.artifacts)) return { changes: [], notApplied };
+    if (shape(entries) === shape(saved.sources.artifacts)) return { changes: [], notApplied, quiet };
     const current = figuresOfEntries(saved.sources.artifacts);
     const next = figuresOfEntries(entries);
     const change: CategoryChange = {
@@ -160,6 +171,6 @@ export const category: Category = {
       items: itemsOf(saved.sources.artifacts, entries),
       writes: [{ path: ['sources', 'artifacts'], value: entries }],
     };
-    return { changes: [change], notApplied };
+    return { changes: [change], notApplied, quiet };
   },
 };

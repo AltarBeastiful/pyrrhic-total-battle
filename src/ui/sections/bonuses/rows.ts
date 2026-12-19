@@ -46,6 +46,7 @@ import {
   dragonBonus,
   isArenaOnly,
   resolveSources,
+  titleWorth,
   vipRow,
 } from '@/state/derive';
 import type { BattleSetup, Profile, ProfileSources, SetupMarchType } from '@/state/schema';
@@ -344,7 +345,7 @@ function titlesGroup(profile: Profile, setup: BattleSetup): SourceGroup {
       row({
         id: held,
         name: record.name,
-        value: rowValue(record.bonus),
+        value: rowValue(titleWorth(record, setup.marchType)),
         on: titleIds(record).some((id) => active.includes(id)),
         toggle: { list: 'titles', id: held },
       }),

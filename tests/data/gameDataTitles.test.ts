@@ -29,6 +29,8 @@ const served: Record<string, string> = {
   [`${BASE}/datasets/customizations/latest.json`]: 'customizations',
   [`${BASE}/datasets/titles/latest.json`]: 'titles',
   [`${BASE}/datasets/talents/latest.json`]: 'talents',
+  [`${BASE}/datasets/heroes_artifacts/latest.json`]: 'heroes_artifacts',
+  [`${BASE}/datasets/heroes/latest.json`]: 'heroes',
 };
 const get = async (url: string): Promise<unknown> => {
   const name = served[url];
@@ -49,6 +51,7 @@ describe('titles', () => {
         strength: { guardsmen: 100 },
         special: { guardsmenDoubleDamageChance: 5 },
       },
+      againstPlayers: { health: { guardsmen: 120 }, strength: { guardsmen: 200 } },
     });
   });
 
@@ -80,7 +83,36 @@ describe('titles', () => {
     ]);
   });
 
-  it('counts the stats it drops by name, the player-versus-player ones included', async () => {
+  it('keeps strength and health against other players apart, on the scope the unit list is', async () => {
+    const { rows } = convertTitles(await titlesOf(), [], SCOPES);
+    expect(rows.find((row) => row.id === '1')?.againstPlayers).toEqual({
+      health: { guardsmen: 120 },
+      strength: { guardsmen: 200 },
+    });
+    expect(rows.find((row) => row.id === '5')?.againstPlayers).toBeUndefined();
+  });
+
+  it('keeps a title with only against-players stats, and drops every other stat against players', async () => {
+    const dataset = await titlesOf();
+    const item = (id: number, stat: string) => ({
+      id,
+      name: `Invented ${stat}`,
+      effects: [{ stat, unit_group: null, percent: 30, condition: null }],
+    });
+    dataset.data.items['90'] = item(90, 'UNIT_POWER_PVP');
+    dataset.data.items['91'] = item(91, 'UNIT_BLOCK_PROBABILITY_PVP');
+    const { rows, dropped } = convertTitles(dataset, [], SCOPES);
+    expect(rows.find((row) => row.id === '90')).toEqual({
+      id: '90',
+      name: 'Invented UNIT_POWER_PVP',
+      bonus: {},
+      againstPlayers: { strength: { army: 30 } },
+    });
+    expect(rows.find((row) => row.id === '91')?.againstPlayers).toBeUndefined();
+    expect(dropped['UNIT_BLOCK_PROBABILITY_PVP']).toBe(1);
+  });
+
+  it('counts the stats it drops by name', async () => {
     const { dropped } = convertTitles(await titlesOf(), [], SCOPES);
     expect(dropped).toEqual({
       HERO_LEADERSHIP: 2,
@@ -88,8 +120,6 @@ describe('titles', () => {
       REWARD_CURRENCY_BONUS: 1,
       REWARD_EXP_BONUS: 1,
       UNIT_DOUBLE_TURN_PROBABILITY: 1,
-      UNIT_HEALTH_PVP: 1,
-      UNIT_POWER_PVP: 1,
     });
   });
 
@@ -145,7 +175,14 @@ describe('the fetch of titles', () => {
     });
     expect(requested).toContain(`${BASE}/datasets/titles/latest.json`);
     expect(titles.map((row) => row.id)).toEqual(['1', '2', '4', '5', '6', '7', '8']);
-    expect(version.schemas).toEqual({ customizations: 3, equipment: 2, talents: 1, titles: 2 });
+    expect(version.schemas).toEqual({
+      customizations: 3,
+      equipment: 2,
+      heroes: 1,
+      heroes_artifacts: 1,
+      talents: 1,
+      titles: 2,
+    });
   });
 
   const changed =

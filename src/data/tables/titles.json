@@ -1112,6 +1112,14 @@
         "doubleDamageChance": 10,
         "strikeTwoSquadsChance": 10
       }
+    },
+    "againstPlayers": {
+      "strength": {
+        "army": 600
+      },
+      "health": {
+        "army": 600
+      }
     }
   },
   {
@@ -1127,6 +1135,14 @@
       "special": {
         "doubleDamageChance": 9,
         "strikeTwoSquadsChance": 9
+      }
+    },
+    "againstPlayers": {
+      "strength": {
+        "army": 500
+      },
+      "health": {
+        "army": 500
       }
     }
   },
@@ -1144,6 +1160,14 @@
         "doubleDamageChance": 8,
         "strikeTwoSquadsChance": 8
       }
+    },
+    "againstPlayers": {
+      "strength": {
+        "army": 420
+      },
+      "health": {
+        "army": 420
+      }
     }
   },
   {
@@ -1159,6 +1183,14 @@
       "special": {
         "doubleDamageChance": 7,
         "strikeTwoSquadsChance": 7
+      }
+    },
+    "againstPlayers": {
+      "strength": {
+        "army": 350
+      },
+      "health": {
+        "army": 350
       }
     }
   },
@@ -1176,6 +1208,14 @@
         "doubleDamageChance": 6,
         "strikeTwoSquadsChance": 6
       }
+    },
+    "againstPlayers": {
+      "strength": {
+        "army": 290
+      },
+      "health": {
+        "army": 290
+      }
     }
   },
   {
@@ -1192,6 +1232,14 @@
         "doubleDamageChance": 5,
         "strikeTwoSquadsChance": 5
       }
+    },
+    "againstPlayers": {
+      "strength": {
+        "army": 240
+      },
+      "health": {
+        "army": 240
+      }
     }
   },
   {
@@ -1207,6 +1255,14 @@
       "special": {
         "doubleDamageChance": 4,
         "strikeTwoSquadsChance": 4
+      }
+    },
+    "againstPlayers": {
+      "strength": {
+        "army": 200
+      },
+      "health": {
+        "army": 200
       }
     }
   },
@@ -1265,6 +1321,14 @@
         "doubleDamageChance": 5,
         "strikeTwoSquadsChance": 5
       }
+    },
+    "againstPlayers": {
+      "strength": {
+        "army": 300
+      },
+      "health": {
+        "army": 300
+      }
     }
   },
   {
@@ -1281,6 +1345,14 @@
       "special": {
         "doubleDamageChance": 2,
         "strikeTwoSquadsChance": 2
+      }
+    },
+    "againstPlayers": {
+      "strength": {
+        "army": 150
+      },
+      "health": {
+        "army": 150
       }
     }
   },
@@ -1475,102 +1547,262 @@
   {
     "id": "376",
     "name": "Rudiarius — Level 9",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 200
+      },
+      "health": {
+        "army": 200
+      }
+    }
   },
   {
     "id": "377",
     "name": "Secutor — Level 9",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 50
+      },
+      "health": {
+        "army": 50
+      }
+    }
   },
   {
     "id": "378",
     "name": "Rudiarius — Level 8",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 180
+      },
+      "health": {
+        "army": 180
+      }
+    }
   },
   {
     "id": "379",
     "name": "Secutor — Level 8",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 90
+      },
+      "health": {
+        "army": 90
+      }
+    }
   },
   {
     "id": "380",
     "name": "Rudiarius — Level 7",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 160
+      },
+      "health": {
+        "army": 160
+      }
+    }
   },
   {
     "id": "381",
     "name": "Secutor — Level 7",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 80
+      },
+      "health": {
+        "army": 80
+      }
+    }
   },
   {
     "id": "382",
     "name": "Rudiarius — Level 6",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 140
+      },
+      "health": {
+        "army": 140
+      }
+    }
   },
   {
     "id": "383",
     "name": "Secutor — Level 6",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 70
+      },
+      "health": {
+        "army": 70
+      }
+    }
   },
   {
     "id": "384",
     "name": "Rudiarius — Level 5",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 120
+      },
+      "health": {
+        "army": 120
+      }
+    }
   },
   {
     "id": "385",
     "name": "Secutor — Level 5",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 60
+      },
+      "health": {
+        "army": 60
+      }
+    }
   },
   {
     "id": "386",
     "name": "Rudiarius — Level 4",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 100
+      },
+      "health": {
+        "army": 100
+      }
+    }
   },
   {
     "id": "387",
     "name": "Secutor — Level 4",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 50
+      },
+      "health": {
+        "army": 50
+      }
+    }
   },
   {
     "id": "388",
     "name": "Rudiarius — Level 3",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 70
+      },
+      "health": {
+        "army": 70
+      }
+    }
   },
   {
     "id": "389",
     "name": "Secutor — Level 3",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 35
+      },
+      "health": {
+        "army": 35
+      }
+    }
   },
   {
     "id": "390",
     "name": "Rudiarius — Level 2",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 30
+      },
+      "health": {
+        "army": 30
+      }
+    }
   },
   {
     "id": "391",
     "name": "Secutor — Level 2",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 15
+      },
+      "health": {
+        "army": 15
+      }
+    }
   },
   {
     "id": "392",
     "name": "Rudiarius — Level 1",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 15
+      },
+      "health": {
+        "army": 15
+      }
+    }
   },
   {
     "id": "393",
     "name": "Secutor — Level 1",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 7.5
+      },
+      "health": {
+        "army": 7.5
+      }
+    }
   },
   {
     "id": "394",
     "name": "Rudiarius",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 100
+      },
+      "health": {
+        "army": 100
+      }
+    }
   },
   {
     "id": "395",
     "name": "Secutor",
-    "bonus": {}
+    "bonus": {},
+    "againstPlayers": {
+      "strength": {
+        "army": 50
+      },
+      "health": {
+        "army": 50
+      }
+    }
   },
   {
     "id": "396",

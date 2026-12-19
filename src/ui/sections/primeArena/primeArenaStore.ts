@@ -332,7 +332,6 @@ export const usePrimeArenaStore = create<PrimeArenaState>()((set, get) => ({
       active: {
         ...clone.active,
         captains: clone.active.captains.slice(0, PRIME_ARENA_CAPTAINS),
-        titles: [],
         hero: false,
         events: [],
         otherPills: [],

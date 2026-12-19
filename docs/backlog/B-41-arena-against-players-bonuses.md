@@ -16,6 +16,12 @@ Standing criteria: the benchmark rating does not regress; tests are written once
 
 The level and star bonuses "against other players" (Forest Crown, Mars' Twin Blades) count in Prime Arena totals and plans, in the same additive bracket as the others. The march calculator ignores them. Mars' Twin Blades' strike-two-squads chance from its stars is added to the existing strike-two-squads total.
 
+## Titles (2026-12-19, owner approved)
+
+A title's strength and health against other players count in Prime Arena only, by the same gate. The Arena has its
+own Titles fold with those titles alone; a title's plain bonus never counts there. The march lists titles that
+only give something against players under "Against other players, not counted".
+
 ## Acceptance criteria
 
 - [ ] The converter carries the against-other-players level and star effects, marked as such.

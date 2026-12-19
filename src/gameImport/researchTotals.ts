@@ -1,8 +1,10 @@
 import { research, researchKnown } from '@/data';
-import type { ResearchGroup, ResearchLevel, ResearchRecord } from '@/data/types';
+import type { BonusKey, ResearchGroup, ResearchLevel, ResearchRecord } from '@/data/types';
 import type { Profile } from '@/state/schema';
+import { BONUS_LABELS } from '@/ui/sections/bonuses/labels';
 
 import { figuresOf, sameFigures, sumLevels } from './figures';
+import { statWords } from './statWords';
 import type {
   CategoryChange,
   CategoryContext,
@@ -28,9 +30,41 @@ const ELSEWHERE = new Set(researchKnown.elsewhere);
 const NO_SCOPE = new Map(researchKnown.noScope.map((one) => [one.id, one.units]));
 const FORT_LEVEL = new Map(researchKnown.clanFort.map((one) => [one.id, one.level]));
 
+const LABEL_OF = new Map(
+  researchKnown.labels.flatMap(({ tree, gives, ids }) =>
+    ids.map((id) => [id, { tree, ...(gives === undefined ? {} : { gives }) }] as const),
+  ),
+);
+
+const HALL = 'Hall of Fame';
+const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+
+/**
+ * The game's Hall of Fame names are placeholders that lie (802 "Melee units' strength I" is building speed), so a
+ * line of that tree is named by what it gives, from its effects: "Army strength", "Building speed · research speed".
+ */
+function lineName(record: ResearchRecord): string {
+  if (record.tree !== HALL) return record.name;
+  const level = record.levels[0];
+  const gives = (['strength', 'health'] as const).flatMap((stat) =>
+    Object.keys(level?.[stat] ?? {}).map((scope) =>
+      capital(`${BONUS_LABELS[scope as BonusKey].toLowerCase()} ${stat}`),
+    ),
+  );
+  return gives.length === 0 ? record.name : gives.join(' · ');
+}
+
 /** An id with no research row: what the hosted game data says it is (B-95), `unknown` when it does not know. */
 function placeOther(category: string, id: number, name: string): { quiet: boolean; line: NotAppliedLine } {
-  const line = { category, id, name };
+  const label = LABEL_OF.get(id);
+  if (label?.tree === HALL && label.gives !== undefined) {
+    const { gives, tree } = label;
+    return {
+      quiet: true,
+      line: { category, id, name: capital(statWords(gives, ' · ')), tree, reason: 'no effect' },
+    };
+  }
+  const line = { category, id, name, ...label };
   const fort = FORT_LEVEL.get(id);
   if (fort !== undefined) {
     return {
@@ -73,7 +107,7 @@ function techItems(
   current: Figures,
   next: Figures,
 ): ChangeItem[] {
-  const item = (record: ResearchRecord) => ({ place: record.tree, name: record.name });
+  const item = (record: ResearchRecord) => ({ place: record.tree, name: lineName(record) });
   if (stored !== undefined && records.some((r) => stored[String(r.id)] !== undefined)) {
     const moved = records.flatMap((record): ChangeItem[] => {
       const from = stored[String(record.id)] ?? 0;
@@ -120,7 +154,9 @@ export function planResearchGroup(
     }
     const level = record.levels[tech.level - 1];
     if (level === undefined) {
-      notApplied.push({ category: groupId, id: tech.id, name: tech.name, reason: 'level' });
+      const { tree } = record;
+      const name = tree === HALL ? lineName(record) : tech.name;
+      notApplied.push({ category: groupId, id: tech.id, name, reason: 'level', tree });
       continue;
     }
     levels.get(target.entry)?.push(level);

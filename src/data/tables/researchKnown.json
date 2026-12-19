@@ -305,5 +305,532 @@
       "id": 60,
       "level": 7
     }
+  ],
+  "labels": [
+    {
+      "tree": "Allies",
+      "ids": [
+        10105, 10109, 10114, 10120, 10129, 10135, 10139, 10147, 10149, 10152, 10160, 10161, 10162, 10163
+      ]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["BUILDING_UPGRADE_SPEED"],
+      "ids": [10112, 10131]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["FACTORY_PRODUCTION_SPEED"],
+      "ids": [10116, 10143]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["FACTORY_TECH_SPEED"],
+      "ids": [10113, 10130]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["HERO_MARCH_SPEED", "HERO_SHOP_SPEED", "MARCH_SPEED"],
+      "ids": [10111, 10132]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["MAP_MINING_SPEED"],
+      "ids": [10104, 10117]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["MINE_PRODUCTION_SPEED"],
+      "ids": [10100, 10101, 10102, 10127, 10133, 10134, 10136, 10148]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["REWARD_CURRENCY_BONUS"],
+      "ids": [10124, 10126, 10144, 10146]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["REWARD_EXP_BONUS"],
+      "ids": [10115, 10138]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["SKLEP_STRIKE_DAMAGE"],
+      "ids": [10125, 10145]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["STORAGE_BOOST"],
+      "ids": [10128, 10151]
+    },
+    {
+      "tree": "Allies",
+      "gives": ["UNIT_LOAD_CAPACITY"],
+      "ids": [10110, 10119]
+    },
+    {
+      "tree": "Archeology",
+      "ids": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1003, 1006, 1011, 1012, 1017, 1032, 1043
+      ]
+    },
+    {
+      "tree": "Archeology",
+      "gives": ["MINE_PRODUCTION_SPEED"],
+      "ids": [1001, 1009, 1015, 1023, 1034]
+    },
+    {
+      "tree": "Archeology",
+      "gives": ["SKLEP_CRIT_PROBABILITY"],
+      "ids": [1008, 1021]
+    },
+    {
+      "tree": "Archeology",
+      "gives": ["SKLEP_PRICE_CUT"],
+      "ids": [1004, 1014, 1025, 1027, 1029, 1031, 1036, 1038, 1040, 1042]
+    },
+    {
+      "tree": "Archeology",
+      "gives": ["SKLEP_STRIKE_DAMAGE"],
+      "ids": [1002, 1007, 1013, 1024, 1026, 1028, 1030, 1035, 1037, 1039, 1041]
+    },
+    {
+      "tree": "Archeology",
+      "gives": ["STORAGE_BOOST"],
+      "ids": [1005, 1010, 1016, 1022, 1033]
+    },
+    {
+      "tree": "Army boost",
+      "ids": [
+        30000, 30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013,
+        30014, 30015, 30016, 30017, 30018, 30019, 30020, 30021, 30022, 30023, 30024, 30025, 30026, 30027,
+        30028, 30029, 30030, 30031, 30032, 30033, 30034, 30035, 30036, 30037, 30038, 30039, 30040, 30041,
+        30042, 30043, 30044, 30045, 30046, 30047, 30048, 30049, 30050, 30051, 30052, 30053, 30054, 30055,
+        30056, 30057, 30058, 30059, 30060, 30061, 30062, 30063, 30064, 30065, 30066, 30067, 30068, 30069,
+        30070, 30071, 30072, 30073, 30074, 30075, 30076, 30077, 30078, 30079, 30080, 30081, 30082, 30083,
+        30084, 30086, 30088, 30090, 30092, 30094, 30095, 30096, 30097, 30098
+      ]
+    },
+    {
+      "tree": "Army boost",
+      "gives": ["REWARD_CURRENCY_BONUS"],
+      "ids": [30085, 30087, 30089, 30091, 30093]
+    },
+    {
+      "tree": "Army boost",
+      "gives": ["REWARD_EXP_BONUS"],
+      "ids": [30100, 30101, 30102, 30103, 30104]
+    },
+    {
+      "tree": "Army modernization",
+      "ids": [
+        700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 718, 719,
+        720, 721, 722, 1706, 1711, 1718, 1719, 1722, 1723, 1724, 1725, 1726, 1727, 1728, 1733, 1734, 1735,
+        1736, 1737, 1738, 1739, 1740, 1751, 1752, 1763, 1764, 1772, 1773, 1777, 1778, 1779, 1780
+      ]
+    },
+    {
+      "tree": "Blacksmithing",
+      "ids": [
+        1801, 1802, 1806, 1807, 1810, 1811, 1817, 1819, 1820, 1822, 1826, 1830, 1832, 1833, 1834, 1838, 1839,
+        1840, 1841, 1842
+      ]
+    },
+    {
+      "tree": "Blacksmithing",
+      "gives": ["COMBINE_SAVE_CHANCE"],
+      "ids": [1803, 1804, 1808, 1813, 1814, 1816, 1823, 1825, 1827, 1835, 1836, 1837]
+    },
+    {
+      "tree": "Blacksmithing",
+      "gives": ["EATING_SPEED", "FACTORY_CRAFT_SPEED"],
+      "ids": [1020]
+    },
+    {
+      "tree": "Blacksmithing",
+      "gives": ["EQUIPMENT_REPAIR_PRICE"],
+      "ids": [1809, 1818, 1821, 1828]
+    },
+    {
+      "tree": "Blacksmithing",
+      "gives": ["FACTORY_CRAFT_PRICE"],
+      "ids": [1800, 1815, 1829]
+    },
+    {
+      "tree": "Blacksmithing",
+      "gives": ["FACTORY_CRAFT_SPEED"],
+      "ids": [1018, 1019]
+    },
+    {
+      "tree": "Blacksmithing",
+      "gives": ["REWARD_EQUIPMENT_DURABILITY_BONUS"],
+      "ids": [1805, 1812, 1824, 1831]
+    },
+    {
+      "tree": "Clan Duel",
+      "ids": [
+        27000, 27001, 27002, 27003, 27004, 27005, 27006, 27007, 27008, 27009, 27010, 27011, 27012, 27013,
+        27014, 27015, 27016, 27017
+      ]
+    },
+    {
+      "tree": "Clan territories",
+      "ids": [
+        7000, 7001, 7002, 7003, 7004, 7005, 7006, 7007, 7008, 7009, 7010, 7011, 7012, 7013, 7014, 7015, 7016,
+        7017, 7018, 7019, 7020, 7021, 7022, 7023, 7024, 7025, 7026, 7027, 7028, 7029, 7030, 7031, 7032, 7033,
+        7034, 7035, 7036, 7037, 7038, 7039, 7040, 7041, 7042, 7043, 7044, 7045, 7046, 7500, 7501, 7502, 7503,
+        7504, 7505, 7506, 7507, 7508, 7509, 7510, 7511, 7512, 7513, 7514, 7515, 7516, 7517, 7518, 7519, 7520,
+        7521, 7522, 7523, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010, 8011, 8012, 8013,
+        8014, 8015, 8016, 8017, 8018, 8019, 8020, 8021, 8022, 8023, 8024, 8025, 8026, 8027, 8028, 8029, 8030,
+        8031, 8032, 8033, 8034, 8035, 8036, 8037, 8038, 8039, 8040, 8041, 8042, 8043, 8044, 8045, 8046, 8047,
+        8500, 8501, 8502, 8503, 8504, 8505, 8506, 8507, 8508, 8509, 8510, 8511, 8512, 8513, 8514, 8515, 8516,
+        8517, 8518, 8519, 8520, 10015, 10021, 10022, 10023, 10031, 10034, 10035, 10036
+      ]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["CARAVAN_CAPACITY", "CLAN_CARAVAN_CAPACITY"],
+      "ids": [10010, 10026]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["CARAVAN_SPEED", "CLAN_CARAVAN_SPEED"],
+      "ids": [10008, 10025]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["CLAN_BUFF_TIME"],
+      "ids": [10013, 10033]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["CLAN_BUILDING_PRICE"],
+      "ids": [10003, 10017]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["CLAN_BUILDING_UPGRADE_SPEED"],
+      "ids": [10004, 10016]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["CLAN_FACTORY_INSTANT_PRICE_CUT"],
+      "ids": [10012, 10030]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["CLAN_FACTORY_PRICE_CUT"],
+      "ids": [10009, 10020]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["CLAN_FACTORY_TECH_SPEED"],
+      "ids": [10006, 10019]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["CLAN_MAX_MEMBERS"],
+      "ids": [10007, 10011, 10024, 10032]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["FORT_MAX_COUNT"],
+      "ids": [10005, 10018, 10029]
+    },
+    {
+      "tree": "Clan territories",
+      "gives": ["MINE_PRODUCTION_SPEED"],
+      "ids": [10000, 10001, 10002, 10014, 10027, 10028]
+    },
+    {
+      "tree": "Economy",
+      "ids": [
+        500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519,
+        520
+      ]
+    },
+    {
+      "tree": "Economy",
+      "gives": ["BUILDING_UPGRADE_SPEED"],
+      "ids": [1504, 1514, 1525]
+    },
+    {
+      "tree": "Economy",
+      "gives": ["FACTORY_QUEUE_LENGTH"],
+      "ids": [1521, 1522, 1523]
+    },
+    {
+      "tree": "Economy",
+      "gives": ["FACTORY_TECH_SPEED"],
+      "ids": [1507, 1518, 1526]
+    },
+    {
+      "tree": "Economy",
+      "gives": ["MINE_PRODUCTION_SPEED"],
+      "ids": [
+        20, 21, 22, 1500, 1501, 1502, 1505, 1506, 1508, 1509, 1510, 1512, 1513, 1515, 1516, 1517, 1519, 1520
+      ]
+    },
+    {
+      "tree": "Economy",
+      "gives": ["STORAGE_BOOST"],
+      "ids": [1503, 1511, 1524]
+    },
+    {
+      "tree": "Engineer corps I",
+      "ids": [
+        1401, 1405, 1410, 1415, 1497, 1900, 1902, 1904, 1905, 1908, 1910, 1912, 1915, 1917, 1920, 1922, 1923,
+        1926, 1928, 1929
+      ]
+    },
+    {
+      "tree": "Engineer corps I",
+      "gives": ["FACTORY_PRICE_CUT"],
+      "ids": [1901, 1906, 1913, 1918, 1924]
+    },
+    {
+      "tree": "Engineer corps I",
+      "gives": ["MARCH_SPEED"],
+      "ids": [1907, 1909, 1914, 1919, 1925]
+    },
+    {
+      "tree": "Engineer corps I",
+      "gives": ["UNIT_LOAD_CAPACITY"],
+      "ids": [1903, 1911, 1916, 1921, 1927]
+    },
+    {
+      "tree": "Engineer corps II",
+      "ids": [2603, 2604, 2608, 2609]
+    },
+    {
+      "tree": "Engineer corps II",
+      "gives": ["FACTORY_PRICE_CUT"],
+      "ids": [2600, 2605]
+    },
+    {
+      "tree": "Engineer corps II",
+      "gives": ["HERO_MARCH_SPEED", "MARCH_SPEED"],
+      "ids": [2601, 2606]
+    },
+    {
+      "tree": "Engineer corps II",
+      "gives": ["UNIT_LOAD_CAPACITY"],
+      "ids": [2602, 2607]
+    },
+    {
+      "tree": "Fortifications",
+      "ids": [
+        30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+        55, 56, 57, 58, 59, 60
+      ]
+    },
+    {
+      "tree": "Guardsmen I",
+      "ids": [
+        200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 1197, 1198,
+        1199, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1209, 1210, 1211, 1212, 1214, 1215, 1216, 1217, 1221,
+        1225, 1228, 1230, 1231, 1232, 1235, 1237, 1238, 1239, 1240, 1241, 1242, 1243, 1244
+      ]
+    },
+    {
+      "tree": "Guardsmen I",
+      "gives": ["FACTORY_PRICE_CUT"],
+      "ids": [1200, 1208, 1213, 1226, 1233]
+    },
+    {
+      "tree": "Guardsmen I",
+      "gives": ["MARCH_SPEED"],
+      "ids": [1219, 1220, 1223, 1227, 1234]
+    },
+    {
+      "tree": "Guardsmen I",
+      "gives": ["UNIT_LOAD_CAPACITY"],
+      "ids": [1218, 1222, 1224, 1229, 1236]
+    },
+    {
+      "tree": "Guardsmen II",
+      "ids": [2003, 2004, 2005, 2006, 2010, 2011, 2012, 2013]
+    },
+    {
+      "tree": "Guardsmen II",
+      "gives": ["FACTORY_PRICE_CUT"],
+      "ids": [2000, 2007]
+    },
+    {
+      "tree": "Guardsmen II",
+      "gives": ["HERO_MARCH_SPEED", "MARCH_SPEED"],
+      "ids": [2002, 2009]
+    },
+    {
+      "tree": "Guardsmen II",
+      "gives": ["UNIT_LOAD_CAPACITY"],
+      "ids": [2001, 2008]
+    },
+    {
+      "tree": "Hall of Fame",
+      "gives": ["BUILDING_UPGRADE_SPEED", "FACTORY_TECH_SPEED", "HERO_LEADERSHIP"],
+      "ids": [802]
+    },
+    {
+      "tree": "Hall of Fame",
+      "gives": ["REWARD_CURRENCY_BONUS", "REWARD_EXP_BONUS"],
+      "ids": [803]
+    },
+    {
+      "tree": "Logistics",
+      "ids": [
+        600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 1607, 1730,
+        1731, 1732
+      ]
+    },
+    {
+      "tree": "Logistics",
+      "gives": ["CARAVAN_CAPACITY", "CLAN_CARAVAN_CAPACITY"],
+      "ids": [1609, 1612, 1615]
+    },
+    {
+      "tree": "Logistics",
+      "gives": ["CARAVAN_SPEED", "CLAN_CARAVAN_SPEED"],
+      "ids": [1608, 1611, 1614]
+    },
+    {
+      "tree": "Logistics",
+      "gives": ["HERO_MAX_MARCH_TIME"],
+      "ids": [1602, 1606, 1618]
+    },
+    {
+      "tree": "Logistics",
+      "gives": ["MAP_MINING_SPEED"],
+      "ids": [1600, 1603, 1605, 1619]
+    },
+    {
+      "tree": "Logistics",
+      "gives": ["PORTAL_MAX_LIFE_TIME"],
+      "ids": [1610, 1613, 1617]
+    },
+    {
+      "tree": "Logistics",
+      "gives": ["UNIT_MAX_MARCH_TIME"],
+      "ids": [1601, 1604, 1616]
+    },
+    {
+      "tree": "Modernization II",
+      "ids": [
+        9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014, 9015, 9016,
+        9017, 9018, 9019, 9020, 9021, 9022, 9023, 9024, 9025, 9026, 9027, 9028, 9029, 9030, 9031, 9032, 9033,
+        9034, 9035, 9036, 9037, 9038, 9039, 9040, 9041, 9042, 9043, 9044, 9045, 9046, 9047, 9048, 9049, 9050,
+        9051, 9052, 9053, 9054, 9055, 9056, 9057, 9058, 9059, 9060, 9061, 9062, 9063, 9064, 9065, 9066, 9067,
+        9068, 9069, 9070, 9071, 9072, 9073, 9074, 9075, 9076, 9077, 9078, 9079, 9080, 9081, 9082, 9083, 9084,
+        9085, 9086, 9087, 9088, 9089, 9090, 9091, 9092, 9093, 9094, 9095, 9096, 9097, 9098, 9099, 9100, 9101,
+        9102, 9103, 9104, 9105, 9106, 9107, 9108, 9109, 9110, 9111
+      ]
+    },
+    {
+      "tree": "Monsters boost",
+      "gives": ["UNIT_BLOCK_PROBABILITY"],
+      "ids": [5126, 5129, 5132, 5135]
+    },
+    {
+      "tree": "Monsters I",
+      "ids": [5000, 5003, 5005, 5006, 5009, 5010, 5012, 5015, 5016, 5018, 5019, 5020, 5112, 5137, 5138, 6000]
+    },
+    {
+      "tree": "Monsters I",
+      "gives": ["FACTORY_PRICE_CUT"],
+      "ids": [5001, 5008, 5013, 5022]
+    },
+    {
+      "tree": "Monsters I",
+      "gives": ["MARCH_SPEED"],
+      "ids": [5004, 5011, 5017, 5021]
+    },
+    {
+      "tree": "Monsters I",
+      "gives": ["UNIT_LOAD_CAPACITY"],
+      "ids": [5002, 5007, 5014]
+    },
+    {
+      "tree": "Monsters II",
+      "ids": [5033, 5037]
+    },
+    {
+      "tree": "Monsters II",
+      "gives": ["FACTORY_PRICE_CUT"],
+      "ids": [5030, 5034]
+    },
+    {
+      "tree": "Monsters II",
+      "gives": ["MARCH_SPEED"],
+      "ids": [5032, 5036]
+    },
+    {
+      "tree": "Monsters II",
+      "gives": ["UNIT_LOAD_CAPACITY"],
+      "ids": [5031, 5035]
+    },
+    {
+      "tree": "Specialists I",
+      "ids": [
+        400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 1402, 1403,
+        1404, 1406, 1407, 1409, 1411, 1412, 1414, 1416, 1417, 1421, 1427, 1429, 1431, 1434, 1436, 1438, 1439,
+        1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449, 1450, 1451, 1498, 1499
+      ]
+    },
+    {
+      "tree": "Specialists I",
+      "gives": ["FACTORY_PRICE_CUT"],
+      "ids": [1400, 1408, 1413, 1425, 1432]
+    },
+    {
+      "tree": "Specialists I",
+      "gives": ["MARCH_SPEED"],
+      "ids": [1419, 1420, 1423, 1426, 1433]
+    },
+    {
+      "tree": "Specialists I",
+      "gives": ["UNIT_LOAD_CAPACITY"],
+      "ids": [1418, 1422, 1424, 1428, 1435]
+    },
+    {
+      "tree": "Specialists II",
+      "ids": [2302, 2304, 2305, 2306, 2307, 2310, 2312, 2313, 2314, 2315]
+    },
+    {
+      "tree": "Specialists II",
+      "gives": ["FACTORY_PRICE_CUT"],
+      "ids": [2300, 2309]
+    },
+    {
+      "tree": "Specialists II",
+      "gives": ["HERO_MARCH_SPEED", "MARCH_SPEED"],
+      "ids": [2303, 2311]
+    },
+    {
+      "tree": "Specialists II",
+      "gives": ["UNIT_LOAD_CAPACITY"],
+      "ids": [2301, 2308]
+    },
+    {
+      "tree": "VIP",
+      "ids": [130, 997, 999, 1196, 10000000, 10000001, 10000002]
+    },
+    {
+      "tree": "VIP",
+      "gives": [
+        "BUILDING_UPGRADE_SPEED",
+        "CARAVAN_SPEED",
+        "CLAN_CARAVAN_SPEED",
+        "FACTORY_TECH_SPEED",
+        "FREE_QUEST_SPEEDUP",
+        "FREE_SPEEDUP",
+        "HERO_MARCH_SPEED",
+        "HERO_SHOP_SPEED",
+        "MAP_MINING_SPEED",
+        "MARCH_SPEED",
+        "MINE_PRODUCTION_SPEED",
+        "QUEST_PACK_SIZE"
+      ],
+      "ids": [1000]
+    }
   ]
 }

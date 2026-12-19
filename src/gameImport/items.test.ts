@@ -74,7 +74,7 @@ describe('research items', () => {
       },
     };
     expect(itemsOf(planOf(KNOWN_LEVELS, edited), 'hallOfFame')).toEqual([
-      { kind: 'now', place: 'Hall of Fame', name: "Mounted units' strength I", to: '2' },
+      { kind: 'now', place: 'Hall of Fame', name: 'Army health', to: '2' },
     ]);
   });
 });
@@ -150,7 +150,7 @@ describe('account items', () => {
   test('titles: names added and removed', () => {
     saved = { ...saved, sources: { ...saved.sources, titles: ['101', '112'] } };
     expect(itemsOf(accountPlan({ titles: [112, 356] }, saved), 'titles')).toEqual([
-      { kind: 'added', name: 'Battlemaster' },
+      { kind: 'added', name: 'Battlemaster · +300 % health and strength (army) against other players' },
       { kind: 'removed', name: 'Blademaster' },
     ]);
   });

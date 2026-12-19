@@ -171,7 +171,18 @@ test('keeps at most five captains, over the calculator’s own captain chips', a
   // The calculator's march is untouched.
   expect(selectActiveSetup(useStore.getState())?.active.captains).toEqual([]);
   expect(screen.queryByRole('checkbox', { name: /hero/i })).toBeNull();
-  expect(screen.queryByText('Titles')).toBeNull();
+});
+
+test('the arena offers the titles that give something against other players, marked, and counts them', async () => {
+  const user = userEvent.setup();
+  renderArena();
+  await user.click(await screen.findByRole('button', { name: /^Titles/ }));
+  const chip = screen.getByRole('checkbox', { name: /^Rudiarius$/ });
+  expect(screen.getByRole('group', { name: 'Titles: against other players' })).toBeTruthy();
+  expect(screen.queryByRole('group', { name: 'Titles: health' })).toBeNull();
+  expect(screen.queryByRole('checkbox', { name: 'Senator' })).toBeNull();
+  await user.click(chip);
+  expect(usePrimeArenaStore.getState().setup.active.titles).toEqual(['394']);
 });
 
 test('artifacts read with what they give against other players, and the Summary lists strike two squads', async () => {

@@ -1,0 +1,62 @@
+{
+  "dataset": "heroes_artifacts",
+  "schema_version": 1,
+  "game_data": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "data": {
+    "artifacts": [
+      {
+        "name": "Invented Tabled",
+        "levels": [
+          {
+            "effects": [
+              {
+                "typeName": "UNIT_POWER",
+                "affected": 9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Invented Scout Knife",
+        "levels": [
+          {
+            "effects": [
+              {
+                "typeName": "UNIT_POWER",
+                "affected": 14
+              },
+              {
+                "typeName": "UNIT_HEALTH",
+                "affected": 14
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Invented Pickaxe",
+        "levels": [
+          {
+            "effects": [
+              {
+                "typeName": "MAP_MINING_SPEED",
+                "affected": 0
+              }
+            ]
+          }
+        ],
+        "stars": [
+          {
+            "effects": [
+              {
+                "typeName": "UNIT_LOAD_CAPACITY",
+                "affected": 780
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

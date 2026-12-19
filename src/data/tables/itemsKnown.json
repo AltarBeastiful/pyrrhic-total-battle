@@ -1,0 +1,4534 @@
+{
+  "artifacts": [
+    {
+      "name": "Chronoglyph",
+      "gives": ["FACTORY_PRODUCTION_SPEED", "MINE_PRODUCTION_SPEED"]
+    },
+    {
+      "name": "Minerva's Calipers",
+      "gives": ["BUILDING_UPGRADE_SPEED"]
+    },
+    {
+      "name": "Mythril Pickaxe",
+      "gives": ["MAP_MINING_SPEED", "UNIT_LOAD_CAPACITY"]
+    },
+    {
+      "name": "Orbitron",
+      "gives": ["FACTORY_TECH_SPEED"]
+    },
+    {
+      "name": "Shadow Dagger",
+      "units": [14]
+    },
+    {
+      "name": "Thunder Drum",
+      "gives": ["HERO_MARCH_SPEED", "MARCH_SPEED"]
+    },
+    {
+      "name": "Torch of Olympus",
+      "gives": ["SKLEP_STRIKE_DAMAGE"]
+    }
+  ],
+  "equipment": [
+    {
+      "gives": ["BUILDING_UPGRADE_SPEED", "FACTORY_TECH_SPEED", "MINE_PRODUCTION_SPEED"],
+      "pieces": [
+        {
+          "id": 200,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 201,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 202,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 203,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 204,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 205,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 206,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 207,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 210,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 211,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 212,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 213,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 214,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 215,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 216,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 217,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 220,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 221,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 222,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 223,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 224,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 225,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 226,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 227,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 230,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 231,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 232,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 233,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 234,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 235,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 236,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 237,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 240,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 241,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 242,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 243,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 244,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 245,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 246,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 247,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 250,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 251,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 252,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 253,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 254,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 255,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 256,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 257,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 2000,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 2001,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 2002,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 2003,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 2004,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 2005,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 2006,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 2007,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 2010,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 2011,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 2012,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 2013,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 2014,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 2015,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 2016,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 2017,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 2020,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 2021,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 2022,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 2023,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 2024,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 2025,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 2026,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 2027,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 2030,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 2031,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 2032,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 2033,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 2034,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 2035,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 2036,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 2037,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 2040,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 2041,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 2042,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 2043,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 2044,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 2045,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 2046,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 2047,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 2050,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 2051,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 2052,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 2053,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 2054,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 2055,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 2056,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 2057,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 4200,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 4201,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 4202,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 4203,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 4204,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 4205,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 4206,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 4207,
+          "name": "Immaculate Master's Sword"
+        },
+        {
+          "id": 4208,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 4209,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 4210,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 4211,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 4212,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 4213,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 4214,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 4215,
+          "name": "Impeccability Hat"
+        },
+        {
+          "id": 4216,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 4217,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 4218,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 4219,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 4220,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 4221,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 4222,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 4223,
+          "name": "Vestments of Flawless Clarity"
+        },
+        {
+          "id": 4224,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 4225,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 4226,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 4227,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 4228,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 4229,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 4230,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 4231,
+          "name": "Emperor's Gilded Shoes"
+        },
+        {
+          "id": 4232,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 4233,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 4234,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 4235,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 4236,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 4237,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 4238,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 4239,
+          "name": "Ruler's Adamantium Necklace"
+        },
+        {
+          "id": 4240,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 4241,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 4242,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 4243,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 4244,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 4245,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 4246,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 4247,
+          "name": "Magnificent Cloak of Harmony"
+        },
+        {
+          "id": 6601,
+          "name": "Bronze Knight's Spear"
+        },
+        {
+          "id": 6602,
+          "name": "Bronze Knight's Helmet"
+        },
+        {
+          "id": 6603,
+          "name": "Bronze Knight's Chestplate"
+        },
+        {
+          "id": 6604,
+          "name": "Bronze Knight's Boots"
+        },
+        {
+          "id": 6605,
+          "name": "Bronze Knight's Cloak"
+        },
+        {
+          "id": 6606,
+          "name": "Bronze Knight's Horn"
+        }
+      ]
+    },
+    {
+      "gives": [
+        "CARAVAN_CAPACITY",
+        "CARAVAN_SPEED",
+        "CLAN_CARAVAN_CAPACITY",
+        "CLAN_CARAVAN_SPEED",
+        "HERO_MARCH_SPEED",
+        "MAP_MINING_SPEED",
+        "MARCH_SPEED",
+        "UNIT_LOAD_CAPACITY"
+      ],
+      "pieces": [
+        {
+          "id": 300,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 301,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 302,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 303,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 304,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 305,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 306,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 307,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 310,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 311,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 312,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 313,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 314,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 315,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 316,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 317,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 320,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 321,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 322,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 323,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 324,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 325,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 326,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 327,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 330,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 331,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 332,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 333,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 334,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 335,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 336,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 337,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 340,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 341,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 342,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 343,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 344,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 345,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 346,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 347,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 350,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 351,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 352,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 353,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 354,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 355,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 356,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 357,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 2100,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 2101,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 2102,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 2103,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 2104,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 2105,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 2106,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 2107,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 2110,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 2111,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 2112,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 2113,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 2114,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 2115,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 2116,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 2117,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 2120,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 2121,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 2122,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 2123,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 2124,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 2125,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 2126,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 2127,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 2130,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 2131,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 2132,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 2133,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 2134,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 2135,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 2136,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 2137,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 2140,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 2141,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 2142,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 2143,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 2144,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 2145,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 2146,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 2147,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 2150,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 2151,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 2152,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 2153,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 2154,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 2155,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 2156,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 2157,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 4300,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 4301,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 4302,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 4303,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 4304,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 4305,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 4306,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 4307,
+          "name": "Light Bone Arbalest"
+        },
+        {
+          "id": 4308,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 4309,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 4310,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 4311,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 4312,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 4313,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 4314,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 4315,
+          "name": "Seeker's Scale Hood"
+        },
+        {
+          "id": 4316,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 4317,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 4318,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 4319,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 4320,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 4321,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 4322,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 4323,
+          "name": "Unrivaled Hunter's Chainmail"
+        },
+        {
+          "id": 4324,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 4325,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 4326,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 4327,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 4328,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 4329,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 4330,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 4331,
+          "name": "Dragonscale Boots"
+        },
+        {
+          "id": 4332,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 4333,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 4334,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 4335,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 4336,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 4337,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 4338,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 4339,
+          "name": "Observer Camouflaged Cloak"
+        },
+        {
+          "id": 4340,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 4341,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 4342,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 4343,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 4344,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 4345,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 4346,
+          "name": "Master Pathfinder's Medallion"
+        },
+        {
+          "id": 4347,
+          "name": "Master Pathfinder's Medallion"
+        }
+      ]
+    },
+    {
+      "gives": ["HERO_MARCH_SPEED", "HERO_MAX_MARCH_TIME", "SKLEP_STRIKE_DAMAGE"],
+      "pieces": [
+        {
+          "id": 5400,
+          "name": "Dagger of Imminent Death"
+        },
+        {
+          "id": 5401,
+          "name": "Dagger of Imminent Death"
+        },
+        {
+          "id": 5402,
+          "name": "Dagger of Imminent Death"
+        },
+        {
+          "id": 5403,
+          "name": "Dagger of Imminent Death"
+        },
+        {
+          "id": 5404,
+          "name": "Dagger of Imminent Death"
+        },
+        {
+          "id": 5405,
+          "name": "Dagger of Imminent Death"
+        },
+        {
+          "id": 5406,
+          "name": "Dagger of Imminent Death"
+        },
+        {
+          "id": 5407,
+          "name": "Dagger of Imminent Death"
+        },
+        {
+          "id": 5410,
+          "name": "Hood of the All-Seeing Eye"
+        },
+        {
+          "id": 5411,
+          "name": "Hood of the All-Seeing Eye"
+        },
+        {
+          "id": 5412,
+          "name": "Hood of the All-Seeing Eye"
+        },
+        {
+          "id": 5413,
+          "name": "Hood of the All-Seeing Eye"
+        },
+        {
+          "id": 5414,
+          "name": "Hood of the All-Seeing Eye"
+        },
+        {
+          "id": 5415,
+          "name": "Hood of the All-Seeing Eye"
+        },
+        {
+          "id": 5416,
+          "name": "Hood of the All-Seeing Eye"
+        },
+        {
+          "id": 5417,
+          "name": "Hood of the All-Seeing Eye"
+        },
+        {
+          "id": 5420,
+          "name": "Fearless Explorer's Cloak"
+        },
+        {
+          "id": 5421,
+          "name": "Fearless Explorer's Cloak"
+        },
+        {
+          "id": 5422,
+          "name": "Fearless Explorer's Cloak"
+        },
+        {
+          "id": 5423,
+          "name": "Fearless Explorer's Cloak"
+        },
+        {
+          "id": 5424,
+          "name": "Fearless Explorer's Cloak"
+        },
+        {
+          "id": 5425,
+          "name": "Fearless Explorer's Cloak"
+        },
+        {
+          "id": 5426,
+          "name": "Fearless Explorer's Cloak"
+        },
+        {
+          "id": 5427,
+          "name": "Fearless Explorer's Cloak"
+        },
+        {
+          "id": 5430,
+          "name": "Boots of the Hidden Path"
+        },
+        {
+          "id": 5431,
+          "name": "Boots of the Hidden Path"
+        },
+        {
+          "id": 5432,
+          "name": "Boots of the Hidden Path"
+        },
+        {
+          "id": 5433,
+          "name": "Boots of the Hidden Path"
+        },
+        {
+          "id": 5434,
+          "name": "Boots of the Hidden Path"
+        },
+        {
+          "id": 5435,
+          "name": "Boots of the Hidden Path"
+        },
+        {
+          "id": 5436,
+          "name": "Boots of the Hidden Path"
+        },
+        {
+          "id": 5437,
+          "name": "Boots of the Hidden Path"
+        },
+        {
+          "id": 5440,
+          "name": "Eternal Light Pendant"
+        },
+        {
+          "id": 5441,
+          "name": "Eternal Light Pendant"
+        },
+        {
+          "id": 5442,
+          "name": "Eternal Light Pendant"
+        },
+        {
+          "id": 5443,
+          "name": "Eternal Light Pendant"
+        },
+        {
+          "id": 5444,
+          "name": "Eternal Light Pendant"
+        },
+        {
+          "id": 5445,
+          "name": "Eternal Light Pendant"
+        },
+        {
+          "id": 5446,
+          "name": "Eternal Light Pendant"
+        },
+        {
+          "id": 5447,
+          "name": "Eternal Light Pendant"
+        },
+        {
+          "id": 5450,
+          "name": "Ancient Atlas of Dungeons"
+        },
+        {
+          "id": 5451,
+          "name": "Ancient Atlas of Dungeons"
+        },
+        {
+          "id": 5452,
+          "name": "Ancient Atlas of Dungeons"
+        },
+        {
+          "id": 5453,
+          "name": "Ancient Atlas of Dungeons"
+        },
+        {
+          "id": 5454,
+          "name": "Ancient Atlas of Dungeons"
+        },
+        {
+          "id": 5455,
+          "name": "Ancient Atlas of Dungeons"
+        },
+        {
+          "id": 5456,
+          "name": "Ancient Atlas of Dungeons"
+        },
+        {
+          "id": 5457,
+          "name": "Ancient Atlas of Dungeons"
+        }
+      ]
+    },
+    {
+      "gives": ["MINE_PRODUCTION_SPEED", "SKLEP_STRIKE_DAMAGE", "STORAGE_BOOST"],
+      "pieces": [
+        {
+          "id": 400,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 401,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 402,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 403,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 404,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 405,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 406,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 407,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 410,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 411,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 412,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 413,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 414,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 415,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 416,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 417,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 420,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 421,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 422,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 423,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 424,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 425,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 426,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 427,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 430,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 431,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 432,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 433,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 434,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 435,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 436,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 437,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 440,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 441,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 442,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 443,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 444,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 445,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 446,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 447,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 450,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 451,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 452,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 453,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 454,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 455,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 456,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 457,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 2200,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 2201,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 2202,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 2203,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 2204,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 2205,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 2206,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 2207,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 2210,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 2211,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 2212,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 2213,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 2214,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 2215,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 2216,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 2217,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 2220,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 2221,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 2222,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 2223,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 2224,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 2225,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 2226,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 2227,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 2230,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 2231,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 2232,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 2233,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 2234,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 2235,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 2236,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 2237,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 2240,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 2241,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 2242,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 2243,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 2244,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 2245,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 2246,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 2247,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 2250,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 2251,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 2252,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 2253,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 2254,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 2255,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 2256,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 2257,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 4400,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 4401,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 4402,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 4403,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 4404,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 4405,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 4406,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 4407,
+          "name": "Shadow-Warped Dagger"
+        },
+        {
+          "id": 4408,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 4409,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 4410,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 4411,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 4412,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 4413,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 4414,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 4415,
+          "name": "Hunter's Enchanted Hood"
+        },
+        {
+          "id": 4416,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 4417,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 4418,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 4419,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 4420,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 4421,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 4422,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 4423,
+          "name": "Cursed Claw Coat"
+        },
+        {
+          "id": 4424,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 4425,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 4426,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 4427,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 4428,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 4429,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 4430,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 4431,
+          "name": "Boots of the Dark Hunt"
+        },
+        {
+          "id": 4432,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 4433,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 4434,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 4435,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 4436,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 4437,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 4438,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 4439,
+          "name": "All-Seeing Eye of the Master"
+        },
+        {
+          "id": 4440,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 4441,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 4442,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 4443,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 4444,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 4445,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 4446,
+          "name": "Sealed Shadow Medallion"
+        },
+        {
+          "id": 4447,
+          "name": "Sealed Shadow Medallion"
+        }
+      ]
+    },
+    {
+      "units": [13],
+      "pieces": [
+        {
+          "id": 860,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 861,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 862,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 863,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 864,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 865,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 866,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 867,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 870,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 871,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 872,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 873,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 874,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 875,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 876,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 877,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 880,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 881,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 882,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 883,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 884,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 885,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 886,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 887,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 890,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 891,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 892,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 893,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 894,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 895,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 896,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 897,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 900,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 901,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 902,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 903,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 904,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 905,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 906,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 907,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 910,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 911,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 912,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 913,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 914,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 915,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 916,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 917,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 980,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 981,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 982,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 983,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 984,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 985,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 986,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 987,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 990,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 991,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 992,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 993,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 994,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 995,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 996,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 997,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 1000,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 1001,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 1002,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 1003,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 1004,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 1005,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 1006,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 1007,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 1010,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 1011,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 1012,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 1013,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 1014,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 1015,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 1016,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 1017,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 1020,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 1021,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 1022,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 1023,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 1024,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 1025,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 1026,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 1027,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 1030,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 1031,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 1032,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 1033,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 1034,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 1035,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 1036,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 1037,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 2300,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 2301,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 2302,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 2303,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 2304,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 2305,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 2306,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 2307,
+          "name": "Partisan of Bitter Revenge"
+        },
+        {
+          "id": 2310,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 2311,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 2312,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 2313,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 2314,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 2315,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 2316,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 2317,
+          "name": "Rough Helm of Punishment"
+        },
+        {
+          "id": 2320,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 2321,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 2322,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 2323,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 2324,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 2325,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 2326,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 2327,
+          "name": "Sturdy Cuirass of Mastery"
+        },
+        {
+          "id": 2330,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 2331,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 2332,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 2333,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 2334,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 2335,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 2336,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 2337,
+          "name": "Hurricane Tamer's Jackboots"
+        },
+        {
+          "id": 2340,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 2341,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 2342,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 2343,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 2344,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 2345,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 2346,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 2347,
+          "name": "Exemplary Cape of Vengeance"
+        },
+        {
+          "id": 2350,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 2351,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 2352,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 2353,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 2354,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 2355,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 2356,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 2357,
+          "name": "Soul-Chilling Furnace"
+        },
+        {
+          "id": 2500,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 2501,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 2502,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 2503,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 2504,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 2505,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 2506,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 2507,
+          "name": "Piercing Wind Spear"
+        },
+        {
+          "id": 2510,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 2511,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 2512,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 2513,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 2514,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 2515,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 2516,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 2517,
+          "name": "Gladiator's Battle Helm"
+        },
+        {
+          "id": 2520,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 2521,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 2522,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 2523,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 2524,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 2525,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 2526,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 2527,
+          "name": "Light Cuirass of Bravery"
+        },
+        {
+          "id": 2530,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 2531,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 2532,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 2533,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 2534,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 2535,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 2536,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 2537,
+          "name": "Lightstep Boots"
+        },
+        {
+          "id": 2540,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 2541,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 2542,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 2543,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 2544,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 2545,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 2546,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 2547,
+          "name": "Forgotten Hero's Bracers"
+        },
+        {
+          "id": 2550,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 2551,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 2552,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 2553,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 2554,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 2555,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 2556,
+          "name": "Parry Master's Shield"
+        },
+        {
+          "id": 2557,
+          "name": "Parry Master's Shield"
+        }
+      ]
+    },
+    {
+      "units": [18],
+      "pieces": [
+        {
+          "id": 800,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 801,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 802,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 803,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 804,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 805,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 806,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 807,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 810,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 811,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 812,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 813,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 814,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 815,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 816,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 817,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 820,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 821,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 822,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 823,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 824,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 825,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 826,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 827,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 830,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 831,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 832,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 833,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 834,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 835,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 836,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 837,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 840,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 841,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 842,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 843,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 844,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 845,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 846,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 847,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 850,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 851,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 852,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 853,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 854,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 855,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 856,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 857,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 3200,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 3201,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 3202,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 3203,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 3204,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 3205,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 3206,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 3207,
+          "name": "Amber Sword of Radiance"
+        },
+        {
+          "id": 3210,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 3211,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 3212,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 3213,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 3214,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 3215,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 3216,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 3217,
+          "name": "Great Helm of the Templar"
+        },
+        {
+          "id": 3220,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 3221,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 3222,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 3223,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 3224,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 3225,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 3226,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 3227,
+          "name": "Amber Breastplate"
+        },
+        {
+          "id": 3230,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 3231,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 3232,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 3233,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 3234,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 3235,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 3236,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 3237,
+          "name": "Amber Armor"
+        },
+        {
+          "id": 3240,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 3241,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 3242,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 3243,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 3244,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 3245,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 3246,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 3247,
+          "name": "Templar Cape"
+        },
+        {
+          "id": 3250,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 3251,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 3252,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 3253,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 3254,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 3255,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 3256,
+          "name": "Amber Shield"
+        },
+        {
+          "id": 3257,
+          "name": "Amber Shield"
+        }
+      ]
+    },
+    {
+      "units": [19],
+      "pieces": [
+        {
+          "id": 920,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 921,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 922,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 923,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 924,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 925,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 926,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 927,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 930,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 931,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 932,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 933,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 934,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 935,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 936,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 937,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 940,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 941,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 942,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 943,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 944,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 945,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 946,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 947,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 950,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 951,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 952,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 953,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 954,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 955,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 956,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 957,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 960,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 961,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 962,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 963,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 964,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 965,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 966,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 967,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 970,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 971,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 972,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 973,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 974,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 975,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 976,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 977,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 2400,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 2401,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 2402,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 2403,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 2404,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 2405,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 2406,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 2407,
+          "name": "Bow of Unbridled Might"
+        },
+        {
+          "id": 2410,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 2411,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 2412,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 2413,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 2414,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 2415,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 2416,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 2417,
+          "name": "Hood of Clear Vision"
+        },
+        {
+          "id": 2420,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 2421,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 2422,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 2423,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 2424,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 2425,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 2426,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 2427,
+          "name": "Light Shadow Armor"
+        },
+        {
+          "id": 2430,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 2431,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 2432,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 2433,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 2434,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 2435,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 2436,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 2437,
+          "name": "Dark Boots of Dexterity"
+        },
+        {
+          "id": 2440,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 2441,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 2442,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 2443,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 2444,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 2445,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 2446,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 2447,
+          "name": "Dagger of Influence"
+        },
+        {
+          "id": 2450,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 2451,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 2452,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 2453,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 2454,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 2455,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 2456,
+          "name": "Gloves of the Reckoning"
+        },
+        {
+          "id": 2457,
+          "name": "Gloves of the Reckoning"
+        }
+      ]
+    },
+    {
+      "units": [2],
+      "pieces": [
+        {
+          "id": 1600,
+          "name": "Awakened Vanguard's Poleaxe"
+        },
+        {
+          "id": 1601,
+          "name": "Awakened Vanguard's Poleaxe"
+        },
+        {
+          "id": 1602,
+          "name": "Awakened Vanguard's Poleaxe"
+        },
+        {
+          "id": 1603,
+          "name": "Awakened Vanguard's Poleaxe"
+        },
+        {
+          "id": 1604,
+          "name": "Awakened Vanguard's Poleaxe"
+        },
+        {
+          "id": 1605,
+          "name": "Awakened Vanguard's Poleaxe"
+        },
+        {
+          "id": 1606,
+          "name": "Awakened Vanguard's Poleaxe"
+        },
+        {
+          "id": 1607,
+          "name": "Awakened Vanguard's Poleaxe"
+        },
+        {
+          "id": 1608,
+          "name": "Iron Frost Crown"
+        },
+        {
+          "id": 1609,
+          "name": "Iron Frost Crown"
+        },
+        {
+          "id": 1610,
+          "name": "Iron Frost Crown"
+        },
+        {
+          "id": 1611,
+          "name": "Iron Frost Crown"
+        },
+        {
+          "id": 1612,
+          "name": "Iron Frost Crown"
+        },
+        {
+          "id": 1613,
+          "name": "Iron Frost Crown"
+        },
+        {
+          "id": 1614,
+          "name": "Iron Frost Crown"
+        },
+        {
+          "id": 1615,
+          "name": "Iron Frost Crown"
+        },
+        {
+          "id": 1616,
+          "name": "Ice Storm Cuirass"
+        },
+        {
+          "id": 1617,
+          "name": "Ice Storm Cuirass"
+        },
+        {
+          "id": 1618,
+          "name": "Ice Storm Cuirass"
+        },
+        {
+          "id": 1619,
+          "name": "Ice Storm Cuirass"
+        },
+        {
+          "id": 1620,
+          "name": "Ice Storm Cuirass"
+        },
+        {
+          "id": 1621,
+          "name": "Ice Storm Cuirass"
+        },
+        {
+          "id": 1622,
+          "name": "Ice Storm Cuirass"
+        },
+        {
+          "id": 1623,
+          "name": "Ice Storm Cuirass"
+        },
+        {
+          "id": 1624,
+          "name": "Boots of Glacial Defiance"
+        },
+        {
+          "id": 1625,
+          "name": "Boots of Glacial Defiance"
+        },
+        {
+          "id": 1626,
+          "name": "Boots of Glacial Defiance"
+        },
+        {
+          "id": 1627,
+          "name": "Boots of Glacial Defiance"
+        },
+        {
+          "id": 1628,
+          "name": "Boots of Glacial Defiance"
+        },
+        {
+          "id": 1629,
+          "name": "Boots of Glacial Defiance"
+        },
+        {
+          "id": 1630,
+          "name": "Boots of Glacial Defiance"
+        },
+        {
+          "id": 1631,
+          "name": "Boots of Glacial Defiance"
+        },
+        {
+          "id": 1632,
+          "name": "Rigid Belt of the Forsaken"
+        },
+        {
+          "id": 1633,
+          "name": "Rigid Belt of the Forsaken"
+        },
+        {
+          "id": 1634,
+          "name": "Rigid Belt of the Forsaken"
+        },
+        {
+          "id": 1635,
+          "name": "Rigid Belt of the Forsaken"
+        },
+        {
+          "id": 1636,
+          "name": "Rigid Belt of the Forsaken"
+        },
+        {
+          "id": 1637,
+          "name": "Rigid Belt of the Forsaken"
+        },
+        {
+          "id": 1638,
+          "name": "Rigid Belt of the Forsaken"
+        },
+        {
+          "id": 1639,
+          "name": "Rigid Belt of the Forsaken"
+        },
+        {
+          "id": 1640,
+          "name": "Frost Warden's Gloves"
+        },
+        {
+          "id": 1641,
+          "name": "Frost Warden's Gloves"
+        },
+        {
+          "id": 1642,
+          "name": "Frost Warden's Gloves"
+        },
+        {
+          "id": 1643,
+          "name": "Frost Warden's Gloves"
+        },
+        {
+          "id": 1644,
+          "name": "Frost Warden's Gloves"
+        },
+        {
+          "id": 1645,
+          "name": "Frost Warden's Gloves"
+        },
+        {
+          "id": 1646,
+          "name": "Frost Warden's Gloves"
+        },
+        {
+          "id": 1647,
+          "name": "Frost Warden's Gloves"
+        },
+        {
+          "id": 1700,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 1701,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 1702,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 1703,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 1704,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 1705,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 1706,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 1707,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 1708,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 1709,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 1710,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 1711,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 1712,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 1713,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 1714,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 1715,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 1716,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 1717,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 1718,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 1719,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 1720,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 1721,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 1722,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 1723,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 1724,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 1725,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 1726,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 1727,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 1728,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 1729,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 1730,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 1731,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 1732,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 1733,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 1734,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 1735,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 1736,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 1737,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 1738,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 1739,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 1740,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 1741,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 1742,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 1743,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 1744,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 1745,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 1746,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 1747,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 3000,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 3001,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 3002,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 3003,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 3004,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 3005,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 3006,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 3007,
+          "name": "Ritual Coal Staff"
+        },
+        {
+          "id": 3010,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 3011,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 3012,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 3013,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 3014,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 3015,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 3016,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 3017,
+          "name": "Hood of Enveloping Heat"
+        },
+        {
+          "id": 3020,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 3021,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 3022,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 3023,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 3024,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 3025,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 3026,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 3027,
+          "name": "Sinister Fire Uniform"
+        },
+        {
+          "id": 3030,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 3031,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 3032,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 3033,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 3034,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 3035,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 3036,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 3037,
+          "name": "Boots of the Dark Sands"
+        },
+        {
+          "id": 3040,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 3041,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 3042,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 3043,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 3044,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 3045,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 3046,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 3047,
+          "name": "Blazing Sun Necklace"
+        },
+        {
+          "id": 3050,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 3051,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 3052,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 3053,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 3054,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 3055,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 3056,
+          "name": "Sand Empire Dagger"
+        },
+        {
+          "id": 3057,
+          "name": "Sand Empire Dagger"
+        }
+      ]
+    },
+    {
+      "units": [201],
+      "pieces": [
+        {
+          "id": 1500,
+          "name": "Frostmourne"
+        },
+        {
+          "id": 1501,
+          "name": "Frostmourne"
+        },
+        {
+          "id": 1502,
+          "name": "Frostmourne"
+        },
+        {
+          "id": 1503,
+          "name": "Frostmourne"
+        },
+        {
+          "id": 1504,
+          "name": "Frostmourne"
+        },
+        {
+          "id": 1505,
+          "name": "Frostmourne"
+        },
+        {
+          "id": 1506,
+          "name": "Frostmourne"
+        },
+        {
+          "id": 1507,
+          "name": "Frostmourne"
+        },
+        {
+          "id": 1510,
+          "name": "Winged Helm"
+        },
+        {
+          "id": 1511,
+          "name": "Winged Helm"
+        },
+        {
+          "id": 1512,
+          "name": "Winged Helm"
+        },
+        {
+          "id": 1513,
+          "name": "Winged Helm"
+        },
+        {
+          "id": 1514,
+          "name": "Winged Helm"
+        },
+        {
+          "id": 1515,
+          "name": "Winged Helm"
+        },
+        {
+          "id": 1516,
+          "name": "Winged Helm"
+        },
+        {
+          "id": 1517,
+          "name": "Winged Helm"
+        },
+        {
+          "id": 1520,
+          "name": "Cuirass of the Ancients"
+        },
+        {
+          "id": 1521,
+          "name": "Cuirass of the Ancients"
+        },
+        {
+          "id": 1522,
+          "name": "Cuirass of the Ancients"
+        },
+        {
+          "id": 1523,
+          "name": "Cuirass of the Ancients"
+        },
+        {
+          "id": 1524,
+          "name": "Cuirass of the Ancients"
+        },
+        {
+          "id": 1525,
+          "name": "Cuirass of the Ancients"
+        },
+        {
+          "id": 1526,
+          "name": "Cuirass of the Ancients"
+        },
+        {
+          "id": 1527,
+          "name": "Cuirass of the Ancients"
+        },
+        {
+          "id": 1530,
+          "name": "Runic Boots"
+        },
+        {
+          "id": 1531,
+          "name": "Runic Boots"
+        },
+        {
+          "id": 1532,
+          "name": "Runic Boots"
+        },
+        {
+          "id": 1533,
+          "name": "Runic Boots"
+        },
+        {
+          "id": 1534,
+          "name": "Runic Boots"
+        },
+        {
+          "id": 1535,
+          "name": "Runic Boots"
+        },
+        {
+          "id": 1536,
+          "name": "Runic Boots"
+        },
+        {
+          "id": 1537,
+          "name": "Runic Boots"
+        },
+        {
+          "id": 1540,
+          "name": "Runic Amulet"
+        },
+        {
+          "id": 1541,
+          "name": "Runic Amulet"
+        },
+        {
+          "id": 1542,
+          "name": "Runic Amulet"
+        },
+        {
+          "id": 1543,
+          "name": "Runic Amulet"
+        },
+        {
+          "id": 1544,
+          "name": "Runic Amulet"
+        },
+        {
+          "id": 1545,
+          "name": "Runic Amulet"
+        },
+        {
+          "id": 1546,
+          "name": "Runic Amulet"
+        },
+        {
+          "id": 1547,
+          "name": "Runic Amulet"
+        },
+        {
+          "id": 1550,
+          "name": "Cape of the Ancients"
+        },
+        {
+          "id": 1551,
+          "name": "Cape of the Ancients"
+        },
+        {
+          "id": 1552,
+          "name": "Cape of the Ancients"
+        },
+        {
+          "id": 1553,
+          "name": "Cape of the Ancients"
+        },
+        {
+          "id": 1554,
+          "name": "Cape of the Ancients"
+        },
+        {
+          "id": 1555,
+          "name": "Cape of the Ancients"
+        },
+        {
+          "id": 1556,
+          "name": "Cape of the Ancients"
+        },
+        {
+          "id": 1557,
+          "name": "Cape of the Ancients"
+        }
+      ]
+    },
+    {
+      "units": [22],
+      "pieces": [
+        {
+          "id": 4500,
+          "name": "Ebonite Mace of Destruction"
+        },
+        {
+          "id": 4501,
+          "name": "Ebonite Mace of Destruction"
+        },
+        {
+          "id": 4502,
+          "name": "Ebonite Mace of Destruction"
+        },
+        {
+          "id": 4503,
+          "name": "Ebonite Mace of Destruction"
+        },
+        {
+          "id": 4504,
+          "name": "Ebonite Mace of Destruction"
+        },
+        {
+          "id": 4505,
+          "name": "Ebonite Mace of Destruction"
+        },
+        {
+          "id": 4506,
+          "name": "Ebonite Mace of Destruction"
+        },
+        {
+          "id": 4507,
+          "name": "Ebonite Mace of Destruction"
+        },
+        {
+          "id": 4508,
+          "name": "Helm of the Thunderous Siege"
+        },
+        {
+          "id": 4509,
+          "name": "Helm of the Thunderous Siege"
+        },
+        {
+          "id": 4510,
+          "name": "Helm of the Thunderous Siege"
+        },
+        {
+          "id": 4511,
+          "name": "Helm of the Thunderous Siege"
+        },
+        {
+          "id": 4512,
+          "name": "Helm of the Thunderous Siege"
+        },
+        {
+          "id": 4513,
+          "name": "Helm of the Thunderous Siege"
+        },
+        {
+          "id": 4514,
+          "name": "Helm of the Thunderous Siege"
+        },
+        {
+          "id": 4515,
+          "name": "Helm of the Thunderous Siege"
+        },
+        {
+          "id": 4516,
+          "name": "Brigandine of Fierce Defense"
+        },
+        {
+          "id": 4517,
+          "name": "Brigandine of Fierce Defense"
+        },
+        {
+          "id": 4518,
+          "name": "Brigandine of Fierce Defense"
+        },
+        {
+          "id": 4519,
+          "name": "Brigandine of Fierce Defense"
+        },
+        {
+          "id": 4520,
+          "name": "Brigandine of Fierce Defense"
+        },
+        {
+          "id": 4521,
+          "name": "Brigandine of Fierce Defense"
+        },
+        {
+          "id": 4522,
+          "name": "Brigandine of Fierce Defense"
+        },
+        {
+          "id": 4523,
+          "name": "Brigandine of Fierce Defense"
+        },
+        {
+          "id": 4524,
+          "name": "Battle Boots of Endurance"
+        },
+        {
+          "id": 4525,
+          "name": "Battle Boots of Endurance"
+        },
+        {
+          "id": 4526,
+          "name": "Battle Boots of Endurance"
+        },
+        {
+          "id": 4527,
+          "name": "Battle Boots of Endurance"
+        },
+        {
+          "id": 4528,
+          "name": "Battle Boots of Endurance"
+        },
+        {
+          "id": 4529,
+          "name": "Battle Boots of Endurance"
+        },
+        {
+          "id": 4530,
+          "name": "Battle Boots of Endurance"
+        },
+        {
+          "id": 4531,
+          "name": "Battle Boots of Endurance"
+        },
+        {
+          "id": 4532,
+          "name": "Magnum Opus of the Great Inventor"
+        },
+        {
+          "id": 4533,
+          "name": "Magnum Opus of the Great Inventor"
+        },
+        {
+          "id": 4534,
+          "name": "Magnum Opus of the Great Inventor"
+        },
+        {
+          "id": 4535,
+          "name": "Magnum Opus of the Great Inventor"
+        },
+        {
+          "id": 4536,
+          "name": "Magnum Opus of the Great Inventor"
+        },
+        {
+          "id": 4537,
+          "name": "Magnum Opus of the Great Inventor"
+        },
+        {
+          "id": 4538,
+          "name": "Magnum Opus of the Great Inventor"
+        },
+        {
+          "id": 4539,
+          "name": "Magnum Opus of the Great Inventor"
+        },
+        {
+          "id": 4540,
+          "name": "Engineering Officer's Signet"
+        },
+        {
+          "id": 4541,
+          "name": "Engineering Officer's Signet"
+        },
+        {
+          "id": 4542,
+          "name": "Engineering Officer's Signet"
+        },
+        {
+          "id": 4543,
+          "name": "Engineering Officer's Signet"
+        },
+        {
+          "id": 4544,
+          "name": "Engineering Officer's Signet"
+        },
+        {
+          "id": 4545,
+          "name": "Engineering Officer's Signet"
+        },
+        {
+          "id": 4546,
+          "name": "Engineering Officer's Signet"
+        },
+        {
+          "id": 4547,
+          "name": "Engineering Officer's Signet"
+        }
+      ]
+    }
+  ],
+  "captains": [1]
+}

@@ -32,6 +32,12 @@
       "schema_version": 1,
       "schema": "/api/gamedata/schemas/talents/1.json",
       "rows": 3
+    },
+    "heroes_artifacts": {
+      "url": "/api/gamedata/datasets/heroes_artifacts/latest.json",
+      "schema_version": 1,
+      "schema": "/api/gamedata/schemas/heroes_artifacts/1.json",
+      "rows": 3
     }
   }
 }

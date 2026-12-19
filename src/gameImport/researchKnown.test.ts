@@ -37,15 +37,29 @@ describe('known research ids with no row in the research table', () => {
     );
     expect(p.notApplied).toEqual([]);
     expect(p.quiet).toEqual([
-      { category: 'research', id: 1, name: 'Production I', reason: 'no effect' },
-      { category: 'fame', id: 802, name: 'Hall of Fame 802', reason: 'no effect' },
+      expect.objectContaining({ category: 'research', id: 1, name: 'Production I', reason: 'no effect' }),
+      {
+        category: 'fame',
+        id: 802,
+        name: 'Building speed · research speed · leadership',
+        reason: 'no effect',
+        tree: 'Hall of Fame',
+      },
     ]);
   });
 
   test('a fortification tech is quiet and shows its real level in place of %level%', () => {
     const p = plan({ research: [], clan: [{ id: 30, level: 1, name: 'Fortification %level%' }] }, saved);
     expect(p.notApplied).toEqual([]);
-    expect(p.quiet).toEqual([{ category: 'clan', id: 30, name: 'Fortification 3', reason: 'no effect' }]);
+    expect(p.quiet).toEqual([
+      expect.objectContaining({
+        category: 'clan',
+        id: 30,
+        name: 'Fortification 3',
+        reason: 'no effect',
+        tree: 'Fortifications',
+      }),
+    ]);
   });
 
   test('an id the data does not know is still a gap', () => {
@@ -59,8 +73,8 @@ describe('known research ids with no row in the research table', () => {
   test("scouts' techs are listed not applied with their unit count, nothing guessed", () => {
     const p = plan({ research: [{ id: 1706, level: 2 }], clan: [{ id: 10105, level: 1 }] }, saved);
     expect(p.notApplied).toEqual([
-      { category: 'research', id: 1706, name: 'tech 1706', reason: 'no scope', units: [14] },
-      { category: 'clan', id: 10105, name: 'tech 10105', reason: 'no scope', units: [14] },
+      expect.objectContaining({ id: 1706, reason: 'no scope', units: [14], tree: expect.any(String) }),
+      expect.objectContaining({ id: 10105, reason: 'no scope', units: [14], tree: expect.any(String) }),
     ]);
     expect(p.changes).toEqual([]);
   });
@@ -68,7 +82,14 @@ describe('known research ids with no row in the research table', () => {
   test('an army effect on another realm is quiet with its own reason', () => {
     const p = plan({ research: [{ id: 1000, level: 1 }] }, saved);
     expect(p.notApplied).toEqual([]);
-    expect(p.quiet).toEqual([{ category: 'research', id: 1000, name: 'tech 1000', reason: 'other realm' }]);
+    expect(p.quiet).toEqual([
+      expect.objectContaining({
+        id: 1000,
+        name: 'tech 1000',
+        reason: 'other realm',
+        tree: expect.any(String),
+      }),
+    ]);
   });
 
   test('a level of zero is skipped, and the totals of known rows do not move', () => {

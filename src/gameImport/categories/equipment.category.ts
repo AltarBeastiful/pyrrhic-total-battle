@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { equipmentPieceById, resolveEquipmentId } from '@/data';
+import { equipmentPieceById, itemsKnown, resolveEquipmentId } from '@/data';
 import type { EquipmentPiece, ResearchLevel } from '@/data/types';
 import type { Profile } from '@/state/schema';
 
@@ -16,6 +16,13 @@ import type {
 } from '../types';
 
 type Entry = Profile['sources']['equipment'][number];
+
+/** The pieces the data knows and the table has no row for, by game id. */
+const KNOWN = new Map(
+  itemsKnown.equipment.flatMap(({ pieces, gives, units }) =>
+    pieces.map(({ id, name }) => [id, { name, gives, units }] as const),
+  ),
+);
 
 /** The profile's owned pieces: the game id of each. Gems, enchants and durability are out of scope (B-86). */
 const rowsSchema = z.array(z.object({ equipmentId: z.union([z.number(), z.string()]) }).loose());
@@ -47,18 +54,29 @@ function plan({ game, saved }: CategoryContext): CategoryResult {
   if (!parsed.success) return { changes: [], notApplied: [] };
 
   const notApplied: NotAppliedLine[] = [];
+  const quiet: NotAppliedLine[] = [];
   const owned: EquipmentPiece[] = [];
   for (const row of parsed.data) {
     const id = Number(row.equipmentId);
     const piece = Number.isInteger(id) ? equipmentPieceById(id) : undefined;
-    if (piece === undefined) {
-      notApplied.push({
-        category: 'equipment',
-        id: row.equipmentId,
-        name: `piece ${row.equipmentId}`,
-        reason: 'unknown',
+    if (piece !== undefined) {
+      owned.push(piece);
+      continue;
+    }
+    const known = KNOWN.get(id);
+    const line = {
+      category: 'equipment',
+      id: row.equipmentId,
+      name: known?.name ?? `piece ${row.equipmentId}`,
+    };
+    if (known === undefined) notApplied.push({ ...line, reason: 'unknown' });
+    else if (known.units !== undefined) notApplied.push({ ...line, reason: 'no scope', units: known.units });
+    else
+      quiet.push({
+        ...line,
+        reason: 'no effect',
+        ...(known.gives === undefined ? {} : { gives: known.gives }),
       });
-    } else owned.push(piece);
   }
 
   // Entries the account still owns stay (same entry id, so their ticks and their set stay); the rest is replaced.
@@ -85,7 +103,8 @@ function plan({ game, saved }: CategoryContext): CategoryResult {
     next.push({ id, equipmentId: String(piece.id), quality: piece.quality });
   }
 
-  if (JSON.stringify(next) === JSON.stringify(saved.sources.equipment)) return { changes: [], notApplied };
+  if (JSON.stringify(next) === JSON.stringify(saved.sources.equipment))
+    return { changes: [], notApplied, quiet };
 
   const keptIds = new Set(next.map((e) => e.id));
   const writes: Write[] = [{ path: ['sources', 'equipment'], value: next }];
@@ -113,6 +132,7 @@ function plan({ game, saved }: CategoryContext): CategoryResult {
       },
     ],
     notApplied,
+    quiet,
   };
 }
 

@@ -173,6 +173,22 @@ describe('titles', () => {
     expect(plan.quiet).toEqual([{ category: 'titles', id: 2, name: 'Senator', reason: 'no effect' }]);
   });
 
+  test('a title with only against-players bonuses counts in the Arena only: owned, marked, not quiet', () => {
+    saved = withSaved([], []);
+    // 394: Rudiarius, +100 % strength and health against other players and nothing else.
+    const { plan, after } = run({ titles: [394] }, saved);
+    expect(plan.quiet).toEqual([]);
+    expect(after.sources.titles).toEqual(['394']);
+    const change = plan.changes.find((c) => c.id === 'titles')!;
+    expect(change.next).toEqual({ strength: {}, health: {} });
+    expect(change.items).toEqual([
+      {
+        kind: 'added',
+        name: 'Rudiarius · +100 % health and strength (army) against other players',
+      },
+    ]);
+  });
+
   test('a title id the data cannot place is listed, and nothing is removed from the owned list', () => {
     saved = withSaved(['101'], []);
     const { plan, after } = run({ titles: [4242, 112] }, saved);

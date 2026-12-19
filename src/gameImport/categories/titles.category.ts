@@ -1,4 +1,5 @@
 import { findTitle, titles as table } from '@/data';
+import { rowLines } from '@/ui/sections/bonuses/labels';
 
 import { asRecord, normalName, profileList, sumContributions } from '../accountLists';
 import { sameFigures } from '../figures';
@@ -16,7 +17,13 @@ for (const record of table) {
 /** The game id a saved title id stands for: itself, or the game id its hand-entered alias names. */
 const canonical = (id: string): string => findTitle(table, id)?.id ?? id;
 
-const titleName = (id: string): string => BY_ID.get(id)?.name ?? id;
+/** A title as the change list names it: what it gives against other players is said, and is in no figure. */
+const titleName = (id: string): string => {
+  const record = BY_ID.get(id);
+  if (record === undefined) return id;
+  if (record.againstPlayers === undefined) return record.name;
+  return `${record.name} · ${rowLines(record.againstPlayers).join(', ')} against other players`;
+};
 
 const figuresOf = (ids: string[]): Figures =>
   sumContributions(ids.flatMap((id) => (BY_ID.has(id) ? [BY_ID.get(id)!.bonus] : [])));
@@ -49,7 +56,7 @@ export const category: Category = {
       } else if (!owned.includes(record.id)) {
         owned.push(record.id);
         // A known title with no army stat is owned all the same; it is only said, quietly (B-94).
-        if (Object.keys(record.bonus).length === 0) {
+        if (Object.keys(record.bonus).length === 0 && record.againstPlayers === undefined) {
           quiet.push({
             category: 'titles',
             id: /^\d+$/.test(record.id) ? Number(record.id) : record.id,

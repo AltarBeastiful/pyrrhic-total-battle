@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { captains as captainTable } from '../data';
+import { captains as captainTable, findTitle, titles } from '../data';
 import { BONUS_KEYS, MARCH_TYPES, SPECIAL_KEYS } from '../data/types';
 import { CAMPAIGN } from '../config';
 import { aggregateBonuses } from '../engine/bonuses';
@@ -522,6 +522,23 @@ describe('resolveSources — artifacts', () => {
     const arena = rolled('forest-crown', '1.0', lines, 'arena');
     expect(arena?.health).toEqual({ army: 125 }); // the rows again, against players
     expect(arena?.strength).toEqual({ army: 325 }); // and the line's 200
+  });
+
+  it('counts a title against other players in the Arena only, and its plain bonus there never', () => {
+    const { profile, setup } = fixture();
+    // 356 Battlemaster has both; 394 Rudiarius only against other players.
+    setup.active.titles = ['356', '394'];
+    const titlesOn = (marchType: SetupMarchType) =>
+      resolveSources(profile, { ...setup, marchType }).filter((source) => source.kind === 'title');
+    for (const marchType of ['unspecified', 'solo', 'group', 'epic'] as const) {
+      const [battlemaster, rudiarius] = titlesOn(marchType);
+      expect(battlemaster?.strength?.army).toBe(findTitle(titles, '356')?.bonus.strength?.army);
+      expect(rudiarius?.strength).toBeUndefined();
+      expect(rudiarius?.health).toBeUndefined();
+    }
+    const arena = titlesOn('arena');
+    expect(arena.map((source) => source.strength)).toEqual([{ army: 300 }, { army: 100 }]);
+    expect(arena.map((source) => source.health)).toEqual([{ army: 300 }, { army: 100 }]);
   });
 
   it('adds nothing for an option the artifact cannot roll', () => {

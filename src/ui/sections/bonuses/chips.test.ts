@@ -2,7 +2,7 @@
  * B-93: the title chips follow the game's title table (game ids), and a title saved under its old string id still
  * shows as worn.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, test } from 'vitest';
 
 import { defaultSetup, newProfile } from '@/state/defaults';
 
@@ -39,5 +39,27 @@ describe('the Titles list', () => {
     expect(group.rows).toHaveLength(1);
     expect(group.rows[0]?.on).toBe(true);
     expect(group.rows[0]?.toggle).toEqual({ list: 'titles', id: 'administrator' });
+  });
+});
+
+describe('titles against other players', () => {
+  const families = (marchType: 'unspecified' | 'arena') =>
+    titleChips({ ...defaultSetup('device'), marchType });
+
+  test('a march heads the titles that only count against players as not counted', () => {
+    const against = families('unspecified').find((family) => family.family === 'againstPlayers')!;
+    expect(against.label).toBe('Against other players, not counted');
+    // 394 Rudiarius gives nothing else; 356 Battlemaster stays with its plain bonus.
+    expect(against.chips.map((chip) => chip.name)).toContain('Rudiarius');
+    expect(against.chips.map((chip) => chip.name)).not.toContain('Battlemaster');
+  });
+
+  test('the arena lists every title that gives something against players, and no other', () => {
+    const [only, ...others] = families('arena');
+    expect(others).toEqual([]);
+    expect(only?.label).toBe('Against other players');
+    expect(only?.chips.map((chip) => chip.name)).toEqual(
+      expect.arrayContaining(['Battlemaster', 'Rudiarius']),
+    );
   });
 });

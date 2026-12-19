@@ -151,12 +151,13 @@ export function permanentChips(profile: Profile): PermanentChipRow[] {
 }
 
 /** Which of the three headings a title sits under, the way the game's own screen splits them. */
-export type TitleFamily = 'health' | 'strength' | 'other';
+export type TitleFamily = 'health' | 'strength' | 'other' | 'againstPlayers';
 
 export const TITLE_FAMILY_LABELS: Record<TitleFamily, string> = {
   health: 'Health',
   strength: 'Strength',
   other: 'Other',
+  againstPlayers: 'Against other players',
 };
 
 export interface TitleChipRow {
@@ -182,30 +183,44 @@ function titleFamily(bonus: { health?: unknown; strength?: unknown; special?: un
   return 'other';
 }
 
-/** Every title of the kingdom, split the way the game splits them, worn ones highlighted. */
+/**
+ * Every title of the kingdom, split the way the game splits them, worn ones highlighted. A march lists by the plain
+ * bonus, and the titles that only give something against other players in a family of their own, headed as not
+ * counted (as an artifact's lines are marked). The arena lists what counts there: that family alone, for every
+ * title that gives something against other players. The heading is the mark, so no chip repeats it.
+ */
 export function titleChips(setup: BattleSetup): TitleFamilyRow[] {
   const worn = new Set(setup.active.titles);
-  const families: Record<TitleFamily, TitleChipRow[]> = { health: [], strength: [], other: [] };
+  const families: Record<TitleFamily, TitleChipRow[]> = {
+    health: [],
+    strength: [],
+    other: [],
+    againstPlayers: [],
+  };
+  const arena = setup.marchType === 'arena';
   for (const record of titleTable) {
+    const { bonus, againstPlayers } = record;
     // A title with no army figure is a known row (B-93) but nothing to choose in the calculator.
-    if (
-      record.bonus.health === undefined &&
-      record.bonus.strength === undefined &&
-      record.bonus.special === undefined
-    )
-      continue;
-    families[titleFamily(record.bonus)].push({
+    const plain =
+      !arena && (bonus.health !== undefined || bonus.strength !== undefined || bonus.special !== undefined);
+    if (!plain && againstPlayers === undefined) continue;
+    families[plain ? titleFamily(bonus) : 'againstPlayers'].push({
       id: record.id,
       name: record.name,
-      value: chipValue(record.bonus, 1).text,
+      value: chipValue(plain ? bonus : (againstPlayers ?? {}), 1).text,
       worn: titleIds(record).some((id) => worn.has(id)),
     });
   }
-  return (['health', 'strength', 'other'] as const).map((family) => ({
-    family,
-    label: TITLE_FAMILY_LABELS[family],
-    chips: families[family],
-  }));
+  return (['health', 'strength', 'other', 'againstPlayers'] as const)
+    .filter((family) => families[family].length > 0)
+    .map((family) => ({
+      family,
+      label:
+        family === 'againstPlayers' && !arena
+          ? `${TITLE_FAMILY_LABELS[family]}, not counted`
+          : TITLE_FAMILY_LABELS[family],
+      chips: families[family],
+    }));
 }
 
 /**

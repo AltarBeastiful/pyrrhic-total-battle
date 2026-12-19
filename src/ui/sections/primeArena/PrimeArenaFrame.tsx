@@ -55,12 +55,12 @@ const ARENA_POOLS: readonly Pool[] = ['leadership', 'dominance'];
 
 /**
  * What the arena counts of the Bonuses card: captains (no hero, no march type), equipment, the permanent sources
- * it has switches for with the talents and the dragon beside them, and the artifacts fold. Titles, events, the
- * temple, VIP and the caveats never count there; the Summary reads the arena's own resolved sources.
+ * it has switches for with the talents and the dragon beside them, and the artifacts and titles folds (only titles
+ * that give something against other players, B-41's gate). Events, the temple, VIP and the caveats never count there; the Summary reads the arena's own resolved sources.
  */
 const ARENA_SCOPE_BASE: Omit<BodyScope, 'counting'> = {
   families: ['captains', 'equipment', 'permanent'],
-  folded: ['artifacts'],
+  folded: ['artifacts', 'titles'],
   hero: false,
   marchType: false,
   audit: false,

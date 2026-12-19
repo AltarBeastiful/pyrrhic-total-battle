@@ -69,6 +69,9 @@ export interface NotAppliedLine {
   reason: 'unknown' | 'level' | 'no effect' | 'no scope' | 'other realm';
   /** With `no scope`: the member count(s) of the unit list the game's effect names. */
   units?: number[];
+  /** Research lines: the game's branch name, and the stats the tech carries besides army strength and health. */
+  tree?: string;
+  gives?: string[];
 }
 
 export interface GameTech {

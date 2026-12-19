@@ -113,9 +113,9 @@ describe('importing artifacts', () => {
   });
 
   test('an artifact the table does not know is not applied and the rest still imports', () => {
-    const plan = planImport(read([{ ...IFRIT, id: 1, name: 'Chronoglyph' }, LANTERN]), saved);
+    const plan = planImport(read([{ ...IFRIT, id: 1, name: 'Invented Relic' }, LANTERN]), saved);
     expect(plan.notApplied).toEqual([
-      { category: 'artifacts', id: 1, name: 'Chronoglyph', reason: 'unknown' },
+      { category: 'artifacts', id: 1, name: 'Invented Relic', reason: 'unknown' },
     ]);
     expect(applyImport(saved, plan).profile.sources.artifacts.map((a) => a.artifactId)).toEqual([
       'ghostflame-lantern',

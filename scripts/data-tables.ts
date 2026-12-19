@@ -266,7 +266,8 @@ const SHAPES: Record<TableFile, (value: Json) => Json> = {
     );
     return out;
   },
-  'researchKnown.json': (value) => order(value, ['quiet', 'noScope', 'elsewhere', 'clanFort']),
+  'itemsKnown.json': (value) => order(value, ['artifacts', 'equipment', 'captains']),
+  'researchKnown.json': (value) => order(value, ['quiet', 'noScope', 'elsewhere', 'clanFort', 'labels']),
   'vip.json': (value) => {
     const out = order(value, ['level', 'bonus']) as JsonObject;
     out.bonus = contribution(out.bonus as Json);

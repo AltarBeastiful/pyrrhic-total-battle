@@ -286,7 +286,10 @@ export function BonusesBody({ profile, binding, scope = FULL_SCOPE, sources }: B
     },
     titles: {
       title: 'Titles',
-      summary: `${String(setup.active.titles.length)} worn`,
+      // Worn among the chips drawn: the arena draws only those that give something there.
+      summary: `${String(
+        titles.reduce((worn, family) => worn + family.chips.filter((chip) => chip.worn).length, 0),
+      )} worn`,
       body: <TitleChips profileId={profileId} families={titles} />,
     },
     permanent: {

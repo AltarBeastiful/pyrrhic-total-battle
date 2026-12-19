@@ -32,8 +32,9 @@ export const PRIME_ARENA_CAPTAINS = 5;
  * The switches left once captains, equipment, artifacts and the dragon are the setup's own lists: the talents
  * (read from the rank table) and the permanent sources the rules count, all typed by hand: Hall of Fame, Army
  * Modernization, Monsters Boost, Monuments, Personal Technologies, and the arena's own "Other Arena bonus" for
- * what the app has no source for. Titles, Customization, clan, kingdom, events, temporary bonuses, the hero and
- * VIP have no switch; they never count.
+ * what the app has no source for. Customization, clan, kingdom, events, temporary bonuses, the hero and VIP have
+ * no switch; they never count. A title worn by the squad counts what it gives against other players, and nothing
+ * else (`titleWorth`).
  */
 export const PRIME_ARENA_PERMANENT = [
   'hallOfFame',
@@ -67,7 +68,7 @@ export interface PrimeArenaInput {
   profile: Profile;
   /**
    * The squad: up to five captains, the shared gear and the dragon in `active`, Leadership and Dominance in
-   * `housing`. Whatever else it holds (titles, events, hero, VIP, temporary sources, march type) is ignored.
+   * `housing`, and its titles for what they give against other players. Whatever else it holds (events, hero, VIP, temporary sources, march type) is ignored.
    */
   setup: BattleSetup;
   /** Overrides on `DEFAULT_PRIME_ARENA_TOGGLES`. */
@@ -221,7 +222,6 @@ export function primeArenaInputs(input: PrimeArenaInput): PrimeArenaInputs {
     marchType: 'arena',
     active: {
       ...given.active,
-      titles: [],
       hero: false,
       events: [],
       otherPills: [],

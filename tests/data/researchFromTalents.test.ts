@@ -11,9 +11,10 @@ import { describe, expect, it } from 'vitest';
 import { SCOPES } from '../../scripts/data-fetch.ts';
 import { SCOPE_UNITS } from '../../scripts/game-unit-lists.ts';
 import { convertTalents, type TalentsDataset } from '../../scripts/research-from-talents.ts';
-import { research, researchKnown } from '../../src/data/index.ts';
+import { itemsKnown, research, researchKnown } from '../../src/data/index.ts';
 import { validateTable } from '../../src/data/schema.ts';
 import type { BonusKey, ResearchGroup, ResearchRecord } from '../../src/data/types.ts';
+import { STAT_WORDS } from '../../src/gameImport/statWords.ts';
 
 const unitsOf = (key: BonusKey): number[] => [...SCOPE_UNITS[key as keyof typeof SCOPE_UNITS]];
 const range = (first: number, length: number) => Array.from({ length }, (_, i) => first + i);
@@ -366,10 +367,42 @@ describe('a changed game stops the build', () => {
   });
 });
 
+describe('what a tech with no row is, said by tree and by stat', () => {
+  it('names the tree and what the tech gives, and leaves the army stats out', () => {
+    const economy = {
+      ...branch(3, [
+        tech(1, 'Invented speed', [
+          coeff('BUILDING_UPGRADE_SPEED', [], 10100),
+          coeff('HERO_LEADERSHIP', [], 10010),
+        ]),
+        tech(2, 'Invented twin', [
+          coeff('HERO_LEADERSHIP', [], 10010),
+          coeff('BUILDING_UPGRADE_SPEED', [], 10100),
+        ]),
+        tech(3, 'Invented leftover', []),
+      ]),
+      name: 'Economy',
+    };
+    const hall = branch(10, [tech(802, 'Invented strength', [coeff('FACTORY_TECH_SPEED', [], 10125)])]);
+    expect(build(economy, hall).known.labels).toEqual([
+      { tree: 'Economy', ids: [3] },
+      { tree: 'Economy', gives: ['BUILDING_UPGRADE_SPEED', 'HERO_LEADERSHIP'], ids: [1, 2] },
+      { tree: 'Hall of Fame', gives: ['FACTORY_TECH_SPEED'], ids: [802] },
+    ]);
+  });
+});
+
 describe('the committed tables', () => {
   it('pass their schemas', () => {
     expect(validateTable('research.json', research)).toEqual([]);
     expect(validateTable('researchKnown.json', researchKnown)).toEqual([]);
+  });
+
+  it('has a short word for every stat a tech with no row carries', () => {
+    const stats = [researchKnown.labels, itemsKnown.artifacts, itemsKnown.equipment].flatMap((groups) =>
+      groups.flatMap((group) => group.gives ?? []),
+    );
+    expect(stats.filter((stat) => STAT_WORDS[stat] === undefined)).toEqual([]);
   });
 
   it('know the ids the ticket names: Monsters III and IV quiet, Hall of Fame 802 quiet, scouts with their count', () => {

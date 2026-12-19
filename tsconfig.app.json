@@ -26,6 +26,7 @@
     "scripts/data-fetch.ts",
     "scripts/equipment-census.ts",
     "scripts/game-unit-lists.ts",
-    "scripts/titles-convert.ts"
+    "scripts/titles-convert.ts",
+    "scripts/items-known-convert.ts"
   ]
 }

@@ -283,6 +283,8 @@ export interface TitleRecord {
   /** Saved profiles name the hand-entered titles by these string ids (`'battlemaster'`); they resolve to `id`. */
   aliases?: string[];
   bonus: BonusContribution;
+  /** What counts against other players only, i.e. in the Prime Arena (as an artifact's). */
+  againstPlayers?: Pick<BonusContribution, 'health' | 'strength'>;
 }
 
 /**
@@ -396,6 +398,11 @@ export interface ResearchKnown {
   elsewhere: number[];
   /** The clan's Fortifications techs (reinforcements and fortifications only), with the level the game names. */
   clanFort: { id: number; level: number }[];
+  /**
+   * What the ids above are, grouped: the branch as the game names it and the stats the tech carries that are not
+   * army strength or health (`BUILDING_UPGRADE_SPEED`...). No `gives` for a tech with no such stat.
+   */
+  labels: { tree: string; gives?: string[]; ids: number[] }[];
 }
 
 export interface DataVersion {
@@ -460,4 +467,15 @@ export interface UnitDef {
   revival: RevivalCost;
   training?: Training; // mercenaries have none (cannot be retrained)
   event?: string;
+}
+
+/**
+ * What the hosted data knows that no table holds (`itemsKnown.json`). `units` (member counts) marks an army stat on a
+ * unit list the app has no scope for, a gap; without it the line has no battle effect and `gives` says what it does.
+ */
+export interface ItemsKnown {
+  artifacts: { name: string; gives?: string[]; units?: number[] }[];
+  equipment: { gives?: string[]; units?: number[]; pieces: { id: number; name: string }[] }[];
+  /** Captains (the hero included) whose every level is empty. */
+  captains: number[];
 }

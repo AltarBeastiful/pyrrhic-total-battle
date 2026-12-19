@@ -8,6 +8,8 @@
     "schemas": {
       "customizations": 3,
       "equipment": 2,
+      "heroes": 1,
+      "heroes_artifacts": 1,
       "talents": 1,
       "titles": 2
     }

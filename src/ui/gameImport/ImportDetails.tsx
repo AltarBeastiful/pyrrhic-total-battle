@@ -9,11 +9,13 @@ import { EyeOff, FlaskConical, Package, PawPrint, Shield, Swords, Trophy, Triang
 import { useState, type ReactNode } from 'react';
 
 import { pointsOf, signed } from '@/gameImport/figures';
+import { statWords } from '@/gameImport/statWords';
 import type { CategoryChange, Figures, ImportPlan } from '@/gameImport/types';
 
 import { Dialog } from '../kit';
 import { ChangeItems } from './ChangeItems';
 import { ExtractDate } from './ExtractDate';
+import { LinesByTree } from './LinesByTree';
 
 const ICON = 16;
 
@@ -169,20 +171,16 @@ export function ImportDetails({ opened, onClose, plan, readAt = '', onApply }: I
                 {plan.notApplied.length}
               </Badge>
             </Group>
-            <Stack gap={2}>
-              <Stack gap={2}>
-                {plan.notApplied.map((line, index) => (
-                  <Text key={`${line.category}-${String(line.id)}-${index}`} size="xs" c="dimmed">
-                    {line.name || `#${String(line.id)}`} ·{' '}
-                    {line.reason === 'level'
-                      ? 'level beyond the data'
-                      : line.reason === 'no scope'
-                        ? `${(line.units ?? []).join(' / ')} units, no scope`
-                        : 'unknown to the data'}
-                  </Text>
-                ))}
-              </Stack>
-            </Stack>
+            <LinesByTree
+              lines={plan.notApplied}
+              note={(line) =>
+                line.reason === 'level'
+                  ? 'level beyond the data'
+                  : line.reason === 'no scope'
+                    ? `${(line.units ?? []).join(' / ')} units, no scope`
+                    : 'unknown to the data'
+              }
+            />
           </Stack>
         )}
         {plan.quiet.length > 0 && (
@@ -196,16 +194,14 @@ export function ImportDetails({ opened, onClose, plan, readAt = '', onApply }: I
                 {plan.quiet.length}
               </Badge>
             </Group>
-            <Stack gap={2}>
-              <Stack gap={2}>
-                {plan.quiet.map((line, index) => (
-                  <Text key={`${line.category}-${String(line.id)}-${index}`} size="xs" c="dimmed">
-                    {line.name || `#${String(line.id)}`}
-                    {line.reason === 'other realm' ? ' · other realm' : ''}
-                  </Text>
-                ))}
-              </Stack>
-            </Stack>
+            <LinesByTree
+              lines={plan.quiet}
+              note={(line) =>
+                [statWords(line.gives ?? []), line.reason === 'other realm' ? 'other realm' : '']
+                  .filter((part) => part !== '')
+                  .join(' · ')
+              }
+            />
           </Stack>
         )}
       </Stack>

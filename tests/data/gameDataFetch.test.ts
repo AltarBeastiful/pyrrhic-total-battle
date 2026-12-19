@@ -38,6 +38,8 @@ const served: Record<string, string> = {
   [`${BASE}/datasets/customizations/latest.json`]: 'customizations',
   [`${BASE}/datasets/titles/latest.json`]: 'titles',
   [`${BASE}/datasets/talents/latest.json`]: 'talents',
+  [`${BASE}/datasets/heroes_artifacts/latest.json`]: 'heroes_artifacts',
+  [`${BASE}/datasets/heroes/latest.json`]: 'heroes',
 };
 const requested: string[] = [];
 const get = async (url: string): Promise<unknown> => {
@@ -175,7 +177,25 @@ describe('the fetch', () => {
       `${BASE}/datasets/customizations/latest.json`,
       `${BASE}/datasets/titles/latest.json`,
       `${BASE}/datasets/talents/latest.json`,
+      `${BASE}/datasets/heroes_artifacts/latest.json`,
+      `${BASE}/datasets/heroes/latest.json`,
     ]);
+  });
+
+  it('keeps what the data knows and no table holds: quiet with what it gives, a gap with its unit count', async () => {
+    const { itemsKnown } = await fetchGameData({
+      base: BASE,
+      get,
+      scopes: SCOPES,
+      artifactNames: ['Invented Tabled'],
+    });
+    expect(itemsKnown.artifacts).toEqual([
+      { name: 'Invented Pickaxe', gives: ['MAP_MINING_SPEED', 'UNIT_LOAD_CAPACITY'] },
+      { name: 'Invented Scout Knife', units: [14] },
+    ]);
+    // Only the hero with every level empty: a captain with effect ids is not known to carry nothing.
+    expect(itemsKnown.captains).toEqual([1]);
+    expect(validateTable('itemsKnown.json', itemsKnown)).toEqual([]);
   });
 
   it('records the build, the hash and the schema versions it read', async () => {
@@ -183,7 +203,7 @@ describe('the fetch', () => {
     expect(version).toEqual({
       build: '2026-01-01-ffffffffffff',
       hash: 'f'.repeat(64),
-      schemas: { customizations: 3, equipment: 2, talents: 1, titles: 2 },
+      schemas: { customizations: 3, equipment: 2, heroes: 1, heroes_artifacts: 1, talents: 1, titles: 2 },
     });
   });
 
@@ -214,6 +234,11 @@ describe('the fetch', () => {
       noScope: [{ id: 1706, units: [3] }],
       elsewhere: [],
       clanFort: [],
+      labels: [
+        { tree: 'Army modernization', ids: [1706] },
+        { tree: 'Hall of Fame', gives: ['BUILDING_UPGRADE_SPEED', 'HERO_LEADERSHIP'], ids: [802] },
+        { tree: 'Monsters I', ids: [6000] },
+      ],
     });
     expect(data.researchReport.dropped).toEqual({ BUILDING_UPGRADE_SPEED: 1, HERO_LEADERSHIP: 1 });
   });

@@ -8,10 +8,11 @@
  * exact unit ids), never by the tech's name: the Hall of Fame row labelled "Melee units' strength I" (802) acts on
  * building speed, tech speed and hero leadership, so it carries no army bonus.
  *
- * Besides the rows (`research.json`) the build says what else the game knows, as ids only (`researchKnown.json`):
+ * Besides the rows (`research.json`) the build says what else the game knows (`researchKnown.json`), as ids:
  * quiet techs (no army effect, such as Monsters III and IV), techs with an army effect on a unit list the app has
  * no scope for (scouts, fortifications), techs whose army effect counts elsewhere or in another realm, and the
- * Clan Capital / Clan Fort techs with their level. The import uses it to tell a gap from a quiet line (B-96).
+ * Clan Capital / Clan Fort techs with their level. The import uses it to tell a gap from a quiet line (B-96), and to
+ * label such a line by its branch and by the stats it carries besides army strength and health.
  *
  * A stat, a branch or an effect the converter does not know and that could change an army figure throws, naming
  * the tech, so a changed game cannot slip through as a wrong table.
@@ -81,6 +82,7 @@ interface Tech {
 interface Branch {
   id: number;
   type?: string | null;
+  name?: string | null;
   /** The game's condition that shuts the branch, e.g. `!IsCurrentRealm(85)`; absent or null when the branch is open. */
   conditionDisabled?: string | null;
   techs: Tech[];
@@ -170,7 +172,26 @@ const byId = <T extends { id: number }>(a: T, b: T): number => a.id - b.id;
 /** Reads the dataset into research rows, the ids the game knows, and a count of what was left out. */
 export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): ResearchBuild {
   const rows: ResearchRecord[] = [];
-  const known: ResearchKnown = { quiet: [], noScope: [], elsewhere: [], clanFort: [] };
+  const known: ResearchKnown = { quiet: [], noScope: [], elsewhere: [], clanFort: [], labels: [] };
+  const labels = new Map<string, ResearchKnown['labels'][number]>();
+  /** Every id that is no row is labelled; a branch the game does not name (and no table tree) gives none. */
+  const label = (branch: Branch, tech: Tech): void => {
+    const tree = BRANCHES[branch.id]?.tree ?? (branch.id === VIP_BRANCH ? 'VIP' : branch.name);
+    if (tree === undefined || tree === null || tree === '') return;
+    const gives = [
+      ...new Set(
+        tech.levels.flatMap((level) =>
+          level.effect.coeffs.flatMap(({ typeName }) =>
+            typeof typeName === 'string' && !ARMY_STATS.has(typeName) ? [typeName] : [],
+          ),
+        ),
+      ),
+    ].sort();
+    const key = JSON.stringify([tree, gives]);
+    const group = labels.get(key) ?? { tree, ...(gives.length === 0 ? {} : { gives }), ids: [] };
+    group.ids.push(tech.id);
+    labels.set(key, group);
+  };
   const unplacedAll: UnplacedFigure[] = [];
   const dropped: Record<string, number> = {};
   const seenIds = new Set<number>();
@@ -208,14 +229,17 @@ export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): Res
         const repeat = fortLevels.get(tech.name) ?? 0;
         fortLevels.set(tech.name, repeat + 1);
         known.clanFort.push({ id: tech.id, level: FIRST_FORT_LEVEL + repeat });
+        label(branch, tech);
         continue;
       }
       if (armyCoeffs.length === 0) {
         known.quiet.push(tech.id);
+        label(branch, tech);
         continue;
       }
       if (branch.id === VIP_BRANCH) {
         known.elsewhere.push(tech.id);
+        label(branch, tech);
         continue;
       }
       if (place === undefined) {
@@ -223,6 +247,7 @@ export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): Res
         const otherRealm = OTHER_REALM_BRANCH.test(branch.conditionDisabled ?? '');
         if (otherRealm || armyCoeffs.every(({ condition }) => condition !== 'Enabled()')) {
           known.elsewhere.push(tech.id);
+          label(branch, tech);
           continue;
         }
         fail(tech, `an army bonus in branch ${branch.id}, which has no group`);
@@ -242,6 +267,7 @@ export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): Res
           id: tech.id,
           units: [...new Set([...unplaced.values()].map(({ units }) => units))].sort((a, b) => a - b),
         });
+        label(branch, tech);
         continue;
       }
       rows.push({ id: tech.id, name: tech.name, ...place, levels });
@@ -252,6 +278,10 @@ export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): Res
   known.elsewhere.sort((a, b) => a - b);
   known.noScope.sort(byId);
   known.clanFort.sort(byId);
+  for (const group of labels.values()) group.ids.sort((a, b) => a - b);
+  known.labels = [...labels.values()].sort(
+    (a, b) => a.tree.localeCompare(b.tree) || String(a.gives ?? '').localeCompare(String(b.gives ?? '')),
+  );
   return {
     rows: rows.sort(byId),
     known,

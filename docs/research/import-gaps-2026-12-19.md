@@ -22,6 +22,8 @@ Names and ids only; no account values. Updated 2026-12-19 after B-92 to B-97: th
 8. **Titles: 67 of 248 carry army stats**, applied by game id; the two nameless test titles (302, 303) are not rows; the hand-entered titles keep their string ids as aliases. The server states the Dog and Punching Bag health penalty as -1 % where their text says -10 %.
 9. **Captain "Hero"** (id 1, all effects empty) has no army effect and is quiet.
 
+10. **Done 2026-12-19:** findings 3 and 4 and captain "Hero" now read "no battle effect" in the import, Shadow Dagger "no scope" (14 units), from `itemsKnown.json`. The other six captains the app lacks (Artemisia, Attila, Boudica, Hannibal Barca, Montezuma, Joan of Arc) stay "unknown": the hosted data gives their effect ids, not what they give.
+
 ## Requests to tb-analyze: answered or dropped
 
 R1 to R5, R7 and R8 are answered by the hosted `talents`, `titles`, `heroes_artifacts` and equipment datasets (effect ids, unit ids, names, game ids): nothing is asked of tb-analyze now. R9 is done: the build, hash and schema of each dataset are pinned in `version.json` and `pnpm data:check` checks them. R6 (what scouts are in the army model) became Q3 below.

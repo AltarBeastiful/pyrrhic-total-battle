@@ -1,4 +1,4 @@
-import { captains as table } from '@/data';
+import { captains as table, itemsKnown } from '@/data';
 import type { CaptainRecord } from '@/data/types';
 import { captainValue } from '@/state/derive';
 import type { Profile } from '@/state/schema';
@@ -60,6 +60,7 @@ export const category: Category = {
     if (list === undefined) return { changes: [], notApplied: [] };
 
     const notApplied: NotAppliedLine[] = [];
+    const quiet: NotAppliedLine[] = [];
     const next: Entry[] = [];
     const used = new Set<string>();
     const taken = new Set(saved.sources.captains.map((e) => e.id));
@@ -78,7 +79,9 @@ export const category: Category = {
       const line = { category: 'captains', id: id ?? name, name: name || `captain ${id ?? '?'}` };
       const record = BY_NAME.get(normalName(name));
       if (record === undefined) {
-        notApplied.push({ ...line, reason: 'unknown' });
+        if (id !== undefined && itemsKnown.captains.includes(id))
+          quiet.push({ ...line, reason: 'no effect' });
+        else notApplied.push({ ...line, reason: 'unknown' });
         continue;
       }
       if (level === undefined || level < 0 || stars === undefined || stars < 1 || stars > MAX_GAME_STARS) {
@@ -100,7 +103,7 @@ export const category: Category = {
     const current = figuresOf(saved.sources.captains);
     const after = figuresOf(next);
     const same = JSON.stringify(saved.sources.captains) === JSON.stringify(next);
-    if (same && sameFigures(current, after)) return { changes: [], notApplied };
+    if (same && sameFigures(current, after)) return { changes: [], notApplied, quiet };
     // A setup that selected a captain who left the list is cleared of it, like unticked equipment; Undo restores.
     const writes: Write[] = [{ path: ['sources', 'captains'], value: next }];
     const keptIds = new Set(next.map((e) => e.id));
@@ -125,6 +128,7 @@ export const category: Category = {
         },
       ],
       notApplied,
+      quiet,
     };
   },
 };

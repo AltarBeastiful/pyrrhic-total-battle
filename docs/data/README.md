@@ -23,8 +23,9 @@ exports of the game's own data (see [Artifacts](#artifacts-artifactsjson),
 [Capacities](#capacities-capacitiesjson) and [Talents](#talents-talentsjson)).
 
 Player-versus-player values (everything the game labels "against players") are **not** kept: Pyrrhic is an
-epic-monster calculator and PvP is out of scope. One exception: **artifact** values against other players are
-kept, marked `againstPlayers`, and apply in Prime Arena only. The march calculator ignores them.
+epic-monster calculator and PvP is out of scope. The exceptions: **artifact**, **dragon** and **title** strength
+and health against other players are kept, marked `againstPlayers`, and apply in Prime Arena only. The march
+calculator ignores them. In the Arena a title counts that part alone, never its plain bonus.
 
 ## The tables
 
@@ -47,6 +48,7 @@ kept, marked `againstPlayers`, and apply in Prime Arena only. The march calculat
 | `talents.json`    | Hero talent nodes of the four hero trees (B-21)            | Hero screen, Talents tabs (rebuilt from the recon dump)      |
 | `research.json`   | Research and clan technologies with army figures (B-72)   | Academy, clan Technologies, Hall of Fame (built by `pnpm data:fetch`, B-95) |
 | `researchKnown.json` | Tech ids the game knows that are not rows: quiet, no scope, elsewhere, clan fort | Built by `pnpm data:fetch` (B-95) |
+| `itemsKnown.json` | Artifacts, equipment pieces and captains the game knows that are not rows | Built by `pnpm data:fetch` |
 | `temple.json`     | Temple level → revival cost divisor                        | Temple building screen                                       |
 | `orders.json`     | Default kill orders and the captain picker order           | —                                                            |
 | `version.json`    | `dataVersion`, verification date, notes                    | —                                                            |
@@ -67,9 +69,10 @@ must hold a rank first, `levelGate` the hero level the first rank needs.
 ### Game data from the crypts server (`equipment.json`, `customizations.json`, `titles.json`, research, B-76, B-93, B-95)
 
 Built, not hand-edited: `pnpm data:fetch` reads the public game-data index
-(`https://crypts.92.5.91.253.sslip.io/api/gamedata/latest.json`, GET only) and four datasets: `equipment` (schema 2),
-`customizations` (schema 3), `titles` (schema 2) and `talents` (schema 1, the research and clan trees). It rewrites
-`equipment.json`, `customizations.json`, `titles.json`, `research.json` and `researchKnown.json`, the same bytes on a
+(`https://crypts.92.5.91.253.sslip.io/api/gamedata/latest.json`, GET only) and six datasets: `equipment` (schema 2),
+`customizations` (schema 3), `titles` (schema 2), `talents` (schema 1, the research and clan trees),
+`heroes_artifacts` (schema 1) and `heroes` (schema 1). It rewrites
+`equipment.json`, `customizations.json`, `titles.json`, `research.json`, `researchKnown.json` and `itemsKnown.json`, the same bytes on a
 second run. It records the server's `build` and `game_data` hash, and the schema version of each dataset, in
 `version.json` (`gameData`); every table the app reads from the server comes from that one build, and datasets from
 different hashes are refused, so two builds never mix. The snapshot is
@@ -114,6 +117,15 @@ export is given, which dropped pieces the account holds (ids and names only). It
 `docs/research/` (`equipment-scope-census-<build>.md`; the committed one is for the pinned build c5d9eba7334a: 8 lists, 624 pieces: ranged, melee and mounted guardsmen and melee specialists, 96 pieces each; engines 48, the union-of-listed-units group 48, flame units 96, frozen melee 48) and refuses to write inside `src/data/`. It changes no app table
 and no engine behaviour; it informs the decision on whether the engine should learn intersections.
 
+### Known lines with no row (`itemsKnown.json`)
+
+So that an import can tell them from an id the data does not know: artifacts not in `artifacts.json` and equipment
+pieces not in `equipment.json`. With no army stat a line reads "no battle effect" and says what it gives; with one
+(Shadow Dagger's scouts, pieces on a unit list with no scope key) it is a gap with its unit count. Captains are listed
+only when every level is empty (the hero): the hosted data does not say what a captain's effect ids give.
+
+The import names Hall of Fame lines by what they give, never by the game's names, which are placeholders.
+
 ### Research (`research.json`, `researchKnown.json`)
 
 Built, not hand-edited: `pnpm data:fetch` (B-95) reads the hosted `talents` dataset (the file holds every tech tree
@@ -128,7 +140,7 @@ report names) and the total bonus at that level, on the app's bonus keys. A unit
 ids are exactly a known list (`scripts/game-unit-lists.ts`). A stat or branch the converter does not know and that
 could change an army figure stops the build, naming the tech; stats left out are counted by name in the fetch output.
 
-`researchKnown.json` lists every other tech id the game has, ids only, so the import can tell "known, no battle
+`researchKnown.json` lists every other tech id the game has (with `labels`: its branch and its non-army stats), so the import can tell "known, no battle
 effect" from "unknown": `quiet` (no army effect: economy, speeds, Monsters III and IV, Hall of Fame 802),
 `noScope` (an army effect on a unit list the app has no scope for, with its member count: scouts 14, fortifications
 15), `elsewhere` (VIP, which is `vip.json`, and Modernization II, which counts in the Skylands realm only) and

@@ -8,6 +8,12 @@ How to read a line: **what changed** — how it was verified.
 
 ## v2 — 2026-11-27
 
+- **Titles against other players, and what has no row** (2026-12-19, build `c5d9eba7334a`) — `titles.json` carries
+  `againstPlayers` strength and health on 29 titles (20 with nothing else); it counts in Prime Arena only.
+  `researchKnown.json` gains `labels` (branch and stats of each id), and the new `itemsKnown.json` lists the
+  artifacts, equipment pieces and captains the game knows that no table holds. No existing value or id changed, so
+  no bump. Verified by `gameDataTitles.test.ts`, `gameDataFetch.test.ts` and `researchFromTalents.test.ts`.
+
 - **Research table** — `research.json` carries the 102 research nodes, clan technologies and Hall of Fame lines
   that change an army figure, level by level with the game's effect ids, from the recon dump of the game's
   talents. No total of a march reads it yet. Verified by `researchConvert.test.ts`: every research line of the
