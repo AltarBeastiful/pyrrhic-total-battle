@@ -4,6 +4,7 @@
  * Apply is followed by an Undo toast. Nothing is applied silently.
  */
 import { Alert, Button, Group, Paper, Stack, Text } from '@mantine/core';
+import { TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import type { UndoSnapshot } from '@/gameImport/types';
@@ -78,6 +79,14 @@ export function ImportBanner() {
                 </Group>
               ))}
             </Stack>
+            {pending.plan.notApplied.length > 0 && (
+              <Group gap={6} wrap="nowrap">
+                <TriangleAlert size={14} aria-hidden />
+                <Text size="xs" c="dimmed">
+                  {pending.plan.notApplied.length} not applied
+                </Text>
+              </Group>
+            )}
             <Group gap="xs">
               <Button
                 size="xs"

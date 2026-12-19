@@ -7,6 +7,7 @@ import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
+import { inventedAccountText } from '@/gameImport/fixturesAccount';
 import { inventedProfileText, KNOWN_LEVELS, KNOWN_TALENTS } from '@/gameImport/fixtures';
 import { CATEGORIES } from '@/gameImport/registry';
 import { newRoot } from '@/state/defaults';
@@ -149,4 +150,23 @@ test('a double-damage-only change shows its scope in the details', async () => {
   const row = within(dialog).getByRole('checkbox', { name: 'Hero talents' }).closest('[data-change]')!;
   expect(row.textContent).toContain('+1');
   expect(row.textContent).toMatch(/double damage/i);
+});
+
+test('quiet lines sit folded under "No battle effect", with an icon and text; the banner counts only the gaps', async () => {
+  const text = inventedAccountText({ titles: [2, 112, 4242] }, WITH_UNKNOWN);
+  const user = userEvent.setup();
+  renderWithTheme(<ImportBanner />);
+  await loadGameProfileText(text);
+  const banner = (await screen.findByText('Your game account differs from your saved bonuses')).closest(
+    '[role]',
+  )!;
+  // 999999 (research) and 4242 (title) are gaps; title 2 (Senator) is quiet.
+  expect(banner.textContent).toContain('2 not applied');
+  await user.click(await screen.findByRole('button', { name: 'Details' }));
+  const dialog = await screen.findByRole('dialog');
+  const gaps = within(dialog).getByRole('region', { name: 'Not applied' });
+  expect(gaps.textContent).not.toContain('Senator');
+  const quiet = within(dialog).getByRole('region', { name: 'No battle effect' });
+  expect(quiet.textContent).toContain('Senator');
+  expect(quiet.querySelector('svg')).not.toBeNull();
 });

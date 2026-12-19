@@ -5,7 +5,7 @@
  * One fixed box (rules 3, 22): the window keeps its size whatever the content.
  */
 import { Box, Button, Checkbox, Group, Spoiler, Stack, Text } from '@mantine/core';
-import { FlaskConical, Package, PawPrint, Shield, Swords, Trophy, TriangleAlert } from 'lucide-react';
+import { EyeOff, FlaskConical, Package, PawPrint, Shield, Swords, Trophy, TriangleAlert } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 
 import { pointsOf, signed } from '@/gameImport/figures';
@@ -157,6 +157,28 @@ export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsP
                   <Text key={`${line.category}-${String(line.id)}-${index}`} size="xs" c="dimmed">
                     {line.name || `#${String(line.id)}`} ·{' '}
                     {line.reason === 'level' ? 'level beyond the data' : 'unknown to the data'}
+                  </Text>
+                ))}
+              </Stack>
+            </Spoiler>
+          </Stack>
+        )}
+        {plan.quiet.length > 0 && (
+          <Stack gap={2} role="region" aria-label="No battle effect">
+            <Group gap="xs">
+              <EyeOff size={ICON} aria-hidden />
+              <Text size="sm" fw={600}>
+                No battle effect
+              </Text>
+              <Text size="xs" c="dimmed">
+                {plan.quiet.length}
+              </Text>
+            </Group>
+            <Spoiler maxHeight={0} showLabel={`Show ${String(plan.quiet.length)}`} hideLabel="Hide">
+              <Stack gap={2}>
+                {plan.quiet.map((line, index) => (
+                  <Text key={`${line.category}-${String(line.id)}-${index}`} size="xs" c="dimmed">
+                    {line.name || `#${String(line.id)}`}
                   </Text>
                 ))}
               </Stack>
