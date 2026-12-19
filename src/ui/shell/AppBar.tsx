@@ -16,6 +16,7 @@ import { useAccountStore } from '@/account/state';
 
 import { AppBar as BarSurface } from '../kit';
 import { useUiStore } from '../uiStore';
+import { DiagnosticsDialog } from '../gameImport/DiagnosticsDialog';
 import { SyncButton } from '../gameImport/SyncButton';
 import { MainMenu } from './MainMenu';
 import { ProfileMenu } from './ProfileMenu';
@@ -126,6 +127,7 @@ export function AppBar() {
           <ArenaButton />
           <SignInButton />
           <SyncButton />
+          <DiagnosticsDialog />
           <ProfileMenu />
           <MainMenu />
         </>

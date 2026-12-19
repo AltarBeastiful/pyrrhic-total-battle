@@ -99,3 +99,52 @@ test('the sync icon only exists with the extension, and its details window keeps
   for (let i = 0; i < count; i += 1) await boxes.nth(i).check();
   expect(await size()).toEqual(first);
 });
+
+/** An invented extension that answers like the real content script: meta on request-meta, the profile on request-profile. */
+async function fakeExtension(page: Page): Promise<void> {
+  const profile = inventedProfile();
+  await page.evaluate((payload) => {
+    const view = globalThis as unknown as {
+      location: { origin: string };
+      postMessage: (message: unknown, origin: string) => void;
+      addEventListener: (type: string, listener: (event: { data?: { type?: string } }) => void) => void;
+    };
+    const meta = { hash: 'e2e-diag', readAt: '2026-12-18T10:00:00Z', summary: {}, text: '' };
+    view.addEventListener('message', (event) => {
+      if (event.data?.type === 'crypt-companion:request-meta')
+        view.postMessage({ type: 'crypt-companion:meta', meta }, view.location.origin);
+      if (event.data?.type === 'crypt-companion:request-profile')
+        view.postMessage({ type: 'crypt-companion:profile', profile: payload, meta }, view.location.origin);
+    });
+    view.postMessage({ type: 'crypt-companion:available', meta }, view.location.origin);
+  }, profile);
+}
+
+test('the import diagnostics open from the menu without the extension and say it did not answer', async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('menuitem', { name: /Import diagnostics/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Import diagnostics' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText(/no answer after 2 s/)).toBeVisible({ timeout: 5000 });
+  await expect(dialog.getByRole('button', { name: 'Copy log' })).toBeVisible();
+});
+
+test('the sync icon opens the diagnostics when nothing differs; Read the profile now loads it, applies nothing', async ({
+  page,
+}) => {
+  await openApp(page);
+  await fakeExtension(page);
+  // The banner is dismissed, so the hash is quiet and the icon has nothing to show.
+  await page.getByRole('button', { name: /^Game account differs/ }).waitFor();
+  await page.getByRole('button', { name: 'Dismiss' }).click();
+  const icon = page.getByRole('button', { name: /^Game account: extension detected/ });
+  await icon.click();
+  const dialog = page.getByRole('dialog', { name: 'Import diagnostics' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText(/ignored: hash dismissed/).first()).toBeVisible();
+  await dialog.getByRole('button', { name: 'Read the profile now' }).click();
+  await expect(dialog.getByText(/forced read: loaded, nothing applied/)).toBeVisible();
+});

@@ -34,7 +34,7 @@ test('there is no icon without the extension, even when a file was picked', asyn
 test('with the extension and nothing differing the icon shows, without the dot', () => {
   useUiStore.setState({ gameExtension: true });
   renderWithTheme(<SyncButton />);
-  expect(icon()?.getAttribute('aria-label')).toBe('Game account matches your saved bonuses');
+  expect(icon()?.getAttribute('aria-label')).toMatch(/extension detected/);
   expect(document.querySelector('[data-dot]')).toBeNull();
 });
 

@@ -15,6 +15,26 @@ import type { SharePayload } from '@/share/codec';
 import type { StorageAdapter } from '@/state/storage';
 import { useStore, type StoreState } from '@/state/store';
 
+/** A game profile read (picked file or extension); `forced` skips the imported/dismissed check, never Apply. */
+export interface GameRead {
+  hash: string;
+  profileId: string;
+  profile: GameProfile;
+  forced?: boolean;
+}
+
+/** One line of the import diagnostics. `summary` never carries profile content. */
+export interface GameLogEntry {
+  id: number;
+  at: number;
+  direction: 'sent' | 'received' | 'note';
+  type: string;
+  summary: string;
+}
+
+export const GAME_LOG_CAP = 50;
+let logId = 0;
+
 /** The page the shell shows: the calculator (the sections and the March), the hero talent planner (B-21) or the Prime Arena planner (B-35). */
 export type Page = 'calculator' | 'talents' | 'primeArena';
 
@@ -32,8 +52,19 @@ export interface UiState {
   pendingReport: string | null;
   setPendingReport: (text: string | null) => void;
   /** The game profile last read (picked file; the extension later), with its hash. In memory only: the profile is never saved (ADR-0010). */
-  gameProfile: { hash: string; profileId: string; profile: GameProfile } | null;
-  setGameProfile: (read: { hash: string; profileId: string; profile: GameProfile } | null) => void;
+  gameProfile: GameRead | null;
+  setGameProfile: (read: GameRead | null) => void;
+  /** The import diagnostics (not persisted, capped): what the page sent and received from the extension, no profile content. */
+  gameLog: GameLogEntry[];
+  logGame: (direction: GameLogEntry['direction'], type: string, summary: string) => void;
+  /** The extension's last meta (hash and extract date only), or `null` before it has sent one. */
+  gameMeta: { hash: string; readAt: string } | null;
+  setGameMeta: (meta: { hash: string; readAt: string } | null) => void;
+  /** The extension answered the last request (false after a 2 s silence). */
+  gameAnswered: boolean;
+  setGameAnswered: (answered: boolean) => void;
+  gameDiagnosticsOpen: boolean;
+  setGameDiagnosticsOpen: (open: boolean) => void;
   /** Why the last picked game profile file could not be read; shown by the banner. */
   gameError: string | null;
   setGameError: (message: string | null) => void;
@@ -78,6 +109,27 @@ export const useUiStore = create<UiState>()((set) => ({
   gameProfile: null,
   setGameProfile: (gameProfile) => {
     set({ gameProfile });
+  },
+  gameLog: [],
+  logGame: (direction, type, summary) => {
+    logId += 1;
+    set((state) => ({
+      gameLog: [...state.gameLog, { id: logId, at: Date.now(), direction, type, summary }].slice(
+        -GAME_LOG_CAP,
+      ),
+    }));
+  },
+  gameMeta: null,
+  setGameMeta: (gameMeta) => {
+    set({ gameMeta });
+  },
+  gameAnswered: false,
+  setGameAnswered: (gameAnswered) => {
+    set({ gameAnswered });
+  },
+  gameDiagnosticsOpen: false,
+  setGameDiagnosticsOpen: (gameDiagnosticsOpen) => {
+    set({ gameDiagnosticsOpen });
   },
   gameError: null,
   setGameError: (gameError) => {

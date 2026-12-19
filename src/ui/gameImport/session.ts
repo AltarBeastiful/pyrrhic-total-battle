@@ -11,7 +11,7 @@ import { planImport } from '@/gameImport/plan';
 import { hashProfileText, readGameProfile } from '@/gameImport/read';
 import type { ImportPlan, UndoSnapshot } from '@/gameImport/types';
 
-type Read = { hash: string; profileId: string; profile: Parameters<typeof planImport>[0] };
+type Read = { hash: string; profileId: string; profile: Parameters<typeof planImport>[0]; forced?: boolean };
 
 /** The profile's own fields (not its sync stamps) that differ between two versions of it. */
 const SYNC_KEYS = new Set(['id', 'rev', 'updatedAt', 'deviceId', 'sectionUpdatedAt']);
@@ -66,7 +66,8 @@ export function pendingImport(
 ): { hash: string; plan: ImportPlan } | null {
   if (read === null || saved === undefined || read.profileId !== saved.id) return null;
   const memory = saved.settings.gameImport;
-  if (memory?.importedHash === read.hash || memory?.dismissedHash === read.hash) return null;
+  if (read.forced !== true && (memory?.importedHash === read.hash || memory?.dismissedHash === read.hash))
+    return null;
   const plan = planImport(read.profile, saved);
   return plan.changes.length === 0 ? null : { hash: read.hash, plan };
 }

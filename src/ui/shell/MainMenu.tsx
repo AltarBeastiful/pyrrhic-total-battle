@@ -7,7 +7,7 @@
  * a segmented row or a section heading, and each kind has one appearance.
  */
 import { ActionIcon, useMantineColorScheme } from '@mantine/core';
-import { Download, FileUp, Info, Menu, RefreshCw, Undo2 } from 'lucide-react';
+import { Download, FileUp, Info, Stethoscope, Menu, RefreshCw, Undo2 } from 'lucide-react';
 import { lazy, useRef, useState, useSyncExternalStore } from 'react';
 
 import { isInstallAvailable, promptInstall, subscribeToInstall } from '@/pwa/install';
@@ -16,6 +16,7 @@ import { POOL_LINE_DEFAULTS, THEMES, type PoolLineDefault, type Theme } from '@/
 import { selectActiveProfile, selectTheme, useStore } from '@/state/store';
 
 import { useUiStore } from '../uiStore';
+import { askMeta } from '../gameImport/extensionBridge';
 import { loadGameProfileText, savedUndo, undoLast } from '../gameImport/session';
 import { AppMenu, type AppMenuEntry, type AppMenuSection } from '../kit';
 import { LazySurface } from '../lazy';
@@ -166,6 +167,16 @@ export function MainMenu() {
           kind: 'note' as const,
           id: 'game-last-import',
           label: `Last import: ${lastImport === undefined ? 'never' : new Date(lastImport).toLocaleString()}`,
+        },
+        {
+          id: 'import-diagnostics',
+          label: 'Import diagnostics',
+          description: 'What the extension sent, and why',
+          icon: <Stethoscope size={ICON} aria-hidden />,
+          onSelect: () => {
+            askMeta();
+            useUiStore.getState().setGameDiagnosticsOpen(true);
+          },
         },
         {
           kind: 'switch' as const,
