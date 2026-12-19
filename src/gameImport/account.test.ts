@@ -139,23 +139,46 @@ describe('titles', () => {
     };
   };
 
-  test('owned titles are replaced; one the profile lacks leaves the owned list only, not the setup', () => {
-    saved = withSaved(['blademaster', 'administrator'], ['blademaster']);
-    const { plan, after } = run({ titles: ['Administrator', 'Battlemaster'] }, saved);
-    expect(after.sources.titles).toEqual(['administrator', 'battlemaster']);
-    expect(after.setups[0]!.active.titles).toEqual(['blademaster']);
+  test('owned titles are replaced by game id; one the profile lacks leaves the owned list only, not the setup', () => {
+    saved = withSaved(['101', '112'], ['101']);
+    const { plan, after } = run({ titles: [112, 356] }, saved);
+    expect(after.sources.titles).toEqual(['112', '356']);
+    expect(after.setups[0]!.active.titles).toEqual(['101']);
     const change = plan.changes.find((c) => c.id === 'titles')!;
     expect(change.next.health).toEqual({ army: 175 });
     expect(change.next.strength).toEqual({ army: 150 });
   });
 
+  test('a title saved under its old string id resolves to the game id and counts once', () => {
+    saved = withSaved(['blademaster', 'administrator'], []);
+    const { plan, after } = run({ titles: [112, 356] }, saved);
+    expect(after.sources.titles).toEqual(['112', '356']);
+    const change = plan.changes.find((c) => c.id === 'titles')!;
+    expect(change.current.health).toEqual({ army: 35 });
+    expect(change.current.strength).toEqual({ army: 10 });
+  });
+
+  test('a title with no army effect is a known row: owned, with no bonus', () => {
+    saved = withSaved([], []);
+    const { plan, after } = run({ titles: [2, 112] }, saved);
+    expect(plan.notApplied).toEqual([]);
+    expect(after.sources.titles).toEqual(['2', '112']);
+    expect(plan.changes.find((c) => c.id === 'titles')!.next.health).toEqual({ army: 25 });
+  });
+
   test('a title id the data cannot place is listed, and nothing is removed from the owned list', () => {
-    saved = withSaved(['blademaster'], []);
-    const { plan, after } = run({ titles: [4242, 'Administrator'] }, saved);
+    saved = withSaved(['101'], []);
+    const { plan, after } = run({ titles: [4242, 112] }, saved);
     expect(plan.notApplied).toEqual([
       { category: 'titles', id: 4242, name: 'title 4242', reason: 'unknown' },
     ]);
-    expect(after.sources.titles).toEqual(['blademaster', 'administrator']);
+    expect(after.sources.titles).toEqual(['101', '112']);
+  });
+
+  test('a name that two game titles share is not guessed', () => {
+    saved = withSaved([], []);
+    const { plan } = run({ titles: ['Hoplite'] }, saved);
+    expect(plan.notApplied.map((line) => line.reason)).toEqual(['unknown']);
   });
 });
 
@@ -163,13 +186,13 @@ describe('apply and undo', () => {
   test('Undo after Apply is byte-identical and nothing else is touched', () => {
     saved = {
       ...saved,
-      sources: { ...saved.sources, titles: ['blademaster'], vipLevel: 1 },
+      sources: { ...saved.sources, titles: ['101'], vipLevel: 1 },
     };
     const account: InventedAccount = {
       vip: 5,
       captains: [{ id: 1, name: 'Alexander', level: 10, stars: 3 }],
       dragons: [{ id: 1, name: 'Red dragon', level: 20, grade: 2 }],
-      titles: ['Administrator'],
+      titles: [112],
     };
     const plan = planImport(read(account), saved);
     expect(plan.changes.map((c) => c.id).sort()).toEqual(['captains', 'dragon', 'titles', 'vip']);
@@ -181,7 +204,7 @@ describe('apply and undo', () => {
   });
 
   test('a profile that matches the saved account plans no change', () => {
-    const account: InventedAccount = { vip: 5, titles: ['Administrator'] };
+    const account: InventedAccount = { vip: 5, titles: [112] };
     const { after } = run(account, saved);
     expect(planImport(read(account), after).changes).toEqual([]);
   });

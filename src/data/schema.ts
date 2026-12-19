@@ -272,6 +272,7 @@ export const artifactSchema = z.strictObject({
 export const titleSchema = z.strictObject({
   id,
   name,
+  aliases: z.array(id).min(1).optional(),
   bonus: bonusContributionSchema,
 }) satisfies z.ZodType<Loose<TitleRecord>>;
 

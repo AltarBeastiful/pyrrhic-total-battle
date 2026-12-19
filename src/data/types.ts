@@ -277,8 +277,11 @@ export interface ArtifactRecord {
 }
 
 export interface TitleRecord {
+  /** The game's title id as text (`'356'`); a title the server does not know keeps its hand-entered id. */
   id: string;
   name: string;
+  /** Saved profiles name the hand-entered titles by these string ids (`'battlemaster'`); they resolve to `id`. */
+  aliases?: string[];
   bonus: BonusContribution;
 }
 

@@ -7,7 +7,8 @@
     "hash": "c5d9eba7334a430df6fb1a715137404cbd92e6b73efef84151d5e532a4271819",
     "schemas": {
       "customizations": 2,
-      "equipment": 1
+      "equipment": 1,
+      "titles": 1
     }
   }
 }

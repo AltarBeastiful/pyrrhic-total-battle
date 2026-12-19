@@ -30,6 +30,7 @@ import {
   getUnits,
   heroes as heroTable,
   otherPills as otherPillTable,
+  findTitle,
   titles as titleTable,
   vip as vipTable,
 } from '../data';
@@ -388,7 +389,7 @@ export function resolveSources(
 
   // Titles: `active.titles` holds title ids straight from `titles.json`.
   for (const id of active.titles) {
-    const record = byId(tables.titles, id);
+    const record = findTitle(tables.titles, id);
     if (!record) continue;
     const value = draft();
     addContribution(value, record.bonus);

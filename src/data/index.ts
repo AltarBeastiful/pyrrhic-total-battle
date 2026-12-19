@@ -103,6 +103,13 @@ export const artifacts = table<ArtifactRecord[]>(artifactsJson);
 export const dragons = table<DragonRecord[]>(dragonsJson);
 export const capacities = table<CapacityTable>(capacitiesJson);
 export const titles = table<TitleRecord[]>(titlesJson);
+
+/** The title a saved id names: its game id, or one of the hand-entered string ids it keeps as aliases (B-93). */
+export const findTitle = (rows: readonly TitleRecord[], id: string): TitleRecord | undefined =>
+  rows.find((row) => row.id === id) ?? rows.find((row) => row.aliases?.includes(id));
+
+/** Every id a saved profile may hold for this title: the game id first, then its aliases. */
+export const titleIds = (title: TitleRecord): string[] => [title.id, ...(title.aliases ?? [])];
 export const heroes = table<HeroRecord[]>(heroesJson);
 export const otherPills = table<OtherPillRecord[]>(otherPillsJson);
 export const events = table<EventRecord[]>(eventsJson);

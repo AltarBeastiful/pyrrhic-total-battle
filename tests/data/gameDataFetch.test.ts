@@ -36,6 +36,7 @@ const served: Record<string, string> = {
   [`${BASE}/latest.json`]: 'latest',
   [`${BASE}/datasets/equipment/latest.json`]: 'equipment',
   [`${BASE}/datasets/customizations/latest.json`]: 'customizations',
+  [`${BASE}/datasets/titles/latest.json`]: 'titles',
 };
 const requested: string[] = [];
 const get = async (url: string): Promise<unknown> => {
@@ -164,13 +165,14 @@ describe('customizations', () => {
 });
 
 describe('the fetch', () => {
-  it('reads the index and the two datasets with GET and nothing else', async () => {
+  it('reads the index and the datasets with GET and nothing else', async () => {
     requested.length = 0;
     await fetchGameData({ base: BASE, get, scopes: SCOPES });
     expect(requested).toEqual([
       `${BASE}/latest.json`,
       `${BASE}/datasets/equipment/latest.json`,
       `${BASE}/datasets/customizations/latest.json`,
+      `${BASE}/datasets/titles/latest.json`,
     ]);
   });
 
@@ -179,7 +181,7 @@ describe('the fetch', () => {
     expect(version).toEqual({
       build: '2026-01-01-ffffffffffff',
       hash: 'f'.repeat(64),
-      schemas: { customizations: 2, equipment: 1 },
+      schemas: { customizations: 2, equipment: 1, titles: 1 },
     });
   });
 

@@ -20,6 +20,12 @@
       "schema_version": 1,
       "schema": "/api/gamedata/schemas/heroes/1.json",
       "rows": 1
+    },
+    "titles": {
+      "url": "/api/gamedata/datasets/titles/latest.json",
+      "schema_version": 1,
+      "schema": "/api/gamedata/schemas/titles/1.json",
+      "rows": 2
     }
   }
 }

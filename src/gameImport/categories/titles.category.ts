@@ -1,18 +1,27 @@
-import { titles as table } from '@/data';
+import { findTitle, titles as table } from '@/data';
 
 import { asRecord, normalName, profileList, sumContributions } from '../accountLists';
 import { sameFigures } from '../figures';
 import type { Category, Figures, NotAppliedLine } from '../types';
 
-const BY_NAME = new Map(table.map((record) => [normalName(record.name), record]));
 const BY_ID = new Map(table.map((record) => [record.id, record]));
+/** A name two game titles share (Hoplite, Prefect...) names no single one: it is never guessed. */
+const BY_NAME = new Map<string, (typeof table)[number] | null>();
+for (const record of table) {
+  const key = normalName(record.name);
+  BY_NAME.set(key, BY_NAME.has(key) ? null : record);
+}
+
+/** The game id a saved title id stands for: itself, or the game id its hand-entered alias names. */
+const canonical = (id: string): string => findTitle(table, id)?.id ?? id;
 
 const figuresOf = (ids: string[]): Figures =>
   sumContributions(ids.flatMap((id) => (BY_ID.has(id) ? [BY_ID.get(id)!.bonus] : [])));
 
 /**
- * The extension reads titles as the game's numeric ids, and the built-in titles table holds no game ids: a title
- * is placed only when the profile names it (or gives the table's own id). Any other line is listed, never guessed.
+ * The extension reads titles as the game's numeric ids, and the titles table is keyed by them (B-93): a title is
+ * placed by its game id, or by its name when exactly one game title bears it. Titles saved under the old string ids
+ * resolve to the game id. Any other line is listed as unknown, never guessed.
  */
 export const category: Category = {
   order: 230,
@@ -25,7 +34,9 @@ export const category: Category = {
     for (const item of list) {
       const row = asRecord(item);
       const text = typeof item === 'string' ? item : typeof row?.name === 'string' ? row.name : undefined;
-      const record = text === undefined ? undefined : (BY_ID.get(text) ?? BY_NAME.get(normalName(text)));
+      const key = typeof item === 'number' && Number.isInteger(item) ? String(item) : text;
+      const record =
+        key === undefined ? undefined : (BY_ID.get(key) ?? BY_NAME.get(normalName(key)) ?? undefined);
       if (record === undefined) {
         const id = typeof item === 'number' || typeof item === 'string' ? item : (text ?? '?');
         notApplied.push({ category: 'titles', id, name: text ?? `title ${String(id)}`, reason: 'unknown' });
@@ -36,7 +47,7 @@ export const category: Category = {
 
     // Only the owned list changes (never a setup's active titles). A title leaves it only when every line of the
     // profile was placed: an unplaced line may be the very title the saved list holds.
-    const savedTitles = saved.sources.titles;
+    const savedTitles = [...new Set(saved.sources.titles.map(canonical))];
     const kept =
       notApplied.length === 0
         ? savedTitles.filter((id) => owned.includes(id) || !BY_ID.has(id))

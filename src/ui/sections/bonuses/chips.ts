@@ -14,6 +14,7 @@ import {
   artifacts as artifactTable,
   captains as captainTable,
   heroes as heroTable,
+  titleIds,
   titles as titleTable,
 } from '@/data';
 import type { BattleSetup, BuiltinPermanentSource, Profile } from '@/state/schema';
@@ -186,11 +187,18 @@ export function titleChips(setup: BattleSetup): TitleFamilyRow[] {
   const worn = new Set(setup.active.titles);
   const families: Record<TitleFamily, TitleChipRow[]> = { health: [], strength: [], other: [] };
   for (const record of titleTable) {
+    // A title with no army figure is a known row (B-93) but nothing to choose in the calculator.
+    if (
+      record.bonus.health === undefined &&
+      record.bonus.strength === undefined &&
+      record.bonus.special === undefined
+    )
+      continue;
     families[titleFamily(record.bonus)].push({
       id: record.id,
       name: record.name,
       value: chipValue(record.bonus, 1).text,
-      worn: worn.has(record.id),
+      worn: titleIds(record).some((id) => worn.has(id)),
     });
   }
   return (['health', 'strength', 'other'] as const).map((family) => ({

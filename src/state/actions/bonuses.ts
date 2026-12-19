@@ -11,6 +11,7 @@
  * Setups touched that way are stamped (`rev` / `updatedAt` / `deviceId`) exactly like `store.ts` stamps
  * them, because the profile patch goes in as one write.
  */
+import { findTitle, titleIds, titles as titleTable } from '../../data';
 import type { ActiveSources, BattleSetup, ProfileSources } from '../schema';
 import type { SetupWriter } from '../setupBinding';
 import { useStore } from '../store';
@@ -119,12 +120,19 @@ export function removePermanentSource(profileId: string, entryId: string): void 
  */
 export function setTitleOwned(profileId: string, titleId: string, owned: boolean): void {
   const { deviceId } = useStore.getState().doc;
+  // A saved profile may hold the title under an old string id (B-93): giving it up removes every id it goes by.
+  const ids = new Set(titleIds(findTitle(titleTable, titleId) ?? { id: titleId, name: '', bonus: {} }));
   useStore.getState().updateProfile(profileId, (profile) => {
-    const titles = profile.sources.titles.filter((id) => id !== titleId);
+    const titles = profile.sources.titles.filter((id) => !ids.has(id));
     if (owned) titles.push(titleId);
     return {
       sources: { ...profile.sources, titles },
-      setups: owned ? profile.setups : deactivateEverywhere(profile.setups, 'titles', titleId, deviceId),
+      setups: owned
+        ? profile.setups
+        : [...ids].reduce(
+            (setups, id) => deactivateEverywhere(setups, 'titles', id, deviceId),
+            profile.setups,
+          ),
     };
   });
 }

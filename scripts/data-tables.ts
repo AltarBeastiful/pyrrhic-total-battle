@@ -217,7 +217,7 @@ const SHAPES: Record<TableFile, (value: Json) => Json> = {
     return out;
   },
   'titles.json': (value) => {
-    const out = order(value, ['id', 'name', 'bonus']) as JsonObject;
+    const out = order(value, ['id', 'name', 'aliases', 'bonus']) as JsonObject;
     out.bonus = contribution(out.bonus as Json);
     return out;
   },

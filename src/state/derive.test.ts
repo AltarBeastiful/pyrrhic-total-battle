@@ -236,6 +236,14 @@ describe('resolveSources — permanent, titles, hero, pills, VIP, dragon, custom
     expect(permanent?.strength).toEqual({ army: 20 });
   });
 
+  it('reads a title by its game id, and by the old string id a saved profile may still hold (B-93)', () => {
+    const { profile, setup } = fixture();
+    setup.active.titles = ['356', 'administrator'];
+    const sources = resolveSources(profile, setup);
+    expect(sourceById(sources, 'title:356')?.health).toEqual({ army: 150 });
+    expect(sourceById(sources, 'title:administrator')?.health).toEqual({ army: 25 });
+  });
+
   it('reads titles and the "+25" pills from the tables', () => {
     const { profile, setup } = fixture();
     setup.active.titles = ['battlemaster'];

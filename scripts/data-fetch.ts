@@ -15,6 +15,7 @@ import path from 'node:path';
 
 import { SCOPE_UNITS } from './game-unit-lists.ts';
 import { canonicalText, TABLES_DIR } from './data-tables.ts';
+import { convertTitles, type ConvertedTitles } from './titles-convert.ts';
 import type {
   BonusKey,
   CustomizationRecord,
@@ -25,6 +26,7 @@ import type {
   GameDataVersion,
   Quality,
   SpecialKey,
+  TitleRecord,
 } from '../src/data/types.ts';
 import { CUSTOMIZATION_KINDS, EQUIPMENT_SLOTS, QUALITIES } from '../src/data/types.ts';
 
@@ -32,7 +34,7 @@ import { CUSTOMIZATION_KINDS, EQUIPMENT_SLOTS, QUALITIES } from '../src/data/typ
 export const GAME_DATA_BASE = 'https://crypts.92.5.91.253.sslip.io/api/gamedata';
 
 /** The schema version of each dataset this converter reads. A dataset on another version stops the fetch. */
-export const KNOWN_SCHEMAS: Readonly<Record<string, number>> = { customizations: 2, equipment: 1 };
+export const KNOWN_SCHEMAS: Readonly<Record<string, number>> = { customizations: 2, equipment: 1, titles: 1 };
 
 /** A unit list, known by its exact members (see `memberKey`), and the scope key it is. */
 export type ScopeTable = Record<string, BonusKey>;
@@ -64,6 +66,7 @@ interface GameEffect {
 interface GameItem {
   id: number;
   name: string;
+  description?: string | null;
   slot?: string;
   quality_name?: string;
   kind?: string;
@@ -102,7 +105,7 @@ const signature = (units: number[]): string => `${units.length}:${units[0]}:${un
 const round = (value: number): number => Math.round(value * 1e6) / 1e6;
 
 /** Reads the effects of one record into figures, and notes what it could not place. */
-function figuresOf(
+export function figuresOf(
   item: GameItem,
   unitGroups: GameDataset['data']['unit_groups'],
   scopes: ScopeTable,
@@ -218,8 +221,11 @@ export function convertCustomizations(
 export interface FetchedGameData {
   equipment: EquipmentPiece[];
   customizations: CustomizationRecord[];
+  titles: TitleRecord[];
   version: GameDataVersion;
-  unmapped: { equipment: Unmapped[]; customizations: Unmapped[] };
+  unmapped: { equipment: Unmapped[]; customizations: Unmapped[]; titles: Unmapped[] };
+  /** What the titles conversion left out or could not match (B-93). */
+  titleReport: Pick<ConvertedTitles, 'dropped' | 'unmatched'>;
 }
 
 interface IndexAnswer {
@@ -233,6 +239,8 @@ export async function fetchGameData(options: {
   base?: string;
   get: (url: string) => Promise<unknown>;
   scopes?: ScopeTable;
+  /** The committed titles table: its hand-entered ids become aliases of the game ids. */
+  previousTitles?: readonly TitleRecord[];
 }): Promise<FetchedGameData> {
   const base = options.base ?? GAME_DATA_BASE;
   const index = (await options.get(`${base}/latest.json`)) as IndexAnswer;
@@ -254,11 +262,18 @@ export async function fetchGameData(options: {
   };
   const equipment = convertEquipment(await read('equipment'), options.scopes);
   const customizations = convertCustomizations(await read('customizations'), options.scopes);
+  const titles = convertTitles(await read('titles'), options.previousTitles, options.scopes);
   return {
     equipment: equipment.rows,
     customizations: customizations.rows,
+    titles: titles.rows,
+    titleReport: { dropped: titles.dropped, unmatched: titles.unmatched },
     version: { build: index.build, hash: index.game_data, schemas: { ...KNOWN_SCHEMAS } },
-    unmapped: { equipment: equipment.unmapped, customizations: customizations.unmapped },
+    unmapped: {
+      equipment: equipment.unmapped,
+      customizations: customizations.unmapped,
+      titles: titles.unmapped,
+    },
   };
 }
 
@@ -274,6 +289,7 @@ export async function writeGameData(data: FetchedGameData, dir: string = TABLES_
     path.join(dir, 'customizations.json'),
     await canonicalText('customizations.json', data.customizations as never),
   );
+  await writeFile(path.join(dir, 'titles.json'), await canonicalText('titles.json', data.titles as never));
   await writeFile(
     versionPath,
     await canonicalText('version.json', { ...version, gameData: data.version } as never),
@@ -281,7 +297,11 @@ export async function writeGameData(data: FetchedGameData, dir: string = TABLES_
 }
 
 async function main() {
+  const previousTitles = JSON.parse(
+    await readFile(path.join(TABLES_DIR, 'titles.json'), 'utf8'),
+  ) as TitleRecord[];
   const data = await fetchGameData({
+    previousTitles,
     get: async (url) => {
       const response = await fetch(url, { method: 'GET' });
       if (!response.ok) throw new Error(`${url}: ${response.status}`);
@@ -290,7 +310,7 @@ async function main() {
   });
   await writeGameData(data);
   console.warn(
-    `equipment.json: ${data.equipment.length} pieces, customizations.json: ${data.customizations.length} items, build ${data.version.build}`,
+    `equipment.json: ${data.equipment.length} pieces, customizations.json: ${data.customizations.length} items, titles.json: ${data.titles.length} titles, build ${data.version.build}`,
   );
   for (const [table, rows] of Object.entries(data.unmapped)) {
     for (const row of rows)
@@ -298,6 +318,10 @@ async function main() {
         `${table}: dropped ${row.stat} on unit list ${row.group} (${row.units}), ${row.pieces} record(s): no scope key matches exactly`,
       );
   }
+  for (const [stat, count] of Object.entries(data.titleReport.dropped))
+    console.warn(`titles: dropped ${stat} (not an army stat), ${count} title(s)`);
+  for (const id of data.titleReport.unmatched)
+    console.warn(`titles: "${id}" has no match on the server: its hand-entered row is kept as it was`);
 }
 
 if (process.argv[1]?.endsWith('data-fetch.ts')) await main();

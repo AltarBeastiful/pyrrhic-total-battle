@@ -143,7 +143,7 @@ describe('schemas', () => {
 describe('game data snapshot (B-76)', () => {
   it('records the build and hash the snapshot was read at, with the schema versions', () => {
     expect(version.gameData?.build).toMatch(/^\d{4}-\d{2}-\d{2}-[0-9a-f]{12}$/);
-    expect(version.gameData?.schemas).toEqual({ customizations: 2, equipment: 1 });
+    expect(version.gameData?.schemas).toEqual({ customizations: 2, equipment: 1, titles: 1 });
   });
 
   it('keeps unique game ids, and every piece of a set names the same set', () => {
@@ -703,14 +703,20 @@ describe('parity with docs/research/totalstack-data', () => {
     }
   });
 
-  it('keeps every title bonus, without the player-versus-player ones', () => {
+  it('keeps every title bonus the hand-entered table had, by game id (B-93), without the player-versus-player ones', () => {
     const source = research<({ name: string } & ResearchBonuses)[]>(researchTitlesJson);
-    expect(titles).toHaveLength(source.length);
-    const ours = byName(titles);
+    // The game's title list (246 named titles) now holds the 28 TotalStack titles, each under its game id.
+    expect(titles.length).toBeGreaterThanOrEqual(source.length);
+    const ours = new Map(
+      titles.filter((title) => title.aliases !== undefined).map((title) => [title.name.toLowerCase(), title]),
+    );
+    // The server states the Dog and Punching Bag penalties as -1 % (their text says -10 %): the game data wins.
+    const serverPenalty = new Set(['Dog', 'Punching Bag']);
     for (const raw of source) {
-      const title = ours.get(raw.name);
+      const title = ours.get(raw.name.toLowerCase());
       expect(title, raw.name).toBeDefined();
       if (!title) continue;
+      if (serverPenalty.has(raw.name)) continue;
       expect(title.bonus.health ?? {}, raw.name).toEqual(raw.healthBonuses ?? {});
       expect(title.bonus.strength ?? {}, raw.name).toEqual(raw.strengthBonuses ?? {});
       expect(title.bonus.special ?? {}, raw.name).toEqual(raw.specialStrengthBonuses ?? {});

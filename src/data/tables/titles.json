@@ -1,7 +1,18 @@
 [
   {
-    "id": "administrator",
-    "name": "Administrator",
+    "id": "1",
+    "name": "King",
+    "bonus": {}
+  },
+  {
+    "id": "2",
+    "name": "Senator",
+    "bonus": {}
+  },
+  {
+    "id": "3",
+    "name": "Centurion",
+    "aliases": ["centurion"],
     "bonus": {
       "health": {
         "army": 25
@@ -9,8 +20,1240 @@
     }
   },
   {
-    "id": "battlemaster",
+    "id": "4",
+    "name": "Chancellor",
+    "bonus": {}
+  },
+  {
+    "id": "5",
+    "name": "Treasurer",
+    "bonus": {}
+  },
+  {
+    "id": "6",
+    "name": "Archon",
+    "bonus": {}
+  },
+  {
+    "id": "7",
+    "name": "Quaestor",
+    "bonus": {}
+  },
+  {
+    "id": "8",
+    "name": "Tribune",
+    "aliases": ["tribune"],
+    "bonus": {
+      "strength": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "9",
+    "name": "Legate",
+    "bonus": {}
+  },
+  {
+    "id": "10",
+    "name": "Dog",
+    "aliases": ["dog"],
+    "bonus": {
+      "strength": {
+        "army": -1
+      }
+    }
+  },
+  {
+    "id": "11",
+    "name": "Rooster",
+    "bonus": {}
+  },
+  {
+    "id": "12",
+    "name": "Pig Farmer",
+    "bonus": {}
+  },
+  {
+    "id": "13",
+    "name": "Dummy",
+    "bonus": {}
+  },
+  {
+    "id": "14",
+    "name": "Coward",
+    "bonus": {}
+  },
+  {
+    "id": "15",
+    "name": "Punching Bag",
+    "aliases": ["punching-bag"],
+    "bonus": {
+      "health": {
+        "army": -1
+      }
+    }
+  },
+  {
+    "id": "16",
+    "name": "Informed",
+    "bonus": {}
+  },
+  {
+    "id": "17",
+    "name": "Seer",
+    "bonus": {}
+  },
+  {
+    "id": "18",
+    "name": "Skillful Chronicler",
+    "bonus": {}
+  },
+  {
+    "id": "19",
+    "name": "Hand of the King",
+    "bonus": {}
+  },
+  {
+    "id": "20",
+    "name": "Dragonslayer",
+    "bonus": {}
+  },
+  {
+    "id": "21",
+    "name": "Decury",
+    "bonus": {}
+  },
+  {
+    "id": "22",
+    "name": "Conqueror",
+    "bonus": {}
+  },
+  {
+    "id": "23",
+    "name": "Spy",
+    "bonus": {}
+  },
+  {
+    "id": "24",
+    "name": "Warlord",
+    "aliases": ["warlord"],
+    "bonus": {
+      "health": {
+        "army": 100
+      },
+      "strength": {
+        "army": 100
+      }
+    }
+  },
+  {
+    "id": "25",
+    "name": "Brave Warrior",
+    "aliases": ["brave-warrior"],
+    "bonus": {
+      "health": {
+        "army": 25
+      },
+      "strength": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "26",
+    "name": "Queen",
+    "bonus": {}
+  },
+  {
+    "id": "27",
+    "name": "Princeps",
+    "bonus": {}
+  },
+  {
+    "id": "28",
+    "name": "Prefect",
+    "bonus": {}
+  },
+  {
+    "id": "29",
+    "name": "Prefect",
+    "bonus": {}
+  },
+  {
+    "id": "100",
+    "name": "War Hero",
+    "aliases": ["war-hero"],
+    "bonus": {
+      "health": {
+        "army": 25
+      },
+      "strength": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "101",
+    "name": "Blademaster",
+    "aliases": ["blademaster"],
+    "bonus": {
+      "health": {
+        "army": 10
+      },
+      "strength": {
+        "army": 10
+      }
+    }
+  },
+  {
+    "id": "102",
+    "name": "Dark Knight",
+    "aliases": ["dark-knight"],
+    "bonus": {
+      "health": {
+        "army": 25
+      },
+      "strength": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "103",
+    "name": "Daredevil",
+    "aliases": ["daredevil"],
+    "bonus": {
+      "health": {
+        "army": 10
+      },
+      "strength": {
+        "army": 10
+      }
+    }
+  },
+  {
+    "id": "104",
+    "name": "Legendary Commander",
+    "aliases": ["legendary-commander"],
+    "bonus": {
+      "strength": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "105",
+    "name": "Headhunter",
+    "aliases": ["headhunter"],
+    "bonus": {
+      "strength": {
+        "army": 10
+      }
+    }
+  },
+  {
+    "id": "106",
+    "name": "Magister Militum",
+    "aliases": ["magister-militum"],
+    "bonus": {
+      "strength": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "107",
+    "name": "Field Marshal",
+    "aliases": ["field-marshal"],
+    "bonus": {
+      "strength": {
+        "army": 10
+      }
+    }
+  },
+  {
+    "id": "108",
+    "name": "Hand of God",
+    "bonus": {}
+  },
+  {
+    "id": "109",
+    "name": "Ironman",
+    "bonus": {}
+  },
+  {
+    "id": "110",
+    "name": "Goldfinger",
+    "aliases": ["goldfinger"],
+    "bonus": {
+      "health": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "111",
+    "name": "Dealer",
+    "aliases": ["dealer"],
+    "bonus": {
+      "health": {
+        "army": 10
+      }
+    }
+  },
+  {
+    "id": "112",
+    "name": "Administrator",
+    "aliases": ["administrator"],
+    "bonus": {
+      "health": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "113",
+    "name": "Chief",
+    "aliases": ["chief"],
+    "bonus": {
+      "health": {
+        "army": 10
+      }
+    }
+  },
+  {
+    "id": "114",
+    "name": "Guildmaster",
+    "bonus": {}
+  },
+  {
+    "id": "115",
+    "name": "Benefactor",
+    "bonus": {}
+  },
+  {
+    "id": "116",
+    "name": "Grand Master",
+    "bonus": {}
+  },
+  {
+    "id": "117",
+    "name": "Creator",
+    "bonus": {}
+  },
+  {
+    "id": "118",
+    "name": "Mastermind",
+    "bonus": {}
+  },
+  {
+    "id": "119",
+    "name": "Scientist",
+    "bonus": {}
+  },
+  {
+    "id": "120",
+    "name": "Godfather",
+    "bonus": {}
+  },
+  {
+    "id": "121",
+    "name": "Patrician",
+    "bonus": {}
+  },
+  {
+    "id": "122",
+    "name": "Strongman",
+    "bonus": {}
+  },
+  {
+    "id": "123",
+    "name": "Raider",
+    "bonus": {}
+  },
+  {
+    "id": "124",
+    "name": "Fortune Seeker",
+    "bonus": {}
+  },
+  {
+    "id": "125",
+    "name": "Grave Robber",
+    "bonus": {}
+  },
+  {
+    "id": "126",
+    "name": "The Richest",
+    "bonus": {}
+  },
+  {
+    "id": "127",
+    "name": "Artifact Collector",
+    "bonus": {}
+  },
+  {
+    "id": "128",
+    "name": "VIP",
+    "bonus": {}
+  },
+  {
+    "id": "129",
+    "name": "Significant",
+    "bonus": {}
+  },
+  {
+    "id": "130",
+    "name": "Master of Alchemy",
+    "bonus": {}
+  },
+  {
+    "id": "131",
+    "name": "Alchemist",
+    "bonus": {}
+  },
+  {
+    "id": "132",
+    "name": "Monster's Nightmare",
+    "bonus": {
+      "strength": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "133",
+    "name": "Talented Hunter",
+    "bonus": {
+      "strength": {
+        "army": 10
+      }
+    }
+  },
+  {
+    "id": "134",
+    "name": "Beast Lord",
+    "bonus": {}
+  },
+  {
+    "id": "135",
+    "name": "Tamer",
+    "bonus": {}
+  },
+  {
+    "id": "136",
+    "name": "Lifestream Lord",
+    "aliases": ["lifestream-lord"],
+    "bonus": {
+      "health": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "137",
+    "name": "Healer",
+    "aliases": ["healer"],
+    "bonus": {
+      "health": {
+        "army": 10
+      }
+    }
+  },
+  {
+    "id": "138",
+    "name": "Gladiator",
+    "bonus": {}
+  },
+  {
+    "id": "139",
+    "name": "Legionary",
+    "bonus": {}
+  },
+  {
+    "id": "140",
+    "name": "Polemarch",
+    "bonus": {}
+  },
+  {
+    "id": "141",
+    "name": "Hoplite",
+    "bonus": {}
+  },
+  {
+    "id": "142",
+    "name": "Polemarch",
+    "bonus": {}
+  },
+  {
+    "id": "143",
+    "name": "Hoplite",
+    "bonus": {}
+  },
+  {
+    "id": "150",
+    "name": "Grey Eminence",
+    "bonus": {}
+  },
+  {
+    "id": "160",
+    "name": "Great Archaeologist",
+    "bonus": {}
+  },
+  {
+    "id": "161",
+    "name": "Great Marshal",
+    "aliases": ["great-marshal"],
+    "bonus": {
+      "health": {
+        "army": 25
+      },
+      "strength": {
+        "army": 25
+      }
+    }
+  },
+  {
+    "id": "162",
+    "name": "Great Ruler",
+    "bonus": {}
+  },
+  {
+    "id": "163",
+    "name": "Skillful Chronicler",
+    "bonus": {}
+  },
+  {
+    "id": "164",
+    "name": "Consul",
+    "bonus": {}
+  },
+  {
+    "id": "165",
+    "name": "Praetor",
+    "bonus": {}
+  },
+  {
+    "id": "166",
+    "name": "Infernal Overlord",
+    "bonus": {}
+  },
+  {
+    "id": "167",
+    "name": "Firewaker",
+    "bonus": {}
+  },
+  {
+    "id": "170",
+    "name": "Ice Lord",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 5
+      }
+    }
+  },
+  {
+    "id": "171",
+    "name": "Ice King",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 10
+      }
+    }
+  },
+  {
+    "id": "172",
+    "name": "Ice Lord",
+    "bonus": {}
+  },
+  {
+    "id": "173",
+    "name": "Ice King",
+    "bonus": {}
+  },
+  {
+    "id": "174",
+    "name": "Ice Lord",
+    "bonus": {}
+  },
+  {
+    "id": "175",
+    "name": "Ice King",
+    "bonus": {}
+  },
+  {
+    "id": "176",
+    "name": "Spring Lord",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 5
+      }
+    }
+  },
+  {
+    "id": "177",
+    "name": "Spring King",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 10
+      }
+    }
+  },
+  {
+    "id": "178",
+    "name": "Fire Lord",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 5
+      }
+    }
+  },
+  {
+    "id": "179",
+    "name": "Fire King",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 10
+      }
+    }
+  },
+  {
+    "id": "180",
+    "name": "Autumn Lord",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 5
+      }
+    }
+  },
+  {
+    "id": "181",
+    "name": "Autumn King",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 10
+      }
+    }
+  },
+  {
+    "id": "190",
+    "name": "Entrepreneur",
+    "bonus": {}
+  },
+  {
+    "id": "191",
+    "name": "Merchant",
+    "bonus": {}
+  },
+  {
+    "id": "192",
+    "name": "Immortal",
+    "bonus": {}
+  },
+  {
+    "id": "193",
+    "name": "Honored",
+    "bonus": {}
+  },
+  {
+    "id": "194",
+    "name": "Treasure Hunter",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 5
+      }
+    }
+  },
+  {
+    "id": "195",
+    "name": "Adventurer",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 2
+      }
+    }
+  },
+  {
+    "id": "196",
+    "name": "Sacred Guardian",
+    "bonus": {}
+  },
+  {
+    "id": "197",
+    "name": "Acolyte",
+    "bonus": {}
+  },
+  {
+    "id": "198",
+    "name": "Master-at-Arms",
+    "bonus": {}
+  },
+  {
+    "id": "199",
+    "name": "Recruiter",
+    "bonus": {}
+  },
+  {
+    "id": "200",
+    "name": "Trailblazer",
+    "bonus": {}
+  },
+  {
+    "id": "201",
+    "name": "Easter Hero",
+    "bonus": {}
+  },
+  {
+    "id": "202",
+    "name": "Easter Champion",
+    "bonus": {}
+  },
+  {
+    "id": "203",
+    "name": "Hierophant",
+    "bonus": {}
+  },
+  {
+    "id": "204",
+    "name": "Flame Keeper",
+    "bonus": {}
+  },
+  {
+    "id": "205",
+    "name": "Shadow Slayer",
+    "bonus": {}
+  },
+  {
+    "id": "206",
+    "name": "Light Keeper",
+    "bonus": {}
+  },
+  {
+    "id": "207",
+    "name": "Ripper of Jack",
+    "bonus": {}
+  },
+  {
+    "id": "208",
+    "name": "Master of Witchcraft",
+    "bonus": {}
+  },
+  {
+    "id": "209",
+    "name": "Night King",
+    "bonus": {}
+  },
+  {
+    "id": "210",
+    "name": "Risen from the Dead",
+    "bonus": {}
+  },
+  {
+    "id": "211",
+    "name": "Winter Hero",
+    "bonus": {}
+  },
+  {
+    "id": "212",
+    "name": "Winter Warrior",
+    "bonus": {}
+  },
+  {
+    "id": "213",
+    "name": "Icebreaker",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 10
+      }
+    }
+  },
+  {
+    "id": "214",
+    "name": "Blizzard Conqueror",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 5
+      }
+    }
+  },
+  {
+    "id": "215",
+    "name": "Werebeast Slayer",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 10
+      }
+    }
+  },
+  {
+    "id": "216",
+    "name": "Wolf Hunter",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 5
+      }
+    }
+  },
+  {
+    "id": "217",
+    "name": "Mummy Slayer",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 10
+      }
+    }
+  },
+  {
+    "id": "218",
+    "name": "Bane of the Risen",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 5
+      }
+    }
+  },
+  {
+    "id": "219",
+    "name": "Master of Training",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 10
+      }
+    }
+  },
+  {
+    "id": "220",
+    "name": "Mentor",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 5
+      }
+    }
+  },
+  {
+    "id": "221",
+    "name": "Legendary Blacksmith",
+    "bonus": {}
+  },
+  {
+    "id": "222",
+    "name": "Forge Master",
+    "bonus": {}
+  },
+  {
+    "id": "223",
+    "name": "Forest Warden",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 10
+      }
+    }
+  },
+  {
+    "id": "224",
+    "name": "Forest Guardian",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 5
+      }
+    }
+  },
+  {
+    "id": "225",
+    "name": "Sun Prince",
+    "bonus": {}
+  },
+  {
+    "id": "226",
+    "name": "Militiaman",
+    "bonus": {}
+  },
+  {
+    "id": "227",
+    "name": "Golden King",
+    "bonus": {}
+  },
+  {
+    "id": "228",
+    "name": "Guardian of Gold",
+    "bonus": {}
+  },
+  {
+    "id": "229",
+    "name": "Fortune Keeper",
+    "bonus": {}
+  },
+  {
+    "id": "230",
+    "name": "Fortune Collector",
+    "bonus": {}
+  },
+  {
+    "id": "231",
+    "name": "Golden Lord",
+    "bonus": {}
+  },
+  {
+    "id": "232",
+    "name": "Gold Collector",
+    "bonus": {}
+  },
+  {
+    "id": "233",
+    "name": "Ghostborne",
+    "bonus": {}
+  },
+  {
+    "id": "234",
+    "name": "Wraithmarked",
+    "bonus": {}
+  },
+  {
+    "id": "235",
+    "name": "Sand Sovereign",
+    "bonus": {}
+  },
+  {
+    "id": "236",
+    "name": "Sunbound Warrior",
+    "bonus": {}
+  },
+  {
+    "id": "300",
+    "name": "Noble governor",
+    "aliases": ["noble-governor"],
+    "bonus": {
+      "health": {
+        "army": 10
+      }
+    }
+  },
+  {
+    "id": "301",
+    "name": "Severe governor",
+    "bonus": {
+      "strength": {
+        "army": 10
+      }
+    }
+  },
+  {
+    "id": "313",
+    "name": "Pumpkin Nightmare",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 10
+      }
+    }
+  },
+  {
+    "id": "314",
+    "name": "Pumpkin Carver",
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 5
+      }
+    }
+  },
+  {
+    "id": "315",
+    "name": "Experienced Warrior",
+    "aliases": ["experienced-warrior"],
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 5
+      }
+    }
+  },
+  {
+    "id": "316",
+    "name": "Triumphal Warrior",
+    "aliases": ["triumphal-warrior"],
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 10
+      }
+    }
+  },
+  {
+    "id": "320",
+    "name": "Emperor",
+    "aliases": ["emperor"],
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 10
+      }
+    }
+  },
+  {
+    "id": "321",
+    "name": "Ronin",
+    "aliases": ["ronin"],
+    "bonus": {
+      "special": {
+        "strikeTwoSquadsChance": 5
+      }
+    }
+  },
+  {
+    "id": "322",
+    "name": "Yokai Smiter",
+    "bonus": {}
+  },
+  {
+    "id": "323",
+    "name": "Many-Faced Warrior",
+    "bonus": {}
+  },
+  {
+    "id": "324",
+    "name": "Kingdom Berserker",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 10
+      }
+    }
+  },
+  {
+    "id": "325",
+    "name": "Kingdom Defender",
+    "bonus": {
+      "special": {
+        "doubleDamageChance": 5
+      }
+    }
+  },
+  {
+    "id": "326",
+    "name": "Supreme Executioner",
+    "bonus": {}
+  },
+  {
+    "id": "327",
+    "name": "Battle Seeker",
+    "bonus": {}
+  },
+  {
+    "id": "328",
+    "name": "Swarm Slayer",
+    "bonus": {}
+  },
+  {
+    "id": "329",
+    "name": "Bane of Insects",
+    "bonus": {}
+  },
+  {
+    "id": "330",
+    "name": "Knight of Fortune",
+    "bonus": {}
+  },
+  {
+    "id": "331",
+    "name": "Bazaar Patron",
+    "bonus": {}
+  },
+  {
+    "id": "332",
+    "name": "Pharaoh",
+    "bonus": {}
+  },
+  {
+    "id": "333",
+    "name": "Vizier",
+    "bonus": {}
+  },
+  {
+    "id": "334",
+    "name": "Candy King",
+    "bonus": {}
+  },
+  {
+    "id": "335",
+    "name": "Gummy Senator",
+    "bonus": {}
+  },
+  {
+    "id": "336",
+    "name": "Triumphant Victor",
+    "bonus": {}
+  },
+  {
+    "id": "337",
+    "name": "Dragonborn",
+    "bonus": {}
+  },
+  {
+    "id": "338",
+    "name": "Dragon Tamer",
+    "bonus": {}
+  },
+  {
+    "id": "339",
+    "name": "Investor",
+    "bonus": {}
+  },
+  {
+    "id": "340",
+    "name": "Depositor",
+    "bonus": {}
+  },
+  {
+    "id": "341",
+    "name": "Champion of the Kingdom",
+    "bonus": {
+      "health": {
+        "army": 300
+      },
+      "strength": {
+        "army": 300
+      },
+      "special": {
+        "doubleDamageChance": 10,
+        "strikeTwoSquadsChance": 10
+      }
+    }
+  },
+  {
+    "id": "342",
+    "name": "Legend of the Kingdom",
+    "bonus": {
+      "health": {
+        "army": 250
+      },
+      "strength": {
+        "army": 250
+      },
+      "special": {
+        "doubleDamageChance": 9,
+        "strikeTwoSquadsChance": 9
+      }
+    }
+  },
+  {
+    "id": "343",
+    "name": "Hero of the Kingdom",
+    "bonus": {
+      "health": {
+        "army": 210
+      },
+      "strength": {
+        "army": 210
+      },
+      "special": {
+        "doubleDamageChance": 8,
+        "strikeTwoSquadsChance": 8
+      }
+    }
+  },
+  {
+    "id": "344",
+    "name": "Knight of the Kingdom",
+    "bonus": {
+      "health": {
+        "army": 170
+      },
+      "strength": {
+        "army": 170
+      },
+      "special": {
+        "doubleDamageChance": 7,
+        "strikeTwoSquadsChance": 7
+      }
+    }
+  },
+  {
+    "id": "345",
+    "name": "Master of the Kingdom",
+    "bonus": {
+      "health": {
+        "army": 140
+      },
+      "strength": {
+        "army": 140
+      },
+      "special": {
+        "doubleDamageChance": 6,
+        "strikeTwoSquadsChance": 6
+      }
+    }
+  },
+  {
+    "id": "346",
+    "name": "Veteran of the Kingdom",
+    "bonus": {
+      "health": {
+        "army": 120
+      },
+      "strength": {
+        "army": 120
+      },
+      "special": {
+        "doubleDamageChance": 5,
+        "strikeTwoSquadsChance": 5
+      }
+    }
+  },
+  {
+    "id": "347",
+    "name": "Warrior of the Kingdom",
+    "bonus": {
+      "health": {
+        "army": 100
+      },
+      "strength": {
+        "army": 100
+      },
+      "special": {
+        "doubleDamageChance": 4,
+        "strikeTwoSquadsChance": 4
+      }
+    }
+  },
+  {
+    "id": "348",
+    "name": "Hierophant",
+    "bonus": {}
+  },
+  {
+    "id": "349",
+    "name": "Flame Keeper",
+    "bonus": {}
+  },
+  {
+    "id": "350",
+    "name": "Shadow Slayer",
+    "bonus": {}
+  },
+  {
+    "id": "351",
+    "name": "Light Keeper",
+    "bonus": {}
+  },
+  {
+    "id": "352",
+    "name": "Legendary Blacksmith",
+    "bonus": {}
+  },
+  {
+    "id": "353",
+    "name": "Forge Master",
+    "bonus": {}
+  },
+  {
+    "id": "354",
+    "name": "Custodian of Keys",
+    "bonus": {}
+  },
+  {
+    "id": "355",
+    "name": "Unlocker",
+    "bonus": {}
+  },
+  {
+    "id": "356",
     "name": "Battlemaster",
+    "aliases": ["battlemaster"],
     "bonus": {
       "health": {
         "army": 150
@@ -25,158 +1268,9 @@
     }
   },
   {
-    "id": "blademaster",
-    "name": "Blademaster",
-    "bonus": {
-      "health": {
-        "army": 10
-      },
-      "strength": {
-        "army": 10
-      }
-    }
-  },
-  {
-    "id": "brave-warrior",
-    "name": "Brave Warrior",
-    "bonus": {
-      "health": {
-        "army": 25
-      },
-      "strength": {
-        "army": 25
-      }
-    }
-  },
-  {
-    "id": "centurion",
-    "name": "Centurion",
-    "bonus": {
-      "health": {
-        "army": 25
-      }
-    }
-  },
-  {
-    "id": "chief",
-    "name": "Chief",
-    "bonus": {
-      "health": {
-        "army": 10
-      }
-    }
-  },
-  {
-    "id": "daredevil",
-    "name": "Daredevil",
-    "bonus": {
-      "health": {
-        "army": 10
-      },
-      "strength": {
-        "army": 10
-      }
-    }
-  },
-  {
-    "id": "dark-knight",
-    "name": "Dark Knight",
-    "bonus": {
-      "health": {
-        "army": 25
-      },
-      "strength": {
-        "army": 25
-      }
-    }
-  },
-  {
-    "id": "dealer",
-    "name": "Dealer",
-    "bonus": {
-      "health": {
-        "army": 10
-      }
-    }
-  },
-  {
-    "id": "dog",
-    "name": "Dog",
-    "bonus": {
-      "strength": {
-        "army": -10
-      }
-    }
-  },
-  {
-    "id": "emperor",
-    "name": "Emperor",
-    "bonus": {
-      "special": {
-        "strikeTwoSquadsChance": 10
-      }
-    }
-  },
-  {
-    "id": "experienced-warrior",
-    "name": "Experienced Warrior",
-    "bonus": {
-      "special": {
-        "strikeTwoSquadsChance": 5
-      }
-    }
-  },
-  {
-    "id": "field-marshal",
-    "name": "Field Marshal",
-    "bonus": {
-      "strength": {
-        "army": 10
-      }
-    }
-  },
-  {
-    "id": "goldfinger",
-    "name": "Goldfinger",
-    "bonus": {
-      "health": {
-        "army": 25
-      }
-    }
-  },
-  {
-    "id": "great-marshal",
-    "name": "Great Marshal",
-    "bonus": {
-      "health": {
-        "army": 25
-      },
-      "strength": {
-        "army": 25
-      }
-    }
-  },
-  {
-    "id": "headhunter",
-    "name": "Headhunter",
-    "bonus": {
-      "strength": {
-        "army": 10
-      }
-    }
-  },
-  {
-    "id": "healer",
-    "name": "Healer",
-    "bonus": {
-      "health": {
-        "army": 10
-      }
-    }
-  },
-  {
-    "id": "hero-of-battle",
+    "id": "357",
     "name": "Hero of Battle",
+    "aliases": ["hero-of-battle"],
     "bonus": {
       "health": {
         "army": 75
@@ -191,71 +1285,331 @@
     }
   },
   {
-    "id": "legendary-commander",
-    "name": "Legendary Commander",
+    "id": "358",
+    "name": "Champion of Dawn",
     "bonus": {
       "strength": {
-        "army": 25
+        "army": 200
       }
     }
   },
   {
-    "id": "lifestream-lord",
-    "name": "Lifestream Lord",
-    "bonus": {
-      "health": {
-        "army": 25
-      }
-    }
-  },
-  {
-    "id": "magister-militum",
-    "name": "Magister Militum",
+    "id": "359",
+    "name": "Legend of Dawn",
     "bonus": {
       "strength": {
-        "army": 25
+        "army": 175
       }
     }
   },
   {
-    "id": "noble-governor",
-    "name": "Noble Governor",
+    "id": "360",
+    "name": "Hero of Dawn",
+    "bonus": {
+      "strength": {
+        "army": 150
+      }
+    }
+  },
+  {
+    "id": "361",
+    "name": "Knight of Dawn",
+    "bonus": {
+      "strength": {
+        "army": 125
+      }
+    }
+  },
+  {
+    "id": "362",
+    "name": "Master of Dawn",
+    "bonus": {
+      "strength": {
+        "army": 100
+      }
+    }
+  },
+  {
+    "id": "363",
+    "name": "Veteran of Dawn",
+    "bonus": {
+      "strength": {
+        "army": 80
+      }
+    }
+  },
+  {
+    "id": "364",
+    "name": "Warrior of Dawn",
+    "bonus": {
+      "strength": {
+        "army": 50
+      }
+    }
+  },
+  {
+    "id": "365",
+    "name": "Blade of Judgment",
+    "bonus": {}
+  },
+  {
+    "id": "366",
+    "name": "Herald of Dawn",
+    "bonus": {}
+  },
+  {
+    "id": "367",
+    "name": "Champion of the Forest",
     "bonus": {
       "health": {
-        "army": 10
+        "army": 150
+      },
+      "strength": {
+        "army": 150
+      },
+      "special": {
+        "strikeTwoSquadsChance": 10
       }
     }
   },
   {
-    "id": "punching-bag",
-    "name": "Punching Bag",
+    "id": "368",
+    "name": "Legend of the Forest",
     "bonus": {
       "health": {
-        "army": -10
+        "army": 125
+      },
+      "strength": {
+        "army": 125
+      },
+      "special": {
+        "strikeTwoSquadsChance": 9
       }
     }
   },
   {
-    "id": "ronin",
-    "name": "Ronin",
+    "id": "369",
+    "name": "Hero of the Forest",
     "bonus": {
+      "health": {
+        "army": 100
+      },
+      "strength": {
+        "army": 100
+      },
+      "special": {
+        "strikeTwoSquadsChance": 8
+      }
+    }
+  },
+  {
+    "id": "370",
+    "name": "Warden of the Forest",
+    "bonus": {
+      "health": {
+        "army": 85
+      },
+      "strength": {
+        "army": 85
+      },
+      "special": {
+        "strikeTwoSquadsChance": 7
+      }
+    }
+  },
+  {
+    "id": "371",
+    "name": "Master of the Forest",
+    "bonus": {
+      "health": {
+        "army": 70
+      },
+      "strength": {
+        "army": 70
+      },
+      "special": {
+        "strikeTwoSquadsChance": 6
+      }
+    }
+  },
+  {
+    "id": "372",
+    "name": "Guardian of the Forest",
+    "bonus": {
+      "health": {
+        "army": 60
+      },
+      "strength": {
+        "army": 60
+      },
       "special": {
         "strikeTwoSquadsChance": 5
       }
     }
   },
   {
-    "id": "tribune",
-    "name": "Tribune",
+    "id": "373",
+    "name": "Scholar of the Forest",
     "bonus": {
+      "health": {
+        "army": 50
+      },
       "strength": {
-        "army": 25
+        "army": 50
+      },
+      "special": {
+        "strikeTwoSquadsChance": 4
       }
     }
   },
   {
-    "id": "triumphal-warrior",
-    "name": "Triumphal Warrior",
+    "id": "374",
+    "name": "Crypt Sovereign",
+    "bonus": {}
+  },
+  {
+    "id": "375",
+    "name": "Crypt Delver",
+    "bonus": {}
+  },
+  {
+    "id": "376",
+    "name": "Rudiarius — Level 9",
+    "bonus": {}
+  },
+  {
+    "id": "377",
+    "name": "Secutor — Level 9",
+    "bonus": {}
+  },
+  {
+    "id": "378",
+    "name": "Rudiarius — Level 8",
+    "bonus": {}
+  },
+  {
+    "id": "379",
+    "name": "Secutor — Level 8",
+    "bonus": {}
+  },
+  {
+    "id": "380",
+    "name": "Rudiarius — Level 7",
+    "bonus": {}
+  },
+  {
+    "id": "381",
+    "name": "Secutor — Level 7",
+    "bonus": {}
+  },
+  {
+    "id": "382",
+    "name": "Rudiarius — Level 6",
+    "bonus": {}
+  },
+  {
+    "id": "383",
+    "name": "Secutor — Level 6",
+    "bonus": {}
+  },
+  {
+    "id": "384",
+    "name": "Rudiarius — Level 5",
+    "bonus": {}
+  },
+  {
+    "id": "385",
+    "name": "Secutor — Level 5",
+    "bonus": {}
+  },
+  {
+    "id": "386",
+    "name": "Rudiarius — Level 4",
+    "bonus": {}
+  },
+  {
+    "id": "387",
+    "name": "Secutor — Level 4",
+    "bonus": {}
+  },
+  {
+    "id": "388",
+    "name": "Rudiarius — Level 3",
+    "bonus": {}
+  },
+  {
+    "id": "389",
+    "name": "Secutor — Level 3",
+    "bonus": {}
+  },
+  {
+    "id": "390",
+    "name": "Rudiarius — Level 2",
+    "bonus": {}
+  },
+  {
+    "id": "391",
+    "name": "Secutor — Level 2",
+    "bonus": {}
+  },
+  {
+    "id": "392",
+    "name": "Rudiarius — Level 1",
+    "bonus": {}
+  },
+  {
+    "id": "393",
+    "name": "Secutor — Level 1",
+    "bonus": {}
+  },
+  {
+    "id": "394",
+    "name": "Rudiarius",
+    "bonus": {}
+  },
+  {
+    "id": "395",
+    "name": "Secutor",
+    "bonus": {}
+  },
+  {
+    "id": "396",
+    "name": "Hierophant",
+    "bonus": {}
+  },
+  {
+    "id": "397",
+    "name": "Flame Keeper",
+    "bonus": {}
+  },
+  {
+    "id": "398",
+    "name": "Legendary Blacksmith",
+    "bonus": {}
+  },
+  {
+    "id": "399",
+    "name": "Forge Master",
+    "bonus": {}
+  },
+  {
+    "id": "808000",
+    "name": "Fortune's Favorite",
+    "bonus": {}
+  },
+  {
+    "id": "808001",
+    "name": "Dice Master",
+    "bonus": {}
+  },
+  {
+    "id": "888000",
+    "name": "Dragon Warrior",
+    "bonus": {}
+  },
+  {
+    "id": "888001",
+    "name": "Nezha Overlord",
     "bonus": {
       "special": {
         "strikeTwoSquadsChance": 10
@@ -263,27 +1617,82 @@
     }
   },
   {
-    "id": "war-hero",
-    "name": "War Hero",
+    "id": "888002",
+    "name": "Lantern Guard",
     "bonus": {
-      "health": {
-        "army": 25
-      },
-      "strength": {
-        "army": 25
+      "special": {
+        "strikeTwoSquadsChance": 5
       }
     }
   },
   {
-    "id": "warlord",
-    "name": "Warlord",
-    "bonus": {
-      "health": {
-        "army": 100
-      },
-      "strength": {
-        "army": 100
-      }
-    }
+    "id": "888003",
+    "name": "Twilight Hero",
+    "bonus": {}
+  },
+  {
+    "id": "888004",
+    "name": "Seal Guardian",
+    "bonus": {}
+  },
+  {
+    "id": "888005",
+    "name": "Lord of Moonlight",
+    "bonus": {}
+  },
+  {
+    "id": "888006",
+    "name": "Moonfire Champion",
+    "bonus": {}
+  },
+  {
+    "id": "889000",
+    "name": "Golden Slime Slayer",
+    "bonus": {}
+  },
+  {
+    "id": "889001",
+    "name": "Silver Slime Slayer",
+    "bonus": {}
+  },
+  {
+    "id": "889002",
+    "name": "Golden Amphibian Annihilator",
+    "bonus": {}
+  },
+  {
+    "id": "889003",
+    "name": "Silver Amphibian Annihilator",
+    "bonus": {}
+  },
+  {
+    "id": "889004",
+    "name": "Egg Guardian",
+    "bonus": {}
+  },
+  {
+    "id": "8888000",
+    "name": "Sakura Benefactor",
+    "bonus": {}
+  },
+  {
+    "id": "8888001",
+    "name": "Legend of Teigun",
+    "bonus": {}
+  },
+  {
+    "id": "8888002",
+    "name": "Lunar Conqueror",
+    "bonus": {}
+  },
+  {
+    "id": "8889000",
+    "name": "Jack’s Nightmare",
+    "bonus": {}
+  },
+  {
+    "id": "8890000",
+    "name": "Snowpiercer",
+    "bonus": {}
   }
 ]
