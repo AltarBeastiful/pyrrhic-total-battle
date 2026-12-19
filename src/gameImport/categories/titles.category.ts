@@ -70,6 +70,11 @@ export const category: Category = {
     if (JSON.stringify(next) === JSON.stringify(savedTitles) && sameFigures(current, after)) {
       return { changes: [], notApplied, quiet };
     }
+    const added = next.filter((id) => !savedTitles.includes(id)).length;
+    const removed = savedTitles.filter((id) => !next.includes(id)).length;
+    const detail = [added > 0 ? `+${String(added)}` : '', removed > 0 ? `−${String(removed)}` : '']
+      .filter((part) => part !== '')
+      .join(' / ');
     return {
       changes: [
         {
@@ -77,6 +82,7 @@ export const category: Category = {
           label: 'Titles',
           current,
           next: after,
+          ...(detail === '' ? {} : { detail }),
           writes: [{ path: ['sources', 'titles'], value: next }],
         },
       ],

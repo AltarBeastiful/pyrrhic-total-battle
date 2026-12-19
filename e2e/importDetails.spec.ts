@@ -1,6 +1,6 @@
 /**
  * B-82 / B-89 — the game-account details window keeps one size whatever the player does inside it: ticking and
- * unticking categories, unfolding a "Show scopes" spoiler. The extension is played by a message to the page's own
+ * unticking categories, reading the scope lines. The extension is played by a message to the page's own
  * window, the way its content script does; the profile is invented (CLAUDE.md), nothing leaves the page.
  */
 import { expect, test, type Page } from '@playwright/test';
@@ -93,11 +93,9 @@ test('the sync icon only exists with the extension, and its details window keeps
   await boxes.first().check();
   expect(await size()).toEqual(first);
 
-  const spoilers = dialog.getByRole('button', { name: 'Show scopes' });
-  const folded = await spoilers.count();
-  expect(folded).toBeGreaterThan(0);
-  for (let i = 0; i < folded; i += 1) await spoilers.first().click();
-  expect(await size()).toEqual(first);
+  // Nothing is folded: the scope lines are on screen with no show/hide button.
+  await expect(dialog.getByRole('button', { name: /^(Show|Hide)/ })).toHaveCount(0);
+  await expect(dialog.getByText(/army strength/i).first()).toBeVisible();
   for (let i = 0; i < count; i += 1) await boxes.nth(i).check();
   expect(await size()).toEqual(first);
 });

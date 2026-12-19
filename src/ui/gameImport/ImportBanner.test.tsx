@@ -6,8 +6,10 @@
 import { cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { act } from '@testing-library/react';
+import { within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
+import { inventedAccountText } from '@/gameImport/fixturesAccount';
 import { inventedProfileText, KNOWN_LEVELS } from '@/gameImport/fixtures';
 import { newRoot } from '@/state/defaults';
 import { selectActiveProfile, useStore } from '@/state/store';
@@ -108,4 +110,39 @@ test('the Undo toast closes 12 seconds after it appeared, however often the bann
   } finally {
     vi.useRealTimers();
   }
+});
+
+test('the title never says nothing changed while rows show changes, whatever the extension headline says', async () => {
+  useUiStore.setState({ gameHeadline: 'nothing changed' });
+  await show();
+  const banner = await screen.findByRole('region', { name: /game account/i });
+  expect(banner.textContent).not.toMatch(/nothing changed/i);
+  expect(banner.textContent).toContain('▲');
+});
+
+test('each row keeps its label and delta together in one list, and the extract date sits by the title', async () => {
+  await show();
+  const banner = await screen.findByRole('region', { name: /game account/i });
+  const items = banner.querySelectorAll('dt');
+  expect(items.length).toBeGreaterThan(1);
+  for (const dt of items) expect(dt.nextElementSibling?.tagName).toBe('DD');
+  const date = within(banner).getByTitle(/2026/);
+  expect(date.textContent).toMatch(/2026|Dec|12/);
+  expect(date.getAttribute('title')).toMatch(/2026/);
+});
+
+test('an empty readAt shows no date', async () => {
+  const text = JSON.stringify({ ...JSON.parse(inventedProfileText(KNOWN_LEVELS)), readAt: '' });
+  await show(text);
+  const banner = await screen.findByRole('region', { name: /game account/i });
+  expect(within(banner).queryByTestId('extract-date')).toBeNull();
+});
+
+test('gaps and quiet lines are two badges with icon, number and words; the titles row says what changed', async () => {
+  const text = inventedAccountText({ titles: [2, 112, 4242] }, { research: [{ id: 999_999, level: 2 }] });
+  await show(text);
+  const banner = await screen.findByRole('region', { name: /game account/i });
+  expect(within(banner).getByLabelText('2 not applied').textContent).toContain('2');
+  expect(within(banner).getByLabelText('1 with no battle effect').textContent).toContain('1');
+  expect(banner.textContent).toMatch(/Titles[\s\S]*\+\d/);
 });

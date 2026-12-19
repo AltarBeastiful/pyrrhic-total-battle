@@ -152,7 +152,7 @@ test('a double-damage-only change shows its scope in the details', async () => {
   expect(row.textContent).toMatch(/double damage/i);
 });
 
-test('quiet lines sit folded under "No battle effect", with an icon and text; the banner counts only the gaps', async () => {
+test('quiet lines sit in plain view under "No battle effect", with an icon and text; the banner counts only the gaps', async () => {
   const text = inventedAccountText({ titles: [2, 112, 4242] }, WITH_UNKNOWN);
   const user = userEvent.setup();
   renderWithTheme(<ImportBanner />);
@@ -161,7 +161,7 @@ test('quiet lines sit folded under "No battle effect", with an icon and text; th
     '[role]',
   )!;
   // 999999 (research) and 4242 (title) are gaps; title 2 (Senator) is quiet.
-  expect(within(banner as HTMLElement).getByRole('img', { name: '2 not applied' }).textContent).toBe('2');
+  expect(within(banner as HTMLElement).getByLabelText('2 not applied').textContent).toBe('2');
   await user.click(await screen.findByRole('button', { name: 'Details' }));
   const dialog = await screen.findByRole('dialog');
   const gaps = within(dialog).getByRole('region', { name: 'Not applied' });
@@ -187,4 +187,29 @@ test('a scouts tech is a gap with its unit count; an other-realm tech is folded 
   expect(within(dialog).getByRole('region', { name: 'No battle effect' }).textContent).toContain(
     'other realm',
   );
+});
+
+test('nothing is folded: scope lines and quiet lines are in the dialog with no show/hide buttons', async () => {
+  const text = inventedAccountText({ titles: [2] }, WITH_UNKNOWN);
+  const { dialog } = await openDetails(text);
+  expect(within(dialog).queryByRole('button', { name: /show|hide/i })).toBeNull();
+  const row = within(dialog).getByRole('checkbox', { name: 'Hall of Fame' }).closest('[data-change]')!;
+  expect(row.textContent).toMatch(/army strength/i);
+  expect(within(dialog).getByRole('region', { name: 'No battle effect' }).textContent).toContain('Senator');
+});
+
+test('the details header shows when the extract is dated from, and nothing when readAt is empty', async () => {
+  const { dialog } = await openDetails();
+  expect(within(dialog).getByTitle(/2026/)).toBeTruthy();
+  cleanup();
+  const text = JSON.stringify({ ...JSON.parse(inventedProfileText(KNOWN_LEVELS)), readAt: '' });
+  useUiStore.setState({ gameProfile: null });
+  const next = await openDetails(text);
+  expect(within(next.dialog).queryByTestId('extract-date')).toBeNull();
+});
+
+test('a titles change shows what moved in the details row too', async () => {
+  const { dialog } = await openDetails(inventedAccountText({ titles: [112] }, KNOWN_LEVELS));
+  const row = within(dialog).getByRole('checkbox', { name: 'Titles' }).closest('[data-change]')!;
+  expect(row.textContent).toContain('+1');
 });

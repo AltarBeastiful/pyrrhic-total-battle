@@ -32,6 +32,8 @@ export interface CategoryChange {
   label: string;
   current: Figures;
   next: Figures;
+  /** A short wordless note for what points cannot say (titles: `+3 / −1`, added / removed from the owned list). */
+  detail?: string;
   writes: Write[];
 }
 

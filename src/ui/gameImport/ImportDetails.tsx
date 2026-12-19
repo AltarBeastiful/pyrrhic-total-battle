@@ -1,10 +1,10 @@
 /**
  * The details window behind the banner's Details button (B-82, ADR-0010): every category the profile touches with
- * its icon, current and new bonus (arrow and sign first, colour second: rule 24), a tick each (all ticked) and a
- * spoiler for the scopes. The lines the built-in data cannot place are listed as not applied and never written.
+ * its icon, current and new bonus (arrow and sign first, colour second: rule 24), a tick each (all ticked) and the
+ * scopes under it. Nothing is folded: every change, gap and quiet line is on screen, the body scrolls. The lines the built-in data cannot place are listed as not applied and never written.
  * One fixed box (rules 3, 22): the window keeps its size whatever the content.
  */
-import { Box, Button, Checkbox, Group, Spoiler, Stack, Text } from '@mantine/core';
+import { Badge, Box, Button, Checkbox, Group, Stack, Text } from '@mantine/core';
 import { EyeOff, FlaskConical, Package, PawPrint, Shield, Swords, Trophy, TriangleAlert } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 
@@ -12,6 +12,7 @@ import { pointsOf, signed } from '@/gameImport/figures';
 import type { CategoryChange, Figures, ImportPlan } from '@/gameImport/types';
 
 import { Dialog } from '../kit';
+import { ExtractDate } from './ExtractDate';
 
 const ICON = 16;
 
@@ -68,11 +69,13 @@ export interface ImportDetailsProps {
   opened: boolean;
   onClose: () => void;
   plan: ImportPlan;
+  /** `GameProfile.readAt`: when the extract was read; empty says nothing. */
+  readAt?: string;
   /** Applies the ticked categories only. */
   onApply: (only: string[]) => void;
 }
 
-export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsProps) {
+export function ImportDetails({ opened, onClose, plan, readAt = '', onApply }: ImportDetailsProps) {
   const [unticked, setUnticked] = useState<ReadonlySet<string>>(new Set());
   const ticked = plan.changes.filter((c) => !unticked.has(c.id)).map((c) => c.id);
 
@@ -100,6 +103,14 @@ export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsP
       }
     >
       <Stack gap="md">
+        {readAt !== '' && (
+          <Group gap={6}>
+            <Text size="xs" c="dimmed">
+              Extract
+            </Text>
+            <ExtractDate readAt={readAt} />
+          </Group>
+        )}
         <Stack gap="sm">
           {plan.changes.map((change) => {
             const from = pointsOf(change.current);
@@ -126,18 +137,17 @@ export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsP
                   </Text>
                   <Text size="sm" fw={600} {...(to < from ? { c: 'danger' } : {})}>
                     {arrowOf(to - from)} {signed(from)} → {signed(to)} pts
+                    {change.detail === undefined ? '' : ` · ${change.detail}`}
                   </Text>
                 </Group>
                 {lines.length > 0 && (
-                  <Spoiler maxHeight={44} showLabel="Show scopes" hideLabel="Hide scopes" ml={52} mt={4}>
-                    <Stack gap={2}>
-                      {lines.map((line) => (
-                        <Text key={line.key} size="xs" c="dimmed">
-                          {line.text}
-                        </Text>
-                      ))}
-                    </Stack>
-                  </Spoiler>
+                  <Stack gap={2} ml={52} mt={4}>
+                    {lines.map((line) => (
+                      <Text key={line.key} size="xs" c="dimmed">
+                        {line.text}
+                      </Text>
+                    ))}
+                  </Stack>
                 )}
               </Box>
             );
@@ -150,8 +160,11 @@ export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsP
               <Text size="sm" fw={600}>
                 Not applied
               </Text>
+              <Badge variant="light" color="gray">
+                {plan.notApplied.length}
+              </Badge>
             </Group>
-            <Spoiler maxHeight={66} showLabel="Show all" hideLabel="Show less">
+            <Stack gap={2}>
               <Stack gap={2}>
                 {plan.notApplied.map((line, index) => (
                   <Text key={`${line.category}-${String(line.id)}-${index}`} size="xs" c="dimmed">
@@ -164,7 +177,7 @@ export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsP
                   </Text>
                 ))}
               </Stack>
-            </Spoiler>
+            </Stack>
           </Stack>
         )}
         {plan.quiet.length > 0 && (
@@ -174,11 +187,11 @@ export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsP
               <Text size="sm" fw={600}>
                 No battle effect
               </Text>
-              <Text size="xs" c="dimmed">
+              <Badge variant="light" color="gray">
                 {plan.quiet.length}
-              </Text>
+              </Badge>
             </Group>
-            <Spoiler maxHeight={0} showLabel={`Show ${String(plan.quiet.length)}`} hideLabel="Hide">
+            <Stack gap={2}>
               <Stack gap={2}>
                 {plan.quiet.map((line, index) => (
                   <Text key={`${line.category}-${String(line.id)}-${index}`} size="xs" c="dimmed">
@@ -187,7 +200,7 @@ export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsP
                   </Text>
                 ))}
               </Stack>
-            </Spoiler>
+            </Stack>
           </Stack>
         )}
       </Stack>

@@ -63,7 +63,7 @@ test('on load the page asks for the meta, and again when the window gains focus'
   expect(requested('crypt-companion:request-meta')).toBe(true);
 });
 
-test('a changed hash asks for the profile; the banner shows with the extension sentence as headline', async () => {
+test('a changed hash asks for the profile; the banner shows, with a fixed title and not the extension sentence', async () => {
   renderWithTheme(<ImportBanner />);
   fromExtension({ type: 'crypt-companion:available', meta: meta('h1', 'research +3 levels') });
   expect(requested('crypt-companion:request-profile')).toBe(true);
@@ -74,7 +74,7 @@ test('a changed hash asks for the profile; the banner shows with the extension s
     meta: meta('h1', 'research +3 levels'),
   });
   await waitFor(() => expect(banner()).toBeTruthy());
-  expect(banner()!.textContent).toContain('research +3 levels');
+  expect(banner()!.textContent).not.toContain('research +3 levels');
 });
 
 test('an unchanged or dismissed hash shows nothing and asks for nothing; another hash brings it back', async () => {

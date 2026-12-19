@@ -3,8 +3,8 @@
  * saved bonuses. Short lines in points (arrow and sign first, colour second: design rule 24), Apply and Dismiss.
  * Apply is followed by an Undo toast. Nothing is applied silently.
  */
-import { Alert, Button, Group, Paper, Stack, Text } from '@mantine/core';
-import { TriangleAlert } from 'lucide-react';
+import { Alert, Badge, Button, Group, Paper, Stack, Text } from '@mantine/core';
+import { EyeOff, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import type { UndoSnapshot } from '@/gameImport/types';
@@ -12,7 +12,9 @@ import type { UndoSnapshot } from '@/gameImport/types';
 import { pointsOf, signed } from '@/gameImport/figures';
 import { selectActiveProfile, useStore } from '@/state/store';
 
+import { Figures } from '../kit';
 import { useUiStore } from '../uiStore';
+import { ExtractDate } from './ExtractDate';
 import { startExtensionBridge } from './extensionBridge';
 import { ImportDetails } from './ImportDetails';
 import { applyPending, dismissPending, pendingImport, savedUndo, undoLast } from './session';
@@ -20,11 +22,12 @@ import { applyPending, dismissPending, pendingImport, savedUndo, undoLast } from
 /** How long the Undo toast stays up; the snapshot itself stays until the next import. */
 const TOAST_MS = 12_000;
 
-function Delta({ points }: { points: number }) {
+function Delta({ points, detail }: { points: number; detail: string | undefined }) {
   const arrow = points > 0 ? '▲' : points < 0 ? '▼' : '▬';
   return (
-    <Text span fw={600} {...(points < 0 ? { c: 'danger' } : {})}>
+    <Text span inherit {...(points < 0 ? { c: 'danger' } : {})}>
       {arrow} {signed(points)} pts
+      {detail === undefined ? '' : ` · ${detail}`}
     </Text>
   );
 }
@@ -36,7 +39,6 @@ export function ImportBanner() {
   const setDetails = useUiStore((state) => state.setGameDetailsOpen);
   const auto = useUiStore((state) => state.gameApplyAuto);
   const error = useUiStore((state) => state.gameError);
-  const headline = useUiStore((state) => state.gameHeadline);
   const saved = useStore(selectActiveProfile);
   const pending = pendingImport(read, saved);
   const [closed, setClosed] = useState<UndoSnapshot | null>(null);
@@ -65,32 +67,48 @@ export function ImportBanner() {
           color="brass"
           variant="light"
           title={
-            headline === null
-              ? 'Your game account differs from your saved bonuses'
-              : `Game account: ${headline}`
+            <Group gap="xs" wrap="wrap">
+              <span>Your game account differs from your saved bonuses</span>
+              {read !== null && <ExtractDate readAt={read.profile.readAt} />}
+            </Group>
           }
         >
           <Stack gap="xs">
-            <Stack gap={2}>
-              {pending.plan.changes.map((change) => (
-                <Group key={change.id} gap="xs" justify="space-between" wrap="nowrap">
-                  <Text size="sm">{change.label}</Text>
-                  <Delta points={pointsOf(change.next) - pointsOf(change.current)} />
-                </Group>
-              ))}
-            </Stack>
-            {pending.plan.notApplied.length > 0 && (
-              <Group
-                gap={6}
-                wrap="nowrap"
-                role="img"
-                aria-label={`${String(pending.plan.notApplied.length)} not applied`}
-                title={`${String(pending.plan.notApplied.length)} not applied`}
-              >
-                <TriangleAlert size={14} aria-hidden />
-                <Text size="xs" c="dimmed" aria-hidden>
-                  {pending.plan.notApplied.length}
-                </Text>
+            <Figures
+              label="Changes"
+              labelWidth="11rem"
+              items={pending.plan.changes.map((change) => ({
+                key: change.id,
+                label: change.label,
+                value: (
+                  <Delta points={pointsOf(change.next) - pointsOf(change.current)} detail={change.detail} />
+                ),
+              }))}
+            />
+            {(pending.plan.notApplied.length > 0 || pending.plan.quiet.length > 0) && (
+              <Group gap="xs">
+                {pending.plan.notApplied.length > 0 && (
+                  <Badge
+                    variant="light"
+                    color="gray"
+                    leftSection={<TriangleAlert size={12} aria-hidden />}
+                    aria-label={`${String(pending.plan.notApplied.length)} not applied`}
+                    title={`${String(pending.plan.notApplied.length)} not applied`}
+                  >
+                    {pending.plan.notApplied.length}
+                  </Badge>
+                )}
+                {pending.plan.quiet.length > 0 && (
+                  <Badge
+                    variant="light"
+                    color="gray"
+                    leftSection={<EyeOff size={12} aria-hidden />}
+                    aria-label={`${String(pending.plan.quiet.length)} with no battle effect`}
+                    title={`${String(pending.plan.quiet.length)} with no battle effect`}
+                  >
+                    {pending.plan.quiet.length}
+                  </Badge>
+                )}
               </Group>
             )}
             <Group gap="xs">
@@ -128,6 +146,7 @@ export function ImportBanner() {
         <ImportDetails
           opened={details}
           plan={pending.plan}
+          readAt={read?.profile.readAt ?? ''}
           onClose={() => {
             setDetails(false);
           }}
