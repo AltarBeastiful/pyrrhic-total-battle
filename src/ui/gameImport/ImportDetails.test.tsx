@@ -161,7 +161,7 @@ test('quiet lines sit folded under "No battle effect", with an icon and text; th
     '[role]',
   )!;
   // 999999 (research) and 4242 (title) are gaps; title 2 (Senator) is quiet.
-  expect(banner.textContent).toContain('2 not applied');
+  expect(within(banner as HTMLElement).getByRole('img', { name: '2 not applied' }).textContent).toBe('2');
   await user.click(await screen.findByRole('button', { name: 'Details' }));
   const dialog = await screen.findByRole('dialog');
   const gaps = within(dialog).getByRole('region', { name: 'Not applied' });

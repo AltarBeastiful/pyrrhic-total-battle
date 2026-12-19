@@ -24,6 +24,7 @@ import {
   heroes as heroTable,
   otherPills as otherPillTable,
   temple,
+  titleIds,
   titles as titleTable,
 } from '@/data';
 import { QUALITIES } from '@/data/types';
@@ -335,17 +336,20 @@ function artifactsGroup(profile: Profile, setup: BattleSetup): SourceGroup {
 function titlesGroup(profile: Profile, setup: BattleSetup): SourceGroup {
   const owned = profile.sources.titles;
   const active = setup.active.titles;
-  const rows = titleTable
-    .filter((record) => owned.includes(record.id))
-    .map((record) =>
+  const rows = titleTable.flatMap((record) => {
+    // A saved profile may hold the title under its old string id (B-93): the row acts on the id it holds.
+    const held = titleIds(record).find((id) => owned.includes(id));
+    if (held === undefined) return [];
+    return [
       row({
-        id: record.id,
+        id: held,
         name: record.name,
         value: rowValue(record.bonus),
-        on: active.includes(record.id),
-        toggle: { list: 'titles', id: record.id },
+        on: titleIds(record).some((id) => active.includes(id)),
+        toggle: { list: 'titles', id: held },
       }),
-    );
+    ];
+  });
   return {
     id: 'titles',
     title: 'Titles',

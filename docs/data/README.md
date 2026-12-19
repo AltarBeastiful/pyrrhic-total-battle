@@ -264,8 +264,9 @@ A row that gives something against other players (Forest Crown, Mars' Twin Blade
 
 How the converter reads the export:
 
-- A percentage is the game's coefficient minus 10 000, divided by 100. Strike-two-squads effects carry their
-  value in the scale coefficient, in tenths of a percent.
+- A percentage is the game's coefficient minus 10 000, divided by 100. Strike-two-squads effects of a tech carry their
+  value in the scale coefficient, in tenths of a percent; a title's effect carries none, so its chance is read from
+  the description text by a strict pattern (`scripts/titles-convert.ts`).
 - The export names a unit set only by its size. Which size is which bonus key is learned from the random
   option texts of the same export ("Guardsmen's health"), so no size is written in the code.
 - Effects against other players go into `againstPlayers`.

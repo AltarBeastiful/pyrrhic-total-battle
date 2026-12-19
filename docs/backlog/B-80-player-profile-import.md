@@ -158,7 +158,7 @@ Game data, each waiting on an owner call (see `docs/research/import-gaps-2026-12
 - **624 equipment pieces** are absent from `equipment.json`: their unit list matches no known scope. The census (`docs/research/equipment-scope-census-72406ef2351b.md`) names the 8 dropped lists: 4 intersection classes (ranged, melee and mounted guardsmen, melee specialists) and 4 lists that are neither a union nor an intersection of known scopes. Q1: which pieces the account wears (an equipment export answers it); and whether the engine should learn intersections.
 - **`elsewhere` ids** (207 in `researchKnown.json`) are VIP techs, Modernization II (Skylands realm only) and the Clan Duel branch 28, shut outside a realm group. They read "other realm": quiet, labelled apart from "no effect", and not counted as gaps. This is an owner decision.
 - **Dog and Punching Bag**: the server states their health penalty as -1 % where their text says -10 %. The table follows the server (the game wins); TotalStack has -10. The owner has not confirmed which is right in game.
-- **Strike-two-squads figures** come from the effect's scale coefficient (tenths of a percent), not from a labelled stat; one should be checked against the in-game text.
+- **Strike-two-squads figures**: a tech's chance is read from the effect's scale coefficient (tenths of a percent); a title's chance is read from its description text (`+N% chance … to strike two squads`) by a strict pattern, because its effect carries no figure. One of each should be checked against the in-game text.
 
 ### Read-only run (2026-12-18)
 

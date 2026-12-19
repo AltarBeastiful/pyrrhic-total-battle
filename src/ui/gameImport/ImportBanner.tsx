@@ -80,10 +80,16 @@ export function ImportBanner() {
               ))}
             </Stack>
             {pending.plan.notApplied.length > 0 && (
-              <Group gap={6} wrap="nowrap">
+              <Group
+                gap={6}
+                wrap="nowrap"
+                role="img"
+                aria-label={`${String(pending.plan.notApplied.length)} not applied`}
+                title={`${String(pending.plan.notApplied.length)} not applied`}
+              >
                 <TriangleAlert size={14} aria-hidden />
-                <Text size="xs" c="dimmed">
-                  {pending.plan.notApplied.length} not applied
+                <Text size="xs" c="dimmed" aria-hidden>
+                  {pending.plan.notApplied.length}
                 </Text>
               </Group>
             )}

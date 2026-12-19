@@ -37,7 +37,9 @@ export const category: Category = {
       const text = typeof item === 'string' ? item : typeof row?.name === 'string' ? row.name : undefined;
       const key = typeof item === 'number' && Number.isInteger(item) ? String(item) : text;
       const record =
-        key === undefined ? undefined : (BY_ID.get(key) ?? BY_NAME.get(normalName(key)) ?? undefined);
+        key === undefined
+          ? undefined
+          : (BY_ID.get(canonical(key)) ?? BY_NAME.get(normalName(key)) ?? undefined);
       if (record === undefined) {
         const id = typeof item === 'number' || typeof item === 'string' ? item : (text ?? '?');
         notApplied.push({ category: 'titles', id, name: text ?? `title ${String(id)}`, reason: 'unknown' });
@@ -45,7 +47,12 @@ export const category: Category = {
         owned.push(record.id);
         // A known title with no army stat is owned all the same; it is only said, quietly (B-94).
         if (Object.keys(record.bonus).length === 0) {
-          quiet.push({ category: 'titles', id: Number(record.id), name: record.name, reason: 'no effect' });
+          quiet.push({
+            category: 'titles',
+            id: /^\d+$/.test(record.id) ? Number(record.id) : record.id,
+            name: record.name,
+            reason: 'no effect',
+          });
         }
       }
     }
