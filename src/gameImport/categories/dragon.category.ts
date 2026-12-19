@@ -2,6 +2,7 @@ import { dragons as table } from '@/data';
 import { dragonRows } from '@/state/derive';
 
 import { asRecord, normalName, profileList, sumContributions, wholeNumber } from '../accountLists';
+import { valueItems } from '../items';
 import type { Category, Figures, NotAppliedLine, Write } from '../types';
 
 const RECORD = table[0];
@@ -56,6 +57,7 @@ export const category: Category = {
           label: 'Dragon',
           current: figuresAt(level, grade),
           next: figuresAt(found.level, found.grade),
+          items: [...valueItems('Level', level, found.level), ...valueItems('Grade', grade, found.grade)],
           writes,
         },
       ],

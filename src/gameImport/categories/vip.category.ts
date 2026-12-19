@@ -1,6 +1,7 @@
 import { vip as table } from '@/data';
 
 import { sumContributions, wholeNumber } from '../accountLists';
+import { valueItems } from '../items';
 import type { Category, Figures } from '../types';
 
 const figuresAt = (level: number): Figures => {
@@ -29,6 +30,7 @@ export const category: Category = {
           label: 'VIP',
           current,
           next: figuresAt(level),
+          items: valueItems('Level', saved.sources.vipLevel, level),
           writes: [{ path: ['sources', 'vipLevel'], value: level }],
         },
       ],

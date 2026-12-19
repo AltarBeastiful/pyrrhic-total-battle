@@ -211,5 +211,5 @@ test('the details header shows when the extract is dated from, and nothing when 
 test('a titles change shows what moved in the details row too', async () => {
   const { dialog } = await openDetails(inventedAccountText({ titles: [112] }, KNOWN_LEVELS));
   const row = within(dialog).getByRole('checkbox', { name: 'Titles' }).closest('[data-change]')!;
-  expect(row.textContent).toContain('+1');
+  expect(row.textContent).toContain('+ Administrator');
 });

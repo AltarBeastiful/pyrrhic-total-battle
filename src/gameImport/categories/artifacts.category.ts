@@ -15,9 +15,12 @@ import { uuid } from '@/state/defaults';
 import { ARTIFACT_LINES } from '@/state/schema';
 import type { ArtifactLine, ProfileSources } from '@/state/schema';
 
+import { formatPercent, humanizeOption, optionFigure, RARITY_LABELS } from '@/ui/sections/bonuses/labels';
+
 import { gameSentence } from '../artifactSentences';
 import { figuresOf, sumLevels } from '../figures';
-import type { Category, CategoryChange, NotAppliedLine } from '../types';
+import { rankItems, type Rank } from '../items';
+import type { Category, CategoryChange, ChangeItem, NotAppliedLine } from '../types';
 
 type Entry = ProfileSources['artifacts'][number];
 
@@ -51,6 +54,54 @@ const shape = (entries: readonly Entry[]) =>
   JSON.stringify(
     entries.map(({ artifactId, level, star, lines }) => [artifactId, level, star, lines ?? null]),
   );
+
+const rankOf = (entry: Entry): Rank => ({ level: entry.level, star: `★${entry.star}` });
+
+/** A rolled line as the artifact's editor writes it: what it is, its figure and its rarity. */
+function lineText(record: ArtifactRecord | undefined, roll: ArtifactLine): string | undefined {
+  if (roll === null) return undefined;
+  const option = record?.randomOptions.find((o) => o.id === roll.option);
+  const figure = option === undefined ? '' : ` ${formatPercent(optionFigure(option.values[roll.rarity]))}`;
+  return `${humanizeOption(roll.option)}${figure} · ${RARITY_LABELS[roll.rarity]}`;
+}
+
+function lineItems(
+  name: string,
+  record: ArtifactRecord | undefined,
+  before: Entry | undefined,
+  after: Entry,
+) {
+  const items: ChangeItem[] = [];
+  const count = Math.max(before?.lines?.length ?? 0, after.lines?.length ?? 0);
+  for (let i = 0; i < count; i += 1) {
+    const from = lineText(record, before?.lines?.[i] ?? null);
+    const to = lineText(record, after.lines?.[i] ?? null);
+    if (from === to) continue;
+    const line = `${name} · line ${String(i + 1)}`;
+    if (from === undefined) items.push({ kind: 'added', name: line, ...(to === undefined ? {} : { to }) });
+    else if (to === undefined) items.push({ kind: 'removed', name: line, from });
+    else items.push({ kind: 'changed', name: line, from, to });
+  }
+  return items;
+}
+
+/** Each artifact that moves (level, star, lines), in the account's order, then the ones that leave. */
+function itemsOf(before: readonly Entry[], after: readonly Entry[]): ChangeItem[] {
+  const was = new Map(before.map((e) => [e.id, e]));
+  const recordOf = (entry: Entry) => artifactTable.find((r) => r.id === entry.artifactId);
+  const nameOf = (entry: Entry) => recordOf(entry)?.name ?? entry.artifactId;
+  const left = before.filter((e) => !after.some((n) => n.id === e.id));
+  return [
+    ...after.flatMap((e) => {
+      const old = was.get(e.id);
+      return [
+        ...rankItems(nameOf(e), old && rankOf(old), rankOf(e)),
+        ...lineItems(nameOf(e), recordOf(e), old, e),
+      ];
+    }),
+    ...left.flatMap((e) => rankItems(nameOf(e), rankOf(e), undefined)),
+  ];
+}
 
 export const category: Category = {
   order: 300,
@@ -106,6 +157,7 @@ export const category: Category = {
       label: 'Artifacts',
       current: figuresOf(current),
       next: figuresOf(next),
+      items: itemsOf(saved.sources.artifacts, entries),
       writes: [{ path: ['sources', 'artifacts'], value: entries }],
     };
     return { changes: [change], notApplied };

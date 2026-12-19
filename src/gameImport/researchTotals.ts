@@ -1,9 +1,17 @@
 import { research, researchKnown } from '@/data';
-import type { ResearchGroup, ResearchLevel } from '@/data/types';
+import type { ResearchGroup, ResearchLevel, ResearchRecord } from '@/data/types';
 import type { Profile } from '@/state/schema';
 
 import { figuresOf, sameFigures, sumLevels } from './figures';
-import type { CategoryChange, CategoryContext, CategoryResult, NotAppliedLine, Write } from './types';
+import type {
+  CategoryChange,
+  CategoryContext,
+  CategoryResult,
+  ChangeItem,
+  Figures,
+  NotAppliedLine,
+  Write,
+} from './types';
 
 /** An entry of the permanent sources one research group is written into. */
 export interface ResearchTarget {
@@ -39,6 +47,51 @@ function placeOther(category: string, id: number, name: string): { quiet: boolea
 
 const entryField = (profile: Profile, builtin: string) =>
   profile.sources.permanent.find((p) => p.builtin === builtin);
+
+/** The scopes whose total differs, as `kind:scope`. */
+function movedScopes(current: Figures, next: Figures): Set<string> {
+  const moved = new Set<string>();
+  for (const field of ['strength', 'health', 'special'] as const) {
+    const was: Record<string, number | undefined> = current[field] ?? {};
+    const now: Record<string, number | undefined> = next[field] ?? {};
+    for (const key of Object.keys({ ...was, ...now })) {
+      if ((was[key] ?? 0) !== (now[key] ?? 0)) moved.add(`${field}:${key}`);
+    }
+  }
+  return moved;
+}
+
+/**
+ * The techs behind a change. With levels remembered from the last Apply of this category: those whose level moved.
+ * Without (a first import), or when nothing moved in game (the entry was edited by hand): the techs that feed a
+ * scope that differs, at the level the game reads, with no "from".
+ */
+function techItems(
+  records: ResearchRecord[],
+  now: Record<string, number>,
+  stored: Readonly<Record<string, number>> | undefined,
+  current: Figures,
+  next: Figures,
+): ChangeItem[] {
+  const item = (record: ResearchRecord) => ({ place: record.tree, name: record.name });
+  if (stored !== undefined && records.some((r) => stored[String(r.id)] !== undefined)) {
+    const moved = records.flatMap((record): ChangeItem[] => {
+      const from = stored[String(record.id)] ?? 0;
+      const to = now[String(record.id)] ?? 0;
+      return from === to ? [] : [{ kind: 'changed', ...item(record), from: String(from), to: String(to) }];
+    });
+    if (moved.length > 0) return moved;
+  }
+  const scopes = movedScopes(current, next);
+  return records.flatMap((record): ChangeItem[] => {
+    const to = now[String(record.id)];
+    const level = to === undefined ? undefined : record.levels[to - 1];
+    const feeds = (['strength', 'health', 'special'] as const).some((field) =>
+      Object.keys(level?.[field] ?? {}).some((key) => scopes.has(`${field}:${key}`)),
+    );
+    return feeds ? [{ kind: 'now', ...item(record), to: String(to) }] : [];
+  });
+}
 
 /**
  * The shared work of the research-like categories (research, Hall of Fame, clan): the techs of one profile group,
@@ -88,7 +141,16 @@ export function planResearchGroup(
     if (next.special !== undefined || entry.special !== undefined) {
       writes.push({ path: [...at, 'special'], value: next.special });
     }
-    changes.push({ id: target.entry, label: target.label, current, next, writes });
+    const records = research.filter((r) => r.group === target.tableGroup);
+    // Every level the game reads, those past the data's included: they are what was seen at this Apply.
+    const now: Record<string, number> = {};
+    for (const tech of group.techs) {
+      if (tech.level > 0 && TABLE.get(tech.id)?.group === target.tableGroup)
+        now[String(tech.id)] = tech.level;
+    }
+    const items = techItems(records, now, saved.settings.gameImport?.techLevels, current, next);
+    const techLevels = { ids: records.map((r) => r.id), levels: now };
+    changes.push({ id: target.entry, label: target.label, current, next, items, techLevels, writes });
   }
   return { changes, notApplied, quiet };
 }

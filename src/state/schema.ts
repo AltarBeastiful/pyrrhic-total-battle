@@ -453,6 +453,8 @@ export const profileSettingsSchema = z.object({
     .object({
       importedHash: z.string().optional(),
       dismissedHash: z.string().optional(),
+      /** The research level of each tech at the last Apply of its category (ids and levels only): the "from". */
+      techLevels: z.record(z.string(), z.number().int().nonnegative()).optional(),
       /** When the last Apply happened (B-89, ISO time); shown under "Game account". */
       importedAt: z.string().optional(),
       /** Auto apply (B-89): a changed extension profile is applied at once, with a toast and Undo. Off unless true. */

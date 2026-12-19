@@ -3,7 +3,7 @@
  * saved bonuses. Short lines in points (arrow and sign first, colour second: design rule 24), Apply and Dismiss.
  * Apply is followed by an Undo toast. Nothing is applied silently.
  */
-import { Alert, Badge, Button, Group, Paper, Stack, Text } from '@mantine/core';
+import { Alert, Badge, Box, Button, Group, Paper, ScrollArea, Stack, Text } from '@mantine/core';
 import { EyeOff, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -14,6 +14,7 @@ import { selectActiveProfile, useStore } from '@/state/store';
 
 import { Figures } from '../kit';
 import { useUiStore } from '../uiStore';
+import { ChangeItems } from './ChangeItems';
 import { ExtractDate } from './ExtractDate';
 import { startExtensionBridge } from './extensionBridge';
 import { ImportDetails } from './ImportDetails';
@@ -22,12 +23,11 @@ import { applyPending, dismissPending, pendingImport, savedUndo, undoLast } from
 /** How long the Undo toast stays up; the snapshot itself stays until the next import. */
 const TOAST_MS = 12_000;
 
-function Delta({ points, detail }: { points: number; detail: string | undefined }) {
+function Delta({ points }: { points: number }) {
   const arrow = points > 0 ? '▲' : points < 0 ? '▼' : '▬';
   return (
     <Text span inherit {...(points < 0 ? { c: 'danger' } : {})}>
       {arrow} {signed(points)} pts
-      {detail === undefined ? '' : ` · ${detail}`}
     </Text>
   );
 }
@@ -74,17 +74,32 @@ export function ImportBanner() {
           }
         >
           <Stack gap="xs">
-            <Figures
-              label="Changes"
-              labelWidth="11rem"
-              items={pending.plan.changes.map((change) => ({
-                key: change.id,
-                label: change.label,
-                value: (
-                  <Delta points={pointsOf(change.next) - pointsOf(change.current)} detail={change.detail} />
-                ),
-              }))}
-            />
+            {/* Every change is on screen; a long account scrolls here, never behind a show/hide. */}
+            <ScrollArea.Autosize
+              mah="min(45dvh, 24rem)"
+              type="auto"
+              viewportProps={{ tabIndex: 0, 'aria-label': 'Changes' }}
+            >
+              <Stack gap="sm">
+                {pending.plan.changes.map((change) => (
+                  <Box key={change.id} data-change={change.id}>
+                    <Figures
+                      labelWidth="11rem"
+                      items={[
+                        {
+                          key: change.id,
+                          label: change.label,
+                          value: <Delta points={pointsOf(change.next) - pointsOf(change.current)} />,
+                        },
+                      ]}
+                    />
+                    <Box pl="sm" mt={4}>
+                      <ChangeItems items={change.items} label={change.label} />
+                    </Box>
+                  </Box>
+                ))}
+              </Stack>
+            </ScrollArea.Autosize>
             {(pending.plan.notApplied.length > 0 || pending.plan.quiet.length > 0) && (
               <Group gap="xs">
                 {pending.plan.notApplied.length > 0 && (

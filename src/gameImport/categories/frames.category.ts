@@ -1,6 +1,7 @@
 import { customizations } from '@/data';
 
 import { figuresOf, sameFigures } from '../figures';
+import { nameItems } from '../items';
 import type { Category, Figures, NotAppliedLine, Write } from '../types';
 
 const TABLE = new Map(customizations.map((record) => [record.id, record]));
@@ -64,7 +65,17 @@ export const category: Category = {
       writes.push({ path: [...at, 'special'], value: next.special });
     }
     return {
-      changes: [{ id: 'framesAndSkins', label: 'Frames and skins', current, next, writes }],
+      changes: [
+        {
+          id: 'framesAndSkins',
+          label: 'Frames and skins',
+          current,
+          next,
+          // The entry's note is the list of the owned names that count, as the last import wrote it.
+          items: nameItems(entry.note === undefined ? [] : entry.note.split(', '), names),
+          writes,
+        },
+      ],
       notApplied,
     };
   },

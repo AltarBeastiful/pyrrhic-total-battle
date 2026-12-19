@@ -138,6 +138,16 @@ test('an empty readAt shows no date', async () => {
   expect(within(banner).queryByTestId('extract-date')).toBeNull();
 });
 
+test('each category lists what changes, by name, with nothing behind a show/hide', async () => {
+  await show(inventedAccountText({ titles: [112, 356] }, { ...KNOWN_LEVELS, appearances: [10_000_058] }));
+  const banner = await screen.findByRole('region', { name: /game account/i });
+  expect(banner.textContent).toMatch(/Allies[\s\S]*Siege engines' health I\s*→ 3/);
+  expect(banner.textContent).toContain('Battlemaster');
+  expect(banner.textContent).toContain('Primus Palus');
+  expect(within(banner).getAllByRole('img', { name: 'added' }).length).toBe(3);
+  expect(within(banner).queryByRole('button', { name: /^(Show|Hide)/ })).toBeNull();
+});
+
 test('gaps and quiet lines are two badges with icon, number and words; the titles row says what changed', async () => {
   const text = inventedAccountText({ titles: [2, 112, 4242] }, { research: [{ id: 999_999, level: 2 }] });
   await show(text);

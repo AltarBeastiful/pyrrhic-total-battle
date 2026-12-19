@@ -93,7 +93,8 @@ test('the sync icon only exists with the extension, and its details window keeps
   await boxes.first().check();
   expect(await size()).toEqual(first);
 
-  // Nothing is folded: the scope lines are on screen with no show/hide button.
+  // Nothing is folded: the items and the scope lines are on screen with no show/hide button.
+  await expect(dialog.getByRole('listitem').filter({ hasText: "Siege engines' health I" })).toBeVisible();
   await expect(dialog.getByRole('button', { name: /^(Show|Hide)/ })).toHaveCount(0);
   await expect(dialog.getByText(/army strength/i).first()).toBeVisible();
   for (let i = 0; i < count; i += 1) await boxes.nth(i).check();

@@ -5,6 +5,7 @@ import type { Profile } from '@/state/schema';
 
 import { asRecord, normalName, profileList, sumContributions, wholeNumber } from '../accountLists';
 import { sameFigures } from '../figures';
+import { rankItems, type Rank } from '../items';
 import type { Category, Figures, NotAppliedLine, Write } from '../types';
 
 type Entry = Profile['sources']['captains'][number];
@@ -34,6 +35,22 @@ function figuresOf(entries: Pick<Entry, 'captainId' | 'level' | 'star'>[]): Figu
       ];
     }),
   );
+}
+
+const rankOf = (entry: Entry): Rank => ({ level: entry.level, star: `★${String(entry.star + 1)}` });
+const nameOf = (entry: Entry): string => table.find((r) => r.id === entry.captainId)?.name ?? entry.captainId;
+
+/** The account's captains in their new order, then the ones that leave. */
+function itemsOf(before: readonly Entry[], after: readonly Entry[]) {
+  const was = new Map(before.map((e) => [e.id, e]));
+  const left = before.filter((e) => !after.some((n) => n.id === e.id));
+  return [
+    ...after.flatMap((e) => {
+      const old = was.get(e.id);
+      return rankItems(nameOf(e), old && rankOf(old), rankOf(e));
+    }),
+    ...left.flatMap((e) => rankItems(nameOf(e), rankOf(e), undefined)),
+  ];
 }
 
 export const category: Category = {
@@ -97,7 +114,16 @@ export const category: Category = {
     for (const setup of saved.setups) clear(['setups', { id: setup.id }], setup.active.captains);
     clear(['primeArena', 'setup'], saved.primeArena.setup.active.captains);
     return {
-      changes: [{ id: 'captains', label: 'Captains', current, next: after, writes }],
+      changes: [
+        {
+          id: 'captains',
+          label: 'Captains',
+          current,
+          next: after,
+          items: itemsOf(saved.sources.captains, next),
+          writes,
+        },
+      ],
       notApplied,
     };
   },

@@ -149,15 +149,6 @@ describe('titles', () => {
     expect(change.next.strength).toEqual({ army: 150 });
   });
 
-  test('the owned-list change is said in a short wordless detail: titles added and removed', () => {
-    saved = withSaved(['101', '112'], []);
-    const change = run({ titles: [112, 356, 2] }, saved).plan.changes.find((c) => c.id === 'titles')!;
-    expect(change.detail).toBe('+2 / −1');
-    saved = withSaved(['112'], []);
-    const only = run({ titles: [112, 356] }, saved).plan.changes.find((c) => c.id === 'titles')!;
-    expect(only.detail).toBe('+1');
-  });
-
   test('a title saved under its old string id resolves to the game id and counts once', () => {
     saved = withSaved(['blademaster', 'administrator'], []);
     const { plan, after } = run({ titles: [112, 356] }, saved);

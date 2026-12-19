@@ -26,14 +26,29 @@ export interface Figures {
   special?: SpecialMap;
 }
 
+/**
+ * One thing a category changes, by name. `changed` has both values, `added` only `to`, `removed` only `from`
+ * (lists of names have neither). `now`: the value the game reads, its previous one never remembered.
+ */
+export interface ChangeItem {
+  kind: 'added' | 'removed' | 'changed' | 'now';
+  /** The game's tree the line sits in (research and talents). */
+  place?: string;
+  name: string;
+  from?: string;
+  to?: string;
+}
+
 /** What one category (one permanent entry, one list ...) would change. */
 export interface CategoryChange {
   id: string;
   label: string;
   current: Figures;
   next: Figures;
-  /** A short wordless note for what points cannot say (titles: `+3 / −1`, added / removed from the owned list). */
-  detail?: string;
+  /** What changes, item by item. */
+  items: ChangeItem[];
+  /** Research-like categories: the levels to remember on Apply; `ids` are all the category's techs, cleared first. */
+  techLevels?: { ids: number[]; levels: Record<string, number> };
   writes: Write[];
 }
 

@@ -12,6 +12,7 @@ import { pointsOf, signed } from '@/gameImport/figures';
 import type { CategoryChange, Figures, ImportPlan } from '@/gameImport/types';
 
 import { Dialog } from '../kit';
+import { ChangeItems } from './ChangeItems';
 import { ExtractDate } from './ExtractDate';
 
 const ICON = 16;
@@ -137,9 +138,13 @@ export function ImportDetails({ opened, onClose, plan, readAt = '', onApply }: I
                   </Text>
                   <Text size="sm" fw={600} {...(to < from ? { c: 'danger' } : {})}>
                     {arrowOf(to - from)} {signed(from)} → {signed(to)} pts
-                    {change.detail === undefined ? '' : ` · ${change.detail}`}
                   </Text>
                 </Group>
+                {change.items.length > 0 && (
+                  <Box ml={52} mt={4}>
+                    <ChangeItems items={change.items} label={change.label} />
+                  </Box>
+                )}
                 {lines.length > 0 && (
                   <Stack gap={2} ml={52} mt={4}>
                     {lines.map((line) => (

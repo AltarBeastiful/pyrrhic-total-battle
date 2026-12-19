@@ -5,7 +5,15 @@ import type { EquipmentPiece, ResearchLevel } from '@/data/types';
 import type { Profile } from '@/state/schema';
 
 import { sumLevels } from '../figures';
-import type { Category, CategoryContext, CategoryResult, Figures, NotAppliedLine, Write } from '../types';
+import type {
+  Category,
+  CategoryContext,
+  ChangeItem,
+  CategoryResult,
+  Figures,
+  NotAppliedLine,
+  Write,
+} from '../types';
 
 type Entry = Profile['sources']['equipment'][number];
 
@@ -31,6 +39,9 @@ const figuresOf = (piece: EquipmentPiece): ResearchLevel => ({
   ...(piece.special !== undefined ? { special: piece.special } : {}),
 });
 
+/** The quality as the game writes it. */
+const grade = (quality: string): string => quality.charAt(0).toUpperCase() + quality.slice(1);
+
 function plan({ game, saved }: CategoryContext): CategoryResult {
   const parsed = rowsSchema.safeParse(game.raw.equipment);
   if (!parsed.success) return { changes: [], notApplied: [] };
@@ -53,10 +64,15 @@ function plan({ game, saved }: CategoryContext): CategoryResult {
   // Entries the account still owns stay (same entry id, so their ticks and their set stay); the rest is replaced.
   const remaining = [...owned];
   const next: Entry[] = [];
+  const removed: ChangeItem[] = [];
   for (const entry of saved.sources.equipment) {
     const gameId = resolveEquipmentId(entry.equipmentId, entry.quality);
     const at = remaining.findIndex((p) => p.id === gameId);
-    if (at === -1) continue;
+    if (at === -1) {
+      const gone = gameId === undefined ? undefined : equipmentPieceById(gameId);
+      removed.push({ kind: 'removed', name: gone?.name ?? entry.equipmentId, from: grade(entry.quality) });
+      continue;
+    }
     remaining.splice(at, 1);
     next.push({ ...entry, equipmentId: String(gameId) });
   }
@@ -89,6 +105,10 @@ function plan({ game, saved }: CategoryContext): CategoryResult {
         label: 'Equipment',
         current: tickedFigures(saved.sources.equipment, ticked),
         next: tickedFigures(next, ticked),
+        items: [
+          ...remaining.map((p): ChangeItem => ({ kind: 'added', name: p.name, to: grade(p.quality) })),
+          ...removed,
+        ],
         writes,
       },
     ],

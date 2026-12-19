@@ -1,9 +1,10 @@
 import { talents as TALENTS } from '@/data';
 import type { SpecialMap } from '@/data/types';
 import { talentCopy } from '@/engine/talentCopy';
+import { TREE_LABELS } from '@/ui/sections/talents/labels';
 
 import { figuresOf, sameFigures } from '../figures';
-import type { Category, CategoryChange, Figures, NotAppliedLine, Write } from '../types';
+import type { Category, CategoryChange, ChangeItem, Figures, NotAppliedLine, Write } from '../types';
 
 const NODES = new Map(TALENTS.map((node) => [node.id, node]));
 
@@ -28,6 +29,17 @@ function doubleDamage(ranks: Readonly<Record<string, number>>): SpecialMap {
     special[key] = clean((special[key] ?? 0) + (node.values[Math.min(rank, node.values.length) - 1] ?? 0));
   }
   return special;
+}
+
+/** Each talent whose rank moves, under its tree. */
+function itemsOf(before: Readonly<Record<string, number>>, after: Readonly<Record<string, number>>) {
+  return TALENTS.flatMap((node): ChangeItem[] => {
+    const from = before[String(node.id)] ?? 0;
+    const to = after[String(node.id)] ?? 0;
+    if (from === to) return [];
+    const place = TREE_LABELS[node.tree];
+    return [{ kind: 'changed', place, name: node.name, from: String(from), to: String(to) }];
+  }).sort((a, b) => (a.place ?? '').localeCompare(b.place ?? ''));
 }
 
 export const category: Category = {
@@ -75,7 +87,14 @@ export const category: Category = {
         writes.push({ path: [...at, 'special'], value: next.special });
       }
     }
-    const change: CategoryChange = { id: 'heroTalents', label: 'Hero talents', current, next, writes };
+    const change: CategoryChange = {
+      id: 'heroTalents',
+      label: 'Hero talents',
+      current,
+      next,
+      items: itemsOf(saved.talents.ranks, ranks),
+      writes,
+    };
     return { changes: [change], notApplied };
   },
 };

@@ -32,6 +32,9 @@ Two different things are involved and must never be mixed:
    previous values for a one-step Undo. **Auto apply** is a separate setting, off by default, under Settings, "Game account";
    with it on, a delivery from the extension is applied at once with a toast and Undo (a picked file always shows the
    banner). The Undo is stored with the profile, survives a reload and is replaced by the next Apply.
+   Banner and details name every change. Since the saved profile holds research only as totals, Apply also keeps the
+   level of each tech of the applied categories (ids and levels, `settings.gameImport.techLevels`), restored by Undo,
+   so that the next profile can say "from → to"; without it only the level the game reads is shown.
 6. **Tests use invented profiles**, never a real export.
 
 ## Consequences
