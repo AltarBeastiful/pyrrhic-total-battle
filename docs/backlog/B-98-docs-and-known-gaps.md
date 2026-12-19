@@ -2,13 +2,13 @@
 type: reference
 title: "B-98 Docs and known gaps match what was built"
 created: 2026-12-19
-tags: [backlog, game-data, profile-import, ready-for-agent]
+tags: [backlog, game-data, profile-import, done]
 related: ['[[B-91-import-hosted-game-data-gaps]]']
 ---
 
 # B-98 Docs and known gaps match what was built
 
-Status: `ready-for-agent`. Owner, 2026-12-19. Parent: [[B-91-import-hosted-game-data-gaps]] (read it first: problem, decisions, tests, out of scope). Follows ADR-0010. Standing criteria: the benchmark never regresses (only the owner registers a baseline); tests are written once and run on both paths; `pnpm data:check`, typecheck, lint, `pnpm format:check`, tests and build pass; UI follows `docs/design-rules.md`; tests use invented fixtures, never a real export.
+Status: `done` (2026-12-19, branch import-game-data-gaps). Owner, 2026-12-19. Parent: [[B-91-import-hosted-game-data-gaps]] (read it first: problem, decisions, tests, out of scope). Follows ADR-0010. Standing criteria: the benchmark never regresses (only the owner registers a baseline); tests are written once and run on both paths; `pnpm data:check`, typecheck, lint, `pnpm format:check`, tests and build pass; UI follows `docs/design-rules.md`; tests use invented fixtures, never a real export.
 
 **Blocked by:** B-93, B-96, B-97.
 

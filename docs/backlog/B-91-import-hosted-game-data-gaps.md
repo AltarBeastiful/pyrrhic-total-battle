@@ -2,13 +2,13 @@
 type: reference
 title: "B-91 Import: close the game-data gaps from the hosted datasets"
 created: 2026-12-19
-tags: [backlog, game-data, profile-import, ready-for-agent]
+tags: [backlog, game-data, profile-import, done]
 related: ['[[B-76-game-data-fetch]]', '[[B-72-research-data]]', '[[B-80-player-profile-import]]', '[[0010-player-profile-import-from-the-game]]']
 ---
 
 # B-91 Import: close the game-data gaps from the hosted datasets
 
-Status: `ready-for-agent`. Owner, 2026-12-19. Follows ADR-0010 (game data is built in, the profile is never bundled, no network call at run time). Rules: CLAUDE.md. Standing criteria: the benchmark never regresses (only the owner registers a baseline); tests are written once and run on both paths; `pnpm data:check`, typecheck, lint, `pnpm format:check`, tests and build pass; UI follows `docs/design-rules.md`.
+Status: `done` (2026-12-19, branch import-game-data-gaps). Owner, 2026-12-19. Follows ADR-0010 (game data is built in, the profile is never bundled, no network call at run time). Rules: CLAUDE.md. Standing criteria: the benchmark never regresses (only the owner registers a baseline); tests are written once and run on both paths; `pnpm data:check`, typecheck, lint, `pnpm format:check`, tests and build pass; UI follows `docs/design-rules.md`.
 
 **Blocked by:** None for phases 1 and 2. Phase 3 is a census only. Anything that needs the owner's answers is listed in "Open owner calls" and is not built here.
 
