@@ -41,8 +41,12 @@ export interface NotAppliedLine {
   category: string;
   id: number | string;
   name: string;
-  /** `unknown`: the data has no such id; `level`: the profile's level is beyond the data's. */
-  reason: 'unknown' | 'level';
+  /**
+   * `unknown`: the data has no such id; `level`: the profile's level is beyond the data's; `no effect`: the game
+   * data knows the line and it has no army effect (B-94). The first two are gaps (`ImportPlan.notApplied`); the
+   * third is quiet (`ImportPlan.quiet`), so any category can say it by supplying the line.
+   */
+  reason: 'unknown' | 'level' | 'no effect';
 }
 
 export interface GameTech {
@@ -72,6 +76,8 @@ export interface CategoryContext {
 export interface CategoryResult {
   changes: CategoryChange[];
   notApplied: NotAppliedLine[];
+  /** Known lines with no battle effect (reason `no effect`): shown folded, never counted as gaps. */
+  quiet?: NotAppliedLine[];
 }
 
 export interface Category {
@@ -83,6 +89,7 @@ export interface Category {
 export interface ImportPlan {
   changes: CategoryChange[];
   notApplied: NotAppliedLine[];
+  quiet: NotAppliedLine[];
 }
 
 /** What Undo needs: the previous value of every path Apply wrote (`present: false` = the key did not exist). */

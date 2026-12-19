@@ -30,6 +30,7 @@ export const category: Category = {
     if (list === undefined) return { changes: [], notApplied: [] };
 
     const notApplied: NotAppliedLine[] = [];
+    const quiet: NotAppliedLine[] = [];
     const owned: string[] = [];
     for (const item of list) {
       const row = asRecord(item);
@@ -42,6 +43,10 @@ export const category: Category = {
         notApplied.push({ category: 'titles', id, name: text ?? `title ${String(id)}`, reason: 'unknown' });
       } else if (!owned.includes(record.id)) {
         owned.push(record.id);
+        // A known title with no army stat is owned all the same; it is only said, quietly (B-94).
+        if (Object.keys(record.bonus).length === 0) {
+          quiet.push({ category: 'titles', id: Number(record.id), name: record.name, reason: 'no effect' });
+        }
       }
     }
 
@@ -56,7 +61,7 @@ export const category: Category = {
     const current = figuresOf(savedTitles);
     const after = figuresOf(next);
     if (JSON.stringify(next) === JSON.stringify(savedTitles) && sameFigures(current, after)) {
-      return { changes: [], notApplied };
+      return { changes: [], notApplied, quiet };
     }
     return {
       changes: [
@@ -69,6 +74,7 @@ export const category: Category = {
         },
       ],
       notApplied,
+      quiet,
     };
   },
 };

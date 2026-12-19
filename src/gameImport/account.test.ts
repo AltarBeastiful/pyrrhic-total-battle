@@ -166,6 +166,13 @@ describe('titles', () => {
     expect(plan.changes.find((c) => c.id === 'titles')!.next.health).toEqual({ army: 25 });
   });
 
+  test('a known title with no army stat is listed as no battle effect, apart from the gaps', () => {
+    saved = withSaved([], []);
+    const { plan } = run({ titles: [2, 4242] }, saved);
+    expect(plan.notApplied.map((line) => line.id)).toEqual([4242]);
+    expect(plan.quiet).toEqual([{ category: 'titles', id: 2, name: 'Senator', reason: 'no effect' }]);
+  });
+
   test('a title id the data cannot place is listed, and nothing is removed from the owned list', () => {
     saved = withSaved(['101'], []);
     const { plan, after } = run({ titles: [4242, 112] }, saved);
