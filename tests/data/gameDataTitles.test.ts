@@ -145,7 +145,7 @@ describe('the fetch of titles', () => {
     });
     expect(requested).toContain(`${BASE}/datasets/titles/latest.json`);
     expect(titles.map((row) => row.id)).toEqual(['1', '2', '4', '5', '6', '7', '8']);
-    expect(version.schemas).toEqual({ customizations: 2, equipment: 1, talents: 1, titles: 1 });
+    expect(version.schemas).toEqual({ customizations: 3, equipment: 2, talents: 1, titles: 2 });
   });
 
   const changed =
@@ -159,10 +159,10 @@ describe('the fetch of titles', () => {
     await expect(
       fetchGameData({
         base: BASE,
-        get: changed((a) => ({ ...a, schema_version: 2 })),
+        get: changed((a) => ({ ...a, schema_version: 1 })),
         scopes: SCOPES,
       }),
-    ).rejects.toThrow(/titles.*schema 2.*knows 1/s);
+    ).rejects.toThrow(/titles.*schema 1.*knows 2/s);
   });
 
   it('stops on another game-data hash', async () => {

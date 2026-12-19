@@ -67,8 +67,8 @@ must hold a rank first, `levelGate` the hero level the first rank needs.
 ### Game data from the crypts server (`equipment.json`, `customizations.json`, `titles.json`, research, B-76, B-93, B-95)
 
 Built, not hand-edited: `pnpm data:fetch` reads the public game-data index
-(`https://crypts.92.5.91.253.sslip.io/api/gamedata/latest.json`, GET only) and four datasets: `equipment` (schema 1),
-`customizations` (schema 2), `titles` (schema 1) and `talents` (schema 1, the research and clan trees). It rewrites
+(`https://crypts.92.5.91.253.sslip.io/api/gamedata/latest.json`, GET only) and four datasets: `equipment` (schema 2),
+`customizations` (schema 3), `titles` (schema 2) and `talents` (schema 1, the research and clan trees). It rewrites
 `equipment.json`, `customizations.json`, `titles.json`, `research.json` and `researchKnown.json`, the same bytes on a
 second run. It records the server's `build` and `game_data` hash, and the schema version of each dataset, in
 `version.json` (`gameData`); every table the app reads from the server comes from that one build, and datasets from
@@ -99,6 +99,7 @@ To refresh, run `pnpm data:fetch`, then `pnpm data:check` and the tests, and com
   303) are not rows. The older row with no server match is flagged in the fetch output, never dropped silently. The
   server states the Dog and Punching Bag health penalty as -1 % where their text says -10 %; the table follows the
   server.
+- Group ids (`unit_groups` keys) are build-specific: a new build renumbers them, so lists are matched by member ids and the census names them by class from their members. Since the 2026-12-19 schemas every effect line also carries `c` (the raw coefficient, 0 when none); the converters read no value from it yet.
 - `pnpm data:check` validates the shape and warns when the schema versions in `version.json` differ from what the
   script knows. A dataset on another schema stops `data:fetch` before it writes anything.
 - Refresh, pin and hash: the fetch itself is the only step that calls the server; CI and the tests never do (they use
@@ -110,7 +111,7 @@ Read-only. `pnpm data:census [equipment dataset path] [equipment export path]` l
 converter drops: its member count, whether it is a union of known scopes, the intersection of known scopes (a class
 with no scope of its own, such as ranged guardsmen) or neither, the pieces and stats it carries and, when an equipment
 export is given, which dropped pieces the account holds (ids and names only). It writes one table under
-`docs/research/` (`equipment-scope-census-<build>.md`) and refuses to write inside `src/data/`. It changes no app table
+`docs/research/` (`equipment-scope-census-<build>.md`; the committed one is for the pinned build c5d9eba7334a: 8 lists, 624 pieces: ranged, melee and mounted guardsmen and melee specialists, 96 pieces each; engines 48, the union-of-listed-units group 48, flame units 96, frozen melee 48) and refuses to write inside `src/data/`. It changes no app table
 and no engine behaviour; it informs the decision on whether the engine should learn intersections.
 
 ### Research (`research.json`, `researchKnown.json`)

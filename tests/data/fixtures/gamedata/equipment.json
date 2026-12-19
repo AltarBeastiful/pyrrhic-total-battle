@@ -1,6 +1,6 @@
 {
   "dataset": "equipment",
-  "schema_version": 1,
+  "schema_version": 2,
   "game_data": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
   "data": {
     "items": {
@@ -22,6 +22,7 @@
             "flat": 0,
             "factor": 1.05,
             "percent": 5.0,
+            "c": 0,
             "condition": null
           },
           {
@@ -31,6 +32,7 @@
             "flat": 0,
             "factor": 1.05,
             "percent": 5.0,
+            "c": 0,
             "condition": null
           },
           {
@@ -40,6 +42,7 @@
             "flat": 0,
             "factor": 1.003,
             "percent": 0.3,
+            "c": 0,
             "condition": null
           },
           {
@@ -49,6 +52,7 @@
             "flat": 0,
             "factor": 1.05,
             "percent": 5.0,
+            "c": 0,
             "condition": null
           },
           {
@@ -58,6 +62,7 @@
             "flat": 0,
             "factor": 1.05,
             "percent": 5.0,
+            "c": 0,
             "condition": null
           },
           {
@@ -67,6 +72,7 @@
             "flat": 0,
             "factor": 1.03,
             "percent": 3.0,
+            "c": 0,
             "condition": null
           },
           {
@@ -76,6 +82,7 @@
             "flat": 0,
             "factor": 1.02,
             "percent": 2.0,
+            "c": 0,
             "condition": null
           }
         ],
@@ -99,6 +106,7 @@
             "flat": 0,
             "factor": 1.03,
             "percent": 3.0,
+            "c": 0,
             "condition": null
           },
           {
@@ -108,6 +116,7 @@
             "flat": 0,
             "factor": 1.03,
             "percent": 3.0,
+            "c": 0,
             "condition": null
           }
         ],
@@ -131,6 +140,7 @@
             "flat": 0,
             "factor": 1.03,
             "percent": 3.0,
+            "c": 0,
             "condition": null
           },
           {
@@ -140,6 +150,7 @@
             "flat": 0,
             "factor": 1.015,
             "percent": 1.5,
+            "c": 0,
             "condition": null
           },
           {
@@ -149,6 +160,7 @@
             "flat": 0,
             "factor": 1.07,
             "percent": 7.0,
+            "c": 0,
             "condition": null
           }
         ],
@@ -172,6 +184,7 @@
             "flat": 0,
             "factor": 1.02,
             "percent": 2.0,
+            "c": 0,
             "condition": null
           },
           {
@@ -181,6 +194,7 @@
             "flat": 0,
             "factor": 1.02,
             "percent": 2.0,
+            "c": 0,
             "condition": null
           },
           {
@@ -190,6 +204,7 @@
             "flat": 0,
             "factor": 1.001,
             "percent": 0.1,
+            "c": 0,
             "condition": null
           }
         ],
@@ -213,6 +228,7 @@
             "flat": 0,
             "factor": 1.05,
             "percent": 5.0,
+            "c": 0,
             "condition": null
           },
           {
@@ -222,6 +238,7 @@
             "flat": 0,
             "factor": 1.09,
             "percent": 9.0,
+            "c": 0,
             "condition": null
           }
         ],
@@ -245,6 +262,7 @@
             "flat": 0,
             "factor": 1.004,
             "percent": 0.4,
+            "c": 0,
             "condition": null
           }
         ],

@@ -27,6 +27,7 @@ const effect = (stat: string, group: string | null, condition: string | null = n
   flat: 0,
   factor: 1.01,
   percent: 1,
+  c: 0,
   condition,
 });
 const item = (id: number, name: string, effects: ReturnType<typeof effect>[]) => ({
@@ -40,7 +41,7 @@ const item = (id: number, name: string, effects: ReturnType<typeof effect>[]) =>
 
 const dataset = {
   dataset: 'equipment',
-  schema_version: 1,
+  schema_version: 2,
   game_data: 'invented',
   data: {
     unit_groups: {

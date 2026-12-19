@@ -5,14 +5,14 @@
   "datasets": {
     "equipment": {
       "url": "/api/gamedata/datasets/equipment/latest.json",
-      "schema_version": 1,
-      "schema": "/api/gamedata/schemas/equipment/1.json",
+      "schema_version": 2,
+      "schema": "/api/gamedata/schemas/equipment/2.json",
       "rows": 3
     },
     "customizations": {
       "url": "/api/gamedata/datasets/customizations/latest.json",
-      "schema_version": 2,
-      "schema": "/api/gamedata/schemas/customizations/2.json",
+      "schema_version": 3,
+      "schema": "/api/gamedata/schemas/customizations/3.json",
       "rows": 2
     },
     "heroes": {
@@ -23,8 +23,8 @@
     },
     "titles": {
       "url": "/api/gamedata/datasets/titles/latest.json",
-      "schema_version": 1,
-      "schema": "/api/gamedata/schemas/titles/1.json",
+      "schema_version": 2,
+      "schema": "/api/gamedata/schemas/titles/2.json",
       "rows": 2
     },
     "talents": {

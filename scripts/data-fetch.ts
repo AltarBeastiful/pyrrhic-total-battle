@@ -38,10 +38,10 @@ export const GAME_DATA_BASE = 'https://crypts.92.5.91.253.sslip.io/api/gamedata'
 
 /** The schema version of each dataset this converter reads. A dataset on another version stops the fetch. */
 export const KNOWN_SCHEMAS: Readonly<Record<string, number>> = {
-  customizations: 2,
-  equipment: 1,
+  customizations: 3,
+  equipment: 2,
   talents: 1,
-  titles: 1,
+  titles: 2,
 };
 
 /** A unit list, known by its exact members (see `memberKey`), and the scope key it is. */
@@ -69,6 +69,8 @@ interface GameEffect {
   stat: string;
   unit_group: string | null;
   percent: number;
+  /** The raw coefficient C (0 when none), added by the schemas of 2026-12-19. Read by nothing yet. */
+  c?: number;
   condition: string | null;
 }
 interface GameItem {

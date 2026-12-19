@@ -1,10 +1,10 @@
 ---
 type: research
-title: "Equipment scope census (build 72406ef2351b)"
+title: "Equipment scope census (build c5d9eba7334a)"
 tags: [research, game-data, equipment, B-97]
 ---
 
-# Equipment scope census, build 72406ef2351b
+# Equipment scope census, build c5d9eba7334a
 
 ## The decision this informs
 
@@ -14,14 +14,14 @@ Whether the engine should learn intersections such as ranged guardsmen. A `class
 
 | size | kind | made of | pieces | stats | list ids | reading |
 | ---: | --- | --- | ---: | --- | --- | --- |
-| 19 | class | guardsmen ∩ ranged | 96 | UNIT_POWER | 24444 | ranged guardsmen |
-| 13 | class | guardsmen ∩ melee | 96 | UNIT_POWER | 24446 | melee guardsmen |
-| 13 | class | guardsmen ∩ mounted | 96 | UNIT_POWER | 24448 | mounted guardsmen |
-| 18 | class | specialist ∩ melee | 96 | UNIT_CRIT, UNIT_HEALTH | 24450 | melee specialist |
-| 2 | none | - | 96 | UNIT_CRIT, UNIT_HEALTH, UNIT_POWER | 24854 | - |
-| 22 | none | - | 48 | UNIT_CRIT, UNIT_HEALTH, UNIT_POWER | 24733 | - |
-| 201 | none | - | 48 | UNIT_HEALTH, UNIT_POWER | 24690 | - |
-| 2 | none | inside melee | 48 | UNIT_CRIT, UNIT_HEALTH, UNIT_POWER | 24847 | - |
+| 19 | class | guardsmen ∩ ranged | 96 | UNIT_POWER | 24956 | ranged guardsmen |
+| 13 | class | guardsmen ∩ melee | 96 | UNIT_POWER | 24958 | melee guardsmen |
+| 13 | class | guardsmen ∩ mounted | 96 | UNIT_POWER | 24960 | mounted guardsmen |
+| 18 | class | specialist ∩ melee | 96 | UNIT_CRIT, UNIT_HEALTH | 24962 | melee specialist |
+| 2 | none | - | 96 | UNIT_CRIT, UNIT_HEALTH, UNIT_POWER | 25366 | - |
+| 22 | none | - | 48 | UNIT_CRIT, UNIT_HEALTH, UNIT_POWER | 25245 | - |
+| 201 | none | - | 48 | UNIT_HEALTH, UNIT_POWER | 25202 | - |
+| 2 | none | inside melee | 48 | UNIT_CRIT, UNIT_HEALTH, UNIT_POWER | 25359 | - |
 
 ## Conditioned effects on known lists (also dropped)
 

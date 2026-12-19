@@ -183,18 +183,18 @@ describe('the fetch', () => {
     expect(version).toEqual({
       build: '2026-01-01-ffffffffffff',
       hash: 'f'.repeat(64),
-      schemas: { customizations: 2, equipment: 1, talents: 1, titles: 1 },
+      schemas: { customizations: 3, equipment: 2, talents: 1, titles: 2 },
     });
   });
 
   it('refuses a schema version the converter does not know', async () => {
     const changed: typeof get = async (url) => {
       const answer = (await get(url)) as { schema_version?: number; datasets?: Record<string, unknown> };
-      if (url.endsWith('/datasets/equipment/latest.json')) return { ...answer, schema_version: 2 };
+      if (url.endsWith('/datasets/equipment/latest.json')) return { ...answer, schema_version: 1 };
       return answer;
     };
     await expect(fetchGameData({ base: BASE, get: changed, scopes: SCOPES })).rejects.toThrow(
-      /equipment.*schema 2.*knows 1/s,
+      /equipment.*schema 1.*knows 2/s,
     );
   });
 
@@ -216,6 +216,37 @@ describe('the fetch', () => {
       clanFort: [],
     });
     expect(data.researchReport.dropped).toEqual({ BUILDING_UPGRADE_SPEED: 1, HERO_LEADERSHIP: 1 });
+  });
+
+  it('refuses the old customizations schema', async () => {
+    const changed: typeof get = async (url) => {
+      const answer = (await get(url)) as Record<string, unknown>;
+      return url.endsWith('/datasets/customizations/latest.json') ? { ...answer, schema_version: 2 } : answer;
+    };
+    await expect(fetchGameData({ base: BASE, get: changed, scopes: SCOPES })).rejects.toThrow(
+      /customizations.*schema 2.*knows 3/s,
+    );
+  });
+
+  it('reads no value from the effect line key c: every table is the same with any c', async () => {
+    const withC =
+      (c: number): typeof get =>
+      async (url) => {
+        const answer = (await get(url)) as {
+          data?: { items?: Record<string, { effects?: Record<string, unknown>[] }> };
+        };
+        if (/\/datasets\/(equipment|customizations|titles)\//.test(url)) {
+          for (const item of Object.values(answer.data?.items ?? {})) {
+            for (const line of item.effects ?? []) line.c = c;
+          }
+        }
+        return answer;
+      };
+    const zero = await fetchGameData({ base: BASE, get: withC(0), scopes: SCOPES });
+    const big = await fetchGameData({ base: BASE, get: withC(123456), scopes: SCOPES });
+    expect(big.equipment).toEqual(zero.equipment);
+    expect(big.customizations).toEqual(zero.customizations);
+    expect(big.titles).toEqual(zero.titles);
   });
 
   it('refuses a talents dataset from another origin, another schema or another hash', async () => {
