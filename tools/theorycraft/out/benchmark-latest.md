@@ -12,7 +12,7 @@ The last six columns are the rare stock read the way the owner asked for it on 2
 
 Under each table, the **goal line** (S-101): the plan’s best stop against the captured `TotalStack · Total Optimization` row on the owner’s own three readings — damage a silver, damage a hired soldier and damage a monster — with `✓` at or above 1.0 and `✗` below it. The floors pinned on those three are today’s measured figures, so a `✗` is a discrepancy to judge and not a failing test.
 
-Run: 2026-12-19T01:46:08.063Z, commit (working tree)
+Run: 2026-12-19T01:55:48.305Z, commit (working tree)
 
 No baseline is registered (`tests/engine/plan-baseline.json` is absent or still reads `registeredBy: null`), so **no row below is held to a previous run**. `pnpm bench:baseline` writes a proposal for the owner to register.
 
@@ -789,29 +789,29 @@ Not asserted, and deliberately — a timing floor would be red on a slow machine
 
 | army | planner (median of 3) | cpu time | contended? | of its budget | bound? | search, all calls | a call | of its budget |
 |---|---|---|---|---|---|---|---|---|
-| first-run army, Bear V ×1 (20 000 leadership) | 16 ms | 21 ms | no | 0 % | no | 2,988 ms over 40 | 75 ms | 1 % |
-| first-run army, Bear V ×2 (20 000 leadership) | 35 ms | 68 ms | no | 0 % | no | 2,732 ms over 40 | 68 ms | 1 % |
-| first-run army, Bear V ×3 (20 000 leadership) | 31 ms | 53 ms | no | 0 % | no | 2,254 ms over 40 | 56 ms | 1 % |
-| first-run army, Bear V ×10 (20 000 leadership) | 99 ms | 153 ms | no | 0 % | no | 3,372 ms over 40 | 84 ms | 1 % |
-| first-run army, Epic Monster Hunter VI ×83 (20 000 leadership — the e2e seed) | 188 ms | 349 ms | no | 0 % | no | 4,156 ms over 40 | 104 ms | 1 % |
-| first-run army, monster tiers 3–5 at 900 dominance (hunters 83 · Bear V 6 — experiment 110’s camp) | 1,125 ms | 1,146 ms | no | 3 % | no | 82,882 ms over 40 | 2,072 ms | 26 % |
-| first-run army, monster tiers 3–7 at 20 000 dominance (hunters 83 · Bear V 6 — experiment 129’s camp) | 612 ms | 892 ms | no | 2 % | no | 139,044 ms over 40 | 3,476 ms | 43 % |
-| the 4 000-leadership case of 2026-09-15 (TotalStack’s query; TotalStack and Kai’s answers as rows) | 106 ms | 255 ms | no | 0 % | no | 4,028 ms over 40 | 101 ms | 1 % |
-| 2026-09-17 export, its setup (7 000 leadership) | 375 ms | 519 ms | no | 1 % | no | 1,490 ms over 40 | 37 ms | 0 % |
-| 2026-09-17 export, 12 000 leadership | 357 ms | 423 ms | no | 1 % | no | 1,450 ms over 40 | 36 ms | 0 % |
-| live account of 2026-09-18 (one hired type, 20 000 leadership) | 230 ms | 234 ms | no | 1 % | no | 147 ms over 40 | 4 ms | 0 % |
-| live account, evening (hunters 83, legionaries unlimited, chariots 10, arbalesters 60, 11 000) | 371 ms | 461 ms | no | 1 % | no | 1,394 ms over 40 | 35 ms | 0 % |
-| Aydae alone, 4 975 (one captain, four hired types — experiment 103’s camp) | 81 ms | 214 ms | no | 0 % | no | 2,975 ms over 40 | 74 ms | 1 % |
-| the owner’s live camp of 2026-09-18 (arbalesters 485, legionaries 1 002, bears unlimited) | 170 ms | 269 ms | no | 0 % | no | 646 ms over 40 | 16 ms | 0 % |
-| his camp of 2026-09-19, the localStorage dump (4 975 / 2 180, hunters 450) | 117 ms | 129 ms | no | 0 % | no | 139 ms over 40 | 3 ms | 0 % |
-| his camp of 2026-09-19, as his message reads it (5 100 / 2 200, hunters 120) | 102 ms | 118 ms | no | 0 % | no | 139 ms over 40 | 3 ms | 0 % |
-| his TotalStack profile of 2026-09-19 (5 225 / 2 120 / 100 dominance, monster tier 3, hunters V ×80) | 127 ms | 317 ms | no | 0 % | no | 2,490 ms over 40 | 62 ms | 1 % |
-| his usual setup of 2026-09-19 (Aydae alone, 5 200 / 2 000 / 200, monster tier 3, hunters VI ×90) | 127 ms | 231 ms | no | 0 % | no | 2,433 ms over 40 | 61 ms | 1 % |
-| his browser setup of 2026-09-24 (Aydae 50 ★3, 5 600 / 2 180 / 600, monster tier 3, hunters VI ×14) | 202 ms | 354 ms | no | 1 % | no | 2,894 ms over 40 | 72 ms | 1 % |
+| first-run army, Bear V ×1 (20 000 leadership) | 21 ms | 33 ms | no | 0 % | no | 2,705 ms over 40 | 68 ms | 1 % |
+| first-run army, Bear V ×2 (20 000 leadership) | 43 ms | 44 ms | no | 0 % | no | 2,076 ms over 40 | 52 ms | 1 % |
+| first-run army, Bear V ×3 (20 000 leadership) | 37 ms | 48 ms | no | 0 % | no | 2,568 ms over 40 | 64 ms | 1 % |
+| first-run army, Bear V ×10 (20 000 leadership) | 92 ms | 108 ms | no | 0 % | no | 3,402 ms over 40 | 85 ms | 1 % |
+| first-run army, Epic Monster Hunter VI ×83 (20 000 leadership — the e2e seed) | 269 ms | 297 ms | no | 1 % | no | 3,876 ms over 40 | 97 ms | 1 % |
+| first-run army, monster tiers 3–5 at 900 dominance (hunters 83 · Bear V 6 — experiment 110’s camp) | 1,848 ms | 1,126 ms | **yes** | 5 % | no | 88,360 ms over 40 | 2,209 ms | 28 % |
+| first-run army, monster tiers 3–7 at 20 000 dominance (hunters 83 · Bear V 6 — experiment 129’s camp) | 2,905 ms | 2,102 ms | **yes** | 7 % | no | 269,907 ms over 40 | 6,748 ms | 84 % |
+| the 4 000-leadership case of 2026-09-15 (TotalStack’s query; TotalStack and Kai’s answers as rows) | 406 ms | 467 ms | no | 1 % | no | 14,673 ms over 40 | 367 ms | 5 % |
+| 2026-09-17 export, its setup (7 000 leadership) | 961 ms | 1,073 ms | no | 2 % | no | 5,427 ms over 40 | 136 ms | 2 % |
+| 2026-09-17 export, 12 000 leadership | 736 ms | 874 ms | no | 2 % | no | 2,996 ms over 40 | 75 ms | 1 % |
+| live account of 2026-09-18 (one hired type, 20 000 leadership) | 515 ms | 566 ms | no | 1 % | no | 309 ms over 40 | 8 ms | 0 % |
+| live account, evening (hunters 83, legionaries unlimited, chariots 10, arbalesters 60, 11 000) | 751 ms | 901 ms | no | 2 % | no | 3,179 ms over 40 | 79 ms | 1 % |
+| Aydae alone, 4 975 (one captain, four hired types — experiment 103’s camp) | 167 ms | 515 ms | no | 0 % | no | 5,630 ms over 40 | 141 ms | 2 % |
+| the owner’s live camp of 2026-09-18 (arbalesters 485, legionaries 1 002, bears unlimited) | 287 ms | 512 ms | no | 1 % | no | 1,428 ms over 40 | 36 ms | 0 % |
+| his camp of 2026-09-19, the localStorage dump (4 975 / 2 180, hunters 450) | 196 ms | 219 ms | no | 0 % | no | 249 ms over 40 | 6 ms | 0 % |
+| his camp of 2026-09-19, as his message reads it (5 100 / 2 200, hunters 120) | 186 ms | 188 ms | no | 0 % | no | 273 ms over 40 | 7 ms | 0 % |
+| his TotalStack profile of 2026-09-19 (5 225 / 2 120 / 100 dominance, monster tier 3, hunters V ×80) | 164 ms | 266 ms | no | 0 % | no | 3,865 ms over 40 | 97 ms | 1 % |
+| his usual setup of 2026-09-19 (Aydae alone, 5 200 / 2 000 / 200, monster tier 3, hunters VI ×90) | 183 ms | 333 ms | no | 0 % | no | 3,391 ms over 40 | 85 ms | 1 % |
+| his browser setup of 2026-09-24 (Aydae 50 ★3, 5 600 / 2 180 / 600, monster tier 3, hunters VI ×14) | 287 ms | 440 ms | no | 1 % | no | 4,024 ms over 40 | 101 ms | 1 % |
 
 **0 of 19** armies leave the planner budget-bound, and the priority search is bound on none of them either.
 
-**0 of 19** armies are flagged **contended** on this run — read their `planner` figures as an upper bound, not a clean measurement; the other armies’ wall and CPU time agree, which is what a single-file run against an otherwise idle machine looks like.
+**2 of 19** armies are flagged **contended** on this run: first-run army, monster tiers 3–5 at 900 dominance (hunters 83 · Bear V 6 — experiment 110’s camp); first-run army, monster tiers 3–7 at 20 000 dominance (hunters 83 · Bear V 6 — experiment 129’s camp) — read their `planner` figures as an upper bound, not a clean measurement; the other armies’ wall and CPU time agree, which is what a single-file run against an otherwise idle machine looks like.
 
 **So on this table a speed-up buys latency and not answer quality**, and that is worth stating plainly because it is the opposite of what the engine felt like. The one army measured to fill its clock is the **20 000-dominance camp** (experiment 129: 40,843–40,934 ms against a 40,000 ms cap), and it is not a scenario here *precisely because* it does not converge — which is what W3 is for. Until W3 registers it, "faster means better answers" is a claim about **one army, and it is not on this table**.
 
