@@ -1024,7 +1024,16 @@ export async function readOurTables(tablesDir = TABLES_DIR): Promise<Map<TableNa
     const text = await readFile(path.join(tablesDir, onDisk), 'utf8');
     const value = JSON.parse(text) as Json;
     // `gameIds` is ours alone: TotalStack has no game ids.
-    if (Array.isArray(value))
+    if (file === 'titles.json' && Array.isArray(value)) {
+      // The titles are the game's 246 (B-93); TotalStack's are the ones that keep a hand-entered string id as an alias.
+      out.set(
+        file,
+        value.filter(isObject).flatMap(({ aliases, id: _id, ...row }) => {
+          const alias = Array.isArray(aliases) ? aliases[0] : undefined;
+          return typeof alias === 'string' ? [{ id: alias, ...row }] : [];
+        }),
+      );
+    } else if (Array.isArray(value))
       out.set(
         file,
         value.filter(isObject).map(({ gameIds: _gameIds, ...row }) => row),

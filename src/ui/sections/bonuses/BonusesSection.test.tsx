@@ -839,8 +839,8 @@ test('a title is worn from its chip, with what it is worth written under the nam
 
   fireEvent.click(chip);
 
-  expect(profile()?.sources.titles).toEqual(['administrator']);
-  expect(setup()?.active.titles).toEqual(['administrator']);
+  expect(profile()?.sources.titles).toEqual(['112']);
+  expect(setup()?.active.titles).toEqual(['112']);
   expect(totals(card()).Health).toBe('+25 %');
 });
 

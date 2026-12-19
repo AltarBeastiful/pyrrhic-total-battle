@@ -148,6 +148,16 @@ describe('the command line', () => {
   });
 });
 
+/**
+ * Where the game's own titles (B-93) differ from TotalStack's capture: the server states the Dog and Punching Bag
+ * penalties as -1 % (its text says -10 %) and spells "Noble governor" in lower case. The game data wins.
+ */
+const GAME_TITLE_DIFFERENCES = [
+  { id: 'dog', path: 'bonus.strength.army', ours: -1, theirs: -10 },
+  { id: 'noble-governor', path: 'name', ours: 'Noble governor', theirs: 'Noble Governor' },
+  { id: 'punching-bag', path: 'bonus.health.army', ours: -1, theirs: -10 },
+];
+
 describe('comparing a bundle with our tables', () => {
   test('finds every table by content and reports no difference for the unchanged capture', async () => {
     const result = await compareChunks(chunksOf(await fakeBundle()));
@@ -157,11 +167,15 @@ describe('comparing a bundle with our tables', () => {
       expect(
         { file: table.file, added: table.added, removed: table.removed, changed: table.changed },
         `${table.file} should match`,
-      ).toEqual({ file: table.file, added: [], removed: [], changed: [] });
+      ).toEqual({
+        file: table.file,
+        added: [],
+        removed: [],
+        changed: table.file === 'titles.json' ? GAME_TITLE_DIFFERENCES : [],
+      });
       expect(table.theirs, `${table.file} record count`).toBe(table.ours);
     }
-    expect(result.differences).toBe(0);
-    expect(renderReport(result)).toContain('**No difference.**');
+    expect(result.differences).toBe(GAME_TITLE_DIFFERENCES.length);
     // Artifacts come from the game's own data: the report says they are not compared.
     expect(result.tables.map((table) => table.file)).not.toContain('artifacts.json');
     expect(renderReport(result)).toContain('`artifacts.json` — generated');
@@ -185,7 +199,7 @@ describe('comparing a bundle with our tables', () => {
     expect(troops.added).toEqual(['archer-10']);
     expect(troops.removed).toEqual(['spearman-1']);
     expect(troops.changed).toEqual([{ id: 'archer-1', path: 'health', ours: 150, theirs: 151 }]);
-    expect(result.differences).toBe(3);
+    expect(result.differences).toBe(3 + GAME_TITLE_DIFFERENCES.length);
 
     const report = renderReport(result);
     expect(report).toContain('`archer-10` — Archer X');
