@@ -144,12 +144,21 @@ Not done or not proven by a test: story 8 (spoiler), story 7 (colour only review
 
 ### Known gaps
 
-- **Titles**: `titles.json` has no game ids, so the numeric title ids of a profile are not applied; they are listed as not applied (the owned list is left as it is).
+Updated 2026-12-19 for B-91 (B-92 to B-98). Resolved since the first check: titles are applied by game id (B-93); the Hall of Fame tech 802 "Melee units' strength I" is a known row-less tech, because its effects are building speed, tech speed and hero leadership, so it carries no army bonus (B-95, B-96); the artifact lines are placed by the game's own sentence, which removed the layering slip. Research, clan and equipment ids the hosted data knows but that change no battle are read as "no battle effect" and are not counted as gaps (B-94, B-96).
+
+Still open, in two kinds. Behaviour of the import:
+
 - **CopyToBattle drops `special`**: copying the hero talents total to the battle form (`ui/sections/talents/CopyToBattle.tsx`) does not carry the double-damage chances, so imported chances are cleared there.
 - **Undo is cleared on the next Apply**, not when a new file is read: after reading another file the previous Undo is still offered until something is applied.
 - **Auto apply runs only on extension deliveries**, not when a file is picked (a picked file always shows the banner).
-- **A layering slip**: `gameImport/categories/artifacts.category.ts` imports `humanizeOption` from a UI module (`ui/sections/bonuses/labels`).
-- The Hall of Fame tech "Melee units' strength I" (id 802) is not in `research.json` and is listed as not applied.
+
+Game data, each waiting on an owner call (see `docs/research/import-gaps-2026-12-19.md`):
+
+- **Scouts' techs 1706, 1711 and clan 10105** have an army effect on a unit list (scouts, 14 units) the app has no scope for. They are in `researchKnown.json` under `noScope` and not applied. Q3: do scouts take part in a march or an Arena formation? The same answer decides Shadow Dagger, an artifact not imported.
+- **624 equipment pieces** are absent from `equipment.json`: their unit list matches no known scope. The census (`docs/research/equipment-scope-census-72406ef2351b.md`) names the 8 dropped lists: 4 intersection classes (ranged, melee and mounted guardsmen, melee specialists) and 4 lists that are neither a union nor an intersection of known scopes. Q1: which pieces the account wears (an equipment export answers it); and whether the engine should learn intersections.
+- **`elsewhere` ids** (207 in `researchKnown.json`) are VIP techs, Modernization II (Skylands realm only) and the Clan Duel branch 28, shut outside a realm group. They read "other realm": quiet, labelled apart from "no effect", and not counted as gaps. This is an owner decision.
+- **Dog and Punching Bag**: the server states their health penalty as -1 % where their text says -10 %. The table follows the server (the game wins); TotalStack has -10. The owner has not confirmed which is right in game.
+- **Strike-two-squads figures** come from the effect's scale coefficient (tenths of a percent), not from a labelled stat; one should be checked against the in-game text.
 
 ### Read-only run (2026-12-18)
 

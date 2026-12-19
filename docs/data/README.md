@@ -39,7 +39,7 @@ kept, marked `againstPlayers`, and apply in Prime Arena only. The march calculat
 | `customizations.json` | Frames, skins and clan appearances (generated, B-76)  | Profile and clan appearance screens (rebuilt by `pnpm data:fetch`) |
 | `artifacts.json`  | Artifacts: what each level and star step gives (generated) | Artifact popup (rebuilt from the game export)                |
 | `capacities.json` | What a captain and the hero lead at each level (generated) | Captain and hero screens (rebuilt from the game export)      |
-| `titles.json`     | Titles and their army bonuses                              | Titles screen                                                |
+| `titles.json`     | Titles by game id and their army bonuses (generated, B-93) | Titles screen (rebuilt by `pnpm data:fetch`)                 |
 | `heroes.json`     | The three heroes                                           | Hero screen                                                  |
 | `otherPills.json` | The fixed "+25 %" Personal / Clan / Kingdom bonuses        | Bonus list on the march screen                               |
 | `events.json`     | Event effects the engine models                            | Event screen while the event runs                            |
@@ -64,14 +64,17 @@ nodes with no place and no effect are left out. `values[r - 1]` is the total bon
 (a negative figure is a price cut), `costs[r - 1]` the talent points that rank costs, `parents` the nodes that
 must hold a rank first, `levelGate` the hero level the first rank needs.
 
-### Game data from the crypts server (`equipment.json`, `customizations.json`, B-76)
+### Game data from the crypts server (`equipment.json`, `customizations.json`, `titles.json`, research, B-76, B-93, B-95)
 
 Built, not hand-edited: `pnpm data:fetch` reads the public game-data index
-(`https://crypts.92.5.91.253.sslip.io/api/gamedata/latest.json`, GET only) and the datasets `equipment` (schema 1)
-and `customizations` (schema 2), and rewrites both tables, the same bytes on a second run. It records the server's
-`build` and `game_data` hash, and the schema version of each dataset, in `version.json` (`gameData`). The snapshot is
+(`https://crypts.92.5.91.253.sslip.io/api/gamedata/latest.json`, GET only) and four datasets: `equipment` (schema 1),
+`customizations` (schema 2), `titles` (schema 1) and `talents` (schema 1, the research and clan trees). It rewrites
+`equipment.json`, `customizations.json`, `titles.json`, `research.json` and `researchKnown.json`, the same bytes on a
+second run. It records the server's `build` and `game_data` hash, and the schema version of each dataset, in
+`version.json` (`gameData`); every table the app reads from the server comes from that one build, and datasets from
+different hashes are refused, so two builds never mix. The snapshot is
 committed: the app never calls the server, and neither do the tests nor CI ([ADR-0010](../decisions/0010-player-profile-import-from-the-game.md)).
-To refresh, run `pnpm data:fetch`, then `pnpm data:check` and the tests, and commit the three files.
+To refresh, run `pnpm data:fetch`, then `pnpm data:check` and the tests, and commit the rewritten tables and `version.json`.
 
 - `equipment.json`: one record per game piece that gives an army figure, keyed by game id (`id`, a number): `name`,
   `slot`, `quality` (`poor` to `godlike`), `setId` and `setName` (grouping only: a set adds no bonus) and the figures in
@@ -81,22 +84,39 @@ To refresh, run `pnpm data:fetch`, then `pnpm data:check` and the tests, and com
   where it gives one (additive percent). Kept whole so they can be counted.
 - Stats: UNIT_POWER is strength, UNIT_HEALTH health, UNIT_CRIT the double-damage chance (`doubleDamageChance`,
   `guardsmenDoubleDamageChance`...). Speeds, storage, rewards and the other stats are dropped.
-- Scope: an effect without a unit list is the whole army. A unit list is one of the 13 keys only when it is exactly a
-  list the script knows (`SCOPES` in `scripts/data-fetch.ts`, by size, first and last unit id); the app's unit tables
-  carry no game unit ids, so the lists are written there. A list that matches no key (a guardsmen category, the
+- Scope: an effect without a unit list is the whole army. A unit list is one of the 13 keys only when its member ids are
+  exactly a list the script knows (B-92: by member ids, not by size and ends; the lists are in
+  `scripts/game-unit-lists.ts`); the app's unit tables carry no game unit ids, so the lists are written there. A list that matches no key (a guardsmen category, the
   mercenaries, the Prime Arena pairs) or a double-damage chance on a key with no `special` of its own is **not guessed**:
   the script prints it with the number of records it would have carried, and the figure is left out.
 - `equipmentAliases.json` keeps the old Pyrrhic sets (`guardsmens-courage`...) that saved profiles name, with the figures
   the calculator totals (including the matchup lines the game data does not carry) and `gameIds`, the game piece each
   quality stands for. `resolveEquipmentId(id, quality)` turns an old id, at the same quality, into a game id; a game id
   resolves to itself. `skillful-engineer` and `warrior-of-ragnarok` have no equal game piece yet and no `gameIds`.
+- `titles.json`: keyed by the game's numeric title id (`id`), with the game's `name`, the army effects mapped as equipment
+  is (strength, health, double-damage chance) and `aliases`, the string ids of the older hand-entered titles, so saved
+  profiles still load. A title with no army stat is a known row with an empty bonus. The two nameless test titles (302,
+  303) are not rows. The older row with no server match is flagged in the fetch output, never dropped silently. The
+  server states the Dog and Punching Bag health penalty as -1 % where their text says -10 %; the table follows the
+  server.
 - `pnpm data:check` validates the shape and warns when the schema versions in `version.json` differ from what the
   script knows. A dataset on another schema stops `data:fetch` before it writes anything.
+- Refresh, pin and hash: the fetch itself is the only step that calls the server; CI and the tests never do (they use
+  invented fixtures in `tests/data/fixtures/gamedata/`). A refresh that changes the build shows only real changes in git.
+
+#### Equipment scope census (`pnpm data:census`, B-97)
+
+Read-only. `pnpm data:census [equipment dataset path] [equipment export path]` lists every unit list the equipment
+converter drops: its member count, whether it is a union of known scopes, the intersection of known scopes (a class
+with no scope of its own, such as ranged guardsmen) or neither, the pieces and stats it carries and, when an equipment
+export is given, which dropped pieces the account holds (ids and names only). It writes one table under
+`docs/research/` (`equipment-scope-census-<build>.md`) and refuses to write inside `src/data/`. It changes no app table
+and no engine behaviour; it informs the decision on whether the engine should learn intersections.
 
 ### Research (`research.json`, `researchKnown.json`)
 
-Built, not hand-edited: `pnpm data:fetch` (B-95) reads the hosted `talents` dataset, with the same index, origin,
-schema and hash checks as equipment, and joins on the tech id. Per level it reads the effect id, the stat, the exact
+Built, not hand-edited: `pnpm data:fetch` (B-95) reads the hosted `talents` dataset (the file holds every tech tree
+as well as the hero talents), with the same index, origin, schema and hash checks as equipment, and joins on the tech id. Per level it reads the effect id, the stat, the exact
 unit ids and the coefficient B as one ten-thousandth per percent point (10050 is +0.5 %). A figure is matched by its
 effect, never by the tech's name: Hall of Fame 802, labelled "Melee units' strength I", only gives building speed,
 tech speed and hero leadership, so it carries no army bonus; 800 (strength) and 801 (health) are unchanged.
@@ -114,7 +134,9 @@ effect" from "unknown": `quiet` (no army effect: economy, speeds, Monsters III a
 `clanFort` (the clan's Fortifications techs, reinforcements and fortifications only, with the level the game names:
 the n-th repeat of a name is level 3 + n - 1). The hero-ability trees are `talents.json` and in neither table.
 
-`pnpm data:research [path]` (the hand-built converter of the recon dump) is superseded: it gives the same table.
+`pnpm data:research [path]` (the hand-built converter of the recon dump) is superseded: rebuilt from the 2026-12-18 dataset, `pnpm data:fetch` gives the same `research.json` byte for byte. Keeping or deleting the script is an open owner call (`docs/research/import-gaps-2026-12-19.md`).
+
+The import reads `researchKnown.json` for the outcomes of an id it cannot place: a `quiet` id reads "no effect" (folded in the details window, not counted by the banner); a `noScope` id reads "no scope" with its unit count and stays a gap; an `elsewhere` id reads "other realm", quiet but labelled apart (an owner decision); a `clanFort` id is quiet and named with its level; an id in none of the tables is "unknown" and listed as not applied, as before.
 
 ## Fields
 
