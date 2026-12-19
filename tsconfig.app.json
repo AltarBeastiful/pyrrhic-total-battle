@@ -23,6 +23,7 @@
     "scripts/capacities-convert.ts",
     "scripts/dragons-convert.ts",
     "scripts/data-tables.ts",
-    "scripts/data-fetch.ts"
+    "scripts/data-fetch.ts",
+    "scripts/game-unit-lists.ts"
   ]
 }

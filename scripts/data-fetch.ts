@@ -7,12 +7,13 @@
  * Stat mapping: UNIT_POWER is strength, UNIT_HEALTH health, UNIT_CRIT the double-damage chance. Every other stat
  * (speeds, storage, rewards...) is dropped. An effect names a unit list (`unit_group`, a key of the dataset's
  * `unit_groups`; none means the whole army). A list is read as one of Pyrrhic's 13 scope keys only when it is exactly
- * a list the app knows (`SCOPES`, by size, first unit and last unit). Any other list is never guessed: the script
+ * a list the app knows (`SCOPES`, by its exact member ids). Any other list is never guessed: the script
  * prints it and what it would have carried.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { SCOPE_UNITS } from './game-unit-lists.ts';
 import { canonicalText, TABLES_DIR } from './data-tables.ts';
 import type {
   BonusKey,
@@ -33,28 +34,17 @@ export const GAME_DATA_BASE = 'https://crypts.92.5.91.253.sslip.io/api/gamedata'
 /** The schema version of each dataset this converter reads. A dataset on another version stops the fetch. */
 export const KNOWN_SCHEMAS: Readonly<Record<string, number>> = { customizations: 2, equipment: 1 };
 
-/** A unit list, known as `<number of units>:<first unit id>:<last unit id>`, and the scope key it is. */
+/** A unit list, known by its exact members (see `memberKey`), and the scope key it is. */
 export type ScopeTable = Record<string, BonusKey>;
 
-/**
- * The game's unit lists, read off the 2026-12-18 snapshot and checked against the item labels ("Guardsmen's
- * strength", "Specialists' health"...). The app's unit tables carry no game unit ids, so the lists are known here.
- * There is no exact list for `monster`: the game's mercenary list mixes monsters and guardsmen.
- */
-export const SCOPES: ScopeTable = {
-  '780:1:888903': 'army',
-  '135:1:888903': 'guardsmen',
-  '61:21:5070': 'specialist',
-  '16:16:5003': 'engineers',
-  '260:6:47525': 'melee',
-  '176:1:47526': 'ranged',
-  '171:11:8890000': 'mounted',
-  '124:31:46063': 'flying',
-  '110:31:4133': 'beast',
-  '69:119:4134': 'elemental',
-  '30:105:4128': 'giant',
-  '30:113:4135': 'dragon',
-};
+/** The identity of a unit list: its member ids, sorted, without repeats. Size and ends alone never identify one. */
+export const memberKey = (units: readonly number[]): string =>
+  [...new Set(units)].sort((a, b) => a - b).join(',');
+
+/** The game's unit lists the app has a scope key for, matched by member ids (`game-unit-lists.ts`). */
+export const SCOPES: ScopeTable = Object.fromEntries(
+  Object.entries(SCOPE_UNITS).map(([scope, units]) => [memberKey(units), scope as BonusKey]),
+);
 
 /** The double-damage key of each scope that has one. */
 const CRIT_KEYS: Partial<Record<BonusKey, SpecialKey>> = {
@@ -136,7 +126,7 @@ function figuresOf(
       if (list === undefined)
         throw new Error(`${item.name} (${item.id}): unit list ${group} is not in the dataset`);
       units = signature(list);
-      key = scopes[units];
+      key = scopes[memberKey(list)];
     }
     if (key === undefined || effect.condition !== null) {
       note(

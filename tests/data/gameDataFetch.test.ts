@@ -13,8 +13,10 @@ import {
   convertCustomizations,
   convertEquipment,
   fetchGameData,
+  memberKey,
   type GameDataset,
   type ScopeTable,
+  SCOPES as REAL_SCOPES,
 } from '../../scripts/data-fetch.ts';
 import { validateTable } from '../../src/data/schema.ts';
 
@@ -22,11 +24,11 @@ const FIXTURES = path.join(import.meta.dirname, 'fixtures', 'gamedata');
 const read = async (name: string): Promise<unknown> =>
   JSON.parse(await readFile(path.join(FIXTURES, `${name}.json`), 'utf8'));
 
-/** The fixture's unit lists, known the way the real ones are: by size, first unit and last unit. */
+/** The fixture's unit lists, known the way the real ones are: by their exact member ids. */
 const SCOPES: ScopeTable = {
-  '3:1:9': 'guardsmen',
-  '2:21:30': 'specialist',
-  '3:71:73': 'monster',
+  [memberKey([1, 2, 9])]: 'guardsmen',
+  [memberKey([21, 30])]: 'specialist',
+  [memberKey([71, 72, 73])]: 'monster',
 };
 
 const BASE = 'https://server.invalid/api/gamedata';
@@ -85,6 +87,61 @@ describe('equipment', () => {
       { group: 'g9', units: '3:5:7', stat: 'UNIT_CRIT', pieces: 1 },
       { group: 'g9', units: '3:5:7', stat: 'UNIT_POWER', pieces: 1 },
     ]);
+  });
+
+  it('maps only the exact known list: same size and same ends with other members is dropped and counted', async () => {
+    const dataset = (await read('equipment')) as GameDataset;
+    dataset.data.unit_groups.g4 = [1, 5, 9]; // same size, first and last unit as g1 [1, 2, 9]
+    dataset.data.unit_groups.g5 = [1, 2, 9, 21, 30]; // a union of two known lists
+    const effect = (stat: string, group: string) => ({
+      stat,
+      unit_group: group,
+      percent: 3,
+      condition: null,
+    });
+    const piece = (id: number, group: string) => ({
+      id,
+      name: `Invented ${id}`,
+      slot: 'weapon',
+      quality_name: 'poor',
+      set_id: null,
+      effects: [effect('UNIT_POWER', group)],
+    });
+    dataset.data.items['4901'] = piece(4901, 'g1');
+    dataset.data.items['4902'] = piece(4902, 'g4');
+    dataset.data.items['4903'] = piece(4903, 'g5');
+    const { rows, unmapped } = convertEquipment(dataset, SCOPES);
+    expect(rows.find((row) => row.id === 4901)?.strength).toEqual({ guardsmen: 3 });
+    expect(rows.find((row) => row.id === 4902)).toBeUndefined();
+    expect(rows.find((row) => row.id === 4903)).toBeUndefined();
+    expect(unmapped).toContainEqual({ group: 'g4', units: '3:1:9', stat: 'UNIT_POWER', pieces: 1 });
+    expect(unmapped).toContainEqual({ group: 'g5', units: '5:1:30', stat: 'UNIT_POWER', pieces: 1 });
+  });
+
+  it('never maps the real union list 25202 (or any list that is a union) to a scope key', () => {
+    const union = [...Array.from({ length: 135 }, (_, i) => i + 1), 5070, 888903];
+    expect(Object.keys(SCOPES)).not.toContain(memberKey(union));
+    expect(Object.keys(REAL_SCOPES)).not.toContain(memberKey(union));
+  });
+
+  it('knows the 12 real unit lists by members, each with its published size', () => {
+    const sizes = Object.fromEntries(
+      Object.entries(REAL_SCOPES).map(([key, scope]) => [scope, key.split(',').length]),
+    );
+    expect(sizes).toEqual({
+      army: 780,
+      guardsmen: 135,
+      specialist: 61,
+      engineers: 16,
+      melee: 260,
+      ranged: 176,
+      mounted: 171,
+      flying: 124,
+      beast: 110,
+      elemental: 69,
+      giant: 30,
+      dragon: 30,
+    });
   });
 
   it('writes tables that pass the table schema', async () => {
