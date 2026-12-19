@@ -48,6 +48,7 @@ import type {
   HeroRecord,
   MatchupBonus,
   MercenaryRecord,
+  ResearchKnown,
   ResearchRecord,
   MonsterRecord,
   OrderTables,
@@ -371,6 +372,13 @@ export const researchSchema = z.strictObject({
     .min(1),
 }) satisfies z.ZodType<Loose<ResearchRecord>>;
 
+export const researchKnownSchema = z.strictObject({
+  quiet: z.array(gameId),
+  noScope: z.array(z.strictObject({ id: gameId, units: z.array(z.int().positive()).min(1) })),
+  elsewhere: z.array(gameId),
+  clanFort: z.array(z.strictObject({ id: gameId, level: z.int().positive() })),
+}) satisfies z.ZodType<Loose<ResearchKnown>>;
+
 export const versionSchema = z.strictObject({
   dataVersion: z.int().positive(),
   verifiedOn: z.iso.date(),
@@ -451,6 +459,7 @@ export const TABLE_SCHEMAS = {
   'orders.json': ordersSchema,
   'otherPills.json': otherPillsTableSchema,
   'research.json': researchTableSchema,
+  'researchKnown.json': researchKnownSchema,
   'talents.json': talentsTableSchema,
   'temple.json': templeSchema,
   'titles.json': titlesTableSchema,

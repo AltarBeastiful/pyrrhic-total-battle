@@ -21,6 +21,7 @@ import ordersJson from './tables/orders.json';
 import otherPillsJson from './tables/otherPills.json';
 import talentsJson from './tables/talents.json';
 import researchJson from './tables/research.json';
+import researchKnownJson from './tables/researchKnown.json';
 import templeJson from './tables/temple.json';
 import titlesJson from './tables/titles.json';
 import troopsJson from './tables/troops.json';
@@ -50,6 +51,7 @@ import type {
   Quality,
   Race,
   StrengthAgainstMap,
+  ResearchKnown,
   ResearchRecord,
   TalentRecord,
   TempleTable,
@@ -116,6 +118,7 @@ export const events = table<EventRecord[]>(eventsJson);
 export const vip = table<VipRecord[]>(vipJson);
 export const talents = table<TalentRecord[]>(talentsJson);
 export const research = table<ResearchRecord[]>(researchJson);
+export const researchKnown = table<ResearchKnown>(researchKnownJson);
 export const temple = table<TempleTable>(templeJson);
 export const orders = table<OrderTables>(ordersJson);
 export const battleSelection = table<BattleSelectionOrder>(battleSelectionJson);

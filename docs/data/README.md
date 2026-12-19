@@ -45,7 +45,8 @@ kept, marked `againstPlayers`, and apply in Prime Arena only. The march calculat
 | `events.json`     | Event effects the engine models                            | Event screen while the event runs                            |
 | `vip.json`        | VIP level → army health and strength                       | VIP screen                                                   |
 | `talents.json`    | Hero talent nodes of the four hero trees (B-21)            | Hero screen, Talents tabs (rebuilt from the recon dump)      |
-| `research.json`   | Research and clan technologies with army figures (B-72)   | Academy, clan Technologies, Hall of Fame (rebuilt from the recon dump) |
+| `research.json`   | Research and clan technologies with army figures (B-72)   | Academy, clan Technologies, Hall of Fame (built by `pnpm data:fetch`, B-95) |
+| `researchKnown.json` | Tech ids the game knows that are not rows: quiet, no scope, elsewhere, clan fort | Built by `pnpm data:fetch` (B-95) |
 | `temple.json`     | Temple level → revival cost divisor                        | Temple building screen                                       |
 | `orders.json`     | Default kill orders and the captain picker order           | —                                                            |
 | `version.json`    | `dataVersion`, verification date, notes                    | —                                                            |
@@ -92,18 +93,28 @@ To refresh, run `pnpm data:fetch`, then `pnpm data:check` and the tests, and com
 - `pnpm data:check` validates the shape and warns when the schema versions in `version.json` differ from what the
   script knows. A dataset on another schema stops `data:fetch` before it writes anything.
 
-### Research (`research.json`)
+### Research (`research.json`, `researchKnown.json`)
 
-Built, not hand-edited: `pnpm data:research [path]` rebuilds it from the same `talents.json` dump as the hero
-talents. It holds every node that changes army strength, army health or a monster race's "strike two squads"
+Built, not hand-edited: `pnpm data:fetch` (B-95) reads the hosted `talents` dataset, with the same index, origin,
+schema and hash checks as equipment, and joins on the tech id. Per level it reads the effect id, the stat, the exact
+unit ids and the coefficient B as one ten-thousandth per percent point (10050 is +0.5 %). A figure is matched by its
+effect, never by the tech's name: Hall of Fame 802, labelled "Melee units' strength I", only gives building speed,
+tech speed and hero leadership, so it carries no army bonus; 800 (strength) and 801 (health) are unchanged.
+`research.json` holds every tech that changes army strength, army health or a monster race's "strike two squads"
 chance: 52 of Army modernization, 28 of Monsters boost, 20 clan technologies (the game's Allies branch) and the
 2 army lines of the captains' Hall of Fame. `levels[n - 1]` is level `n`: the game's `effectId` (what a battle
-report names) and the total bonus at that level, on the app's bonus keys. A stat, a unit list or a branch the
-converter does not know stops the build, naming the node ([[design-rules]]).
+report names) and the total bonus at that level, on the app's bonus keys. A unit list is a scope only when its member
+ids are exactly a known list (`scripts/game-unit-lists.ts`). A stat or branch the converter does not know and that
+could change an army figure stops the build, naming the tech; stats left out are counted by name in the fetch output.
 
-Left out: figures against players, the chance to block a strike, scouts and fortifications (no bonus key),
-Fortifications of the clan (reinforcements and fortifications only), Modernization II (Skylands realm only),
-VIP (`vip.json`) and the hero trees (`talents.json`).
+`researchKnown.json` lists every other tech id the game has, ids only, so the import can tell "known, no battle
+effect" from "unknown": `quiet` (no army effect: economy, speeds, Monsters III and IV, Hall of Fame 802),
+`noScope` (an army effect on a unit list the app has no scope for, with its member count: scouts 14, fortifications
+15), `elsewhere` (VIP, which is `vip.json`, and Modernization II, which counts in the Skylands realm only) and
+`clanFort` (the clan's Fortifications techs, reinforcements and fortifications only, with the level the game names:
+the n-th repeat of a name is level 3 + n - 1). The hero-ability trees are `talents.json` and in neither table.
+
+`pnpm data:research [path]` (the hand-built converter of the recon dump) is superseded: it gives the same table.
 
 ## Fields
 

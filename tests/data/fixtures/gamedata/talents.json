@@ -1,0 +1,135 @@
+{
+  "dataset": "talents",
+  "schema_version": 1,
+  "game_data": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "data": {
+    "tables": {
+      "tech": 3
+    },
+    "branches": [
+      {
+        "id": 6,
+        "type": "tech",
+        "name": "Army modernization",
+        "techs": [
+          {
+            "id": 1701,
+            "name": "Invented guardsmen strength",
+            "maxLevel": 1,
+            "levels": [
+              {
+                "level": 1,
+                "effectId": 17010,
+                "effect": {
+                  "id": 17010,
+                  "flags": 1,
+                  "coeffs": [
+                    {
+                      "type": 4,
+                      "typeName": "UNIT_POWER",
+                      "affectedIds": [1, 2, 9],
+                      "condition": "Enabled()",
+                      "A": 0,
+                      "B": 10050,
+                      "C": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": 1706,
+            "name": "Invented scouts strength",
+            "maxLevel": 1,
+            "levels": [
+              {
+                "level": 1,
+                "effectId": 17060,
+                "effect": {
+                  "id": 17060,
+                  "flags": 1,
+                  "coeffs": [
+                    {
+                      "type": 4,
+                      "typeName": "UNIT_POWER",
+                      "affectedIds": [26, 27, 28],
+                      "condition": "Enabled()",
+                      "A": 0,
+                      "B": 10100,
+                      "C": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "type": null,
+        "techs": [
+          {
+            "id": 802,
+            "name": "Invented hall",
+            "maxLevel": 1,
+            "levels": [
+              {
+                "level": 1,
+                "effectId": 8020,
+                "effect": {
+                  "id": 8020,
+                  "flags": 1,
+                  "coeffs": [
+                    {
+                      "type": 4,
+                      "typeName": "BUILDING_UPGRADE_SPEED",
+                      "affectedIds": [],
+                      "condition": "Enabled()",
+                      "A": 0,
+                      "B": 10010,
+                      "C": 0
+                    },
+                    {
+                      "type": 4,
+                      "typeName": "HERO_LEADERSHIP",
+                      "affectedIds": [],
+                      "condition": "Enabled()",
+                      "A": 0,
+                      "B": 10010,
+                      "C": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "type": "tech",
+        "name": "Monsters I",
+        "techs": [
+          {
+            "id": 6000,
+            "name": "Invented monsters III",
+            "maxLevel": 1,
+            "levels": [
+              {
+                "level": 1,
+                "effectId": 60000,
+                "effect": {
+                  "id": 60000,
+                  "flags": 1,
+                  "coeffs": []
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

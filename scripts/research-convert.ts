@@ -1,4 +1,8 @@
 /**
+ * SUPERSEDED by `research-from-talents.ts` (B-95), which builds the same table from the hosted `talents` dataset
+ * on `pnpm data:fetch`; rebuilt from the 2026-12-18 dataset it gives the committed `research.json` byte for byte
+ * (`tests/data/researchFromTalents.test.ts`). Kept only to read a recon dump offline; do not extend it.
+ *
  * Reshapes the research and clan branches of the recon dump of the game's talents (`talents.json`) into
  * `src/data/tables/research.json` (B-72). The hero-ability trees of the same dump are `talents-convert.ts`.
  *

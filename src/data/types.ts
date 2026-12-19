@@ -383,6 +383,21 @@ export interface ResearchRecord {
   levels: ResearchLevel[];
 }
 
+/**
+ * The tech ids the game's talents dataset holds that are not rows of `research.json`, as ids only (B-95). The import
+ * reads it to tell a known id with no battle effect from an id the game data does not know.
+ */
+export interface ResearchKnown {
+  /** No army effect at all (economy, speeds, unlocks such as Monsters III and IV). */
+  quiet: number[];
+  /** An army effect on a unit list the app has no scope for (scouts, fortifications), with the member count(s). */
+  noScope: { id: number; units: number[] }[];
+  /** An army effect that counts elsewhere (VIP, `vip.json`) or in another realm only (Modernization II). */
+  elsewhere: number[];
+  /** The clan's Fortifications techs (reinforcements and fortifications only), with the level the game names. */
+  clanFort: { id: number; level: number }[];
+}
+
 export interface DataVersion {
   dataVersion: number;
   verifiedOn: string; // ISO date

@@ -1,6 +1,6 @@
 /**
- * `pnpm data:fetch` (B-76, ADR-0010): rebuilds `equipment.json` and `customizations.json` from the crypts server's
- * game-data datasets, and records the build and hash it read in `version.json`. This is the only place the app's
+ * `pnpm data:fetch` (B-76, ADR-0010): rebuilds `equipment.json`, `customizations.json`, `research.json` and
+ * `researchKnown.json` (B-95, `research-from-talents.ts`) from the crypts server's game-data datasets, and records the build and hash it read in `version.json`. This is the only place the app's
  * tooling talks to the server, it only sends GET requests to the public game-data endpoints, and neither the tests
  * nor CI ever run it: the snapshot is committed.
  *
@@ -16,6 +16,7 @@ import path from 'node:path';
 import { SCOPE_UNITS } from './game-unit-lists.ts';
 import { canonicalText, TABLES_DIR } from './data-tables.ts';
 import { convertTitles, type ConvertedTitles } from './titles-convert.ts';
+import { convertTalents, type ResearchBuild, type TalentsDataset } from './research-from-talents.ts';
 import type {
   BonusKey,
   CustomizationRecord,
@@ -24,6 +25,8 @@ import type {
   EquipmentPiece,
   EquipmentSlot,
   GameDataVersion,
+  ResearchKnown,
+  ResearchRecord,
   Quality,
   SpecialKey,
   TitleRecord,
@@ -34,7 +37,12 @@ import { CUSTOMIZATION_KINDS, EQUIPMENT_SLOTS, QUALITIES } from '../src/data/typ
 export const GAME_DATA_BASE = 'https://crypts.92.5.91.253.sslip.io/api/gamedata';
 
 /** The schema version of each dataset this converter reads. A dataset on another version stops the fetch. */
-export const KNOWN_SCHEMAS: Readonly<Record<string, number>> = { customizations: 2, equipment: 1, titles: 1 };
+export const KNOWN_SCHEMAS: Readonly<Record<string, number>> = {
+  customizations: 2,
+  equipment: 1,
+  talents: 1,
+  titles: 1,
+};
 
 /** A unit list, known by its exact members (see `memberKey`), and the scope key it is. */
 export type ScopeTable = Record<string, BonusKey>;
@@ -222,6 +230,10 @@ export interface FetchedGameData {
   equipment: EquipmentPiece[];
   customizations: CustomizationRecord[];
   titles: TitleRecord[];
+  /** Research and the ids the game knows besides it, built from the `talents` dataset (B-95). */
+  research: ResearchRecord[];
+  researchKnown: ResearchKnown;
+  researchReport: Pick<ResearchBuild, 'unplaced' | 'dropped'>;
   version: GameDataVersion;
   unmapped: { equipment: Unmapped[]; customizations: Unmapped[]; titles: Unmapped[] };
   /** What the titles conversion left out or could not match (B-93). */
@@ -263,11 +275,18 @@ export async function fetchGameData(options: {
   const equipment = convertEquipment(await read('equipment'), options.scopes);
   const customizations = convertCustomizations(await read('customizations'), options.scopes);
   const titles = convertTitles(await read('titles'), options.previousTitles, options.scopes);
+  const talents = convertTalents(
+    (await read('talents')) as unknown as TalentsDataset,
+    options.scopes ?? SCOPES,
+  );
   return {
     equipment: equipment.rows,
     customizations: customizations.rows,
     titles: titles.rows,
     titleReport: { dropped: titles.dropped, unmatched: titles.unmatched },
+    research: talents.rows,
+    researchKnown: talents.known,
+    researchReport: { unplaced: talents.unplaced, dropped: talents.dropped },
     version: { build: index.build, hash: index.game_data, schemas: { ...KNOWN_SCHEMAS } },
     unmapped: {
       equipment: equipment.unmapped,
@@ -291,6 +310,14 @@ export async function writeGameData(data: FetchedGameData, dir: string = TABLES_
   );
   await writeFile(path.join(dir, 'titles.json'), await canonicalText('titles.json', data.titles as never));
   await writeFile(
+    path.join(dir, 'research.json'),
+    await canonicalText('research.json', data.research as never),
+  );
+  await writeFile(
+    path.join(dir, 'researchKnown.json'),
+    await canonicalText('researchKnown.json', data.researchKnown as never),
+  );
+  await writeFile(
     versionPath,
     await canonicalText('version.json', { ...version, gameData: data.version } as never),
   );
@@ -312,6 +339,16 @@ async function main() {
   console.warn(
     `equipment.json: ${data.equipment.length} pieces, customizations.json: ${data.customizations.length} items, titles.json: ${data.titles.length} titles, build ${data.version.build}`,
   );
+  console.warn(
+    `research.json: ${data.research.length} techs, researchKnown.json: ${data.researchKnown.quiet.length} quiet, ${data.researchKnown.noScope.length} with no scope, ${data.researchKnown.elsewhere.length} elsewhere, ${data.researchKnown.clanFort.length} clan fort`,
+  );
+  for (const row of data.researchReport.unplaced)
+    console.warn(
+      `research: ${row.stat} of tech ${row.id} (${row.name}) is on a unit list of ${row.units} unit(s) with no scope key`,
+    );
+  const droppedStats = Object.entries(data.researchReport.dropped);
+  if (droppedStats.length > 0)
+    console.warn(`research: left out ${droppedStats.map(([stat, n]) => `${stat} ×${n}`).join(', ')}`);
   for (const [table, rows] of Object.entries(data.unmapped)) {
     for (const row of rows)
       console.warn(

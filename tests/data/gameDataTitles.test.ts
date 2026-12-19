@@ -28,6 +28,7 @@ const served: Record<string, string> = {
   [`${BASE}/datasets/equipment/latest.json`]: 'equipment',
   [`${BASE}/datasets/customizations/latest.json`]: 'customizations',
   [`${BASE}/datasets/titles/latest.json`]: 'titles',
+  [`${BASE}/datasets/talents/latest.json`]: 'talents',
 };
 const get = async (url: string): Promise<unknown> => {
   const name = served[url];
@@ -144,7 +145,7 @@ describe('the fetch of titles', () => {
     });
     expect(requested).toContain(`${BASE}/datasets/titles/latest.json`);
     expect(titles.map((row) => row.id)).toEqual(['1', '2', '4', '5', '6', '7', '8']);
-    expect(version.schemas).toEqual({ customizations: 2, equipment: 1, titles: 1 });
+    expect(version.schemas).toEqual({ customizations: 2, equipment: 1, talents: 1, titles: 1 });
   });
 
   const changed =
