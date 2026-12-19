@@ -45,8 +45,13 @@ export interface NotAppliedLine {
    * `unknown`: the data has no such id; `level`: the profile's level is beyond the data's; `no effect`: the game
    * data knows the line and it has no army effect (B-94). The first two are gaps (`ImportPlan.notApplied`); the
    * third is quiet (`ImportPlan.quiet`), so any category can say it by supplying the line.
+   * `no scope` (B-96): the data knows the line and it has an army effect on a unit list the app has no scope for
+   * (`units`); a gap, never guessed. `other realm`: known, with an army effect that counts on another realm or
+   * elsewhere (VIP, Modernization II); quiet, but labelled apart from `no effect`.
    */
-  reason: 'unknown' | 'level' | 'no effect';
+  reason: 'unknown' | 'level' | 'no effect' | 'no scope' | 'other realm';
+  /** With `no scope`: the member count(s) of the unit list the game's effect names. */
+  units?: number[];
 }
 
 export interface GameTech {

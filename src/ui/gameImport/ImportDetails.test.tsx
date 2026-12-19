@@ -170,3 +170,21 @@ test('quiet lines sit folded under "No battle effect", with an icon and text; th
   expect(quiet.textContent).toContain('Senator');
   expect(quiet.querySelector('svg')).not.toBeNull();
 });
+
+test('a scouts tech is a gap with its unit count; an other-realm tech is folded and labelled apart', async () => {
+  const text = inventedProfileText({
+    ...KNOWN_LEVELS,
+    research: [...KNOWN_LEVELS.research, { id: 1706, level: 1 }, { id: 1000, level: 1 }],
+  });
+  const user = userEvent.setup();
+  renderWithTheme(<ImportBanner />);
+  await loadGameProfileText(text);
+  await user.click(await screen.findByRole('button', { name: 'Details' }));
+  const dialog = await screen.findByRole('dialog');
+  expect(within(dialog).getByRole('region', { name: 'Not applied' }).textContent).toContain(
+    '14 units, no scope',
+  );
+  expect(within(dialog).getByRole('region', { name: 'No battle effect' }).textContent).toContain(
+    'other realm',
+  );
+});

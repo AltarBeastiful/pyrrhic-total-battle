@@ -156,7 +156,11 @@ export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsP
                 {plan.notApplied.map((line, index) => (
                   <Text key={`${line.category}-${String(line.id)}-${index}`} size="xs" c="dimmed">
                     {line.name || `#${String(line.id)}`} ·{' '}
-                    {line.reason === 'level' ? 'level beyond the data' : 'unknown to the data'}
+                    {line.reason === 'level'
+                      ? 'level beyond the data'
+                      : line.reason === 'no scope'
+                        ? `${(line.units ?? []).join(' / ')} units, no scope`
+                        : 'unknown to the data'}
                   </Text>
                 ))}
               </Stack>
@@ -179,6 +183,7 @@ export function ImportDetails({ opened, onClose, plan, onApply }: ImportDetailsP
                 {plan.quiet.map((line, index) => (
                   <Text key={`${line.category}-${String(line.id)}-${index}`} size="xs" c="dimmed">
                     {line.name || `#${String(line.id)}`}
+                    {line.reason === 'other realm' ? ' · other realm' : ''}
                   </Text>
                 ))}
               </Stack>

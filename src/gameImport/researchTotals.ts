@@ -1,4 +1,4 @@
-import { research } from '@/data';
+import { research, researchKnown } from '@/data';
 import type { ResearchGroup, ResearchLevel } from '@/data/types';
 import type { Profile } from '@/state/schema';
 
@@ -14,6 +14,28 @@ export interface ResearchTarget {
 }
 
 const TABLE = new Map(research.map((record) => [record.id, record]));
+
+const QUIET = new Set(researchKnown.quiet);
+const ELSEWHERE = new Set(researchKnown.elsewhere);
+const NO_SCOPE = new Map(researchKnown.noScope.map((one) => [one.id, one.units]));
+const FORT_LEVEL = new Map(researchKnown.clanFort.map((one) => [one.id, one.level]));
+
+/** An id with no research row: what the hosted game data says it is (B-95), `unknown` when it does not know. */
+function placeOther(category: string, id: number, name: string): { quiet: boolean; line: NotAppliedLine } {
+  const line = { category, id, name };
+  const fort = FORT_LEVEL.get(id);
+  if (fort !== undefined) {
+    return {
+      quiet: true,
+      line: { ...line, name: name.replace('%level%', String(fort)), reason: 'no effect' },
+    };
+  }
+  if (QUIET.has(id)) return { quiet: true, line: { ...line, reason: 'no effect' } };
+  if (ELSEWHERE.has(id)) return { quiet: true, line: { ...line, reason: 'other realm' } };
+  const units = NO_SCOPE.get(id);
+  if (units !== undefined) return { quiet: false, line: { ...line, reason: 'no scope', units } };
+  return { quiet: false, line: { ...line, reason: 'unknown' } };
+}
 
 const entryField = (profile: Profile, builtin: string) =>
   profile.sources.permanent.find((p) => p.builtin === builtin);
@@ -32,13 +54,15 @@ export function planResearchGroup(
   if (group === undefined) return { changes: [], notApplied: [] };
 
   const notApplied: NotAppliedLine[] = [];
+  const quiet: NotAppliedLine[] = [];
   const levels = new Map<ResearchTarget['entry'], ResearchLevel[]>(targets.map((t) => [t.entry, []]));
   for (const tech of group.techs) {
     if (tech.level <= 0) continue;
     const record = TABLE.get(tech.id);
     const target = targets.find((t) => t.tableGroup === record?.group);
     if (record === undefined || target === undefined) {
-      notApplied.push({ category: groupId, id: tech.id, name: tech.name, reason: 'unknown' });
+      const other = placeOther(groupId, tech.id, tech.name);
+      (other.quiet ? quiet : notApplied).push(other.line);
       continue;
     }
     const level = record.levels[tech.level - 1];
@@ -66,5 +90,5 @@ export function planResearchGroup(
     }
     changes.push({ id: target.entry, label: target.label, current, next, writes });
   }
-  return { changes, notApplied };
+  return { changes, notApplied, quiet };
 }

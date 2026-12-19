@@ -5,6 +5,8 @@
 export interface InventedTech {
   id: number;
   level: number;
+  /** The name the extension read; defaults to `tech <id>`. */
+  name?: string;
 }
 
 const group = (id: string, techs: InventedTech[]) => ({
@@ -18,7 +20,7 @@ const group = (id: string, techs: InventedTech[]) => ({
       name: 'branch',
       learned: 0,
       levels: 0,
-      techs: techs.map((t) => ({ id: t.id, name: `tech ${t.id}`, level: t.level, maxLevel: 180 })),
+      techs: techs.map((t) => ({ id: t.id, name: t.name ?? `tech ${t.id}`, level: t.level, maxLevel: 180 })),
     },
   ],
 });
