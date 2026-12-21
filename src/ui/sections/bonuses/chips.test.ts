@@ -6,7 +6,7 @@ import { describe, expect, it, test } from 'vitest';
 
 import { defaultSetup, newProfile } from '@/state/defaults';
 
-import { titleChips } from './chips';
+import { captainChips, titleChips } from './chips';
 import { sourceGroups } from './rows';
 
 const chipsOf = (active: string[]) => {
@@ -61,5 +61,41 @@ describe('titles against other players', () => {
     expect(only?.chips.map((chip) => chip.name)).toEqual(
       expect.arrayContaining(['Battlemaster', 'Rudiarius']),
     );
+  });
+});
+
+describe('captains that give something against other players', () => {
+  const profile = newProfile('p', 'device');
+  const chip = (name: string, level: number) => {
+    const owned = {
+      ...profile,
+      sources: { ...profile.sources, captains: [{ id: 'e1', captainId: name, level, star: 0 }] },
+    };
+    return captainChips(owned, defaultSetup('device')).find((row) => row.id === name)!;
+  };
+
+  it('are listed with an editor, and say what the Arena counts', () => {
+    const artemisia = chip('artemisia', 10);
+    expect(artemisia.hasEditor).toBe(true);
+    expect(artemisia.details).toEqual([
+      'Level 10: +10 % health and strength (army), Prime Arena against players',
+    ]);
+  });
+
+  it('keep the plain lines of a captain that has both', () => {
+    expect(chip('attila', 10).details).toEqual(['Level 10: +14 % health and strength (guardsmen)']);
+  });
+
+  it("value a captain's row for the march it is on: against players only in the Arena", () => {
+    const owned = {
+      ...profile,
+      sources: { ...profile.sources, captains: [{ id: 'e1', captainId: 'artemisia', level: 10, star: 0 }] },
+    };
+    const rowOf = (marchType: 'unspecified' | 'arena') =>
+      sourceGroups(owned, { ...defaultSetup('device'), marchType })
+        .find((group) => group.id === 'captains')!
+        .rows.find((row) => row.id === 'e1')!.value;
+    expect(rowOf('unspecified')).toBe('');
+    expect(rowOf('arena')).not.toBe('');
   });
 });

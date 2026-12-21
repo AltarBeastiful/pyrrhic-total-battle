@@ -391,6 +391,12 @@ export function resolveSources(
     if (record?.special) {
       addKey(value.special, record.special.key, captainValue(record.special, entry.level, entry.star));
     }
+    // What a captain gives against other players counts in the Prime Arena only, on top of the rest.
+    if (setup.marchType === 'arena' && record?.againstPlayers) {
+      const { health, strength } = record.againstPlayers;
+      if (health) addKey(value.health, health.key, captainValue(health, entry.level, entry.star));
+      if (strength) addKey(value.strength, strength.key, captainValue(strength, entry.level, entry.star));
+    }
     const id = nextId(`captain:${entry.captainId}`, entry.id);
     out.push(toSource(id, captainLabel(record, entry), 'captain', value));
   }

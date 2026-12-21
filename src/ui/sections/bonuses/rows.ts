@@ -138,9 +138,35 @@ const equipmentRecord = (id: string): EquipmentRecord | undefined =>
 const artifactRecord = (id: string): ArtifactRecord | undefined =>
   artifactTable.find((record) => record.id === id);
 
-/** Level × the captain's own rate, plus what the stars add — the game's own formula. */
-export function captainWorth(record: CaptainRecord | undefined, entry: CaptainEntry): BonusLike {
+/** What a captain gives against other players at this level and star: the part only the Prime Arena counts. */
+export function captainAgainstWorth(record: CaptainRecord | undefined, entry: CaptainEntry): BonusLike {
+  const against = record?.againstPlayers;
+  if (against === undefined) return {};
+  return {
+    ...(against.health
+      ? { health: singleKey(against.health.key, captainValue(against.health, entry.level, entry.star)) }
+      : {}),
+    ...(against.strength
+      ? { strength: singleKey(against.strength.key, captainValue(against.strength, entry.level, entry.star)) }
+      : {}),
+  };
+}
+
+/**
+ * Level × the captain's own rate, plus what the stars add — the game's own formula. A march in the Prime Arena
+ * adds what the captain gives against players.
+ */
+export function captainWorth(
+  record: CaptainRecord | undefined,
+  entry: CaptainEntry,
+  marchType: SetupMarchType = 'unspecified',
+): BonusLike {
   if (!record) return {};
+  const against = marchType === 'arena' ? captainAgainstWorth(record, entry) : {};
+  return mergeBonus(plainWorth(record, entry), against);
+}
+
+function plainWorth(record: CaptainRecord, entry: CaptainEntry): BonusLike {
   return {
     ...(record.health
       ? { health: singleKey(record.health.key, captainValue(record.health, entry.level, entry.star)) }
@@ -232,7 +258,7 @@ export function templeDivisor(level: number): number {
  * they get no level badge and no editor — exactly what TotalStack's own picker does.
  */
 export const hasStackEffect = (record: CaptainRecord | undefined): boolean =>
-  record?.health !== undefined || record?.strength !== undefined;
+  record?.health !== undefined || record?.strength !== undefined || record?.againstPlayers !== undefined;
 
 /** The profile's entry for one captain of the tables, if the player has ever touched it. */
 export const captainEntryFor = (profile: Profile, captainId: string): CaptainEntry | undefined =>
@@ -278,7 +304,7 @@ function captainsGroup(profile: Profile, setup: BattleSetup): SourceGroup {
         return row({
           id: entry.id,
           name: record?.name ?? entry.captainId,
-          value: rowValue(captainWorth(record, entry)),
+          value: rowValue(captainWorth(record, entry, setup.marchType)),
           on: active.includes(entry.id),
           toggle: { list: 'captains', id: entry.id },
         });

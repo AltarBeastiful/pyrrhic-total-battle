@@ -152,6 +152,11 @@ export interface CaptainRecord {
   health?: CaptainProgression;
   strength?: CaptainProgression;
   special?: { key: SpecialKey; perLevel: number; stars: number[] };
+  /**
+   * Strength and health against other players (the game's `_PVP` stats): they count in the Prime Arena only, on top
+   * of what the captain gives everywhere (the same gate as artifacts, titles and the Hall of Fame).
+   */
+  againstPlayers?: { health?: CaptainProgression; strength?: CaptainProgression };
   /** The one kind of march the bonus applies on, the restriction `note` states in the game's words. */
   onlyOn?: MarchType;
   note?: string; // e.g. "applies only against epic monsters"

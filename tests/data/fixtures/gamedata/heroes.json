@@ -1,20 +1,463 @@
 {
   "dataset": "heroes",
-  "schema_version": 1,
+  "schema_version": 2,
   "game_data": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
   "data": {
-    "1": {
-      "name": "Hero",
-      "levels": {
-        "1": [],
-        "2": []
+    "items": {
+      "1": {
+        "id": 1,
+        "name": "Hero",
+        "levels": {
+          "1": [],
+          "2": [],
+          "3": []
+        }
+      },
+      "3": {
+        "id": 3,
+        "name": "Invented Captain",
+        "levels": {
+          "1": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.015,
+              "percent": 1.5,
+              "c": 0,
+              "condition": null
+            },
+            {
+              "stat": "UNIT_HEALTH",
+              "label": "unit_health",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.015,
+              "percent": 1.5,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.03,
+              "percent": 3.0,
+              "c": 0,
+              "condition": null
+            },
+            {
+              "stat": "UNIT_HEALTH",
+              "label": "unit_health",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.03,
+              "percent": 3.0,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.045,
+              "percent": 4.5,
+              "c": 0,
+              "condition": null
+            },
+            {
+              "stat": "UNIT_HEALTH",
+              "label": "unit_health",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.045,
+              "percent": 4.5,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        }
+      },
+      "4": {
+        "id": 4,
+        "name": "Invented Pvp",
+        "levels": {
+          "1": [
+            {
+              "stat": "UNIT_POWER_PVP",
+              "label": "unit_power_pvp",
+              "unit_group": "g2",
+              "flat": 0,
+              "factor": 1.02,
+              "percent": 2,
+              "c": 0,
+              "condition": null
+            },
+            {
+              "stat": "UNIT_HEALTH_PVP",
+              "label": "unit_health_pvp",
+              "unit_group": null,
+              "flat": 0,
+              "factor": 1.005,
+              "percent": 0.5,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "UNIT_POWER_PVP",
+              "label": "unit_power_pvp",
+              "unit_group": "g2",
+              "flat": 0,
+              "factor": 1.04,
+              "percent": 4,
+              "c": 0,
+              "condition": null
+            },
+            {
+              "stat": "UNIT_HEALTH_PVP",
+              "label": "unit_health_pvp",
+              "unit_group": null,
+              "flat": 0,
+              "factor": 1.01,
+              "percent": 1.0,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "UNIT_POWER_PVP",
+              "label": "unit_power_pvp",
+              "unit_group": "g2",
+              "flat": 0,
+              "factor": 1.06,
+              "percent": 6,
+              "c": 0,
+              "condition": null
+            },
+            {
+              "stat": "UNIT_HEALTH_PVP",
+              "label": "unit_health_pvp",
+              "unit_group": null,
+              "flat": 0,
+              "factor": 1.015,
+              "percent": 1.5,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        }
+      },
+      "5": {
+        "id": 5,
+        "name": "Invented Monster",
+        "levels": {
+          "1": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g3",
+              "flat": 0,
+              "factor": 1.01,
+              "percent": 1,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g3",
+              "flat": 0,
+              "factor": 1.02,
+              "percent": 2,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g3",
+              "flat": 0,
+              "factor": 1.03,
+              "percent": 3,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        }
+      },
+      "6": {
+        "id": 6,
+        "name": "Known Captain",
+        "levels": {
+          "1": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g5",
+              "flat": 0,
+              "factor": 1.01,
+              "percent": 1,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g5",
+              "flat": 0,
+              "factor": 1.02,
+              "percent": 2,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g5",
+              "flat": 0,
+              "factor": 1.03,
+              "percent": 3,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        }
+      },
+      "7": {
+        "id": 7,
+        "name": "Invented Newcomer",
+        "levels": {
+          "1": [
+            {
+              "stat": "UNIT_HEALTH",
+              "label": "unit_health",
+              "unit_group": "g5",
+              "flat": 0,
+              "factor": 1.007,
+              "percent": 0.7,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "UNIT_HEALTH",
+              "label": "unit_health",
+              "unit_group": "g5",
+              "flat": 0,
+              "factor": 1.014,
+              "percent": 1.4,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "UNIT_HEALTH",
+              "label": "unit_health",
+              "unit_group": "g5",
+              "flat": 0,
+              "factor": 1.021,
+              "percent": 2.1,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        }
+      },
+      "8": {
+        "id": 8,
+        "name": "Invented Odd",
+        "levels": {
+          "1": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g4",
+              "flat": 0,
+              "factor": 1.01,
+              "percent": 1,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g4",
+              "flat": 0,
+              "factor": 1.02,
+              "percent": 2,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g4",
+              "flat": 0,
+              "factor": 1.03,
+              "percent": 3,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        }
+      },
+      "9": {
+        "id": 9,
+        "name": "Invented Bend",
+        "levels": {
+          "1": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.01,
+              "percent": 1,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.02,
+              "percent": 2,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "unit_power",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.04,
+              "percent": 4.0,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        }
+      },
+      "10": {
+        "id": 10,
+        "name": "Invented Utility",
+        "levels": {
+          "1": [
+            {
+              "stat": "MARCH_SPEED",
+              "label": "march_speed",
+              "unit_group": null,
+              "flat": 0,
+              "factor": 1.005,
+              "percent": 0.5,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "MARCH_SPEED",
+              "label": "march_speed",
+              "unit_group": null,
+              "flat": 0,
+              "factor": 1.01,
+              "percent": 1.0,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "MARCH_SPEED",
+              "label": "march_speed",
+              "unit_group": null,
+              "flat": 0,
+              "factor": 1.015,
+              "percent": 1.5,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        }
+      },
+      "11": {
+        "id": 11,
+        "name": "Invented Epic",
+        "levels": {
+          "1": [
+            {
+              "stat": "UNIT_POWER_EPIC_MONSTERS",
+              "label": "unit_power_epic_monsters",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.01,
+              "percent": 1,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "UNIT_POWER_EPIC_MONSTERS",
+              "label": "unit_power_epic_monsters",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.02,
+              "percent": 2,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "UNIT_POWER_EPIC_MONSTERS",
+              "label": "unit_power_epic_monsters",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.03,
+              "percent": 3,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        }
       }
     },
-    "3": {
-      "name": "Invented Captain",
-      "levels": {
-        "1": [15300]
-      }
+    "unit_groups": {
+      "g1": [1, 2, 9],
+      "g2": [21, 30],
+      "g3": [71, 72, 73],
+      "g4": [5, 6],
+      "g5": [88, 89]
     }
   }
 }

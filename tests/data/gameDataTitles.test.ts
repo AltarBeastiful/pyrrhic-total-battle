@@ -178,9 +178,9 @@ describe('the fetch of titles', () => {
     expect(version.schemas).toEqual({
       customizations: 3,
       equipment: 2,
-      heroes: 1,
+      heroes: 2,
       heroes_artifacts: 1,
-      talents: 1,
+      talents: 2,
       titles: 2,
     });
   });
@@ -236,6 +236,10 @@ describe('the fetch of titles', () => {
       await writeFile(
         path.join(dir, 'titles.json'),
         await readFile(path.join(tables, 'titles.json'), 'utf8'),
+      );
+      await writeFile(
+        path.join(dir, 'orders.json'),
+        await readFile(path.join(tables, 'orders.json'), 'utf8'),
       );
       const previous = JSON.parse(await readFile(path.join(dir, 'titles.json'), 'utf8')) as TitleRecord[];
       await writeGameData(

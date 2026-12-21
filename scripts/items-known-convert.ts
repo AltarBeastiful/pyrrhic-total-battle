@@ -2,11 +2,12 @@
  * What the hosted data knows that no table holds, so that the import can tell a quiet line or a gap from an id the
  * data does not know (`itemsKnown.json`): artifacts and equipment pieces with no row, and captains with no effect.
  * With no army stat such a line is quiet and says what it gives; with one it is a gap, on a unit list the app has no
- * scope for, with the member count(s). A captain is listed only when the data shows every level empty: the hosted
- * data does not say what a captain's effect ids give, so any other captain stays unknown.
+ * scope for, with the member count(s). A captain is listed only when the data shows every level empty; one with an
+ * effect is a row of `captains.json` (`captains-from-heroes.ts`) or, when it could not be placed, stays unknown.
  */
 import type { ItemsKnown } from '../src/data/types.ts';
 
+import type { HeroesV2 } from './captains-from-heroes.ts';
 import type { GameDataset } from './data-fetch.ts';
 
 const ARMY_STATS = new Set(['UNIT_POWER', 'UNIT_HEALTH', 'UNIT_CRIT', 'UNIT_DOUBLE_TURN_PROBABILITY']);
@@ -21,10 +22,8 @@ export interface ArtifactsDataset {
     }[];
   };
 }
-/** The `heroes` dataset: each level's effect ids. */
-export interface HeroesDataset {
-  data: Record<string, { name: string | null; levels: Record<string, number[]> }>;
-}
+/** The `heroes` dataset, schema 2: each level's effect lines, empty when the level gives nothing. */
+export type HeroesDataset = HeroesV2;
 
 interface Effects {
   stats: string[];
@@ -79,9 +78,9 @@ export function convertItemsKnown(input: {
     pieces.set(group, entry);
   }
 
-  const captains = Object.entries(input.heroes.data)
-    .filter(([, hero]) => Object.values(hero.levels).every((effects) => effects.length === 0))
-    .map(([id]) => Number(id))
+  const captains = Object.values(input.heroes.data.items)
+    .filter((hero) => Object.values(hero.levels).every((effects) => effects.length === 0))
+    .map((hero) => hero.id)
     .sort((a, b) => a - b);
 
   return {

@@ -21,7 +21,7 @@ import { hallOfFameAgainstPlayers } from '@/state/derive';
 import type { BattleSetup, BuiltinPermanentSource, Profile } from '@/state/schema';
 
 import { chipValue, describeContribution, rowLines, rowValue } from './labels';
-import { artifactWorth, captainEntryFor, captainWorth, hasStackEffect } from './rows';
+import { artifactWorth, captainAgainstWorth, captainEntryFor, captainWorth, hasStackEffect } from './rows';
 
 /** The highest stored star step a captain's table carries: 0 is the game's one star (no bonus), 6 its seven. */
 export const MAX_CAPTAIN_STAR = 6;
@@ -243,8 +243,15 @@ export function captainBonusLines(captainId: string, level: number, star: number
   if (record === undefined) return [];
   const fromLevel = rowLines(captainWorth(record, { id: '', captainId, level, star: 0 }));
   const fromStars = rowLines(captainWorth(record, { id: '', captainId, level: 0, star }));
+  // What only the Prime Arena counts is told on its own lines, whatever the march (the Hall of Fame chip does so).
+  const against = (entry: { level: number; star: number }) =>
+    rowLines(captainAgainstWorth(record, { id: '', captainId, ...entry })).map(
+      (line) => `${line}, Prime Arena against players`,
+    );
   return [
     ...fromLevel.map((line) => `Level ${String(level)}: ${line}`),
+    ...against({ level, star: 0 }).map((line) => `Level ${String(level)}: ${line}`),
     ...fromStars.map((line) => `${String(star + 1)} stars: ${line}`),
+    ...against({ level: 0, star }).map((line) => `${String(star + 1)} stars: ${line}`),
   ];
 }

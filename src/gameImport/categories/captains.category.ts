@@ -38,7 +38,15 @@ function figuresOf(entries: Pick<Entry, 'captainId' | 'level' | 'star'>[]): Figu
 }
 
 const rankOf = (entry: Entry): Rank => ({ level: entry.level, star: `★${String(entry.star + 1)}` });
-const nameOf = (entry: Entry): string => table.find((r) => r.id === entry.captainId)?.name ?? entry.captainId;
+/** A captain as the change list names it: what it gives against other players is said, and is in no figure. */
+function nameOf(entry: Entry): string {
+  const record = table.find((r) => r.id === entry.captainId);
+  if (record === undefined) return entry.captainId;
+  const against = record.againstPlayers;
+  if (against === undefined) return record.name;
+  const stats = [against.health && 'health', against.strength && 'strength'].filter(Boolean);
+  return `${record.name} · ${stats.join(' and ')} against other players`;
+}
 
 /** The account's captains in their new order, then the ones that leave. */
 function itemsOf(before: readonly Entry[], after: readonly Entry[]) {

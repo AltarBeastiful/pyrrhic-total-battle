@@ -17,8 +17,8 @@
     },
     "heroes": {
       "url": "/api/gamedata/datasets/heroes/latest.json",
-      "schema_version": 1,
-      "schema": "/api/gamedata/schemas/heroes/1.json",
+      "schema_version": 2,
+      "schema": "/api/gamedata/schemas/heroes/2.json",
       "rows": 1
     },
     "titles": {
@@ -29,8 +29,8 @@
     },
     "talents": {
       "url": "/api/gamedata/datasets/talents/latest.json",
-      "schema_version": 1,
-      "schema": "/api/gamedata/schemas/talents/1.json",
+      "schema_version": 2,
+      "schema": "/api/gamedata/schemas/talents/2.json",
       "rows": 3
     },
     "heroes_artifacts": {

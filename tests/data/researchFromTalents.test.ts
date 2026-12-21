@@ -44,7 +44,7 @@ const coeff = (
   C,
 });
 const tech = (id: number, name: string, ...levels: Coeff[][]) => techWith(id, name, levels, []);
-const techWith = (id: number, name: string, levels: Coeff[][], effectIds: number[]) => ({
+const techWith = (id: number, name: string | null, levels: Coeff[][], effectIds: number[]) => ({
   id,
   name,
   maxLevel: levels.length,
@@ -66,7 +66,7 @@ const branch = (
 });
 const dataset = (...branches: ReturnType<typeof branch>[]): TalentsDataset => ({
   dataset: 'talents',
-  schema_version: 1,
+  schema_version: 2,
   game_data: 'f'.repeat(64),
   data: { branches },
 });
@@ -478,3 +478,50 @@ describe.skipIf(HOSTED === undefined || !existsSync(HOSTED))(
     });
   },
 );
+
+describe('schema 2: nameless and leftover techs', () => {
+  const nameless = (id: number, texts: string[]) => ({
+    ...tech(id, 'unused', [coeff('UNIT_POWER', unitsOf('melee'), 10050)]),
+    name: null,
+    description: null,
+    nameUnshown: true,
+    levels: [
+      {
+        level: 1,
+        effectId: id * 100,
+        props: texts.map((text) => ({ text, value: '+0,5%' })),
+        effect: { id: id * 100, coeffs: [coeff('UNIT_POWER', unitsOf('melee'), 10050)] },
+      },
+    ],
+  });
+
+  it('names a tech the game leaves nameless by the first line it shows, and keeps the figure', () => {
+    const { rows } = build(branch(10, [nameless(800, ['Army strength', 'Authority'])], null));
+    expect(rows).toEqual([
+      {
+        id: 800,
+        name: 'Army strength',
+        tree: 'Hall of Fame',
+        group: 'hallOfFame',
+        levels: [{ effectId: 80000, strength: { melee: 0.5 } }],
+      },
+    ]);
+  });
+
+  it('stops on a nameless tech that shows no line to name it by', () => {
+    expect(() => build(branch(10, [nameless(800, [])], null))).toThrow(/800.*no name/);
+  });
+
+  it('files a leftover tech with no effect among the quiet ones, and still reads one that has a figure', () => {
+    const left = (id: number, coeffs: Coeff[]) => ({
+      ...tech(id, 'Old', coeffs),
+      description: '(!!!)Irrelevant(!!!)',
+      leftover: true,
+    });
+    const { rows, known } = build(
+      branch(6, [left(704, []), left(705, [coeff('UNIT_POWER', unitsOf('melee'), 10050)])]),
+    );
+    expect(known.quiet).toEqual([704]);
+    expect(rows.map((row) => row.id)).toEqual([705]);
+  });
+});

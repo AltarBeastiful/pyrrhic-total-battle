@@ -76,6 +76,19 @@ test('equal levels are settled by the bonus points that count in the Arena, then
   expect(saved()).toEqual(['e-skadi', 'e-aydae', 'e-bernard', 'e-ramses-ii', 'e-amanitore']);
 });
 
+test('what a captain gives against players counts for her in the Arena, and a captain with no star bonus is not hidden', () => {
+  // At level 10: Artemisia 10 + 10 against players = 20 (Arena only, army-wide, read by every unit); Attila 14 + 14 = 28
+  // on guardsmen; Joan of Arc 15 (health against players); Aurora nothing.
+  own([
+    ['aurora', 10],
+    ['joan-of-arc', 10],
+    ['artemisia', 10],
+    ['attila', 10],
+  ]);
+  open();
+  expect(saved()).toEqual(['e-attila', 'e-artemisia', 'e-joan-of-arc', 'e-aurora']);
+});
+
 test('the stars count in a tie, and a higher level beats any number of points', () => {
   // Alexander at level 10 and three stars: 10 + 20 from the level, 40 + 40 from the stars = 110, over Skadi's 40.
   // Aurora has no bonus at all and still leads on her level.

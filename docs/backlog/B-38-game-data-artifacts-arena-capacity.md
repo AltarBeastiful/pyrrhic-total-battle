@@ -137,7 +137,7 @@ Artifact values come from the game's own data: the player sets only level and st
 ## Out of Scope
 
 - Any change in `tb-analyze`.
-- The six captains the app lacks (Attila, Artemisia, Boudica, Hannibal Barca, Montezuma, Joan of Arc), until the export carries their names, bonuses and star bonuses.
+- The six captains the app lacks (Attila, Artemisia, Boudica, Hannibal Barca, Montezuma, Joan of Arc), until the export carries their names, bonuses and star bonuses. *(2026-12-21: added from the hosted `heroes` dataset, level bonuses only; the star bonuses are still not in any data, see `src/data/CHANGELOG.md`.)*
 - Replacing captain progressions with extracted ones.
 - Artifacts other than the sixteen.
 - Using captain or hero capacities in the march calculator; using authority anywhere; showing hero capacities.

@@ -83,8 +83,17 @@ interface Coeff {
 }
 interface Tech {
   id: number;
-  name: string;
-  levels: { level: number; effectId: number; effect: { coeffs: Coeff[] } }[];
+  /** Null for a tech the game never shows by name (the Hall of Fame's, since schema 2). */
+  name: string | null;
+  /** Schema 2: the game's own note that a tech is a leftover of an older design; one with no effect is quiet. */
+  leftover?: boolean;
+  levels: {
+    level: number;
+    effectId: number;
+    /** What the game shows for the level: the first line names a tech that has no name. */
+    props?: { text: string }[];
+    effect: { coeffs: Coeff[] };
+  }[];
 }
 interface Branch {
   id: number;
@@ -125,8 +134,11 @@ export type ScopeTable = Record<string, BonusKey>;
 /** The identity of a unit list: its member ids, sorted, without repeats. */
 const memberKey = (units: readonly number[]): string => [...new Set(units)].sort((a, b) => a - b).join(',');
 
+/** The tech's name, or the first line the game shows for its first level when it has none. */
+const nameOf = (tech: Tech): string | undefined => tech.name ?? tech.levels[0]?.props?.[0]?.text;
+
 function fail(tech: Tech, why: string): never {
-  throw new Error(`research ${tech.id} (${tech.name}): ${why}`);
+  throw new Error(`research ${tech.id} (${nameOf(tech) ?? 'no name'}): ${why}`);
 }
 
 const unitsOf = (coeff: Coeff): number[] => coeff.affectedIds ?? [];
@@ -150,7 +162,7 @@ function convertLevel(
     if (key === undefined) {
       unplaced.set(`${typeName}:${ids.length}`, {
         id: tech.id,
-        name: tech.name,
+        name: nameOf(tech) ?? '',
         stat: typeName,
         units: ids.length,
       });
@@ -234,7 +246,7 @@ export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): Res
         level.effect.coeffs.filter(({ typeName }) => typeName !== null && ARMY_STATS.has(typeName)),
       );
 
-      if (branch.id === CLAN_FORT_BRANCH && tech.name.includes('%level%')) {
+      if (branch.id === CLAN_FORT_BRANCH && tech.name?.includes('%level%') === true) {
         const repeat = fortLevels.get(tech.name) ?? 0;
         fortLevels.set(tech.name, repeat + 1);
         known.clanFort.push({ id: tech.id, level: FIRST_FORT_LEVEL + repeat });
@@ -279,7 +291,9 @@ export function convertTalents(dataset: TalentsDataset, scopes: ScopeTable): Res
         label(branch, tech);
         continue;
       }
-      rows.push({ id: tech.id, name: tech.name, ...place, levels });
+      const name = nameOf(tech);
+      if (name === undefined) fail(tech, 'has no name and no line to name it by');
+      rows.push({ id: tech.id, name, ...place, levels });
     }
   }
 

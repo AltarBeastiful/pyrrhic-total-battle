@@ -1,6 +1,6 @@
 /**
  * `pnpm data:fetch` (B-76, ADR-0010): rebuilds `equipment.json`, `customizations.json`, `research.json` and
- * `researchKnown.json` (B-95, `research-from-talents.ts`) from the crypts server's game-data datasets, and records the build and hash it read in `version.json`. This is the only place the app's
+ * `researchKnown.json` (B-95, `research-from-talents.ts`) and the captains the app lacks (`captains-from-heroes.ts`) from the crypts server's game-data datasets, and records the build and hash it read in `version.json`. This is the only place the app's
  * tooling talks to the server, it only sends GET requests to the public game-data endpoints, and neither the tests
  * nor CI ever run it: the snapshot is committed.
  *
@@ -16,10 +16,12 @@ import path from 'node:path';
 import { SCOPE_UNITS } from './game-unit-lists.ts';
 import { canonicalText, TABLES_DIR } from './data-tables.ts';
 import { convertTitles, type ConvertedTitles } from './titles-convert.ts';
+import { convertCaptains, type UnplacedCaptain } from './captains-from-heroes.ts';
 import { convertItemsKnown, type ArtifactsDataset, type HeroesDataset } from './items-known-convert.ts';
 import { convertTalents, type ResearchBuild, type TalentsDataset } from './research-from-talents.ts';
 import type {
   BonusKey,
+  CaptainRecord,
   CustomizationRecord,
   CustomizationKind,
   DataVersion,
@@ -42,9 +44,9 @@ export const GAME_DATA_BASE = 'https://crypts.92.5.91.253.sslip.io/api/gamedata'
 export const KNOWN_SCHEMAS: Readonly<Record<string, number>> = {
   customizations: 3,
   equipment: 2,
-  heroes: 1,
+  heroes: 2,
   heroes_artifacts: 1,
-  talents: 1,
+  talents: 2,
   titles: 2,
 };
 
@@ -240,6 +242,9 @@ export interface FetchedGameData {
   research: ResearchRecord[];
   researchKnown: ResearchKnown;
   itemsKnown: ItemsKnown;
+  /** Every captain of the table, those the hosted `heroes` dataset adds included (`captains-from-heroes.ts`). */
+  captains: CaptainRecord[];
+  captainReport: { added: string[]; unplaced: UnplacedCaptain[] };
   researchReport: Pick<ResearchBuild, 'unplaced' | 'dropped'>;
   version: GameDataVersion;
   unmapped: { equipment: Unmapped[]; customizations: Unmapped[]; titles: Unmapped[] };
@@ -260,6 +265,8 @@ export async function fetchGameData(options: {
   scopes?: ScopeTable;
   /** The committed titles table: its hand-entered ids become aliases of the game ids. */
   previousTitles?: readonly TitleRecord[];
+  /** The committed captains table: its rows are kept as they are, the hosted captains it lacks are added. */
+  previousCaptains?: readonly CaptainRecord[];
   /** The artifact table's names: the artifacts the data knows besides them go to `itemsKnown.json`. */
   artifactNames?: readonly string[];
 }): Promise<FetchedGameData> {
@@ -289,15 +296,20 @@ export async function fetchGameData(options: {
     (await read('talents')) as unknown as TalentsDataset,
     options.scopes ?? SCOPES,
   );
+  const artifacts = (await read('heroes_artifacts')) as unknown as ArtifactsDataset;
+  const heroes = (await read('heroes')) as unknown as HeroesDataset;
+  const captains = convertCaptains(heroes, options.previousCaptains ?? [], options.scopes ?? SCOPES);
   const itemsKnown = convertItemsKnown({
-    artifacts: (await read('heroes_artifacts')) as unknown as ArtifactsDataset,
-    heroes: (await read('heroes')) as unknown as HeroesDataset,
+    artifacts,
+    heroes,
     equipment: equipmentData,
     artifactNames: options.artifactNames ?? [],
     equipmentIds: new Set(equipment.rows.map((row) => row.id)),
   });
   return {
     itemsKnown,
+    captains: captains.rows,
+    captainReport: { added: captains.added, unplaced: captains.unplaced },
     equipment: equipment.rows,
     customizations: customizations.rows,
     titles: titles.rows,
@@ -332,6 +344,18 @@ export async function writeGameData(data: FetchedGameData, dir: string = TABLES_
     await canonicalText('research.json', data.research as never),
   );
   await writeFile(
+    path.join(dir, 'captains.json'),
+    await canonicalText('captains.json', data.captains as never),
+  );
+  // A captain the table gains stands last in the picker order, once; the order of the others is the owner's.
+  const ordersPath = path.join(dir, 'orders.json');
+  const orders = JSON.parse(await readFile(ordersPath, 'utf8')) as { captains: string[] };
+  const missing = data.captains.map((captain) => captain.id).filter((id) => !orders.captains.includes(id));
+  await writeFile(
+    ordersPath,
+    await canonicalText('orders.json', { ...orders, captains: [...orders.captains, ...missing] } as never),
+  );
+  await writeFile(
     path.join(dir, 'itemsKnown.json'),
     await canonicalText('itemsKnown.json', data.itemsKnown as never),
   );
@@ -352,8 +376,12 @@ async function main() {
   const artifacts = JSON.parse(await readFile(path.join(TABLES_DIR, 'artifacts.json'), 'utf8')) as {
     name: string;
   }[];
+  const previousCaptains = JSON.parse(
+    await readFile(path.join(TABLES_DIR, 'captains.json'), 'utf8'),
+  ) as CaptainRecord[];
   const data = await fetchGameData({
     previousTitles,
+    previousCaptains,
     artifactNames: artifacts.map((artifact) => artifact.name),
     get: async (url) => {
       const response = await fetch(url, { method: 'GET' });
@@ -368,6 +396,11 @@ async function main() {
   console.warn(
     `research.json: ${data.research.length} techs, researchKnown.json: ${data.researchKnown.quiet.length} quiet, ${data.researchKnown.noScope.length} with no scope, ${data.researchKnown.elsewhere.length} elsewhere, ${data.researchKnown.clanFort.length} clan fort`,
   );
+  console.warn(
+    `captains.json: ${data.captains.length} captains, ${data.captainReport.added.length} added${data.captainReport.added.length === 0 ? '' : ` (${data.captainReport.added.join(', ')})`}`,
+  );
+  for (const row of data.captainReport.unplaced)
+    console.warn(`captains: ${row.name} (hero ${row.id}) left out: ${row.why}`);
   for (const row of data.researchReport.unplaced)
     console.warn(
       `research: ${row.stat} of tech ${row.id} (${row.name}) is on a unit list of ${row.units} unit(s) with no scope key`,

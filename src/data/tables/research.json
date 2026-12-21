@@ -1,7 +1,7 @@
 [
   {
     "id": 800,
-    "name": "Ranged units' strength I",
+    "name": "Army strength",
     "tree": "Hall of Fame",
     "group": "hallOfFame",
     "levels": [
@@ -1989,7 +1989,7 @@
   },
   {
     "id": 801,
-    "name": "Mounted units' strength I",
+    "name": "Army health",
     "tree": "Hall of Fame",
     "group": "hallOfFame",
     "levels": [

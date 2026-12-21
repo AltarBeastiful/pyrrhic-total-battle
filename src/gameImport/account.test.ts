@@ -53,6 +53,46 @@ describe('captains', () => {
     });
   });
 
+  describe('the captains the hosted data added', () => {
+    const six: InventedAccount = {
+      captains: [
+        { id: 32, name: 'Artemisia', level: 10, stars: 7 },
+        { id: 33, name: 'Attila', level: 10, stars: 7 },
+        { id: 34, name: 'Boudica', level: 10, stars: 1 },
+        { id: 35, name: 'Hannibal Barca', level: 10, stars: 1 },
+        { id: 36, name: 'Montezuma', level: 10, stars: 1 },
+        { id: 37, name: 'Joan of Arc', level: 10, stars: 1 },
+      ],
+    };
+
+    test('are placed by name, none listed unknown, none quiet', () => {
+      const { plan, after } = run(six, saved);
+      expect(plan.notApplied).toEqual([]);
+      expect(plan.quiet ?? []).toEqual([]);
+      expect(after.sources.captains.map((c) => c.captainId)).toEqual([
+        'artemisia',
+        'attila',
+        'boudica',
+        'hannibal-barca',
+        'montezuma',
+        'joan-of-arc',
+      ]);
+    });
+
+    test('add their battle figures to the change, level only, and say what is against players in the item name', () => {
+      const { plan } = run(six, saved);
+      const change = plan.changes.find((c) => c.id === 'captains')!;
+      // Attila 1.4 × 10 guardsmen; Boudica 2 × 10 specialists; Hannibal 0.7 × 10 army; Montezuma 2 × 10 monsters.
+      expect(change.next).toEqual({
+        strength: { guardsmen: 14, specialist: 20, army: 7, monster: 20 },
+        health: { guardsmen: 14, specialist: 20, army: 7, monster: 20 },
+      });
+      const names = change.items.map((item) => item.name);
+      expect(names).toContain('Artemisia · health and strength against other players');
+      expect(names).toContain('Joan of Arc · health against other players');
+    });
+  });
+
   test('a captain the profile lacks leaves the list; a kept captain keeps its entry id and the selection', () => {
     saved = {
       ...saved,

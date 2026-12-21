@@ -71,9 +71,9 @@ must hold a rank first, `levelGate` the hero level the first rank needs.
 
 Built, not hand-edited: `pnpm data:fetch` reads the public game-data index
 (`https://crypts.92.5.91.253.sslip.io/api/gamedata/latest.json`, GET only) and six datasets: `equipment` (schema 2),
-`customizations` (schema 3), `titles` (schema 2), `talents` (schema 1, the research and clan trees),
-`heroes_artifacts` (schema 1) and `heroes` (schema 1). It rewrites
-`equipment.json`, `customizations.json`, `titles.json`, `research.json`, `researchKnown.json` and `itemsKnown.json`, the same bytes on a
+`customizations` (schema 3), `titles` (schema 2), `talents` (schema 2, the research and clan trees),
+`heroes_artifacts` (schema 1) and `heroes` (schema 2). It rewrites
+`equipment.json`, `customizations.json`, `titles.json`, `research.json`, `researchKnown.json`, `itemsKnown.json`, and `captains.json` and `orders.json` (the captains the hosted data adds, see below), the same bytes on a
 second run. It records the server's `build` and `game_data` hash, and the schema version of each dataset, in
 `version.json` (`gameData`); every table the app reads from the server comes from that one build, and datasets from
 different hashes are refused, so two builds never mix. The snapshot is
@@ -103,6 +103,18 @@ To refresh, run `pnpm data:fetch`, then `pnpm data:check` and the tests, and com
   303) are not rows. The older row with no server match is flagged in the fetch output, never dropped silently. The
   server states the Dog and Punching Bag health penalty as -1 % where their text says -10 %; the table follows the
   server.
+- `captains.json`: the rows already in the table are kept exactly as they are (hand-entered, with their star ladders);
+  `pnpm data:fetch` adds a row for every captain the hosted `heroes` dataset names and the table lacks, and lists it last
+  in `orders.json`. The rate (`perLevel`) is the game's percent at level 1, accepted only when every listed level is
+  that rate times the level; the scope is the unit list read by its member ids, or the key the table already gives the
+  same list through a captain it has (the monsters' list). `UNIT_POWER_PVP` and `UNIT_HEALTH_PVP` go to
+  `againstPlayers` (Prime Arena only); a stat with no place (`UNIT_POWER_EPIC_MONSTERS`...), a condition, a list with no
+  key or a curve that is not a straight line leaves the captain out, named in the fetch output. **The dataset holds no
+  star bonus**: an added captain has seven zeros and a `note` that says only the level counts. A captain with no army
+  effect is listed by name, like Aurora.
+- Schema 2 of `talents`: a tech can have no `name` (`nameUnshown`, the Hall of Fame's four); the research row is named
+  by the first line the game shows for its first level. A tech with `leftover: true` (its description starts with
+  "(!!!)") is a leftover of an older design: with no army figure it is a known quiet id, as any other tech with none.
 - Group ids (`unit_groups` keys) are build-specific: a new build renumbers them, so lists are matched by member ids and the census names them by class from their members. Since the 2026-12-19 schemas every effect line also carries `c` (the raw coefficient, 0 when none); the converters read no value from it yet.
 - `pnpm data:check` validates the shape and warns when the schema versions in `version.json` differ from what the
   script knows. A dataset on another schema stops `data:fetch` before it writes anything.
@@ -115,7 +127,7 @@ Read-only. `pnpm data:census [equipment dataset path] [equipment export path]` l
 converter drops: its member count, whether it is a union of known scopes, the intersection of known scopes (a class
 with no scope of its own, such as ranged guardsmen) or neither, the pieces and stats it carries and, when an equipment
 export is given, which dropped pieces the account holds (ids and names only). It writes one table under
-`docs/research/` (`equipment-scope-census-<build>.md`; the committed one is for the pinned build c5d9eba7334a: 8 lists, 624 pieces: ranged, melee and mounted guardsmen and melee specialists, 96 pieces each; engines 48, the union-of-listed-units group 48, flame units 96, frozen melee 48) and refuses to write inside `src/data/`. It changes no app table
+`docs/research/` (`equipment-scope-census-<build>.md`; the committed one is for build c5d9eba7334a, whose equipment the pinned build dc490b2d0d20 leaves unchanged: 8 lists, 624 pieces: ranged, melee and mounted guardsmen and melee specialists, 96 pieces each; engines 48, the union-of-listed-units group 48, flame units 96, frozen melee 48) and refuses to write inside `src/data/`. It changes no app table
 and no engine behaviour; it informs the decision on whether the engine should learn intersections.
 
 ### Known lines with no row (`itemsKnown.json`)

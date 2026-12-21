@@ -197,6 +197,9 @@ export const captainSchema = z.strictObject({
   health: progressionSchema.optional(),
   strength: progressionSchema.optional(),
   special: specialProgressionSchema.optional(),
+  againstPlayers: z
+    .strictObject({ health: progressionSchema.optional(), strength: progressionSchema.optional() })
+    .optional(),
   onlyOn: z.enum(MARCH_TYPES).optional(),
   note: z.string().min(1).optional(),
 }) satisfies z.ZodType<Loose<CaptainRecord>>;

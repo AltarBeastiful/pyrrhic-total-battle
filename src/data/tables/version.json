@@ -3,14 +3,14 @@
   "verifiedOn": "2026-09-12",
   "notes": "Tables v2. Unit, captain, equipment, title, hero and temple values read on 2026-09-12; still to be re-read on the in-game screens. The artifact table is built from the game export (2026-11-27). VIP bonuses read by the owner from the VIP screen.",
   "gameData": {
-    "build": "2026-12-18-c5d9eba7334a",
-    "hash": "c5d9eba7334a430df6fb1a715137404cbd92e6b73efef84151d5e532a4271819",
+    "build": "2026-12-21-dc490b2d0d20",
+    "hash": "dc490b2d0d207ff967feceafc772960361c4a72c6ede2d9317e8ee0db137bee8",
     "schemas": {
       "customizations": 3,
       "equipment": 2,
-      "heroes": 1,
+      "heroes": 2,
       "heroes_artifacts": 1,
-      "talents": 1,
+      "talents": 2,
       "titles": 2
     }
   }

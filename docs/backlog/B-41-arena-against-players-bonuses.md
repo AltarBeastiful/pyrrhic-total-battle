@@ -38,3 +38,10 @@ top of the army figure, read from the typed or imported total. The form says it 
 ## Blocked by
 
 - [[B-39-artifact-values-from-game]]
+
+## Captains (2026-12-21)
+
+Artemisia (strength and health) and Joan of Arc (health) give army figures against other players: `againstPlayers` on the
+captain, counted in Prime Arena only and added to what the captain gives everywhere; the Arena's captain ranking counts
+them. The import names them as "· health and strength against other players" and keeps them out of its figures, as it
+does for titles. The data gives no star bonus for any of the six new captains: only their level counts, and their note says so.

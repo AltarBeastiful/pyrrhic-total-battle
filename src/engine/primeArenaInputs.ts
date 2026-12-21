@@ -167,7 +167,13 @@ type OwnedCaptain = Profile['sources']['captains'][number];
 function arenaPoints(record: CaptainRecord, { level, star }: OwnedCaptain, read: Set<BonusKey>): number {
   if (!captainCounts(record, 'arena')) return 0;
   let points = 0;
-  for (const progression of [record.health, record.strength]) {
+  // What the captain gives against players counts here, and only here.
+  for (const progression of [
+    record.health,
+    record.strength,
+    record.againstPlayers?.health,
+    record.againstPlayers?.strength,
+  ]) {
     if (progression !== undefined && read.has(progression.key)) {
       points += captainValue(progression, level, star);
     }

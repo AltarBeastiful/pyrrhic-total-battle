@@ -31,6 +31,50 @@ function fixture(): { profile: Profile; setup: BattleSetup } {
 const sourceById = (sources: ReturnType<typeof resolveSources>, id: string) =>
   sources.find((source) => source.id === id);
 
+describe('resolveSources — the captains added from the hosted data', () => {
+  const field = (captainId: string, level: number, marchType: SetupMarchType) => {
+    const { profile, setup } = fixture();
+    profile.sources.captains = [{ id: 'c1', captainId, level, star: 6 }];
+    setup.active.captains = ['c1'];
+    setup.marchType = marchType;
+    return sourceById(resolveSources(profile, setup), `captain:${captainId}`);
+  };
+
+  it("counts Attila's guardsmen strength and health on every march, level only: the data has no star bonus", () => {
+    for (const marchType of ['unspecified', 'solo', 'group', 'epic', 'arena'] as const) {
+      const attila = field('attila', 100, marchType);
+      expect(attila?.strength, marchType).toEqual({ guardsmen: 140 });
+      expect(attila?.health, marchType).toEqual({ guardsmen: 140 });
+    }
+  });
+
+  it('counts Artemisia against players in the Prime Arena only', () => {
+    const arena = field('artemisia', 600, 'arena');
+    expect(arena?.strength).toEqual({ army: 600 });
+    expect(arena?.health).toEqual({ army: 600 });
+    for (const marchType of ['unspecified', 'solo', 'group', 'epic'] as const) {
+      const other = field('artemisia', 600, marchType);
+      expect(other?.strength ?? {}, marchType).toEqual({});
+      expect(other?.health ?? {}, marchType).toEqual({});
+    }
+  });
+
+  it("gives Joan of Arc's health against players alone, in the Arena", () => {
+    const arena = field('joan-of-arc', 100, 'arena');
+    expect(arena?.health).toEqual({ army: 150 });
+    expect(arena?.strength ?? {}).toEqual({});
+    expect(field('joan-of-arc', 100, 'solo')?.health ?? {}).toEqual({});
+  });
+
+  it('says the star bonus is missing while one of them is on the march, and not before', () => {
+    const { profile, setup } = fixture();
+    profile.sources.captains = [{ id: 'c1', captainId: 'boudica', level: 1, star: 0 }];
+    expect(sourceCaveats(profile, setup)).toEqual([]);
+    setup.active.captains = ['c1'];
+    expect(sourceCaveats(profile, setup)).toEqual([expect.stringMatching(/^Boudica: .*star/i)]);
+  });
+});
+
 describe('resolveSources — captains', () => {
   it('applies level × perLevel + stars[star] on the captain key', () => {
     const { profile, setup } = fixture();

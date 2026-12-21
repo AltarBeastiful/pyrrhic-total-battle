@@ -193,7 +193,7 @@ describe('the fetch', () => {
       { name: 'Invented Pickaxe', gives: ['MAP_MINING_SPEED', 'UNIT_LOAD_CAPACITY'] },
       { name: 'Invented Scout Knife', units: [14] },
     ]);
-    // Only the hero with every level empty: a captain with effect ids is not known to carry nothing.
+    // Only the hero with every level empty: a captain with an effect is a row (or left out and named), not quiet.
     expect(itemsKnown.captains).toEqual([1]);
     expect(validateTable('itemsKnown.json', itemsKnown)).toEqual([]);
   });
@@ -203,7 +203,7 @@ describe('the fetch', () => {
     expect(version).toEqual({
       build: '2026-01-01-ffffffffffff',
       hash: 'f'.repeat(64),
-      schemas: { customizations: 3, equipment: 2, heroes: 1, heroes_artifacts: 1, talents: 1, titles: 2 },
+      schemas: { customizations: 3, equipment: 2, heroes: 2, heroes_artifacts: 1, talents: 2, titles: 2 },
     });
   });
 
@@ -222,6 +222,14 @@ describe('the fetch', () => {
     const data = await fetchGameData({ base: BASE, get, scopes: SCOPES });
     expect(data.research).toEqual([
       {
+        // A tech the game never names (schema 2) is named by the first line it shows.
+        id: 800,
+        name: 'Army strength',
+        tree: 'Hall of Fame',
+        group: 'hallOfFame',
+        levels: [{ effectId: 8000, strength: { guardsmen: 0.5 } }],
+      },
+      {
         id: 1701,
         name: 'Invented guardsmen strength',
         tree: 'Army modernization',
@@ -230,17 +238,69 @@ describe('the fetch', () => {
       },
     ]);
     expect(data.researchKnown).toEqual({
-      quiet: [802, 6000],
+      quiet: [802, 1710, 6000],
       noScope: [{ id: 1706, units: [3] }],
       elsewhere: [],
       clanFort: [],
       labels: [
-        { tree: 'Army modernization', ids: [1706] },
+        { tree: 'Army modernization', ids: [1706, 1710] },
         { tree: 'Hall of Fame', gives: ['BUILDING_UPGRADE_SPEED', 'HERO_LEADERSHIP'], ids: [802] },
         { tree: 'Monsters I', ids: [6000] },
       ],
     });
     expect(data.researchReport.dropped).toEqual({ BUILDING_UPGRADE_SPEED: 1, HERO_LEADERSHIP: 1 });
+  });
+
+  it('refuses the old heroes schema, and a hash that differs from the index', async () => {
+    const changed =
+      (change: (answer: Record<string, unknown>) => Record<string, unknown>): typeof get =>
+      async (url) => {
+        const answer = (await get(url)) as Record<string, unknown>;
+        return url.endsWith('/datasets/heroes/latest.json') ? change(answer) : answer;
+      };
+    await expect(
+      fetchGameData({
+        base: BASE,
+        get: changed((answer) => ({ ...answer, schema_version: 1 })),
+        scopes: SCOPES,
+      }),
+    ).rejects.toThrow(/heroes.*schema 1.*knows 2/s);
+    await expect(
+      fetchGameData({
+        base: BASE,
+        get: changed((answer) => ({ ...answer, game_data: 'e'.repeat(64) })),
+        scopes: SCOPES,
+      }),
+    ).rejects.toThrow(/heroes.*another game-data hash/);
+  });
+
+  it('adds the captains the table lacks to captains.json and to the picker order, and names the ones left out', async () => {
+    const data = await fetchGameData({
+      base: BASE,
+      get,
+      scopes: SCOPES,
+      previousCaptains: [
+        {
+          id: 'known-captain',
+          name: 'Known Captain',
+          strength: { key: 'monster', perLevel: 1, stars: [0, 0, 0, 0, 0, 0, 0] },
+        },
+      ],
+    });
+    expect(data.captains.map((captain) => captain.id)).toEqual([
+      'invented-captain',
+      'invented-monster',
+      'invented-newcomer',
+      'invented-pvp',
+      'invented-utility',
+      'known-captain',
+    ]);
+    expect(data.captainReport.unplaced.map((one) => one.name)).toEqual([
+      'Invented Odd',
+      'Invented Bend',
+      'Invented Epic',
+    ]);
+    expect(validateTable('captains.json', data.captains)).toEqual([]);
   });
 
   it('refuses the old customizations schema', async () => {
@@ -284,10 +344,10 @@ describe('the fetch', () => {
     await expect(
       fetchGameData({
         base: BASE,
-        get: changed((answer) => ({ ...answer, schema_version: 2 })),
+        get: changed((answer) => ({ ...answer, schema_version: 1 })),
         scopes: SCOPES,
       }),
-    ).rejects.toThrow(/talents.*schema 2.*knows 1/s);
+    ).rejects.toThrow(/talents.*schema 1.*knows 2/s);
     await expect(
       fetchGameData({
         base: BASE,
@@ -320,11 +380,24 @@ describe('the fetch', () => {
         path.join(dir, 'version.json'),
         await readFile(path.join(import.meta.dirname, '../../src/data/tables/version.json'), 'utf8'),
       );
-      await writeGameData(await fetchGameData({ base: BASE, get, scopes: SCOPES }), dir);
+      await writeFile(
+        path.join(dir, 'orders.json'),
+        await readFile(path.join(import.meta.dirname, '../../src/data/tables/orders.json'), 'utf8'),
+      );
+      await writeGameData(
+        await fetchGameData({ base: BASE, get, scopes: SCOPES, previousCaptains: [] }),
+        dir,
+      );
       return Promise.all(
-        ['equipment.json', 'customizations.json', 'research.json', 'researchKnown.json', 'version.json'].map(
-          (file) => readFile(path.join(dir, file), 'utf8'),
-        ),
+        [
+          'equipment.json',
+          'customizations.json',
+          'research.json',
+          'researchKnown.json',
+          'version.json',
+          'captains.json',
+          'orders.json',
+        ].map((file) => readFile(path.join(dir, file), 'utf8')),
       );
     };
     const first = await run();
@@ -332,7 +405,16 @@ describe('the fetch', () => {
     expect(first[2]).toContain('"id": 1701');
     expect(first[3]).toContain('"quiet"');
     expect(first[4]).toContain('2026-01-01-ffffffffffff');
-    expect(first[4]).toContain('"talents": 1');
+    expect(first[4]).toContain('"talents": 2');
+    expect(first[5]).toContain('"id": "invented-pvp"');
+    // The new captains stand last in the picker order, once each, and a second run adds none again.
+    const order = (JSON.parse(first[6] ?? '{}') as { captains: string[] }).captains;
+    expect(order.slice(-4)).toEqual([
+      'invented-captain',
+      'invented-monster',
+      'invented-pvp',
+      'invented-utility',
+    ]);
     expect(await run()).toEqual(first);
   });
 });

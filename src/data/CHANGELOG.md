@@ -8,6 +8,20 @@ How to read a line: **what changed** — how it was verified.
 
 ## v2 — 2026-11-27
 
+- **Build `dc490b2d0d20` (2026-12-21) and six captains** — `version.json` is pinned to the new build (`heroes` and
+  `talents` on schema 2; every other dataset unchanged in data). `captains.json` gains Artemisia, Attila, Boudica,
+  Hannibal Barca, Montezuma and Joan of Arc, built from the hosted `heroes` dataset (`scripts/captains-from-heroes.ts`):
+  the rate per level is read from the game's own per-level effects (all six are a straight line, level 1 × level).
+  The `_PVP` stats (Artemisia's strength and health, Joan of Arc's health) are `againstPlayers` and count in Prime Arena
+  only, the same gate as artifacts, titles and the Hall of Fame; Attila (guardsmen), Boudica (specialists), Hannibal
+  Barca (army) and Montezuma (monsters) count on every march. **The data holds no star bonus**: the six carry a ladder
+  of zeros and a note that says so, until the game's star values are read. `orders.json` lists them last in the picker.
+  `research.json` 800 and 801 are renamed "Army strength" and "Army health": the game no longer gives them a name (it
+  was a placeholder, "Ranged units' strength I"), so the name is the first line the game shows for the tech; no figure
+  moved. `equipment`, `customizations`, `titles`, `itemsKnown` and `researchKnown` are byte-identical to the previous
+  build. Verified by `captainsFromHeroes.test.ts`, `gameDataFetch.test.ts`, `researchFromTalents.test.ts` and the
+  derive, Arena ranking, chip and import tests; no existing value or id changed, so no bump.
+
 - **Hall of Fame against other players** (2026-12-19, build `c5d9eba7334a`) — every level of `research.json` 800 and
   801 carries `againstPlayers` strength or health; it counts in Prime Arena only. No existing value or id changed,
   so no bump. Verified by `researchFromTalents.test.ts`.

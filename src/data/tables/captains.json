@@ -30,6 +30,38 @@
     "note": "These bonuses only apply on group marches, in reinforcements, and in raids."
   },
   {
+    "id": "artemisia",
+    "name": "Artemisia",
+    "againstPlayers": {
+      "health": {
+        "key": "army",
+        "perLevel": 1,
+        "stars": [0, 0, 0, 0, 0, 0, 0]
+      },
+      "strength": {
+        "key": "army",
+        "perLevel": 1,
+        "stars": [0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    "note": "Star bonuses are not in the game data yet: only the level counts."
+  },
+  {
+    "id": "attila",
+    "name": "Attila",
+    "health": {
+      "key": "guardsmen",
+      "perLevel": 1.4,
+      "stars": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "strength": {
+      "key": "guardsmen",
+      "perLevel": 1.4,
+      "stars": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "note": "Star bonuses are not in the game data yet: only the level counts."
+  },
+  {
     "id": "aurora",
     "name": "Aurora"
   },
@@ -74,6 +106,21 @@
       "perLevel": 1,
       "stars": [0, 15, 15, 45, 45, 105, 105]
     }
+  },
+  {
+    "id": "boudica",
+    "name": "Boudica",
+    "health": {
+      "key": "specialist",
+      "perLevel": 2,
+      "stars": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "strength": {
+      "key": "specialist",
+      "perLevel": 2,
+      "stars": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "note": "Star bonuses are not in the game data yet: only the level counts."
   },
   {
     "id": "brann",
@@ -129,6 +176,21 @@
     "name": "Farhad"
   },
   {
+    "id": "hannibal-barca",
+    "name": "Hannibal Barca",
+    "health": {
+      "key": "army",
+      "perLevel": 0.7,
+      "stars": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "strength": {
+      "key": "army",
+      "perLevel": 0.7,
+      "stars": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "note": "Star bonuses are not in the game data yet: only the level counts."
+  },
+  {
     "id": "heimdall",
     "name": "Heimdall",
     "strength": {
@@ -165,6 +227,18 @@
       "perLevel": 1,
       "stars": [0, 15, 15, 45, 45, 105, 105]
     }
+  },
+  {
+    "id": "joan-of-arc",
+    "name": "Joan of Arc",
+    "againstPlayers": {
+      "health": {
+        "key": "army",
+        "perLevel": 1.5,
+        "stars": [0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    "note": "Star bonuses are not in the game data yet: only the level counts."
   },
   {
     "id": "leonidas",
@@ -221,6 +295,21 @@
       "perLevel": 2,
       "stars": [0, 40, 40, 120, 120, 280, 280]
     }
+  },
+  {
+    "id": "montezuma",
+    "name": "Montezuma",
+    "health": {
+      "key": "monster",
+      "perLevel": 2,
+      "stars": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "strength": {
+      "key": "monster",
+      "perLevel": 2,
+      "stars": [0, 0, 0, 0, 0, 0, 0]
+    },
+    "note": "Star bonuses are not in the game data yet: only the level counts."
   },
   {
     "id": "proscope",

@@ -1,6 +1,6 @@
 {
   "dataset": "talents",
-  "schema_version": 1,
+  "schema_version": 2,
   "game_data": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
   "data": {
     "tables": {
@@ -63,6 +63,24 @@
                 }
               }
             ]
+          },
+          {
+            "id": 1710,
+            "name": "Invented leftover",
+            "description": "(!!!)Irrelevant(!!!)",
+            "leftover": true,
+            "maxLevel": 1,
+            "levels": [
+              {
+                "level": 1,
+                "effectId": 17100,
+                "effect": {
+                  "id": 17100,
+                  "flags": 1,
+                  "coeffs": []
+                }
+              }
+            ]
           }
         ]
       },
@@ -71,8 +89,46 @@
         "type": null,
         "techs": [
           {
+            "id": 800,
+            "name": null,
+            "description": null,
+            "nameUnshown": true,
+            "maxLevel": 1,
+            "levels": [
+              {
+                "level": 1,
+                "effectId": 8000,
+                "props": [
+                  {
+                    "text": "Army strength",
+                    "value": "+0,5%"
+                  },
+                  {
+                    "text": "Authority",
+                    "value": "+0,1%"
+                  }
+                ],
+                "effect": {
+                  "id": 8000,
+                  "flags": 1,
+                  "coeffs": [
+                    {
+                      "type": 4,
+                      "typeName": "UNIT_POWER",
+                      "affectedIds": [1, 2, 9],
+                      "condition": "Enabled()",
+                      "A": 0,
+                      "B": 10050,
+                      "C": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
             "id": 802,
-            "name": "Invented hall",
+            "name": null,
             "maxLevel": 1,
             "levels": [
               {
@@ -103,7 +159,9 @@
                   ]
                 }
               }
-            ]
+            ],
+            "description": null,
+            "nameUnshown": true
           }
         ]
       },

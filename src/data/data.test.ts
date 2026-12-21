@@ -144,15 +144,18 @@ describe('schemas', () => {
 });
 
 // ---- 1b. Game data (B-76) --------------------------------------------------------------------------------
+/** The captains `pnpm data:fetch` adds from the hosted `heroes` dataset: the TotalStack capture does not have them. */
+const HOSTED_CAPTAINS = ['artemisia', 'attila', 'boudica', 'hannibal-barca', 'joan-of-arc', 'montezuma'];
+
 describe('game data snapshot (B-76)', () => {
   it('records the build and hash the snapshot was read at, with the schema versions', () => {
     expect(version.gameData?.build).toMatch(/^\d{4}-\d{2}-\d{2}-[0-9a-f]{12}$/);
     expect(version.gameData?.schemas).toEqual({
       customizations: 3,
       equipment: 2,
-      heroes: 1,
+      heroes: 2,
       heroes_artifacts: 1,
-      talents: 1,
+      talents: 2,
       titles: 2,
     });
   });
@@ -668,15 +671,56 @@ describe('parity with docs/research/totalstack-data', () => {
       ['amanitore', 'group'],
       ['hercules', 'epic'],
     ]);
-    // Every note is one of those restrictions, so no captain states a condition the derivation misses.
-    expect(captains.filter((captain) => captain.note !== undefined)).toEqual(conditional);
+    // Every note is one of those restrictions, so no captain states a condition the derivation misses; the six
+    // captains the hosted data adds carry the note that their star bonus is not known.
+    expect(
+      captains.filter((captain) => captain.note !== undefined && !HOSTED_CAPTAINS.includes(captain.id)),
+    ).toEqual(conditional);
+  });
+
+  it('adds the six captains the hosted data names, level only, the Arena-only ones against players', () => {
+    const added = captains.filter((captain) => HOSTED_CAPTAINS.includes(captain.id));
+    expect(added.map((captain) => captain.name)).toEqual([
+      'Artemisia',
+      'Attila',
+      'Boudica',
+      'Hannibal Barca',
+      'Joan of Arc',
+      'Montezuma',
+    ]);
+    for (const captain of added) {
+      expect(captain.note, captain.id).toMatch(/star/i);
+      expect(captain.onlyOn, captain.id).toBeUndefined();
+      for (const line of [
+        captain.health,
+        captain.strength,
+        captain.againstPlayers?.health,
+        captain.againstPlayers?.strength,
+      ])
+        if (line) expect(line.stars, captain.id).toEqual([0, 0, 0, 0, 0, 0, 0]);
+    }
+    const rate = (id: string) => byId(captains).get(id);
+    expect(rate('attila')?.strength).toMatchObject({ key: 'guardsmen', perLevel: 1.4 });
+    expect(rate('artemisia')?.health).toBeUndefined();
+    expect(rate('artemisia')?.againstPlayers?.strength).toMatchObject({ key: 'army', perLevel: 1 });
+    expect(rate('joan-of-arc')?.againstPlayers).toEqual({
+      health: { key: 'army', perLevel: 1.5, stars: [0, 0, 0, 0, 0, 0, 0] },
+    });
   });
 
   it('lists the captains that have no progression yet', () => {
     const known = new Set(Object.keys(research<Record<string, ResearchCaptain>>(researchCaptainsJson)));
-    const empty = captains.filter((captain) => !captain.health && !captain.strength && !captain.special);
+    const empty = captains.filter(
+      (captain) =>
+        !captain.health &&
+        !captain.strength &&
+        !captain.special &&
+        !captain.againstPlayers &&
+        !HOSTED_CAPTAINS.includes(captain.id),
+    );
     expect(empty.map((captain) => captain.name).sort()).toEqual(
       orders.captains
+        .filter((id) => !HOSTED_CAPTAINS.includes(id))
         .map((id) => byId(captains).get(id)?.name ?? id)
         .filter((name) => !known.has(name))
         .sort(),
@@ -741,7 +785,11 @@ describe('parity with docs/research/totalstack-data', () => {
   it('keeps the default kill orders and the captain order', () => {
     expect(orders.troops).toEqual(research<string[]>(researchTroopOrder));
     expect(orders.monsters).toEqual(research<string[]>(researchMonsterOrder));
-    expect(orders.captains).toHaveLength(research<string[]>(researchCaptainOrder).length);
+    // The captains the hosted data adds stand last, after the capture's own order.
+    expect(orders.captains.filter((id) => !HOSTED_CAPTAINS.includes(id))).toHaveLength(
+      research<string[]>(researchCaptainOrder).length,
+    );
+    expect(orders.captains.slice(-HOSTED_CAPTAINS.length).sort()).toEqual([...HOSTED_CAPTAINS].sort());
   });
 
   it('keeps the artifact level tables that were captured', () => {
