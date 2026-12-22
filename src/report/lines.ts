@@ -2,7 +2,7 @@
 import {
   artifacts as artifactTable,
   captains as captainTable,
-  equipment as equipmentTable,
+  equipmentRecordOf,
   events as eventTable,
 } from '@/data';
 import type { BattleSetup, Profile } from '@/state/schema';
@@ -47,7 +47,7 @@ const dragonText = (dragon: Profile['sources']['dragon']): string =>
 const captainName = (id: string): string => nameIn(captainTable, id);
 const artifactName = (id: string): string => nameIn(artifactTable, id);
 const eventName = (id: string): string => nameIn(eventTable, id);
-const equipmentName = (id: string): string => nameIn(equipmentTable, id);
+const equipmentName = (id: string): string => equipmentRecordOf(id)?.name ?? id;
 
 type Scenario = ReturnType<typeof adaptScenario>;
 interface Leveled {

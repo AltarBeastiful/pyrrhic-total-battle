@@ -4,8 +4,8 @@
  * by what it gives: the same stats over the same family of units, with the same values as one quality of a set.
  * Nothing is ever added; a piece with no entry in the account is counted as not found.
  */
-import { equipment as equipmentTable } from '@/data';
-import type { EquipmentRecord, Quality } from '@/data';
+import { equipmentRecordOf } from '@/data';
+import type { BonusContribution } from '@/data';
 import type { ProfileSources } from '@/state/schema';
 
 import type { ReportPiece } from './parse';
@@ -31,7 +31,7 @@ export function signatureOf(piece: ReportPiece): Flat | null {
   return Object.keys(flat).length === 0 ? null : flat;
 }
 
-function recordFlat(contribution: EquipmentRecord['byQuality'][Quality]): Flat {
+function recordFlat(contribution: BonusContribution | undefined): Flat {
   const flat: Flat = {};
   for (const group of ['health', 'strength', 'special'] as const) {
     for (const [key, value] of Object.entries(contribution?.[group] ?? {})) flat[`${group}.${key}`] = value;
@@ -39,15 +39,9 @@ function recordFlat(contribution: EquipmentRecord['byQuality'][Quality]): Flat {
   return flat;
 }
 
-/** The (set, quality) pairs a piece can be, by value. */
-function candidates(piece: ReportPiece): { equipmentId: string; quality: string }[] {
-  const wanted = signatureOf(piece);
-  if (wanted === null) return [];
-  return equipmentTable.flatMap((record) =>
-    (Object.entries(record.byQuality) as [Quality, EquipmentRecord['byQuality'][Quality]][])
-      .filter(([, contribution]) => same(recordFlat(contribution), wanted))
-      .map(([quality]) => ({ equipmentId: record.id, quality })),
-  );
+/** Whether this entry, at its quality, gives exactly what the report's piece gives. */
+function gives(entry: ProfileSources['equipment'][number], wanted: Flat): boolean {
+  return same(recordFlat(equipmentRecordOf(entry.equipmentId)?.byQuality[entry.quality]), wanted);
 }
 
 export interface EquipmentMatch {
@@ -71,12 +65,8 @@ export function matchEquipment(
   const sets = new Set<string>();
   const unmatched: ReportPiece[] = [];
   for (const piece of pieces) {
-    const wanted = candidates(piece);
-    const free = roster.filter(
-      (entry) =>
-        !taken.has(entry.id) &&
-        wanted.some((w) => w.equipmentId === entry.equipmentId && w.quality === entry.quality),
-    );
+    const wanted = signatureOf(piece);
+    const free = roster.filter((entry) => !taken.has(entry.id) && wanted !== null && gives(entry, wanted));
     const rank = (entry: (typeof roster)[number]): number =>
       (switchedOn.includes(entry.id) ? 2 : 0) + (entry.setId !== undefined && sets.has(entry.setId) ? 1 : 0);
     const best = [...free].sort((a, b) => rank(b) - rank(a))[0];

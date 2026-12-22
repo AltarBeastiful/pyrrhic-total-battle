@@ -34,6 +34,8 @@ import {
   customizations,
   equipment,
   equipmentPieces,
+  equipmentIdAt,
+  equipmentRecordOf,
   resolveEquipmentId,
   events,
   getUnits,
@@ -811,5 +813,32 @@ describe('parity with docs/research/totalstack-data', () => {
       expect(row?.bonus.health?.army ?? 0, name).toBe(raw.healthArmyBonus);
       expect(row?.bonus.strength?.army ?? 0, name).toBe(raw.strengthArmyBonus);
     }
+  });
+});
+
+describe('a saved equipment entry is readable whatever id it holds', () => {
+  it('gives every game piece a name, its own figures and itself at its quality', () => {
+    for (const piece of equipmentPieces) {
+      const record = equipmentRecordOf(String(piece.id));
+      expect(record?.name, String(piece.id)).toBe(piece.name);
+      expect(record?.gameIds?.[piece.quality], String(piece.id)).toBe(piece.id);
+      expect(record?.byQuality[piece.quality]?.health, String(piece.id)).toEqual(piece.health);
+    }
+  });
+
+  it('keeps the matchup line of a set once its piece is under the game id', () => {
+    for (const set of equipment) {
+      for (const [quality, gameId] of Object.entries(set.gameIds ?? {})) {
+        const record = equipmentRecordOf(String(gameId));
+        expect(record?.byQuality[quality as Quality]?.matchup).toEqual(
+          set.byQuality[quality as Quality]?.matchup,
+        );
+      }
+    }
+  });
+
+  it('moves a game id with its quality and leaves a set id alone', () => {
+    expect(equipmentIdAt('4002', 'rare')).toBe('4003');
+    expect(equipmentIdAt('guardsmens-courage', 'rare')).toBe('guardsmens-courage');
   });
 });

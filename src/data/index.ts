@@ -28,7 +28,7 @@ import titlesJson from './tables/titles.json';
 import troopsJson from './tables/troops.json';
 import versionJson from './tables/version.json';
 import vipJson from './tables/vip.json';
-import { CATEGORIES, GROUPS, RACES } from './types.ts';
+import { CATEGORIES, GROUPS, QUALITIES, RACES } from './types.ts';
 import type {
   ArtifactRecord,
   DragonRecord,
@@ -102,6 +102,58 @@ export function resolveEquipmentId(equipmentId: string, quality: Quality): numbe
   if (set !== undefined) return set.gameIds?.[quality];
   const piece = /^\d+$/.test(equipmentId) ? pieceById.get(Number(equipmentId)) : undefined;
   return piece?.quality === quality ? piece.id : undefined;
+}
+
+/** The game lists one piece per quality; the eight of one item have consecutive ids. */
+const familyKey = (piece: EquipmentPiece): string =>
+  `${String(piece.id - QUALITIES.indexOf(piece.quality))}|${piece.name}`;
+const families = new Map<string, EquipmentPiece[]>();
+for (const piece of equipmentPieces) {
+  const family = families.get(familyKey(piece));
+  if (family === undefined) families.set(familyKey(piece), [piece]);
+  else family.push(piece);
+}
+
+/** The matchup lines the game data does not carry, by the game piece a set quality stands for. */
+const matchupById = new Map(
+  equipment.flatMap((set) =>
+    QUALITIES.flatMap((quality) => {
+      const id = set.gameIds?.[quality];
+      const matchup = set.byQuality[quality]?.matchup;
+      return id === undefined || matchup === undefined ? [] : [[id, matchup] as const];
+    }),
+  ),
+);
+
+/**
+ * What a saved equipment entry is, whichever id it holds: the set of that name, or for a game id (`'4002'`, what the
+ * import writes) the game's item at every quality it has. **Every screen and total reads an entry through this.**
+ */
+export function equipmentRecordOf(equipmentId: string): EquipmentRecord | undefined {
+  const set = setById.get(equipmentId);
+  if (set !== undefined) return set;
+  const piece = /^\d+$/.test(equipmentId) ? pieceById.get(Number(equipmentId)) : undefined;
+  if (piece === undefined) return undefined;
+  const byQuality: EquipmentRecord['byQuality'] = {};
+  const gameIds: NonNullable<EquipmentRecord['gameIds']> = {};
+  for (const { id, quality, health, strength, special } of families.get(familyKey(piece)) ?? []) {
+    const matchup = matchupById.get(id);
+    gameIds[quality] = id;
+    byQuality[quality] = {
+      ...(health === undefined ? {} : { health }),
+      ...(strength === undefined ? {} : { strength }),
+      ...(special === undefined ? {} : { special }),
+      ...(matchup === undefined ? {} : { matchup }),
+    };
+  }
+  return { id: equipmentId, name: piece.name, byQuality, gameIds };
+}
+
+/** The id an entry holds once its quality changes: a game id names one quality, a set id names them all. */
+export function equipmentIdAt(equipmentId: string, quality: Quality): string {
+  if (setById.has(equipmentId)) return equipmentId;
+  const id = equipmentRecordOf(equipmentId)?.gameIds?.[quality];
+  return id === undefined ? equipmentId : String(id);
 }
 export const artifacts = table<ArtifactRecord[]>(artifactsJson);
 export const dragons = table<DragonRecord[]>(dragonsJson);

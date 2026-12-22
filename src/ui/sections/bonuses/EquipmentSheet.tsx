@@ -4,7 +4,7 @@
  */
 import { Select, SimpleGrid, Stack } from '@mantine/core';
 
-import { equipment as equipmentTable } from '@/data';
+import { equipment as equipmentTable, equipmentIdAt } from '@/data';
 import type { Quality } from '@/data/types';
 import { removeSourceEntry, updateSources } from '@/state/actions/bonuses';
 import { mintSetId, moveToSet } from '@/state/actions/equipmentSets';
@@ -69,7 +69,11 @@ export function EquipmentSheet({
         <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
           <Select
             label="Equipment type"
-            data={equipmentTable.map((piece) => ({ value: piece.id, label: piece.name }))}
+            // A piece the import brought is under its game id, which the sets do not list: it is offered as itself.
+            data={[
+              ...(record === undefined || equipmentTable.includes(record) ? [] : [record]),
+              ...equipmentTable,
+            ].map((piece) => ({ value: piece.id, label: piece.name }))}
             value={entry.equipmentId}
             allowDeselect={false}
             // Typed, not scrolled (rule 11): a player knows the name of the piece on the captain,
@@ -88,13 +92,12 @@ export function EquipmentSheet({
             onChange={(next) => {
               const equipmentId = next ?? entry.equipmentId;
               const swapped = equipmentRecord(equipmentId);
-              patch((current) => ({
-                ...current,
-                equipmentId,
-                quality: qualitiesOf(swapped).includes(current.quality)
+              patch((current) => {
+                const quality = qualitiesOf(swapped).includes(current.quality)
                   ? current.quality
-                  : firstQuality(swapped),
-              }));
+                  : firstQuality(swapped);
+                return { ...current, equipmentId: equipmentIdAt(equipmentId, quality), quality };
+              });
             }}
           />
           <Select
@@ -113,7 +116,10 @@ export function EquipmentSheet({
               </span>
             )}
             onChange={(next) => {
-              patch((current) => ({ ...current, quality: (next ?? current.quality) as Quality }));
+              patch((current) => {
+                const quality = (next ?? current.quality) as Quality;
+                return { ...current, equipmentId: equipmentIdAt(current.equipmentId, quality), quality };
+              });
             }}
           />
         </SimpleGrid>

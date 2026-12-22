@@ -1349,3 +1349,22 @@ test('a VIP level with no table row says so with an icon', async () => {
   expect(within(sheet).getByRole('img', { name: 'VIP 30 is not in the game table' })).toBeTruthy();
   expect(within(sheet).getAllByRole('textbox')).toHaveLength(1);
 });
+
+test('a piece the import brought, held by its game id, is named, has its figures and changes quality', async () => {
+  const user = userEvent.setup();
+  seedPieces([{ id: 'p1', equipmentId: '4002', quality: 'uncommon', on: true }]);
+  renderWithTheme(<BonusesSection />);
+  openGroup('Equipment');
+
+  await user.click(
+    within(card()).getByRole('button', { name: /(Edit|Settings).*Glorious Hammer of the Gladiator/ }),
+  );
+  const sheet = await screen.findByRole('dialog');
+  expect(within(sheet).getByRole<HTMLInputElement>('combobox', { name: 'Equipment type' }).value).toBe(
+    'Glorious Hammer of the Gladiator',
+  );
+  await user.click(within(sheet).getByRole('combobox', { name: 'Quality' }));
+  await user.click(await screen.findByRole('option', { name: 'Rare' }));
+
+  expect(profile()?.sources.equipment[0]).toMatchObject({ equipmentId: '4003', quality: 'rare' });
+});

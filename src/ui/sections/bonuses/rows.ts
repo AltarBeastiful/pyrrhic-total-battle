@@ -19,7 +19,7 @@
 import {
   artifacts as artifactTable,
   captains as captainTable,
-  equipment as equipmentTable,
+  equipmentRecordOf,
   events as eventTable,
   heroes as heroTable,
   otherPills as otherPillTable,
@@ -133,8 +133,6 @@ export interface TotalsSummary {
 // ---- What each kind of source is worth --------------------------------------------------------
 const captainRecord = (id: string): CaptainRecord | undefined =>
   captainTable.find((record) => record.id === id);
-const equipmentRecord = (id: string): EquipmentRecord | undefined =>
-  equipmentTable.find((record) => record.id === id);
 const artifactRecord = (id: string): ArtifactRecord | undefined =>
   artifactTable.find((record) => record.id === id);
 
@@ -323,7 +321,7 @@ function equipmentGroup(profile: Profile, setup: BattleSetup): SourceGroup {
     empty: 'No piece yet. Add one for every slot your captains march with.',
     add: { label: 'Add equipment', kind: 'equipment', isDisabled: entries.length >= MAX_EQUIPMENT },
     rows: entries.map((entry) => {
-      const record = equipmentRecord(entry.equipmentId);
+      const record = equipmentRecordOf(entry.equipmentId);
       return row({
         id: entry.id,
         name: record?.name ?? entry.equipmentId,
@@ -627,5 +625,5 @@ export const PERMANENT_WHERE: Record<string, string> = {
     'Army health and strength the game gives you in the arena and no other source here covers. Type what is missing; only the Prime Arena counts it.',
 };
 
-export { artifactRecord, captainRecord, equipmentRecord, isEmptyBonus };
+export { artifactRecord, captainRecord, equipmentRecordOf as equipmentRecord, isEmptyBonus };
 export type { BonusKey };
