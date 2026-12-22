@@ -820,7 +820,7 @@ describe('a saved equipment entry is readable whatever id it holds', () => {
   it('gives every game piece a name, its own figures and itself at its quality', () => {
     for (const piece of equipmentPieces) {
       const record = equipmentRecordOf(String(piece.id));
-      expect(record?.name, String(piece.id)).toBe(piece.name);
+      expect(record?.name, String(piece.id)).toBe(piece.setName ?? piece.name);
       expect(record?.gameIds?.[piece.quality], String(piece.id)).toBe(piece.id);
       expect(record?.byQuality[piece.quality]?.health, String(piece.id)).toEqual(piece.health);
     }

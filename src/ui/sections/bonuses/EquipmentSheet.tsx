@@ -4,7 +4,7 @@
  */
 import { Select, SimpleGrid, Stack } from '@mantine/core';
 
-import { equipment as equipmentTable, equipmentIdAt } from '@/data';
+import { equipment as equipmentTable, equipmentIdAt, equipmentKind } from '@/data';
 import type { Quality } from '@/data/types';
 import { removeSourceEntry, updateSources } from '@/state/actions/bonuses';
 import { mintSetId, moveToSet } from '@/state/actions/equipmentSets';
@@ -69,10 +69,14 @@ export function EquipmentSheet({
         <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
           <Select
             label="Equipment type"
+            description={equipmentKind(record)}
             // A piece the import brought is under its game id, which the sets do not list: it is offered as itself.
             data={[
-              ...(record === undefined || equipmentTable.includes(record) ? [] : [record]),
-              ...equipmentTable,
+              ...(record === undefined || equipmentTable.some((set) => set.name === record.name)
+                ? []
+                : [record]),
+              // The piece stands in for the set of its name, so no name is listed twice.
+              ...equipmentTable.map((set) => (set.name === record?.name ? record : set)),
             ].map((piece) => ({ value: piece.id, label: piece.name }))}
             value={entry.equipmentId}
             allowDeselect={false}

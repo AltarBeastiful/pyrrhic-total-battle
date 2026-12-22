@@ -1356,12 +1356,10 @@ test('a piece the import brought, held by its game id, is named, has its figures
   renderWithTheme(<BonusesSection />);
   openGroup('Equipment');
 
-  await user.click(
-    within(card()).getByRole('button', { name: /(Edit|Settings).*Glorious Hammer of the Gladiator/ }),
-  );
+  await user.click(within(card()).getByRole('button', { name: "Edit Guardsmen's Courage" }));
   const sheet = await screen.findByRole('dialog');
   expect(within(sheet).getByRole<HTMLInputElement>('combobox', { name: 'Equipment type' }).value).toBe(
-    'Glorious Hammer of the Gladiator',
+    "Guardsmen's Courage",
   );
   await user.click(within(sheet).getByRole('combobox', { name: 'Quality' }));
   await user.click(await screen.findByRole('option', { name: 'Rare' }));

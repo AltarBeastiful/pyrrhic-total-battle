@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { equipmentPieceById, itemsKnown, resolveEquipmentId } from '@/data';
+import { equipmentPieceById, equipmentRecordOf, equipmentKind, itemsKnown, resolveEquipmentId } from '@/data';
 import type { EquipmentPiece, ResearchLevel } from '@/data/types';
 import type { Profile } from '@/state/schema';
 
@@ -46,6 +46,14 @@ const figuresOf = (piece: EquipmentPiece): ResearchLevel => ({
   ...(piece.special !== undefined ? { special: piece.special } : {}),
 });
 
+/** A piece in the import's details: its set's name and its kind. */
+const titleOf = (gameId: number | undefined): string | undefined => {
+  const record = gameId === undefined ? undefined : equipmentRecordOf(String(gameId));
+  if (record === undefined) return undefined;
+  const kind = equipmentKind(record);
+  return kind === undefined ? record.name : `${record.name} · ${kind}`;
+};
+
 /** The quality as the game writes it. */
 const grade = (quality: string): string => quality.charAt(0).toUpperCase() + quality.slice(1);
 
@@ -87,8 +95,11 @@ function plan({ game, saved }: CategoryContext): CategoryResult {
     const gameId = resolveEquipmentId(entry.equipmentId, entry.quality);
     const at = remaining.findIndex((p) => p.id === gameId);
     if (at === -1) {
-      const gone = gameId === undefined ? undefined : equipmentPieceById(gameId);
-      removed.push({ kind: 'removed', name: gone?.name ?? entry.equipmentId, from: grade(entry.quality) });
+      removed.push({
+        kind: 'removed',
+        name: titleOf(gameId) ?? entry.equipmentId,
+        from: grade(entry.quality),
+      });
       continue;
     }
     remaining.splice(at, 1);
@@ -125,7 +136,11 @@ function plan({ game, saved }: CategoryContext): CategoryResult {
         current: tickedFigures(saved.sources.equipment, ticked),
         next: tickedFigures(next, ticked),
         items: [
-          ...remaining.map((p): ChangeItem => ({ kind: 'added', name: p.name, to: grade(p.quality) })),
+          ...remaining.map((p): ChangeItem => ({
+            kind: 'added',
+            name: titleOf(p.id) ?? p.name,
+            to: grade(p.quality),
+          })),
           ...removed,
         ],
         writes,

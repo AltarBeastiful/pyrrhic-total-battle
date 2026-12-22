@@ -41,6 +41,7 @@ import type {
   CustomizationRecord,
   EquipmentPiece,
   EquipmentRecord,
+  EquipmentSlot,
   EventRecord,
   Group,
   HeroRecord,
@@ -146,7 +147,23 @@ export function equipmentRecordOf(equipmentId: string): EquipmentRecord | undefi
       ...(matchup === undefined ? {} : { matchup }),
     };
   }
-  return { id: equipmentId, name: piece.name, byQuality, gameIds };
+  // Players know a piece by its set ("Guardsmen's Courage"), not by its item name; one without a set has only that.
+  return { id: equipmentId, name: piece.setName ?? piece.name, slot: piece.slot, byQuality, gameIds };
+}
+
+const SLOT_LABELS: Record<EquipmentSlot, string> = {
+  weapon: 'Weapon',
+  helmet: 'Helmet',
+  body: 'Cuirass',
+  foot: 'Boots',
+  universal: 'Accessory',
+};
+
+/** The kind of piece, for the details: a set's pieces share its name. */
+export function equipmentKind(record: EquipmentRecord | undefined): string | undefined {
+  const gameId = Object.values(record?.gameIds ?? {})[0];
+  const slot = record?.slot ?? (gameId === undefined ? undefined : pieceById.get(gameId)?.slot);
+  return slot === undefined ? undefined : SLOT_LABELS[slot];
 }
 
 /** The id an entry holds once its quality changes: a game id names one quality, a set id names them all. */

@@ -35,6 +35,7 @@ import type { DragEndEvent } from '@dnd-kit/core';
 import { Plus } from 'lucide-react';
 import { useRef, useState } from 'react';
 
+import { equipmentKind } from '@/data';
 import { toggleActiveSource } from '@/state/actions/bonuses';
 import { useSetupWriter } from './SetupBindingContext';
 import {
@@ -183,6 +184,7 @@ function PieceChip({ piece, on, onEdit }: PieceProps) {
   const writer = useSetupWriter();
   const record = equipmentRecord(piece.equipmentId);
   const name = record?.name ?? piece.equipmentId;
+  const kind = equipmentKind(record);
   const worth = equipmentWorth(record, piece);
   const editor: EditorTarget = { kind: 'equipment', id: piece.id };
   const tight = tightLine(worth);
@@ -194,6 +196,7 @@ function PieceChip({ piece, on, onEdit }: PieceProps) {
         {...(tight === '' ? { value: '—' } : { value: tight })}
         details={[
           { text: `${QUALITY_LABELS[piece.quality]} quality`, color: gradeInk(piece.quality) },
+          ...(kind === undefined ? [] : [kind]),
           ...describeContribution(worth),
         ]}
         checked={on}

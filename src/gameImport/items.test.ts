@@ -208,8 +208,8 @@ describe('account items', () => {
     const piece = (equipmentId: number) => ({ equipmentId, durability: 1, gems: [] });
     const first = applyImport(saved, rawPlan({ equipment: [piece(4002), piece(5503)] }, saved)).profile;
     expect(itemsOf(rawPlan({ equipment: [piece(4002), piece(5504)] }, first), 'equipment')).toEqual([
-      { kind: 'added', name: 'Hammer of Unbridled Might', to: 'Epic' },
-      { kind: 'removed', name: 'Hammer of Unbridled Might', from: 'Rare' },
+      { kind: 'added', name: 'Emerald Guardian · Weapon', to: 'Epic' },
+      { kind: 'removed', name: 'Emerald Guardian · Weapon', from: 'Rare' },
     ]);
   });
 

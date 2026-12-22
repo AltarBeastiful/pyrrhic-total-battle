@@ -182,6 +182,8 @@ export interface EquipmentRecord {
   id: string;
   name: string;
   byQuality: Partial<Record<Quality, BonusContribution>>;
+  /** What kind of piece it is, for information. */
+  slot?: EquipmentSlot;
   /** The game's piece ids at the same quality (`equipment.json`). Absent where the game data has no equal piece. */
   gameIds?: Partial<Record<Quality, number>>;
 }

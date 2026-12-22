@@ -378,7 +378,7 @@ describe('resolveSources — equipment', () => {
     setup.active.equipment = ['e1'];
 
     const piece = sourceById(resolveSources(profile, setup), 'equipment:4002');
-    expect(piece?.label).toBe('Glorious Hammer of the Gladiator (Uncommon)');
+    expect(piece?.label).toBe("Guardsmen's Courage (Uncommon)");
     expect(piece?.health).toEqual({ guardsmen: 5 });
     expect(piece?.strength).toEqual({ guardsmen: 5 });
     expect(piece?.special).toEqual({ guardsmenDoubleDamageChance: 0.3 });
