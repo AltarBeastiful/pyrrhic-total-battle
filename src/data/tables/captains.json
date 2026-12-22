@@ -36,15 +36,14 @@
       "health": {
         "key": "army",
         "perLevel": 1,
-        "stars": [0, 0, 0, 0, 0, 0, 0]
+        "stars": [0, 30, 60, 120, 180, 300, 420]
       },
       "strength": {
         "key": "army",
         "perLevel": 1,
-        "stars": [0, 0, 0, 0, 0, 0, 0]
+        "stars": [0, 30, 60, 120, 180, 300, 420]
       }
-    },
-    "note": "Star bonuses are not in the game data yet: only the level counts."
+    }
   },
   {
     "id": "attila",
@@ -52,14 +51,13 @@
     "health": {
       "key": "guardsmen",
       "perLevel": 1.4,
-      "stars": [0, 0, 0, 0, 0, 0, 0]
+      "stars": [0, 21, 42, 84, 126, 210, 294]
     },
     "strength": {
       "key": "guardsmen",
       "perLevel": 1.4,
-      "stars": [0, 0, 0, 0, 0, 0, 0]
-    },
-    "note": "Star bonuses are not in the game data yet: only the level counts."
+      "stars": [0, 21, 42, 84, 126, 210, 294]
+    }
   },
   {
     "id": "aurora",
@@ -113,14 +111,13 @@
     "health": {
       "key": "specialist",
       "perLevel": 2,
-      "stars": [0, 0, 0, 0, 0, 0, 0]
+      "stars": [0, 30, 60, 120, 180, 300, 420]
     },
     "strength": {
       "key": "specialist",
       "perLevel": 2,
-      "stars": [0, 0, 0, 0, 0, 0, 0]
-    },
-    "note": "Star bonuses are not in the game data yet: only the level counts."
+      "stars": [0, 30, 60, 120, 180, 300, 420]
+    }
   },
   {
     "id": "brann",
@@ -181,14 +178,13 @@
     "health": {
       "key": "army",
       "perLevel": 0.7,
-      "stars": [0, 0, 0, 0, 0, 0, 0]
+      "stars": [0, 10.5, 21, 42, 63, 105, 147]
     },
     "strength": {
       "key": "army",
       "perLevel": 0.7,
-      "stars": [0, 0, 0, 0, 0, 0, 0]
-    },
-    "note": "Star bonuses are not in the game data yet: only the level counts."
+      "stars": [0, 10.5, 21, 42, 63, 105, 147]
+    }
   },
   {
     "id": "heimdall",
@@ -235,10 +231,9 @@
       "health": {
         "key": "army",
         "perLevel": 1.5,
-        "stars": [0, 0, 0, 0, 0, 0, 0]
+        "stars": [0, 22.5, 45, 90, 135, 225, 315]
       }
-    },
-    "note": "Star bonuses are not in the game data yet: only the level counts."
+    }
   },
   {
     "id": "leonidas",
@@ -302,14 +297,13 @@
     "health": {
       "key": "monster",
       "perLevel": 2,
-      "stars": [0, 0, 0, 0, 0, 0, 0]
+      "stars": [0, 30, 60, 120, 180, 300, 420]
     },
     "strength": {
       "key": "monster",
       "perLevel": 2,
-      "stars": [0, 0, 0, 0, 0, 0, 0]
-    },
-    "note": "Star bonuses are not in the game data yet: only the level counts."
+      "stars": [0, 30, 60, 120, 180, 300, 420]
+    }
   },
   {
     "id": "proscope",

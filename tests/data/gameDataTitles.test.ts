@@ -178,7 +178,7 @@ describe('the fetch of titles', () => {
     expect(version.schemas).toEqual({
       customizations: 3,
       equipment: 2,
-      heroes: 2,
+      heroes: 3,
       heroes_artifacts: 1,
       talents: 2,
       titles: 2,

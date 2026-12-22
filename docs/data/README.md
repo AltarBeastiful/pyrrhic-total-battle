@@ -109,9 +109,16 @@ To refresh, run `pnpm data:fetch`, then `pnpm data:check` and the tests, and com
   that rate times the level; the scope is the unit list read by its member ids, or the key the table already gives the
   same list through a captain it has (the monsters' list). `UNIT_POWER_PVP` and `UNIT_HEALTH_PVP` go to
   `againstPlayers` (Prime Arena only); a stat with no place (`UNIT_POWER_EPIC_MONSTERS`...), a condition, a list with no
-  key or a curve that is not a straight line leaves the captain out, named in the fetch output. **The dataset holds no
-  star bonus**: an added captain has seven zeros and a `note` that says only the level counts. A captain with no army
-  effect is listed by name, like Aurora.
+  key or a curve that is not a straight line leaves the captain out, named in the fetch output. **Stars (`heroes`
+  schema 3):** each captain's `stars` gives, for star 1 to 7, the bonus AT that star (it replaces the star below, it is
+  not added), so the ladder is `stars[k - 1]` = that star's percent of the stat, 0 where the star names no line. Lines are
+  matched to the levels' stats by stat and by the unit list's member ids. A star line the levels do not have (another
+  stat or list), a condition, or a repeated line keeps the captain's ladder at zeros with the note that says only the
+  level counts, and is named in the fetch output ("keeps no star ladder"); no star is guessed. A row the converter built
+  before stars existed (it carries that note) is built again by the next `pnpm data:fetch`; every other row is kept. A
+  star's `cost` has no place in the table and is not read. `docs/research/captain-stars-hosted-vs-table-2026-12-22.md`
+  compares the hand-entered ladders with the hosted ones (`node scripts/captains-stars-compare.ts`). A captain with no
+  army effect is listed by name, like Aurora.
 - Schema 2 of `talents`: a tech can have no `name` (`nameUnshown`, the Hall of Fame's four); the research row is named
   by the first line the game shows for its first level. A tech with `leftover: true` (its description starts with
   "(!!!)") is a leftover of an older design: with no army figure it is a known quiet id, as any other tech with none.

@@ -44,7 +44,7 @@ export const GAME_DATA_BASE = 'https://crypts.92.5.91.253.sslip.io/api/gamedata'
 export const KNOWN_SCHEMAS: Readonly<Record<string, number>> = {
   customizations: 3,
   equipment: 2,
-  heroes: 2,
+  heroes: 3,
   heroes_artifacts: 1,
   talents: 2,
   titles: 2,
@@ -244,7 +244,12 @@ export interface FetchedGameData {
   itemsKnown: ItemsKnown;
   /** Every captain of the table, those the hosted `heroes` dataset adds included (`captains-from-heroes.ts`). */
   captains: CaptainRecord[];
-  captainReport: { added: string[]; unplaced: UnplacedCaptain[] };
+  captainReport: {
+    added: string[];
+    refreshed: string[];
+    unplaced: UnplacedCaptain[];
+    unplacedStars: UnplacedCaptain[];
+  };
   researchReport: Pick<ResearchBuild, 'unplaced' | 'dropped'>;
   version: GameDataVersion;
   unmapped: { equipment: Unmapped[]; customizations: Unmapped[]; titles: Unmapped[] };
@@ -309,7 +314,12 @@ export async function fetchGameData(options: {
   return {
     itemsKnown,
     captains: captains.rows,
-    captainReport: { added: captains.added, unplaced: captains.unplaced },
+    captainReport: {
+      added: captains.added,
+      refreshed: captains.refreshed,
+      unplaced: captains.unplaced,
+      unplacedStars: captains.unplacedStars,
+    },
     equipment: equipment.rows,
     customizations: customizations.rows,
     titles: titles.rows,
@@ -399,8 +409,12 @@ async function main() {
   console.warn(
     `captains.json: ${data.captains.length} captains, ${data.captainReport.added.length} added${data.captainReport.added.length === 0 ? '' : ` (${data.captainReport.added.join(', ')})`}`,
   );
+  if (data.captainReport.refreshed.length > 0)
+    console.warn(`captains: star ladders read for ${data.captainReport.refreshed.join(', ')}`);
   for (const row of data.captainReport.unplaced)
     console.warn(`captains: ${row.name} (hero ${row.id}) left out: ${row.why}`);
+  for (const row of data.captainReport.unplacedStars)
+    console.warn(`captains: ${row.name} (hero ${row.id}) keeps no star ladder: ${row.why}`);
   for (const row of data.researchReport.unplaced)
     console.warn(
       `research: ${row.stat} of tech ${row.id} (${row.name}) is on a unit list of ${row.units} unit(s) with no scope key`,

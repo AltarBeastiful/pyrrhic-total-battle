@@ -1,6 +1,6 @@
 {
   "dataset": "heroes",
-  "schema_version": 2,
+  "schema_version": 3,
   "game_data": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
   "data": {
     "items": {
@@ -11,7 +11,8 @@
           "1": [],
           "2": [],
           "3": []
-        }
+        },
+        "stars": {}
       },
       "3": {
         "id": 3,
@@ -83,6 +84,206 @@
               "condition": null
             }
           ]
+        },
+        "stars": {
+          "1": {
+            "effects": [],
+            "cost": []
+          },
+          "2": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g1b",
+                "flat": 0,
+                "factor": 1.1,
+                "percent": 10,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_POWER",
+                "label": "p",
+                "unit_group": "g1b",
+                "flat": 0,
+                "factor": 1.1,
+                "percent": 10,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 20
+              },
+              {
+                "item": 72004,
+                "amount": 2000
+              }
+            ]
+          },
+          "3": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g1b",
+                "flat": 0,
+                "factor": 1.2,
+                "percent": 20,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_POWER",
+                "label": "p",
+                "unit_group": "g1b",
+                "flat": 0,
+                "factor": 1.2,
+                "percent": 20,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 30
+              },
+              {
+                "item": 72004,
+                "amount": 3000
+              }
+            ]
+          },
+          "4": {
+            "effects": [
+              {
+                "stat": "UNIT_POWER",
+                "label": "p",
+                "unit_group": "g1b",
+                "flat": 0,
+                "factor": 1.25,
+                "percent": 25,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 40
+              },
+              {
+                "item": 72004,
+                "amount": 4000
+              }
+            ]
+          },
+          "5": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g1",
+                "flat": 0,
+                "factor": 1.3,
+                "percent": 30,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_POWER",
+                "label": "p",
+                "unit_group": "g1",
+                "flat": 0,
+                "factor": 1.3,
+                "percent": 30,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 50
+              },
+              {
+                "item": 72004,
+                "amount": 5000
+              }
+            ]
+          },
+          "6": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g1",
+                "flat": 0,
+                "factor": 1.4,
+                "percent": 40,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_POWER",
+                "label": "p",
+                "unit_group": "g1",
+                "flat": 0,
+                "factor": 1.4,
+                "percent": 40,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 60
+              },
+              {
+                "item": 72004,
+                "amount": 6000
+              }
+            ]
+          },
+          "7": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g1",
+                "flat": 0,
+                "factor": 1.5,
+                "percent": 50,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_POWER",
+                "label": "p",
+                "unit_group": "g1",
+                "flat": 0,
+                "factor": 1.5,
+                "percent": 50,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 70
+              },
+              {
+                "item": 72004,
+                "amount": 7000
+              }
+            ]
+          }
         }
       },
       "4": {
@@ -155,6 +356,206 @@
               "condition": null
             }
           ]
+        },
+        "stars": {
+          "1": {
+            "effects": [],
+            "cost": []
+          },
+          "2": {
+            "effects": [
+              {
+                "stat": "UNIT_POWER_PVP",
+                "label": "p",
+                "unit_group": "g2",
+                "flat": 0,
+                "factor": 1.1,
+                "percent": 10,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_HEALTH_PVP",
+                "label": "h",
+                "unit_group": null,
+                "flat": 0,
+                "factor": 1.04,
+                "percent": 4,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 20
+              },
+              {
+                "item": 72004,
+                "amount": 2000
+              }
+            ]
+          },
+          "3": {
+            "effects": [
+              {
+                "stat": "UNIT_POWER_PVP",
+                "label": "p",
+                "unit_group": "g2",
+                "flat": 0,
+                "factor": 1.15,
+                "percent": 15,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 30
+              },
+              {
+                "item": 72004,
+                "amount": 3000
+              }
+            ]
+          },
+          "4": {
+            "effects": [
+              {
+                "stat": "UNIT_POWER_PVP",
+                "label": "p",
+                "unit_group": "g2",
+                "flat": 0,
+                "factor": 1.2,
+                "percent": 20,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_HEALTH_PVP",
+                "label": "h",
+                "unit_group": null,
+                "flat": 0,
+                "factor": 1.08,
+                "percent": 8,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 40
+              },
+              {
+                "item": 72004,
+                "amount": 4000
+              }
+            ]
+          },
+          "5": {
+            "effects": [
+              {
+                "stat": "UNIT_POWER_PVP",
+                "label": "p",
+                "unit_group": "g2",
+                "flat": 0,
+                "factor": 1.25,
+                "percent": 25,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_HEALTH_PVP",
+                "label": "h",
+                "unit_group": null,
+                "flat": 0,
+                "factor": 1.1,
+                "percent": 10,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 50
+              },
+              {
+                "item": 72004,
+                "amount": 5000
+              }
+            ]
+          },
+          "6": {
+            "effects": [
+              {
+                "stat": "UNIT_POWER_PVP",
+                "label": "p",
+                "unit_group": "g2",
+                "flat": 0,
+                "factor": 1.3,
+                "percent": 30,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_HEALTH_PVP",
+                "label": "h",
+                "unit_group": null,
+                "flat": 0,
+                "factor": 1.12,
+                "percent": 12,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 60
+              },
+              {
+                "item": 72004,
+                "amount": 6000
+              }
+            ]
+          },
+          "7": {
+            "effects": [
+              {
+                "stat": "UNIT_POWER_PVP",
+                "label": "p",
+                "unit_group": "g2",
+                "flat": 0,
+                "factor": 1.35,
+                "percent": 35,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_HEALTH_PVP",
+                "label": "h",
+                "unit_group": null,
+                "flat": 0,
+                "factor": 1.14,
+                "percent": 14,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 70
+              },
+              {
+                "item": 72004,
+                "amount": 7000
+              }
+            ]
+          }
         }
       },
       "5": {
@@ -197,7 +598,8 @@
               "condition": null
             }
           ]
-        }
+        },
+        "stars": {}
       },
       "6": {
         "id": 6,
@@ -239,6 +641,101 @@
               "condition": null
             }
           ]
+        },
+        "stars": {
+          "1": {
+            "effects": [],
+            "cost": []
+          },
+          "2": {
+            "effects": [
+              {
+                "stat": "UNIT_POWER",
+                "label": "p",
+                "unit_group": "g5",
+                "flat": 0,
+                "factor": 1.09,
+                "percent": 9,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 20
+              },
+              {
+                "item": 72004,
+                "amount": 2000
+              }
+            ]
+          },
+          "3": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 30
+              },
+              {
+                "item": 72004,
+                "amount": 3000
+              }
+            ]
+          },
+          "4": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 40
+              },
+              {
+                "item": 72004,
+                "amount": 4000
+              }
+            ]
+          },
+          "5": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 50
+              },
+              {
+                "item": 72004,
+                "amount": 5000
+              }
+            ]
+          },
+          "6": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 60
+              },
+              {
+                "item": 72004,
+                "amount": 6000
+              }
+            ]
+          },
+          "7": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 70
+              },
+              {
+                "item": 72004,
+                "amount": 7000
+              }
+            ]
+          }
         }
       },
       "7": {
@@ -281,6 +778,156 @@
               "condition": null
             }
           ]
+        },
+        "stars": {
+          "1": {
+            "effects": [],
+            "cost": []
+          },
+          "2": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g5",
+                "flat": 0,
+                "factor": 1.028,
+                "percent": 2.8,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 20
+              },
+              {
+                "item": 72004,
+                "amount": 2000
+              }
+            ]
+          },
+          "3": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g5",
+                "flat": 0,
+                "factor": 1.042,
+                "percent": 4.199999999999999,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 30
+              },
+              {
+                "item": 72004,
+                "amount": 3000
+              }
+            ]
+          },
+          "4": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g5",
+                "flat": 0,
+                "factor": 1.056,
+                "percent": 5.6,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 40
+              },
+              {
+                "item": 72004,
+                "amount": 4000
+              }
+            ]
+          },
+          "5": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g5",
+                "flat": 0,
+                "factor": 1.07,
+                "percent": 7.0,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 50
+              },
+              {
+                "item": 72004,
+                "amount": 5000
+              }
+            ]
+          },
+          "6": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g5",
+                "flat": 0,
+                "factor": 1.084,
+                "percent": 8.399999999999999,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 60
+              },
+              {
+                "item": 72004,
+                "amount": 6000
+              }
+            ]
+          },
+          "7": {
+            "effects": [
+              {
+                "stat": "UNIT_HEALTH",
+                "label": "h",
+                "unit_group": "g5",
+                "flat": 0,
+                "factor": 1.098,
+                "percent": 9.799999999999999,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 70
+              },
+              {
+                "item": 72004,
+                "amount": 7000
+              }
+            ]
+          }
         }
       },
       "8": {
@@ -323,7 +970,8 @@
               "condition": null
             }
           ]
-        }
+        },
+        "stars": {}
       },
       "9": {
         "id": 9,
@@ -365,7 +1013,8 @@
               "condition": null
             }
           ]
-        }
+        },
+        "stars": {}
       },
       "10": {
         "id": 10,
@@ -407,7 +1056,8 @@
               "condition": null
             }
           ]
-        }
+        },
+        "stars": {}
       },
       "11": {
         "id": 11,
@@ -449,6 +1099,291 @@
               "condition": null
             }
           ]
+        },
+        "stars": {}
+      },
+      "12": {
+        "id": 12,
+        "name": "Invented Extra Scope",
+        "levels": {
+          "1": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "x",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.01,
+              "percent": 1,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "x",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.02,
+              "percent": 2,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "x",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.03,
+              "percent": 3,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        },
+        "stars": {
+          "1": {
+            "effects": [],
+            "cost": []
+          },
+          "2": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 20
+              },
+              {
+                "item": 72004,
+                "amount": 2000
+              }
+            ]
+          },
+          "3": {
+            "effects": [
+              {
+                "stat": "UNIT_POWER",
+                "label": "p",
+                "unit_group": "g1",
+                "flat": 0,
+                "factor": 1.05,
+                "percent": 5,
+                "c": 0,
+                "condition": null
+              },
+              {
+                "stat": "UNIT_POWER",
+                "label": "p",
+                "unit_group": "g2",
+                "flat": 0,
+                "factor": 1.05,
+                "percent": 5,
+                "c": 0,
+                "condition": null
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 30
+              },
+              {
+                "item": 72004,
+                "amount": 3000
+              }
+            ]
+          },
+          "4": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 40
+              },
+              {
+                "item": 72004,
+                "amount": 4000
+              }
+            ]
+          },
+          "5": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 50
+              },
+              {
+                "item": 72004,
+                "amount": 5000
+              }
+            ]
+          },
+          "6": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 60
+              },
+              {
+                "item": 72004,
+                "amount": 6000
+              }
+            ]
+          },
+          "7": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 70
+              },
+              {
+                "item": 72004,
+                "amount": 7000
+              }
+            ]
+          }
+        }
+      },
+      "13": {
+        "id": 13,
+        "name": "Invented Conditional Star",
+        "levels": {
+          "1": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "x",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.01,
+              "percent": 1,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "2": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "x",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.02,
+              "percent": 2,
+              "c": 0,
+              "condition": null
+            }
+          ],
+          "3": [
+            {
+              "stat": "UNIT_POWER",
+              "label": "x",
+              "unit_group": "g1",
+              "flat": 0,
+              "factor": 1.03,
+              "percent": 3,
+              "c": 0,
+              "condition": null
+            }
+          ]
+        },
+        "stars": {
+          "1": {
+            "effects": [],
+            "cost": []
+          },
+          "2": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 20
+              },
+              {
+                "item": 72004,
+                "amount": 2000
+              }
+            ]
+          },
+          "3": {
+            "effects": [
+              {
+                "stat": "UNIT_POWER",
+                "label": "p",
+                "unit_group": "g1",
+                "flat": 0,
+                "factor": 1.05,
+                "percent": 5,
+                "c": 0,
+                "condition": "IsSomething"
+              }
+            ],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 30
+              },
+              {
+                "item": 72004,
+                "amount": 3000
+              }
+            ]
+          },
+          "4": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 40
+              },
+              {
+                "item": 72004,
+                "amount": 4000
+              }
+            ]
+          },
+          "5": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 50
+              },
+              {
+                "item": 72004,
+                "amount": 5000
+              }
+            ]
+          },
+          "6": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 60
+              },
+              {
+                "item": 72004,
+                "amount": 6000
+              }
+            ]
+          },
+          "7": {
+            "effects": [],
+            "cost": [
+              {
+                "item": 71000,
+                "amount": 70
+              },
+              {
+                "item": 72004,
+                "amount": 7000
+              }
+            ]
+          }
         }
       }
     },
@@ -457,7 +1392,8 @@
       "g2": [21, 30],
       "g3": [71, 72, 73],
       "g4": [5, 6],
-      "g5": [88, 89]
+      "g5": [88, 89],
+      "g1b": [9, 1, 2]
     }
   }
 }

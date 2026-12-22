@@ -7,7 +7,7 @@
  */
 import type { ItemsKnown } from '../src/data/types.ts';
 
-import type { HeroesV2 } from './captains-from-heroes.ts';
+import type { HeroesV3 } from './captains-from-heroes.ts';
 import type { GameDataset } from './data-fetch.ts';
 
 const ARMY_STATS = new Set(['UNIT_POWER', 'UNIT_HEALTH', 'UNIT_CRIT', 'UNIT_DOUBLE_TURN_PROBABILITY']);
@@ -22,8 +22,8 @@ export interface ArtifactsDataset {
     }[];
   };
 }
-/** The `heroes` dataset, schema 2: each level's effect lines, empty when the level gives nothing. */
-export type HeroesDataset = HeroesV2;
+/** The `heroes` dataset, schema 3: each level's effect lines, empty when the level gives nothing. */
+export type HeroesDataset = HeroesV3;
 
 interface Effects {
   stats: string[];

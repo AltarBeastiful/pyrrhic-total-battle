@@ -155,7 +155,7 @@ describe('game data snapshot (B-76)', () => {
     expect(version.gameData?.schemas).toEqual({
       customizations: 3,
       equipment: 2,
-      heroes: 2,
+      heroes: 3,
       heroes_artifacts: 1,
       talents: 2,
       titles: 2,
@@ -680,7 +680,7 @@ describe('parity with docs/research/totalstack-data', () => {
     ).toEqual(conditional);
   });
 
-  it('adds the six captains the hosted data names, level only, the Arena-only ones against players', () => {
+  it('adds the six captains the hosted data names, with the hosted star ladders, the Arena-only ones against players', () => {
     const added = captains.filter((captain) => HOSTED_CAPTAINS.includes(captain.id));
     expect(added.map((captain) => captain.name)).toEqual([
       'Artemisia',
@@ -691,7 +691,7 @@ describe('parity with docs/research/totalstack-data', () => {
       'Montezuma',
     ]);
     for (const captain of added) {
-      expect(captain.note, captain.id).toMatch(/star/i);
+      expect(captain.note, captain.id).toBeUndefined();
       expect(captain.onlyOn, captain.id).toBeUndefined();
       for (const line of [
         captain.health,
@@ -699,15 +699,26 @@ describe('parity with docs/research/totalstack-data', () => {
         captain.againstPlayers?.health,
         captain.againstPlayers?.strength,
       ])
-        if (line) expect(line.stars, captain.id).toEqual([0, 0, 0, 0, 0, 0, 0]);
+        if (line) expect(line.stars[0], captain.id).toBe(0); // star 1 gives nothing; the ladder only climbs
+    }
+    for (const captain of added) {
+      for (const line of [
+        captain.health,
+        captain.strength,
+        captain.againstPlayers?.health,
+        captain.againstPlayers?.strength,
+      ])
+        if (line) expect(line.stars, captain.id).toEqual([...line.stars].sort((a, b) => a - b));
     }
     const rate = (id: string) => byId(captains).get(id);
     expect(rate('attila')?.strength).toMatchObject({ key: 'guardsmen', perLevel: 1.4 });
     expect(rate('artemisia')?.health).toBeUndefined();
     expect(rate('artemisia')?.againstPlayers?.strength).toMatchObject({ key: 'army', perLevel: 1 });
     expect(rate('joan-of-arc')?.againstPlayers).toEqual({
-      health: { key: 'army', perLevel: 1.5, stars: [0, 0, 0, 0, 0, 0, 0] },
+      health: { key: 'army', perLevel: 1.5, stars: [0, 22.5, 45, 90, 135, 225, 315] },
     });
+    expect(rate('attila')?.strength?.stars).toEqual([0, 21, 42, 84, 126, 210, 294]);
+    expect(rate('hannibal-barca')?.health?.stars).toEqual([0, 10.5, 21, 42, 63, 105, 147]);
   });
 
   it('lists the captains that have no progression yet', () => {

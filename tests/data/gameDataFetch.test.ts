@@ -203,7 +203,7 @@ describe('the fetch', () => {
     expect(version).toEqual({
       build: '2026-01-01-ffffffffffff',
       hash: 'f'.repeat(64),
-      schemas: { customizations: 3, equipment: 2, heroes: 2, heroes_artifacts: 1, talents: 2, titles: 2 },
+      schemas: { customizations: 3, equipment: 2, heroes: 3, heroes_artifacts: 1, talents: 2, titles: 2 },
     });
   });
 
@@ -264,7 +264,14 @@ describe('the fetch', () => {
         get: changed((answer) => ({ ...answer, schema_version: 1 })),
         scopes: SCOPES,
       }),
-    ).rejects.toThrow(/heroes.*schema 1.*knows 2/s);
+    ).rejects.toThrow(/heroes.*schema 1.*knows 3/s);
+    await expect(
+      fetchGameData({
+        base: BASE,
+        get: changed((answer) => ({ ...answer, schema_version: 2 })),
+        scopes: SCOPES,
+      }),
+    ).rejects.toThrow(/heroes.*schema 2.*knows 3/s);
     await expect(
       fetchGameData({
         base: BASE,
@@ -289,6 +296,8 @@ describe('the fetch', () => {
     });
     expect(data.captains.map((captain) => captain.id)).toEqual([
       'invented-captain',
+      'invented-conditional-star',
+      'invented-extra-scope',
       'invented-monster',
       'invented-newcomer',
       'invented-pvp',
@@ -299,6 +308,13 @@ describe('the fetch', () => {
       'Invented Odd',
       'Invented Bend',
       'Invented Epic',
+    ]);
+    expect(data.captainReport.unplacedStars.map((one) => one.name)).toEqual([
+      'Invented Conditional Star',
+      'Invented Extra Scope',
+    ]);
+    expect(data.captains.find((captain) => captain.id === 'invented-captain')?.strength?.stars).toEqual([
+      0, 10, 20, 25, 30, 40, 50,
     ]);
     expect(validateTable('captains.json', data.captains)).toEqual([]);
   });
@@ -409,8 +425,10 @@ describe('the fetch', () => {
     expect(first[5]).toContain('"id": "invented-pvp"');
     // The new captains stand last in the picker order, once each, and a second run adds none again.
     const order = (JSON.parse(first[6] ?? '{}') as { captains: string[] }).captains;
-    expect(order.slice(-4)).toEqual([
+    expect(order.slice(-6)).toEqual([
       'invented-captain',
+      'invented-conditional-star',
+      'invented-extra-scope',
       'invented-monster',
       'invented-pvp',
       'invented-utility',

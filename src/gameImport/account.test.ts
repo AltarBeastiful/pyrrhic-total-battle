@@ -79,13 +79,14 @@ describe('captains', () => {
       ]);
     });
 
-    test('add their battle figures to the change, level only, and say what is against players in the item name', () => {
+    test('add their battle figures to the change, with their stars, and say what is against players in the item name', () => {
       const { plan } = run(six, saved);
       const change = plan.changes.find((c) => c.id === 'captains')!;
-      // Attila 1.4 × 10 guardsmen; Boudica 2 × 10 specialists; Hannibal 0.7 × 10 army; Montezuma 2 × 10 monsters.
+      // Attila 1.4 × 10 + star 7 (294) guardsmen; Boudica 2 × 10 specialists; Hannibal 0.7 × 10 army; Montezuma 2 × 10
+      // monsters (the others at star 1: nothing). Artemisia's star 7 counts against players only.
       expect(change.next).toEqual({
-        strength: { guardsmen: 14, specialist: 20, army: 7, monster: 20 },
-        health: { guardsmen: 14, specialist: 20, army: 7, monster: 20 },
+        strength: { guardsmen: 308, specialist: 20, army: 7, monster: 20 },
+        health: { guardsmen: 308, specialist: 20, army: 7, monster: 20 },
       });
       const names = change.items.map((item) => item.name);
       expect(names).toContain('Artemisia · health and strength against other players');

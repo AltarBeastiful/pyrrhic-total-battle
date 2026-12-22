@@ -8,6 +8,17 @@ How to read a line: **what changed** — how it was verified.
 
 ## v2 — 2026-11-27
 
+- **Heroes schema 3: the star bonuses of the six captains** (2026-12-22, same build `dc490b2d0d20`) — `version.json`
+  pins `heroes` on schema 3 (the converter refuses schema 2); every captain now lists `stars`, the bonus at each star
+  1 to 7 (it replaces the star below). `captains.json`: Artemisia, Attila, Boudica, Hannibal Barca, Montezuma and
+  Joan of Arc get their ladder from it (Attila 0 · 21 · 42 · 84 · 126 · 210 · 294, Artemisia, Boudica and Montezuma
+  0 · 30 · 60 · 120 · 180 · 300 · 420, Hannibal Barca 0 · 10.5 · 21 · 42 · 63 · 105 · 147, Joan of Arc's health against
+  players 0 · 22.5 · 45 · 90 · 135 · 225 · 315) and lose the note "Star bonuses are not in the game data yet"; the
+  against-players ones stay Prime Arena only. The other 30 captains, and every other table, are byte-identical; their
+  hand-entered ladders all match the hosted stars (`docs/research/captain-stars-hosted-vs-table-2026-12-22.md`). The
+  hosted star cost is not read (no place for it). Per-level figures unchanged. Verified by `captainsFromHeroes.test.ts`
+  and `gameDataFetch.test.ts`; no existing value changed, so no bump.
+
 - **Build `dc490b2d0d20` (2026-12-21) and six captains** — `version.json` is pinned to the new build (`heroes` and
   `talents` on schema 2; every other dataset unchanged in data). `captains.json` gains Artemisia, Attila, Boudica,
   Hannibal Barca, Montezuma and Joan of Arc, built from the hosted `heroes` dataset (`scripts/captains-from-heroes.ts`):
