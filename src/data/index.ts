@@ -159,11 +159,15 @@ const SLOT_LABELS: Record<EquipmentSlot, string> = {
   universal: 'Accessory',
 };
 
+/** The word for a slot, if the game's slot is one the app knows. */
+export const slotKind = (slot: string | undefined): string | undefined =>
+  slot !== undefined && Object.hasOwn(SLOT_LABELS, slot) ? SLOT_LABELS[slot as EquipmentSlot] : undefined;
+
 /** The kind of piece, for the details: a set's pieces share its name. */
 export function equipmentKind(record: EquipmentRecord | undefined): string | undefined {
   const gameId = Object.values(record?.gameIds ?? {})[0];
   const slot = record?.slot ?? (gameId === undefined ? undefined : pieceById.get(gameId)?.slot);
-  return slot === undefined ? undefined : SLOT_LABELS[slot];
+  return slotKind(slot);
 }
 
 /** The id an entry holds once its quality changes: a game id names one quality, a set id names them all. */

@@ -248,3 +248,9 @@ describe('account items', () => {
     ]);
   });
 });
+
+test('a piece the app has no row for is named by its set and kind, as the others are', () => {
+  const rows = [{ equipmentId: 4300, setName: 'Swift Wayfarer', slot: 'weapon' }];
+  const { quiet } = rawPlan({ equipment: rows }, saved);
+  expect(quiet.map((line) => line.name)).toContain('Swift Wayfarer · Weapon');
+});

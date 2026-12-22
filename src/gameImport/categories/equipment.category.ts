@@ -1,6 +1,13 @@
 import { z } from 'zod';
 
-import { equipmentPieceById, equipmentRecordOf, equipmentKind, itemsKnown, resolveEquipmentId } from '@/data';
+import {
+  equipmentPieceById,
+  equipmentRecordOf,
+  equipmentKind,
+  itemsKnown,
+  resolveEquipmentId,
+  slotKind,
+} from '@/data';
 import type { EquipmentPiece, ResearchLevel } from '@/data/types';
 import type { Profile } from '@/state/schema';
 
@@ -25,7 +32,16 @@ const KNOWN = new Map(
 );
 
 /** The profile's owned pieces: the game id of each. Gems, enchants and durability are out of scope (B-86). */
-const rowsSchema = z.array(z.object({ equipmentId: z.union([z.number(), z.string()]) }).loose());
+const rowsSchema = z.array(
+  z
+    .object({
+      equipmentId: z.union([z.number(), z.string()]),
+      // Read only to name a piece the app's table has no row for, as the others are named.
+      setName: z.string().optional().catch(undefined),
+      slot: z.string().optional().catch(undefined),
+    })
+    .loose(),
+);
 
 /** The ticked pieces of the active setup, as the bonus they add. */
 function tickedFigures(entries: Entry[], ticked: string[]): Figures {
@@ -46,12 +62,13 @@ const figuresOf = (piece: EquipmentPiece): ResearchLevel => ({
   ...(piece.special !== undefined ? { special: piece.special } : {}),
 });
 
+const withKind = (name: string, kind: string | undefined): string =>
+  kind === undefined ? name : `${name} · ${kind}`;
+
 /** A piece in the import's details: its set's name and its kind. */
 const titleOf = (gameId: number | undefined): string | undefined => {
   const record = gameId === undefined ? undefined : equipmentRecordOf(String(gameId));
-  if (record === undefined) return undefined;
-  const kind = equipmentKind(record);
-  return kind === undefined ? record.name : `${record.name} · ${kind}`;
+  return record === undefined ? undefined : withKind(record.name, equipmentKind(record));
 };
 
 /** The quality as the game writes it. */
@@ -75,7 +92,10 @@ function plan({ game, saved }: CategoryContext): CategoryResult {
     const line = {
       category: 'equipment',
       id: row.equipmentId,
-      name: known?.name ?? `piece ${row.equipmentId}`,
+      name:
+        row.setName === undefined
+          ? (known?.name ?? `piece ${row.equipmentId}`)
+          : withKind(row.setName, slotKind(row.slot)),
     };
     if (known === undefined) notApplied.push({ ...line, reason: 'unknown' });
     else if (known.units !== undefined) notApplied.push({ ...line, reason: 'no scope', units: known.units });
