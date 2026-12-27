@@ -128,6 +128,41 @@ describe('378 best squad against the real defenders', () => {
         out.push(
           `- ${name} (${mix([...sh])}): wins ${total([...sh]).wins}/${games.length}, rounds ${total([...sh]).rounds}/${2 * games.length}`,
         );
+      // Leave one out: the best mix on six fights, played on the seventh.
+      let heldWins = 0;
+      let heldRounds = 0;
+      games.forEach((held, i) => {
+        const rest = games.filter((_, j) => j !== i);
+        const sum = (shares: number[]): number => {
+          const t = rest.reduce(
+            (acc, g) => {
+              const r = g.play(g.split(shares));
+              return {
+                wins: acc.wins + (r.result === 2 ? 1 : 0),
+                rounds: acc.rounds + r.roundsWon,
+                lead: acc.lead + r.survivorShare,
+              };
+            },
+            { wins: 0, rounds: 0, lead: 0 },
+          );
+          return rank(t);
+        };
+        let b = { shares: [0, 0, 0, STEP], v: sum([0, 0, 0, STEP]) };
+        for (let a = 0; a <= STEP; a += 2)
+          for (let s2 = 0; a + s2 <= STEP; s2 += 2)
+            for (let r = 0; a + s2 + r <= STEP; r += 2) {
+              const shares = [a, s2, r, STEP - a - s2 - r];
+              const v = sum(shares);
+              if (v > b.v) b = { shares, v };
+            }
+        const r = held.play(held.split(b.shares));
+        heldWins += r.result === 2 ? 1 : 0;
+        heldRounds += r.roundsWon;
+        out.push(
+          `- held out ${i + 1}: mix ${mix(b.shares)} -> ${['LOSS', 'draw', 'WIN'][r.result]}, rounds ${r.roundsWon}/2`,
+        );
+      });
+      out.push(`- leave-one-out: wins ${heldWins}/${games.length}, rounds ${heldRounds}/${2 * games.length}`);
       writeFileSync('tools/theorycraft/out/378-arena-best-squad-vs-real-defenders.md', out.join('\n') + '\n');
       console.log(out.join('\n'));
     },

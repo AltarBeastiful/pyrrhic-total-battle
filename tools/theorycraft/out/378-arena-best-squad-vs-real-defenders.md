@@ -26,3 +26,11 @@
 - wins 6/7, rounds 11/14
 - even four-way fill (Archer 25%, Spearman 25%, Rider 25%, Swordsman 25%): wins 4/7, rounds 8/14
 - fielded-like (no archers, half riders) (Archer 0%, Spearman 25%, Rider 50%, Swordsman 25%): wins 2/7, rounds 6/14
+- held out 1: mix Archer 45%, Spearman 35%, Rider 0%, Swordsman 20% -> WIN, rounds 1/2
+- held out 2: mix Archer 50%, Spearman 30%, Rider 0%, Swordsman 20% -> LOSS, rounds 0/2
+- held out 3: mix Archer 55%, Spearman 35%, Rider 0%, Swordsman 10% -> LOSS, rounds 0/2
+- held out 4: mix Archer 35%, Spearman 0%, Rider 45%, Swordsman 20% -> LOSS, rounds 0/2
+- held out 5: mix Archer 45%, Spearman 35%, Rider 0%, Swordsman 20% -> WIN, rounds 2/2
+- held out 6: mix Archer 50%, Spearman 30%, Rider 10%, Swordsman 10% -> LOSS, rounds 1/2
+- held out 7: mix Archer 45%, Spearman 35%, Rider 0%, Swordsman 20% -> WIN, rounds 1/2
+- leave-one-out: wins 3/7, rounds 5/14
