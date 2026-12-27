@@ -5,7 +5,7 @@
  * nor CI ever run it: the snapshot is committed.
  *
  * Stat mapping: UNIT_POWER is strength, UNIT_HEALTH health, UNIT_CRIT the double-damage chance. Every other stat
- * (speeds, storage, rewards...) is dropped. An effect names a unit list (`unit_group`, a key of the dataset's
+ * (speeds, storage, rewards...) is dropped, except TRAIT_BONUS, which becomes a matchup line (`traitMatchup`). An effect names a unit list (`unit_group`, a key of the dataset's
  * `unit_groups`; none means the whole army). A list is read as one of Pyrrhic's 13 scope keys only when it is exactly
  * a list the app knows (`SCOPES`, by its exact member ids). Any other list is never guessed: the script
  * prints it and what it would have carried.
@@ -29,6 +29,7 @@ import type {
   EquipmentSlot,
   GameDataVersion,
   ItemsKnown,
+  MatchupBonus,
   ResearchKnown,
   ResearchRecord,
   Quality,
@@ -88,6 +89,8 @@ interface GameItem {
   kind?: string;
   set_id?: number | null;
   effects: GameEffect[];
+  /** The tooltip lines as (label, value) pairs: the only place a trait bonus names its target. */
+  shown?: [string, string][];
 }
 /** One dataset as the server serves it: an envelope around `data`. */
 export interface GameDataset {
@@ -115,10 +118,42 @@ interface Figures {
   health?: Partial<Record<BonusKey, number>>;
   strength?: Partial<Record<BonusKey, number>>;
   special?: Partial<Record<SpecialKey, number>>;
+  matchup?: MatchupBonus[];
 }
 
 const signature = (units: number[]): string => `${units.length}:${units[0]}:${units[units.length - 1]}`;
 const round = (value: number): number => Math.round(value * 1e6) / 1e6;
+
+/** The categories a trait bonus can name, as the tooltip words them ("Strength of melee units against mounted units"). */
+const TRAIT_CATEGORIES = ['melee', 'ranged', 'mounted', 'flying'] as const;
+type TraitCategory = (typeof TRAIT_CATEGORIES)[number];
+const isTraitCategory = (word: string): word is TraitCategory =>
+  (TRAIT_CATEGORIES as readonly string[]).includes(word);
+
+/**
+ * A TRAIT_BONUS effect as a matchup line: its unit list is the attacking category, its target is read from the
+ * tooltip's own words, and its value is the effect's C in tenths of a percent (C 170 shows "+17,0%"). The line is
+ * given only when the list, the tooltip and the figure agree; otherwise it is `undefined` and never guessed.
+ */
+function traitMatchup(
+  item: GameItem,
+  effect: GameEffect,
+  key: BonusKey | undefined,
+): MatchupBonus | undefined {
+  if (key === undefined || !isTraitCategory(key) || effect.condition !== null) return undefined;
+  const c = effect.c ?? 0;
+  if (!(c > 0)) return undefined;
+  const lines = (item.shown ?? []).flatMap(([label, value]) => {
+    const m = /^Strength of (\w+) units against (\w+) units$/.exec(label);
+    return m === null ? [] : [{ attacker: m[1]!, target: m[2]!, value }];
+  });
+  const [line, ...more] = lines;
+  if (line === undefined || more.length > 0 || line.attacker !== key || !isTraitCategory(line.target))
+    return undefined;
+  const value = round(c / 10);
+  if (Number(line.value.replace(/^\+/, '').replace('%', '').replace(',', '.')) !== value) return undefined;
+  return { attacker: key, target: line.target, value };
+}
 
 /** Reads the effects of one record into figures, and notes what it could not place. */
 export function figuresOf(
@@ -135,6 +170,14 @@ export function figuresOf(
     unmapped.set(key, seen);
   };
   for (const effect of item.effects) {
+    if (effect.stat === 'TRAIT_BONUS') {
+      const group = effect.unit_group;
+      const list = group === null ? undefined : unitGroups[group];
+      const matchup = traitMatchup(item, effect, list === undefined ? undefined : scopes[memberKey(list)]);
+      if (matchup !== undefined) out.matchup = [...(out.matchup ?? []), matchup];
+      else note(group ?? 'army', list === undefined ? 'army' : signature(list), effect.stat);
+      continue;
+    }
     if (effect.stat !== 'UNIT_POWER' && effect.stat !== 'UNIT_HEALTH' && effect.stat !== 'UNIT_CRIT')
       continue;
     const group = effect.unit_group;
@@ -179,7 +222,10 @@ const report = (unmapped: Map<string, Set<number>>): Unmapped[] =>
     .sort((a, b) => a.group.localeCompare(b.group) || a.stat.localeCompare(b.stat));
 
 const isEmpty = (figures: Figures): boolean =>
-  figures.health === undefined && figures.strength === undefined && figures.special === undefined;
+  figures.health === undefined &&
+  figures.strength === undefined &&
+  figures.special === undefined &&
+  figures.matchup === undefined;
 
 /** The game's pieces that give a health, strength or double-damage figure, by id. */
 export function convertEquipment(

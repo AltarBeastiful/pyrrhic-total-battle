@@ -221,6 +221,7 @@ export const equipmentPieceSchema = z.strictObject({
   health: bonusMapSchema.optional(),
   strength: bonusMapSchema.optional(),
   special: specialMapSchema.optional(),
+  matchup: z.array(matchupSchema).optional(),
 }) satisfies z.ZodType<Loose<EquipmentPiece>>;
 
 export const customizationSchema = z.strictObject({

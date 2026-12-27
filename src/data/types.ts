@@ -195,7 +195,7 @@ export type EquipmentSlot = (typeof EQUIPMENT_SLOTS)[number];
  * One piece of equipment as the game lists it (B-76, built by `pnpm data:fetch`): its game id, the quality it is, the
  * set it belongs to (grouping only: a set adds no bonus) and the figures the app totals, in percent.
  */
-export interface EquipmentPiece extends Pick<BonusContribution, 'health' | 'strength' | 'special'> {
+export interface EquipmentPiece extends Pick<BonusContribution, 'health' | 'strength' | 'special' | 'matchup'> {
   id: number;
   name: string;
   slot: EquipmentSlot;

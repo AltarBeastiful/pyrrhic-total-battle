@@ -181,6 +181,24 @@ describe('game data snapshot (B-76)', () => {
     expect(hammer?.special).toEqual({ guardsmenDoubleDamageChance: 0.3 });
   });
 
+  it('carries the trait line of an Emerald piece (game report of 2026-12-27: melee +17 against mounted at tier 3)', () => {
+    const epic = equipmentPieces.find(
+      (piece) =>
+        piece.name === 'Emerald Crown of Absolute Power' &&
+        piece.quality === 'epic' &&
+        piece.matchup !== undefined,
+    );
+    expect(epic).toBeDefined();
+    const record = equipmentRecordOf(String(epic!.id));
+    expect(record?.byQuality.epic?.matchup).toEqual(epic!.matchup);
+    expect(record?.byQuality.poor?.matchup).toEqual([{ attacker: 'melee', target: 'mounted', value: 8 }]);
+    // Every piece with a trait line names a category on both sides, and nothing else is guessed.
+    for (const piece of equipmentPieces.filter((p) => p.matchup !== undefined)) {
+      expect(piece.matchup).toHaveLength(1);
+      expect(piece.matchup![0]!.value).toBeGreaterThan(0);
+    }
+  });
+
   describe('old equipment ids resolve to game ids', () => {
     it('resolves a Pyrrhic set at a quality to a game piece of that quality', () => {
       expect(resolveEquipmentId('guardsmens-courage', 'uncommon')).toBe(4002);

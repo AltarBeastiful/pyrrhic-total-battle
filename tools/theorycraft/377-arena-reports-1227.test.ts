@@ -9,8 +9,8 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, it } from 'vitest';
 
 import { getUnits } from '../../src/data';
-import type { UnitDef } from '../../src/data/types';
-import { primeArenaFielded, primeArenaFieldedMatch, primeArenaFighter } from '../../src/engine/primeArena';
+import type { MatchupBonus, UnitDef } from '../../src/data/types';
+import { primeArenaFieldedMatch, primeArenaFighter } from '../../src/engine/primeArena';
 import type { PrimeArenaFielded } from '../../src/engine/primeArena';
 import { totalsFrom } from '../../tests/helpers/request';
 
@@ -32,7 +32,7 @@ interface Round {
   hits: Hit[];
 }
 interface Side {
-  matchups: { attacker: string; target: string; value: number }[];
+  matchups: MatchupBonus[];
   army: Map<string, number>;
   bon: { stat: string; sel: string; v: number }[];
   dragon: Map<string, number>;
@@ -67,8 +67,8 @@ const parse = (text: string): Report => {
       /- army, .*? x(\d+): .*?Strength of (\w+) units against (\w+) units \+([\d,]+)%/g,
     ))
       matchups.push({
-        attacker: m[2]!,
-        target: m[3]!,
+        attacker: m[2]! as MatchupBonus['attacker'],
+        target: m[3]! as MatchupBonus['target'],
         value: Number(m[1]) * Number(m[4]!.replace(',', '.')),
       });
     sides[sd] = { army, bon, dragon, matchups };

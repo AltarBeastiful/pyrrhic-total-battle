@@ -122,6 +122,63 @@ describe('equipment', () => {
     expect(unmapped).toContainEqual({ group: 'g5', units: '5:1:30', stat: 'UNIT_POWER', pieces: 1 });
   });
 
+  describe('trait bonus (the game\'s "strength of X units against Y units" on a piece)', () => {
+    const MELEE = [41, 42];
+    const scopes: ScopeTable = { ...SCOPES, [memberKey(MELEE)]: 'melee' };
+    const trait = (c: number, shown: [string, string][], group = 'g41') => ({
+      id: 5101,
+      name: 'Invented Trait Helm',
+      slot: 'helmet',
+      quality_name: 'epic',
+      set_id: null,
+      shown,
+      effects: [
+        { stat: 'UNIT_POWER', unit_group: group, percent: 34, condition: null },
+        { stat: 'TRAIT_BONUS', unit_group: group, percent: 0, c, condition: null },
+      ],
+    });
+    const convert = async (item: ReturnType<typeof trait>) => {
+      const dataset = (await read('equipment')) as GameDataset;
+      dataset.data.unit_groups.g41 = MELEE;
+      dataset.data.unit_groups.g42 = [41];
+      dataset.data.items['5101'] = item;
+      return convertEquipment(dataset, scopes);
+    };
+    const AGAINST: [string, string][] = [['Strength of melee units against mounted units', '+17,0%']];
+
+    it('reads the line as a matchup: the list is the attacker, the tooltip the target, C / 10 the value', async () => {
+      const { rows } = await convert(trait(170, AGAINST));
+      expect(rows.find((row) => row.id === 5101)).toMatchObject({
+        strength: { melee: 34 },
+        matchup: [{ attacker: 'melee', target: 'mounted', value: 17 }],
+      });
+    });
+
+    it('keeps a piece that has only the trait line', async () => {
+      const item = trait(170, AGAINST);
+      item.effects.shift();
+      const { rows } = await convert(item);
+      expect(rows.find((row) => row.id === 5101)?.matchup).toEqual([
+        { attacker: 'melee', target: 'mounted', value: 17 },
+      ]);
+    });
+
+    it('never guesses: a tooltip that disagrees with the list or the figure, or a list with no category, is reported', async () => {
+      for (const item of [
+        trait(170, [['Strength of ranged units against mounted units', '+17,0%']]),
+        trait(170, [['Strength of melee units against mounted units', '+12,0%']]),
+        trait(170, [['Strength of Swordsmen against humans', '+17,0%']]),
+        trait(170, []),
+        trait(0, AGAINST),
+        trait(170, AGAINST, 'g1'),
+      ]) {
+        const { rows, unmapped } = await convert(item);
+        expect(rows.find((row) => row.id === 5101)?.matchup).toBeUndefined();
+        expect(unmapped.some((line) => line.stat === 'TRAIT_BONUS')).toBe(true);
+      }
+    });
+  });
+
   it('never maps the real union list 25202 (or any list that is a union) to a scope key', () => {
     const union = [...Array.from({ length: 135 }, (_, i) => i + 1), 5070, 888903];
     expect(Object.keys(SCOPES)).not.toContain(memberKey(union));

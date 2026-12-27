@@ -12587,7 +12587,14 @@
     },
     "strength": {
       "melee": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5501,
@@ -12601,7 +12608,14 @@
     },
     "strength": {
       "melee": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5502,
@@ -12615,7 +12629,14 @@
     },
     "strength": {
       "melee": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5503,
@@ -12629,7 +12650,14 @@
     },
     "strength": {
       "melee": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5504,
@@ -12643,7 +12671,14 @@
     },
     "strength": {
       "melee": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5505,
@@ -12657,7 +12692,14 @@
     },
     "strength": {
       "melee": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5506,
@@ -12671,7 +12713,14 @@
     },
     "strength": {
       "melee": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5507,
@@ -12685,7 +12734,14 @@
     },
     "strength": {
       "melee": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5510,
@@ -12699,7 +12755,14 @@
     },
     "strength": {
       "melee": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5511,
@@ -12713,7 +12776,14 @@
     },
     "strength": {
       "melee": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5512,
@@ -12727,7 +12797,14 @@
     },
     "strength": {
       "melee": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5513,
@@ -12741,7 +12818,14 @@
     },
     "strength": {
       "melee": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5514,
@@ -12755,7 +12839,14 @@
     },
     "strength": {
       "melee": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5515,
@@ -12769,7 +12860,14 @@
     },
     "strength": {
       "melee": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5516,
@@ -12783,7 +12881,14 @@
     },
     "strength": {
       "melee": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5517,
@@ -12797,7 +12902,14 @@
     },
     "strength": {
       "melee": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5520,
@@ -12811,7 +12923,14 @@
     },
     "strength": {
       "melee": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5521,
@@ -12825,7 +12944,14 @@
     },
     "strength": {
       "melee": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5522,
@@ -12839,7 +12965,14 @@
     },
     "strength": {
       "melee": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5523,
@@ -12853,7 +12986,14 @@
     },
     "strength": {
       "melee": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5524,
@@ -12867,7 +13007,14 @@
     },
     "strength": {
       "melee": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5525,
@@ -12881,7 +13028,14 @@
     },
     "strength": {
       "melee": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5526,
@@ -12895,7 +13049,14 @@
     },
     "strength": {
       "melee": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5527,
@@ -12909,7 +13070,14 @@
     },
     "strength": {
       "melee": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5530,
@@ -12923,7 +13091,14 @@
     },
     "strength": {
       "melee": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5531,
@@ -12937,7 +13112,14 @@
     },
     "strength": {
       "melee": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5532,
@@ -12951,7 +13133,14 @@
     },
     "strength": {
       "melee": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5533,
@@ -12965,7 +13154,14 @@
     },
     "strength": {
       "melee": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5534,
@@ -12979,7 +13175,14 @@
     },
     "strength": {
       "melee": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5535,
@@ -12993,7 +13196,14 @@
     },
     "strength": {
       "melee": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5536,
@@ -13007,7 +13217,14 @@
     },
     "strength": {
       "melee": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5537,
@@ -13021,7 +13238,14 @@
     },
     "strength": {
       "melee": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5540,
@@ -13035,7 +13259,14 @@
     },
     "strength": {
       "melee": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5541,
@@ -13049,7 +13280,14 @@
     },
     "strength": {
       "melee": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5542,
@@ -13063,7 +13301,14 @@
     },
     "strength": {
       "melee": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5543,
@@ -13077,7 +13322,14 @@
     },
     "strength": {
       "melee": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5544,
@@ -13091,7 +13343,14 @@
     },
     "strength": {
       "melee": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5545,
@@ -13105,7 +13364,14 @@
     },
     "strength": {
       "melee": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5546,
@@ -13119,7 +13385,14 @@
     },
     "strength": {
       "melee": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5547,
@@ -13133,7 +13406,14 @@
     },
     "strength": {
       "melee": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5550,
@@ -13147,7 +13427,14 @@
     },
     "strength": {
       "melee": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5551,
@@ -13161,7 +13448,14 @@
     },
     "strength": {
       "melee": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5552,
@@ -13175,7 +13469,14 @@
     },
     "strength": {
       "melee": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5553,
@@ -13189,7 +13490,14 @@
     },
     "strength": {
       "melee": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5554,
@@ -13203,7 +13511,14 @@
     },
     "strength": {
       "melee": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5555,
@@ -13217,7 +13532,14 @@
     },
     "strength": {
       "melee": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5556,
@@ -13231,7 +13553,14 @@
     },
     "strength": {
       "melee": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5557,
@@ -13245,7 +13574,14 @@
     },
     "strength": {
       "melee": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "melee",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5600,
@@ -13259,7 +13595,14 @@
     },
     "strength": {
       "flying": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5601,
@@ -13273,7 +13616,14 @@
     },
     "strength": {
       "flying": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5602,
@@ -13287,7 +13637,14 @@
     },
     "strength": {
       "flying": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5603,
@@ -13301,7 +13658,14 @@
     },
     "strength": {
       "flying": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5604,
@@ -13315,7 +13679,14 @@
     },
     "strength": {
       "flying": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5605,
@@ -13329,7 +13700,14 @@
     },
     "strength": {
       "flying": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5606,
@@ -13343,7 +13721,14 @@
     },
     "strength": {
       "flying": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5607,
@@ -13357,7 +13742,14 @@
     },
     "strength": {
       "flying": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5610,
@@ -13371,7 +13763,14 @@
     },
     "strength": {
       "flying": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5611,
@@ -13385,7 +13784,14 @@
     },
     "strength": {
       "flying": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5612,
@@ -13399,7 +13805,14 @@
     },
     "strength": {
       "flying": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5613,
@@ -13413,7 +13826,14 @@
     },
     "strength": {
       "flying": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5614,
@@ -13427,7 +13847,14 @@
     },
     "strength": {
       "flying": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5615,
@@ -13441,7 +13868,14 @@
     },
     "strength": {
       "flying": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5616,
@@ -13455,7 +13889,14 @@
     },
     "strength": {
       "flying": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5617,
@@ -13469,7 +13910,14 @@
     },
     "strength": {
       "flying": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5620,
@@ -13483,7 +13931,14 @@
     },
     "strength": {
       "flying": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5621,
@@ -13497,7 +13952,14 @@
     },
     "strength": {
       "flying": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5622,
@@ -13511,7 +13973,14 @@
     },
     "strength": {
       "flying": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5623,
@@ -13525,7 +13994,14 @@
     },
     "strength": {
       "flying": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5624,
@@ -13539,7 +14015,14 @@
     },
     "strength": {
       "flying": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5625,
@@ -13553,7 +14036,14 @@
     },
     "strength": {
       "flying": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5626,
@@ -13567,7 +14057,14 @@
     },
     "strength": {
       "flying": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5627,
@@ -13581,7 +14078,14 @@
     },
     "strength": {
       "flying": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5630,
@@ -13595,7 +14099,14 @@
     },
     "strength": {
       "flying": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5631,
@@ -13609,7 +14120,14 @@
     },
     "strength": {
       "flying": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5632,
@@ -13623,7 +14141,14 @@
     },
     "strength": {
       "flying": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5633,
@@ -13637,7 +14162,14 @@
     },
     "strength": {
       "flying": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5634,
@@ -13651,7 +14183,14 @@
     },
     "strength": {
       "flying": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5635,
@@ -13665,7 +14204,14 @@
     },
     "strength": {
       "flying": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5636,
@@ -13679,7 +14225,14 @@
     },
     "strength": {
       "flying": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5637,
@@ -13693,7 +14246,14 @@
     },
     "strength": {
       "flying": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5640,
@@ -13707,7 +14267,14 @@
     },
     "strength": {
       "flying": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5641,
@@ -13721,7 +14288,14 @@
     },
     "strength": {
       "flying": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5642,
@@ -13735,7 +14309,14 @@
     },
     "strength": {
       "flying": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5643,
@@ -13749,7 +14330,14 @@
     },
     "strength": {
       "flying": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5644,
@@ -13763,7 +14351,14 @@
     },
     "strength": {
       "flying": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5645,
@@ -13777,7 +14372,14 @@
     },
     "strength": {
       "flying": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5646,
@@ -13791,7 +14393,14 @@
     },
     "strength": {
       "flying": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5647,
@@ -13805,7 +14414,14 @@
     },
     "strength": {
       "flying": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5650,
@@ -13819,7 +14435,14 @@
     },
     "strength": {
       "flying": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5651,
@@ -13833,7 +14456,14 @@
     },
     "strength": {
       "flying": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5652,
@@ -13847,7 +14477,14 @@
     },
     "strength": {
       "flying": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5653,
@@ -13861,7 +14498,14 @@
     },
     "strength": {
       "flying": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5654,
@@ -13875,7 +14519,14 @@
     },
     "strength": {
       "flying": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5655,
@@ -13889,7 +14540,14 @@
     },
     "strength": {
       "flying": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5656,
@@ -13903,7 +14561,14 @@
     },
     "strength": {
       "flying": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5657,
@@ -13917,7 +14582,14 @@
     },
     "strength": {
       "flying": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "flying",
+        "target": "mounted",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5700,
@@ -13931,7 +14603,14 @@
     },
     "strength": {
       "mounted": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5701,
@@ -13945,7 +14624,14 @@
     },
     "strength": {
       "mounted": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5702,
@@ -13959,7 +14645,14 @@
     },
     "strength": {
       "mounted": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5703,
@@ -13973,7 +14666,14 @@
     },
     "strength": {
       "mounted": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5704,
@@ -13987,7 +14687,14 @@
     },
     "strength": {
       "mounted": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5705,
@@ -14001,7 +14708,14 @@
     },
     "strength": {
       "mounted": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5706,
@@ -14015,7 +14729,14 @@
     },
     "strength": {
       "mounted": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5707,
@@ -14029,7 +14750,14 @@
     },
     "strength": {
       "mounted": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5710,
@@ -14043,7 +14771,14 @@
     },
     "strength": {
       "mounted": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5711,
@@ -14057,7 +14792,14 @@
     },
     "strength": {
       "mounted": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5712,
@@ -14071,7 +14813,14 @@
     },
     "strength": {
       "mounted": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5713,
@@ -14085,7 +14834,14 @@
     },
     "strength": {
       "mounted": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5714,
@@ -14099,7 +14855,14 @@
     },
     "strength": {
       "mounted": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5715,
@@ -14113,7 +14876,14 @@
     },
     "strength": {
       "mounted": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5716,
@@ -14127,7 +14897,14 @@
     },
     "strength": {
       "mounted": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5717,
@@ -14141,7 +14918,14 @@
     },
     "strength": {
       "mounted": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5720,
@@ -14155,7 +14939,14 @@
     },
     "strength": {
       "mounted": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5721,
@@ -14169,7 +14960,14 @@
     },
     "strength": {
       "mounted": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5722,
@@ -14183,7 +14981,14 @@
     },
     "strength": {
       "mounted": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5723,
@@ -14197,7 +15002,14 @@
     },
     "strength": {
       "mounted": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5724,
@@ -14211,7 +15023,14 @@
     },
     "strength": {
       "mounted": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5725,
@@ -14225,7 +15044,14 @@
     },
     "strength": {
       "mounted": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5726,
@@ -14239,7 +15065,14 @@
     },
     "strength": {
       "mounted": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5727,
@@ -14253,7 +15086,14 @@
     },
     "strength": {
       "mounted": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5730,
@@ -14267,7 +15107,14 @@
     },
     "strength": {
       "mounted": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5731,
@@ -14281,7 +15128,14 @@
     },
     "strength": {
       "mounted": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5732,
@@ -14295,7 +15149,14 @@
     },
     "strength": {
       "mounted": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5733,
@@ -14309,7 +15170,14 @@
     },
     "strength": {
       "mounted": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5734,
@@ -14323,7 +15191,14 @@
     },
     "strength": {
       "mounted": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5735,
@@ -14337,7 +15212,14 @@
     },
     "strength": {
       "mounted": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5736,
@@ -14351,7 +15233,14 @@
     },
     "strength": {
       "mounted": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5737,
@@ -14365,7 +15254,14 @@
     },
     "strength": {
       "mounted": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5740,
@@ -14379,7 +15275,14 @@
     },
     "strength": {
       "mounted": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5741,
@@ -14393,7 +15296,14 @@
     },
     "strength": {
       "mounted": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5742,
@@ -14407,7 +15317,14 @@
     },
     "strength": {
       "mounted": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5743,
@@ -14421,7 +15338,14 @@
     },
     "strength": {
       "mounted": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5744,
@@ -14435,7 +15359,14 @@
     },
     "strength": {
       "mounted": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5745,
@@ -14449,7 +15380,14 @@
     },
     "strength": {
       "mounted": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5746,
@@ -14463,7 +15401,14 @@
     },
     "strength": {
       "mounted": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5747,
@@ -14477,7 +15422,14 @@
     },
     "strength": {
       "mounted": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5750,
@@ -14491,7 +15443,14 @@
     },
     "strength": {
       "mounted": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5751,
@@ -14505,7 +15464,14 @@
     },
     "strength": {
       "mounted": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5752,
@@ -14519,7 +15485,14 @@
     },
     "strength": {
       "mounted": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5753,
@@ -14533,7 +15506,14 @@
     },
     "strength": {
       "mounted": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5754,
@@ -14547,7 +15527,14 @@
     },
     "strength": {
       "mounted": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5755,
@@ -14561,7 +15548,14 @@
     },
     "strength": {
       "mounted": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5756,
@@ -14575,7 +15569,14 @@
     },
     "strength": {
       "mounted": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5757,
@@ -14589,7 +15590,14 @@
     },
     "strength": {
       "mounted": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "mounted",
+        "target": "ranged",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5800,
@@ -14603,7 +15611,14 @@
     },
     "strength": {
       "ranged": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5801,
@@ -14617,7 +15632,14 @@
     },
     "strength": {
       "ranged": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5802,
@@ -14631,7 +15653,14 @@
     },
     "strength": {
       "ranged": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5803,
@@ -14645,7 +15674,14 @@
     },
     "strength": {
       "ranged": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5804,
@@ -14659,7 +15695,14 @@
     },
     "strength": {
       "ranged": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5805,
@@ -14673,7 +15716,14 @@
     },
     "strength": {
       "ranged": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5806,
@@ -14687,7 +15737,14 @@
     },
     "strength": {
       "ranged": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5807,
@@ -14701,7 +15758,14 @@
     },
     "strength": {
       "ranged": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5810,
@@ -14715,7 +15779,14 @@
     },
     "strength": {
       "ranged": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5811,
@@ -14729,7 +15800,14 @@
     },
     "strength": {
       "ranged": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5812,
@@ -14743,7 +15821,14 @@
     },
     "strength": {
       "ranged": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5813,
@@ -14757,7 +15842,14 @@
     },
     "strength": {
       "ranged": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5814,
@@ -14771,7 +15863,14 @@
     },
     "strength": {
       "ranged": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5815,
@@ -14785,7 +15884,14 @@
     },
     "strength": {
       "ranged": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5816,
@@ -14799,7 +15905,14 @@
     },
     "strength": {
       "ranged": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5817,
@@ -14813,7 +15926,14 @@
     },
     "strength": {
       "ranged": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5820,
@@ -14827,7 +15947,14 @@
     },
     "strength": {
       "ranged": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5821,
@@ -14841,7 +15968,14 @@
     },
     "strength": {
       "ranged": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5822,
@@ -14855,7 +15989,14 @@
     },
     "strength": {
       "ranged": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5823,
@@ -14869,7 +16010,14 @@
     },
     "strength": {
       "ranged": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5824,
@@ -14883,7 +16031,14 @@
     },
     "strength": {
       "ranged": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5825,
@@ -14897,7 +16052,14 @@
     },
     "strength": {
       "ranged": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5826,
@@ -14911,7 +16073,14 @@
     },
     "strength": {
       "ranged": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5827,
@@ -14925,7 +16094,14 @@
     },
     "strength": {
       "ranged": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5830,
@@ -14939,7 +16115,14 @@
     },
     "strength": {
       "ranged": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5831,
@@ -14953,7 +16136,14 @@
     },
     "strength": {
       "ranged": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5832,
@@ -14967,7 +16157,14 @@
     },
     "strength": {
       "ranged": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5833,
@@ -14981,7 +16178,14 @@
     },
     "strength": {
       "ranged": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5834,
@@ -14995,7 +16199,14 @@
     },
     "strength": {
       "ranged": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5835,
@@ -15009,7 +16220,14 @@
     },
     "strength": {
       "ranged": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5836,
@@ -15023,7 +16241,14 @@
     },
     "strength": {
       "ranged": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5837,
@@ -15037,7 +16262,14 @@
     },
     "strength": {
       "ranged": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5840,
@@ -15051,7 +16283,14 @@
     },
     "strength": {
       "ranged": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5841,
@@ -15065,7 +16304,14 @@
     },
     "strength": {
       "ranged": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5842,
@@ -15079,7 +16325,14 @@
     },
     "strength": {
       "ranged": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5843,
@@ -15093,7 +16346,14 @@
     },
     "strength": {
       "ranged": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5844,
@@ -15107,7 +16367,14 @@
     },
     "strength": {
       "ranged": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5845,
@@ -15121,7 +16388,14 @@
     },
     "strength": {
       "ranged": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5846,
@@ -15135,7 +16409,14 @@
     },
     "strength": {
       "ranged": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5847,
@@ -15149,7 +16430,14 @@
     },
     "strength": {
       "ranged": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 5850,
@@ -15163,7 +16451,14 @@
     },
     "strength": {
       "ranged": 16
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 8
+      }
+    ]
   },
   {
     "id": 5851,
@@ -15177,7 +16472,14 @@
     },
     "strength": {
       "ranged": 24
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 12
+      }
+    ]
   },
   {
     "id": 5852,
@@ -15191,7 +16493,14 @@
     },
     "strength": {
       "ranged": 34
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 17
+      }
+    ]
   },
   {
     "id": 5853,
@@ -15205,7 +16514,14 @@
     },
     "strength": {
       "ranged": 46
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 23
+      }
+    ]
   },
   {
     "id": 5854,
@@ -15219,7 +16535,14 @@
     },
     "strength": {
       "ranged": 60
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 30
+      }
+    ]
   },
   {
     "id": 5855,
@@ -15233,7 +16556,14 @@
     },
     "strength": {
       "ranged": 78
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 39
+      }
+    ]
   },
   {
     "id": 5856,
@@ -15247,7 +16577,14 @@
     },
     "strength": {
       "ranged": 100
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 50
+      }
+    ]
   },
   {
     "id": 5857,
@@ -15261,7 +16598,14 @@
     },
     "strength": {
       "ranged": 128
-    }
+    },
+    "matchup": [
+      {
+        "attacker": "ranged",
+        "target": "melee",
+        "value": 64
+      }
+    ]
   },
   {
     "id": 6000,

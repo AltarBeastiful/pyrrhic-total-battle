@@ -137,8 +137,9 @@ export function equipmentRecordOf(equipmentId: string): EquipmentRecord | undefi
   if (piece === undefined) return undefined;
   const byQuality: EquipmentRecord['byQuality'] = {};
   const gameIds: NonNullable<EquipmentRecord['gameIds']> = {};
-  for (const { id, quality, health, strength, special } of families.get(familyKey(piece)) ?? []) {
-    const matchup = matchupById.get(id);
+  for (const { id, quality, health, strength, special, matchup: own } of families.get(familyKey(piece)) ??
+    []) {
+    const matchup = own ?? matchupById.get(id);
     gameIds[quality] = id;
     byQuality[quality] = {
       ...(health === undefined ? {} : { health }),

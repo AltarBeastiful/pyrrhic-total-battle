@@ -208,7 +208,10 @@ const SHAPES: Record<TableFile, (value: Json) => Json> = {
       'health',
       'strength',
       'special',
+      'matchup',
     ]) as JsonObject;
+    if (Array.isArray(out.matchup))
+      out.matchup = out.matchup.map((entry) => order(entry, ['attacker', 'target', 'value']));
     return contributionKeys(out);
   },
   'customizations.json': (value) => {
