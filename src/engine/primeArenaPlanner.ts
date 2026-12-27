@@ -70,6 +70,11 @@ export interface PrimeArenaPlanInput {
   totals: BonusTotals;
   /** The enemy the player typed (`primeArenaInputs(...).enemy`); empty or absent plans all-round. */
   enemy?: readonly PrimeArenaStack[];
+  /**
+   * The enemies an all-round plan is ranked on, already fielded, in place of the generated ones (experiments and
+   * calibrated sets); ignored when an enemy is typed.
+   */
+  enemies?: readonly (readonly PrimeArenaFielded[])[];
   /** Which side we play (default attacker): who strikes first in each round of the match shown. */
   role?: PrimeArenaRole;
   /** Hard cap on search evaluations (default 20,000). */
@@ -225,10 +230,13 @@ export function planPrimeArena(input: PrimeArenaPlanInput): PrimeArenaPlan {
   const enemies: PrimeArenaArmy[] =
     mode === 'counter'
       ? [{ stacks: [...typed], totals: input.totals }]
-      : assumedEnemies({ level: input.level, housing: input.housing, totals: input.totals });
+      : input.enemies !== undefined
+        ? []
+        : assumedEnemies({ level: input.level, housing: input.housing, totals: input.totals });
   // Every unit's figures are worked out once for the whole search: ours here, each enemy's with its army.
   const fighters: PrimeArenaFighter[] = units.map((u) => primeArenaFighter(u, input.totals));
-  const fielded = enemies.map(primeArenaFielded);
+  const fielded =
+    input.enemies !== undefined && mode === 'allRound' ? input.enemies : enemies.map(primeArenaFielded);
   const budget = (u: number): number => budgetOf(units[u]!, input.housing);
   const poolOf = (u: number): string => units[u]!.pool;
   const costOf = (u: number): number => units[u]!.cost;
@@ -443,7 +451,7 @@ export function planPrimeArena(input: PrimeArenaPlanInput): PrimeArenaPlan {
     match,
     score: primeArenaScore(match, role),
     opponent,
-    enemies: enemies.length,
+    enemies: fielded.length,
     setScore: bestScore,
     start: { stacks: stacksOf(start), setScore: startScore },
     spent,

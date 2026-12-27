@@ -1,7 +1,7 @@
 /** B-46 — the planner's basics: what a squad may be, whatever it is ranked against. */
 import { describe, expect, it } from 'vitest';
 
-import { primeArenaScore } from '../../src/engine/primeArena';
+import { primeArenaFielded, primeArenaScore } from '../../src/engine/primeArena';
 import { planPrimeArena } from '../../src/engine/primeArenaPlanner';
 import { evenArenaArmy } from '../../src/engine/primeArenaEnemies';
 import { arenaInput, spentIn, squadKey, troopsAt } from '../helpers/primeArenaPlanner';
@@ -63,6 +63,15 @@ describe('planPrimeArena', () => {
         .map((s) => s.unit.id)
         .sort(),
     );
+  });
+
+  it('ranks on the enemies it is given, already fielded, in place of the generated ones', () => {
+    const input = arenaInput({ maxEvaluations: 300 });
+    const given = [primeArenaFielded({ stacks: evenArenaArmy(4, input.housing), totals: input.totals })];
+    const plan = planPrimeArena({ ...input, enemies: given });
+    expect(plan.mode).toBe('allRound');
+    expect(plan.enemies).toBe(1);
+    expect(plan.stacks.length).toBeGreaterThan(0);
   });
 
   it('is deterministic', () => {
