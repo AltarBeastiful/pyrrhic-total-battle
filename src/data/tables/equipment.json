@@ -13595,14 +13595,7 @@
     },
     "strength": {
       "flying": 16
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 8
-      }
-    ]
+    }
   },
   {
     "id": 5601,
@@ -13616,14 +13609,7 @@
     },
     "strength": {
       "flying": 24
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 12
-      }
-    ]
+    }
   },
   {
     "id": 5602,
@@ -13637,14 +13623,7 @@
     },
     "strength": {
       "flying": 34
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 17
-      }
-    ]
+    }
   },
   {
     "id": 5603,
@@ -13658,14 +13637,7 @@
     },
     "strength": {
       "flying": 46
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 23
-      }
-    ]
+    }
   },
   {
     "id": 5604,
@@ -13679,14 +13651,7 @@
     },
     "strength": {
       "flying": 60
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 30
-      }
-    ]
+    }
   },
   {
     "id": 5605,
@@ -13700,14 +13665,7 @@
     },
     "strength": {
       "flying": 78
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 39
-      }
-    ]
+    }
   },
   {
     "id": 5606,
@@ -13721,14 +13679,7 @@
     },
     "strength": {
       "flying": 100
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 50
-      }
-    ]
+    }
   },
   {
     "id": 5607,
@@ -13742,14 +13693,7 @@
     },
     "strength": {
       "flying": 128
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 64
-      }
-    ]
+    }
   },
   {
     "id": 5610,
@@ -13763,14 +13707,7 @@
     },
     "strength": {
       "flying": 16
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 8
-      }
-    ]
+    }
   },
   {
     "id": 5611,
@@ -13784,14 +13721,7 @@
     },
     "strength": {
       "flying": 24
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 12
-      }
-    ]
+    }
   },
   {
     "id": 5612,
@@ -13805,14 +13735,7 @@
     },
     "strength": {
       "flying": 34
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 17
-      }
-    ]
+    }
   },
   {
     "id": 5613,
@@ -13826,14 +13749,7 @@
     },
     "strength": {
       "flying": 46
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 23
-      }
-    ]
+    }
   },
   {
     "id": 5614,
@@ -13847,14 +13763,7 @@
     },
     "strength": {
       "flying": 60
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 30
-      }
-    ]
+    }
   },
   {
     "id": 5615,
@@ -13868,14 +13777,7 @@
     },
     "strength": {
       "flying": 78
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 39
-      }
-    ]
+    }
   },
   {
     "id": 5616,
@@ -13889,14 +13791,7 @@
     },
     "strength": {
       "flying": 100
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 50
-      }
-    ]
+    }
   },
   {
     "id": 5617,
@@ -13910,14 +13805,7 @@
     },
     "strength": {
       "flying": 128
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 64
-      }
-    ]
+    }
   },
   {
     "id": 5620,
@@ -13931,14 +13819,7 @@
     },
     "strength": {
       "flying": 16
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 8
-      }
-    ]
+    }
   },
   {
     "id": 5621,
@@ -13952,14 +13833,7 @@
     },
     "strength": {
       "flying": 24
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 12
-      }
-    ]
+    }
   },
   {
     "id": 5622,
@@ -13973,14 +13847,7 @@
     },
     "strength": {
       "flying": 34
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 17
-      }
-    ]
+    }
   },
   {
     "id": 5623,
@@ -13994,14 +13861,7 @@
     },
     "strength": {
       "flying": 46
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 23
-      }
-    ]
+    }
   },
   {
     "id": 5624,
@@ -14015,14 +13875,7 @@
     },
     "strength": {
       "flying": 60
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 30
-      }
-    ]
+    }
   },
   {
     "id": 5625,
@@ -14036,14 +13889,7 @@
     },
     "strength": {
       "flying": 78
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 39
-      }
-    ]
+    }
   },
   {
     "id": 5626,
@@ -14057,14 +13903,7 @@
     },
     "strength": {
       "flying": 100
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 50
-      }
-    ]
+    }
   },
   {
     "id": 5627,
@@ -14078,14 +13917,7 @@
     },
     "strength": {
       "flying": 128
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 64
-      }
-    ]
+    }
   },
   {
     "id": 5630,
@@ -14099,14 +13931,7 @@
     },
     "strength": {
       "flying": 16
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 8
-      }
-    ]
+    }
   },
   {
     "id": 5631,
@@ -14120,14 +13945,7 @@
     },
     "strength": {
       "flying": 24
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 12
-      }
-    ]
+    }
   },
   {
     "id": 5632,
@@ -14141,14 +13959,7 @@
     },
     "strength": {
       "flying": 34
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 17
-      }
-    ]
+    }
   },
   {
     "id": 5633,
@@ -14162,14 +13973,7 @@
     },
     "strength": {
       "flying": 46
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 23
-      }
-    ]
+    }
   },
   {
     "id": 5634,
@@ -14183,14 +13987,7 @@
     },
     "strength": {
       "flying": 60
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 30
-      }
-    ]
+    }
   },
   {
     "id": 5635,
@@ -14204,14 +14001,7 @@
     },
     "strength": {
       "flying": 78
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 39
-      }
-    ]
+    }
   },
   {
     "id": 5636,
@@ -14225,14 +14015,7 @@
     },
     "strength": {
       "flying": 100
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 50
-      }
-    ]
+    }
   },
   {
     "id": 5637,
@@ -14246,14 +14029,7 @@
     },
     "strength": {
       "flying": 128
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 64
-      }
-    ]
+    }
   },
   {
     "id": 5640,
@@ -14267,14 +14043,7 @@
     },
     "strength": {
       "flying": 16
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 8
-      }
-    ]
+    }
   },
   {
     "id": 5641,
@@ -14288,14 +14057,7 @@
     },
     "strength": {
       "flying": 24
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 12
-      }
-    ]
+    }
   },
   {
     "id": 5642,
@@ -14309,14 +14071,7 @@
     },
     "strength": {
       "flying": 34
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 17
-      }
-    ]
+    }
   },
   {
     "id": 5643,
@@ -14330,14 +14085,7 @@
     },
     "strength": {
       "flying": 46
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 23
-      }
-    ]
+    }
   },
   {
     "id": 5644,
@@ -14351,14 +14099,7 @@
     },
     "strength": {
       "flying": 60
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 30
-      }
-    ]
+    }
   },
   {
     "id": 5645,
@@ -14372,14 +14113,7 @@
     },
     "strength": {
       "flying": 78
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 39
-      }
-    ]
+    }
   },
   {
     "id": 5646,
@@ -14393,14 +14127,7 @@
     },
     "strength": {
       "flying": 100
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 50
-      }
-    ]
+    }
   },
   {
     "id": 5647,
@@ -14414,14 +14141,7 @@
     },
     "strength": {
       "flying": 128
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 64
-      }
-    ]
+    }
   },
   {
     "id": 5650,
@@ -14435,14 +14155,7 @@
     },
     "strength": {
       "flying": 16
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 8
-      }
-    ]
+    }
   },
   {
     "id": 5651,
@@ -14456,14 +14169,7 @@
     },
     "strength": {
       "flying": 24
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 12
-      }
-    ]
+    }
   },
   {
     "id": 5652,
@@ -14477,14 +14183,7 @@
     },
     "strength": {
       "flying": 34
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 17
-      }
-    ]
+    }
   },
   {
     "id": 5653,
@@ -14498,14 +14197,7 @@
     },
     "strength": {
       "flying": 46
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 23
-      }
-    ]
+    }
   },
   {
     "id": 5654,
@@ -14519,14 +14211,7 @@
     },
     "strength": {
       "flying": 60
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 30
-      }
-    ]
+    }
   },
   {
     "id": 5655,
@@ -14540,14 +14225,7 @@
     },
     "strength": {
       "flying": 78
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 39
-      }
-    ]
+    }
   },
   {
     "id": 5656,
@@ -14561,14 +14239,7 @@
     },
     "strength": {
       "flying": 100
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 50
-      }
-    ]
+    }
   },
   {
     "id": 5657,
@@ -14582,14 +14253,7 @@
     },
     "strength": {
       "flying": 128
-    },
-    "matchup": [
-      {
-        "attacker": "flying",
-        "target": "mounted",
-        "value": 64
-      }
-    ]
+    }
   },
   {
     "id": 5700,

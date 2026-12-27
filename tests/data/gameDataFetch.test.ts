@@ -124,7 +124,8 @@ describe('equipment', () => {
 
   describe('trait bonus (the game\'s "strength of X units against Y units" on a piece)', () => {
     const MELEE = [41, 42];
-    const scopes: ScopeTable = { ...SCOPES, [memberKey(MELEE)]: 'melee' };
+    const FLYING = [43, 44];
+    const scopes: ScopeTable = { ...SCOPES, [memberKey(MELEE)]: 'melee', [memberKey(FLYING)]: 'flying' };
     const trait = (c: number, shown: [string, string][], group = 'g41') => ({
       id: 5101,
       name: 'Invented Trait Helm',
@@ -141,6 +142,7 @@ describe('equipment', () => {
       const dataset = (await read('equipment')) as GameDataset;
       dataset.data.unit_groups.g41 = MELEE;
       dataset.data.unit_groups.g42 = [41];
+      dataset.data.unit_groups.g43 = FLYING;
       dataset.data.items['5101'] = item;
       return convertEquipment(dataset, scopes);
     };
@@ -171,6 +173,7 @@ describe('equipment', () => {
         trait(170, []),
         trait(0, AGAINST),
         trait(170, AGAINST, 'g1'),
+        trait(170, [['Strength of flying units against mounted units', '+17,0%']], 'g43'), // flying: seen not to apply
       ]) {
         const { rows, unmapped } = await convert(item);
         expect(rows.find((row) => row.id === 5101)?.matchup).toBeUndefined();

@@ -124,8 +124,13 @@ interface Figures {
 const signature = (units: number[]): string => `${units.length}:${units[0]}:${units[units.length - 1]}`;
 const round = (value: number): number => Math.round(value * 1e6) / 1e6;
 
-/** The categories a trait bonus can name, as the tooltip words them ("Strength of melee units against mounted units"). */
-const TRAIT_CATEGORIES = ['melee', 'ranged', 'mounted', 'flying'] as const;
+/**
+ * The categories a trait bonus can name, as the tooltip words them ("Strength of melee units against mounted units").
+ * Melee, ranged and mounted are read from Prime Arena reports (2026-12-27: every hit of every kind matched to the unit).
+ * The Flying line ("flying units against mounted") is NOT: a Prime Arena hit of an Ice Phoenix on a Rider, with the
+ * line on the piece, did 12 points less than the line would give, so it is reported and left out until the game shows it.
+ */
+const TRAIT_CATEGORIES = ['melee', 'ranged', 'mounted'] as const;
 type TraitCategory = (typeof TRAIT_CATEGORIES)[number];
 const isTraitCategory = (word: string): word is TraitCategory =>
   (TRAIT_CATEGORIES as readonly string[]).includes(word);

@@ -65,12 +65,15 @@ const parse = (text: string): Report => {
     const matchups: Side['matchups'] = [];
     for (const m of blk.matchAll(
       /- army, .*? x(\d+): .*?Strength of (\w+) units against (\w+) units \+([\d,]+)%/g,
-    ))
+    )) {
+      // The flying line is seen not to apply: an Ice Phoenix hit on a Rider (report of 2026-11-27) lacks its +12.
+      if (m[2] === 'flying') continue;
       matchups.push({
         attacker: m[2]! as MatchupBonus['attacker'],
         target: m[3]! as MatchupBonus['target'],
         value: Number(m[1]) * Number(m[4]!.replace(',', '.')),
       });
+    }
     sides[sd] = { army, bon, dragon, matchups };
   }
   const rounds: Round[] = [];
@@ -157,12 +160,13 @@ describe('377 arena reports 2026-12', () => {
     'replays',
     () => {
       const out: string[] = [
-        '# 377 — Prime Arena reports of 2026-12-26/27, replayed\n',
-        "Four reports, eight rounds, 372 logged hits. With the report's own listed bonuses PLUS the dragon (Army strength/health and the",
-        'against-players lines of level and grade, which the lists leave out) PLUS the equipment trait lines ("Strength of X units against',
-        'Y units", also left out of the lists), the engine\'s round rules reproduce every hit unit for unit (striker, target, kills) and',
-        'both survivor shares, given the turns that rolled double damage. Non-crit damage matches to 1 point. No rule change is needed;',
-        'what the engine lacks is an input: the trait lines are not read from the game data (scripts/data-fetch.ts drops TRAIT_BONUS).\n',
+        '# 377 — Prime Arena reports of 2026-11-27 and 2026-12-26/27, replayed\n',
+        "Seven reports, 14 rounds. With the report's own listed bonuses PLUS the dragon (Army strength/health and the against-players",
+        'lines of level and grade) PLUS the equipment trait lines ("Strength of X units against Y units": melee, ranged, mounted; the flying',
+        "line is seen not to apply), both of which the lists leave out, the engine's round rules reproduce 13 rounds hit for hit (striker,",
+        'target, kills) and the survivor shares of all 14, given the turns that rolled double damage. Non-crit damage matches to 1 point.',
+        'The 14th differs only by a tie: two stacks of exactly equal power (count x strength; a 2:1 housing fill makes it common) where the',
+        'game picked the first in round 1 and the second in round 2; the engine takes the first. No other rule change is needed.\n',
       ];
       for (const [index, file] of readdirSync(dir!)
         .filter((f) => f.endsWith('.md'))
@@ -210,7 +214,11 @@ describe('377 arena reports 2026-12', () => {
                 break;
             }
             if (process.env.ARENA_TRACE === rep.title /* opponent name, never printed */)
-              for (let k = 0; k < Math.min(logged.length, r.steps.length, 12); k += 1) {
+              for (
+                let k = 0;
+                k < Math.min(logged.length, r.steps.length, Number(process.env.ARENA_TRACE_N ?? 12));
+                k += 1
+              ) {
                 const st = r.steps[k]!;
                 const h = logged[k]!;
                 out.push(
