@@ -726,6 +726,32 @@ function tiersAbove(troops: ProfileTroops): UnitDef[] {
   });
 }
 
+/** Captains that only count on one kind of march (group, epic monster): no citadel is one. */
+const isLimited = (captain: { onlyOn?: unknown } | undefined): boolean => captain?.onlyOn !== undefined;
+
+/** The march's setup as a citadel counts it: no Dragon, no events, no captain limited to one kind of march. */
+export function citadelSetup(
+  profile: Profile,
+  setup: BattleSetup,
+  tables: DeriveTables = DEFAULT_TABLES,
+): BattleSetup {
+  const limited = new Set(
+    profile.sources.captains
+      .filter((entry) => isLimited(byId(tables.captains, entry.captainId)))
+      .map((entry) => entry.id),
+  );
+  return {
+    ...setup,
+    marchType: 'unspecified',
+    active: {
+      ...setup.active,
+      dragon: false,
+      events: [],
+      captains: setup.active.captains.filter((id) => !limited.has(id)),
+    },
+  };
+}
+
 /**
  * The citadel planner's request (B-99): the same army, capacities, stocks, bonuses and recovery settings as the
  * march, less what cannot apply to a citadel: the Dragon, the events and the captains limited to group marches or
@@ -738,28 +764,13 @@ export function buildCitadelRequest(
   tables: DeriveTables = DEFAULT_TABLES,
 ): CitadelRequest {
   const { units, caps } = buildUnits(profile);
-  const limited = new Set(
-    profile.sources.captains
-      .filter((entry) => byId(tables.captains, entry.captainId)?.onlyOn !== undefined)
-      .map((entry) => entry.id),
-  );
-  const citadelSetup: BattleSetup = {
-    ...setup,
-    marchType: 'unspecified',
-    active: {
-      ...setup.active,
-      dragon: false,
-      events: [],
-      captains: setup.active.captains.filter((id) => !limited.has(id)),
-    },
-  };
   return {
     citadelId,
     units,
     nextTiers: tiersAbove(profile.troops),
     caps,
     housing: { ...setup.housing },
-    totals: aggregateBonuses(resolveSources(profile, citadelSetup, tables)),
+    totals: aggregateBonuses(resolveSources(profile, citadelSetup(profile, setup, tables), tables)),
     recovery: recoverySettings(profile, setup),
     rates: CAMPAIGN.markerRates,
   };

@@ -36,6 +36,8 @@ export interface BodyScope {
    * count or not. Absent, the row is the calculator's: every source, always on, a chip opens its editor.
    */
   counting?: PermanentCounting;
+  /** Chips the fight never counts, by chip id (a captain's table id, or `dragon`): not offered. */
+  leftOut?: ReadonlySet<string>;
   /** What a page adds to the captains' family; absent, the family is the calculator's. */
   captains?: CaptainExtras;
 }

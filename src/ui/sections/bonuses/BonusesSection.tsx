@@ -47,6 +47,8 @@ export interface BonusesFrame {
   scope: BodyScope;
   /** The sources the fight counts, already resolved, for the TOTAL. */
   sources: ResolvedSource[];
+  /** The fight reads the march's own named setups, so the setup bar stays (the citadel). */
+  setupBar?: boolean;
 }
 
 /**
@@ -101,7 +103,7 @@ export function BonusesSection({ frame }: { frame?: BonusesFrame } = {}) {
               setup at the end of the form"; it stood first, one 16 px gap over the captains, "too
               crowded"). What is on this march is chosen above; which named setup holds that choice —
               keep it, rename it, copy it — is the last thing on the card, with its own room. */}
-          {frame === undefined && <SetupBar profile={profile} setup={setup} />}
+          {(frame === undefined || frame.setupBar === true) && <SetupBar profile={profile} setup={setup} />}
         </Stack>
       </Sections>
     </Panel>

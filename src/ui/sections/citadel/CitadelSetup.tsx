@@ -5,12 +5,15 @@
 import { Stack, Text } from '@mantine/core';
 import { useId } from 'react';
 
-import { citadels } from '@/data';
+import { captains, citadels } from '@/data';
 import type { Citadel, CitadelSquad, CitadelType, CitadelUnit } from '@/data/types';
 import { citadelById, citadelUnit } from '@/engine/citadel';
+import { citadelSetup, resolveSources } from '@/state/derive';
 import { selectActiveProfile, useStore } from '@/state/store';
 import { count } from '@/ui/domain/format';
 import { ChoiceList, Disclosure, Panel } from '@/ui/kit';
+import { FULL_SCOPE, type BodyScope } from '@/ui/sections/bonuses/bodyScope';
+import { useActiveSetupBinding } from '@/ui/sections/bonuses/SetupBindingContext';
 import { BonusesSection } from '@/ui/sections/bonuses/BonusesSection';
 import { MercenariesSection } from '@/ui/sections/mercenaries/MercenariesSection';
 import { TroopsSection } from '@/ui/sections/troops/TroopsSection';
@@ -91,10 +94,32 @@ function EnemyCard() {
         ))}
       </Stack>
       <Text size="xs" c="dimmed" mt="xs">
-        Dragon, events and group or epic monster captains do not count here.
+        The Dragon, events and group or epic monster captains cannot be used in a citadel.
       </Text>
     </Panel>
   );
+}
+
+/** The Dragon and the captains limited to one kind of march: never in a citadel, so never offered here. */
+const LEFT_OUT: ReadonlySet<string> = new Set([
+  'dragon',
+  ...captains.filter((captain) => captain.onlyOn !== undefined).map((captain) => captain.id),
+]);
+
+const CITADEL_SCOPE: BodyScope = {
+  ...FULL_SCOPE,
+  families: FULL_SCOPE.families.filter((family) => family !== 'events'),
+  marchType: false,
+  leftOut: LEFT_OUT,
+};
+
+/** The calculator's Bonuses card over the same march, less what no citadel counts: its total is the plan's. */
+function CitadelBonuses() {
+  const profile = useStore(selectActiveProfile);
+  const binding = useActiveSetupBinding();
+  if (profile === undefined || binding === null) return null;
+  const sources = resolveSources(profile, citadelSetup(profile, binding.setup));
+  return <BonusesSection frame={{ binding, scope: CITADEL_SCOPE, sources, setupBar: true }} />;
 }
 
 export function CitadelSetup() {
@@ -104,7 +129,7 @@ export function CitadelSetup() {
       <EnemyCard />
       <TroopsSection />
       <MercenariesSection />
-      <BonusesSection />
+      <CitadelBonuses />
     </Stack>
   );
 }

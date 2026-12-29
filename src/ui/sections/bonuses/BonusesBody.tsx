@@ -215,9 +215,12 @@ export function BonusesBody({ profile, binding, scope = FULL_SCOPE, sources }: B
   };
   const sheet = { profile, summary, onClose: close };
 
+  const offered = (chip: { id: string }): boolean => scope.leftOut?.has(chip.id) !== true;
+
   const chipGroup = (id: string) => {
-    const group = groups.get(id);
-    if (group === undefined) return null;
+    const found = groups.get(id);
+    if (found === undefined) return null;
+    const group = { ...found, rows: found.rows.filter(offered) };
     return (
       <SourceChips
         group={group}
@@ -241,7 +244,7 @@ export function BonusesBody({ profile, binding, scope = FULL_SCOPE, sources }: B
       summary: `${String(setup.active.captains.length)}/${String(maxCaptains)}`,
       body: (
         <CaptainChips
-          chips={captains}
+          chips={captains.filter(offered)}
           isRefused={refusedCaptain && setup.active.captains.length >= maxCaptains}
           refusal={captainRefusal(maxCaptains)}
           {...(scope.captains === undefined ? {} : { shining: scope.captains.shining })}

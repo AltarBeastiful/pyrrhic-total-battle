@@ -113,3 +113,20 @@ test('without engineers it says the walls are why', { timeout: 30_000 }, async (
     expect.stringMatching(/No engineers/),
   );
 });
+
+test('the Bonuses card offers nothing a citadel does not count', async () => {
+  seed(true);
+  const root = useStore.getState().doc;
+  const profile = root.profiles[0]!;
+  profile.setups[0]!.active.dragon = true;
+  profile.sources.dragon = { health: { army: 50 }, strength: { army: 50 } };
+  show();
+
+  const bonuses = await screen.findByRole('region', { name: 'Bonuses' });
+  expect(within(bonuses).getByRole('checkbox', { name: /Attila/ })).toBeTruthy();
+  expect(within(bonuses).queryByRole('checkbox', { name: /Dragon/ })).toBeNull();
+  expect(within(bonuses).queryByRole('checkbox', { name: /Amanitore/ })).toBeNull();
+  expect(within(bonuses).queryByRole('checkbox', { name: /Ragnarok/ })).toBeNull();
+  // The total is the plan's: the Dragon that is switched on for marches is not in it.
+  expect(within(bonuses).queryByText('50 %')).toBeNull();
+});
