@@ -135,7 +135,7 @@ rules, from the export's settings, so they differ from the site's):
   Optimization's damage / silver per silver spent (9.73 and 9.72); by their figures 2 % better (7.681 and 7.531).
 - **The plan row is not the same question:** it spreads the merc stock over four marches. TotalStack has no stock: a
   march uses the caps as they are, and the same inputs gave the same army three times. What four Swan marches in a row
-  would do, lowering the caps each time, is **unmeasured**.
+  would do, lowering the caps each time, is measured in §10.
 - **Merc caps** are upper bounds: arbalesters 107 of 114 at max damage, 85 with 500 % against epic monsters; authority
   used 446 of 2,000. No tiny stacks on this army beyond the six Epic Monster Hunters and eight sphynxes.
 - **Deep search** was locked on this account, so its gain is **unknown**.
@@ -165,7 +165,7 @@ A blunt climb over the counts (`tools/theorycraft/swan-climb.ts`: move housing b
 | free climb | 8,121,725 | 8,748,170 | 9,374,615 | 3,390,000 | 1,250 | 11 | 249 |
 
 +12.1 % average and +24.8 % worst case, for +16.8 % silver (damage a silver −4 %). This is one march: what it does to the
-plan's mercenary stock over four marches is **unmeasured**. Climb results move a little between runs (wall-clock budget).
+plan's mercenary stock over four marches is measured in §10. Climb results move a little between runs (wall-clock budget).
 
 ## 8. Recommendation
 
@@ -185,6 +185,47 @@ Nothing in `src/` was changed.
 ## 9. Not determined
 
 - Their search algorithm and what Deep search adds (server-side, and locked on this account).
-- Four Swan marches in a row against our plan, with the merc stock running down.
 - How their "ceiling" is computed.
 - Which attack-order rule the game follows with an epic-monster strength bonus (§3 test).
+
+## 10. Four marches against the plan (measured, experiment 388)
+
+2026-12-29, the army of §6. Swan Song was run march after march, lowering each merc cap by what our rules lose for good
+(`ceil(n/10)` of each fielded merc stack), and also with smaller caps. The plan is the app's own (`buildPlanRequest`,
+four marches). Both sides are priced by one function (our journal and recovery bill, the export's settings); the plan's
+four damage totals equal the planner's own. **This corrects §6:** its 28.1 M plan march was planned without the app's
+options; the app's sweet spot is 32.3 M a march.
+
+Four-march totals. "Rated" is `rate()` with `CAMPAIGN.markerRates` against the sweet spot, on the worst opening.
+
+| campaign | worst damage | average | silver | revival gold | dragon coins | queue h | mercs lost | rated |
+|---|---|---|---|---|---|---|---|---|
+| **plan, sweet spot** | 129,282,606 | 129,282,606 | 16,246,836 | 33,109 | 16,000 | 1,296 | 84 | 0 |
+| plan, steady max | 135,290,469 | 135,290,469 | 15,381,243 | 45,001 | 21,640 | 1,499 | 105 | −11.3 |
+| plan, silver saver | 88,297,226 | 88,959,701 | 11,332,524 | 23,676 | 12,400 | 1,058 | 66 | −12.4 |
+| Swan max damage, full stock | 180,602,705 | 184,244,546 | 22,829,101 | 68,931 | 34,120 | 2,897 | 128 | −17.8 |
+| Swan damage/silver, full stock | 153,475,896 | 156,343,015 | 16,783,118 | 68,543 | 32,320 | 1,522 | 125 | −26.3 |
+| Swan max damage, sweet spot's mercs | 154,165,180 | 156,809,500 | 22,667,491 | 66,591 | 34,720 | 2,924 | 84 | −26.6 |
+| Swan damage/silver, sweet spot's mercs | 132,640,776 | 136,228,038 | 16,227,505 | 58,920 | 28,480 | 1,296 | 84 | −22.7 |
+| Swan max damage, steady max's mercs | 165,876,316 | 168,524,185 | 23,037,187 | 67,479 | 34,720 | 2,984 | 105 | −23.7 |
+| Swan max damage, stock / 4 | 125,768,744 | 128,413,064 | 22,036,524 | 64,464 | 34,720 | 2,825 | 48 | −37.8 |
+| Swan damage/silver, stock / 4 | 108,852,800 | 112,863,084 | 17,170,272 | 64,960 | 33,280 | 1,496 | 48 | −41.5 |
+
+Per march, and the other rows, in `tools/theorycraft/out/388-swan-four-marches.md`.
+
+- **Raw damage:** Swan on the full stock does +39.7 % over the sweet spot (+33.5 % over the steady max) across four
+  marches, losing 128 mercs against 84, and paying +41 % silver, 2.1 × the gold, 2.1 × the dragon coins and 2.2 × the queue.
+- **At the same silver, queue and merc loss** (damage/silver with the sweet spot's mercs as caps) Swan does only
+  +2.6 % worst (+5.4 % average), for +78 % gold and +78 % dragon coins.
+- **By the owner's rating every Swan campaign is below the sweet spot.** Against the steady max, full-stock Swan at max
+  damage is about even (−0.7 worst, +1.9 average). The rating weighs gold and coins; on damage and silver alone the
+  picture is kinder to Swan.
+- The gold and coins are mostly the monsters (**inferred** from the coins): Swan fills dominance, the plan's sweet spot
+  spends less than half as many coins.
+- So the gain of §6 is a one-march figure. What would be worth bringing over is the count shaping inside the plan's
+  own trade (its merc and monster budgets), not Swan's budgets.
+
+Run conditions: the owner used the calculator in the same browser for part of the session. Writing was paused until it
+stayed quiet for several minutes; only this run's own values were then put back, theirs were kept. The bonus entries
+were checked unchanged before resuming, and every march above is checked to fit its stock and housing.
+
