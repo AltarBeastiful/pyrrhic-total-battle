@@ -9,7 +9,7 @@ The page has four: rating (damage ÷ a fixed ceiling, so it follows damage), dam
 |---|---|
 | damage (and so rating) | **beaten on 15 of 15**, +0.13 … +1.37 % in their arithmetic |
 | stacks | equal or fewer on 15 of 15; fewer on 4 |
-| time | **not met**: the armies took many 60 s runs; theirs take 1.3–2.1 s |
+| time | **not met**: at their time, one run wins 8–10 of 15 (all 15 take many 60 s runs) |
 
 Per account and the armies themselves: `tools/theorycraft/out/392-beat-swan-armies.md` (experiment 392 re-scores them).
 
@@ -42,9 +42,24 @@ The bottom-stack move was what the three last accounts were missing. Before it, 
 | 15 s | 6 / 15 | −0.14 % |
 | 60 s | 9 / 15 | +0.07 % |
 
-The committed armies are the best of many runs. To meet the time category (next work, not done): port the scorer and
-the annealing to the AssemblyScript kernel, run independent seeds in workers, and cut the evaluations needed (the
-evaluation is recomputed whole each step; better moves or an exact HP solve for a given order are untried).
+The committed armies are the best of many runs.
+
+### AssemblyScript and 16 threads (measured, `kernel/swan/lastStrike.ts`, experiment 393)
+
+Each account gets a budget 70 ms under Swan Song's time on the benchmark page (1.3–2.1 s there, on their M1 Pro; ours is
+a Ryzen 7 6850U, 16 threads, one independent seed a thread, about 10 million armies scored an account). The fight is
+cheaper than in TypeScript: a stack's earlier rounds follow from its death position, so only dying rounds are played.
+
+**One run wins 8 to 10 of 15 (mean −0.2 … +0.1 % against Swan Song).** The time category is therefore **not met**:
+which accounts fall short changes with the seed, by under about 1 % in general. Tried with no gain beyond seed noise:
+settings of the anneal and the polish, a mix of temperatures across threads, and passing the best armies round midway.
+What is left is a better search (an exact HP solve for a given death and strike order is untried), not more of this one.
+
+```
+pnpm exec asc kernel/swan/lastStrike.ts -o ls.wasm -O3 --noAssert --runtime stub --exportRuntime
+THEORY=1 OUT=accounts.json pnpm vitest run tools/theorycraft/393-swan-accounts.test.ts
+node tools/theorycraft/393-swan-run.mjs ls.wasm accounts.json 0 16
+```
 
 ## Fewer stacks than Swan Song on every account (not reached)
 

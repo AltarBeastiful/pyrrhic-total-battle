@@ -1,0 +1,477 @@
+// The search of tools/theorycraft/lastStrike.ts in AssemblyScript (experiment 393): one account, one seed, a time budget.
+// At most 64 unit types (a u64 mask over strike ranks).
+
+@external("env", "now")
+declare function now(): f64;
+
+const MAX: i32 = 64;
+export const unitHp = new StaticArray<f64>(MAX);
+export const unitKey = new StaticArray<f64>(MAX);
+export const unitHit = new StaticArray<f64>(MAX);
+export const unitCost = new StaticArray<f64>(MAX);
+export const unitCap = new StaticArray<f64>(MAX);
+export const unitPool = new StaticArray<i32>(MAX);
+export const budget = new StaticArray<f64>(3);
+export const answer = new StaticArray<f64>(MAX);
+export function hpPtr(): usize { return changetype<usize>(unitHp); }
+export function keyPtr(): usize { return changetype<usize>(unitKey); }
+export function hitPtr(): usize { return changetype<usize>(unitHit); }
+export function costPtr(): usize { return changetype<usize>(unitCost); }
+export function capPtr(): usize { return changetype<usize>(unitCap); }
+export function poolPtr(): usize { return changetype<usize>(unitPool); }
+export function budgetPtr(): usize { return changetype<usize>(budget); }
+export function answerPtr(): usize { return changetype<usize>(answer); }
+
+const perHp = new StaticArray<f64>(MAX); // 1 / hp
+const costPerHp = new StaticArray<f64>(MAX);
+let n: i32 = 0;
+let squads: i32 = 4;
+
+// ---- the fight ------------------------------------------------------------------------------------------------
+const liveHp = new StaticArray<f64>(MAX);
+const liveKey = new StaticArray<f64>(MAX);
+const hpOrder = new StaticArray<i32>(MAX); // all units, kept sorted between calls: nearly sorted already
+const keyOrder = new StaticArray<i32>(MAX);
+const posOf = new StaticArray<i32>(MAX);
+const rankOfPos = new StaticArray<i32>(MAX);
+const posOfRank = new StaticArray<i32>(MAX);
+const posHit = new StaticArray<f64>(MAX);
+
+function fight(c: StaticArray<f64>): f64 {
+  let m: i32 = 0;
+  for (let i = 0; i < n; i++) {
+    const k = unchecked(c[i]);
+    unchecked(liveHp[i] = k * unitHp[i]);
+    unchecked(liveKey[i] = k * unitKey[i]);
+    if (k > 0) m++;
+  }
+  for (let a = 1; a < n; a++) {
+    const i = unchecked(hpOrder[a]);
+    const v = unchecked(liveHp[i]);
+    let at = a - 1;
+    while (at >= 0) {
+      const j = unchecked(hpOrder[at]);
+      const u = unchecked(liveHp[j]);
+      if (!(u < v || (u == v && j > i))) break;
+      unchecked(hpOrder[at + 1] = j);
+      at--;
+    }
+    unchecked(hpOrder[at + 1] = i);
+  }
+  for (let p = 0; p < m; p++) {
+    const i = unchecked(hpOrder[p]);
+    unchecked(posOf[i] = p);
+    unchecked(posHit[p] = c[i] * unitHit[i]);
+  }
+  for (let a = 1; a < n; a++) {
+    const i = unchecked(keyOrder[a]);
+    const v = unchecked(liveKey[i]);
+    let at = a - 1;
+    while (at >= 0) {
+      const j = unchecked(keyOrder[at]);
+      const u = unchecked(liveKey[j]);
+      if (!(u < v || (u == v && unchecked(posOf[j]) > unchecked(posOf[i])))) break;
+      unchecked(keyOrder[at + 1] = j);
+      at--;
+    }
+    unchecked(keyOrder[at + 1] = i);
+  }
+  let alive: u64 = 0;
+  for (let r = 0; r < m; r++) {
+    const p = unchecked(posOf[keyOrder[r]]);
+    unchecked(posOfRank[r] = p);
+    unchecked(rankOfPos[p] = r);
+    alive |= (<u64>1) << r;
+  }
+  // Every round a stack survives it strikes; only the round it dies in has to be played.
+  let survived: f64 = 0;
+  for (let p = 0; p < m; p++) survived += unchecked(posHit[p]) * <f64>(p / squads);
+  let dying: f64 = 0;
+  let killed = 0;
+  let first = true;
+  while (killed < m) {
+    const end = min(killed + squads, m);
+    if (first) {
+      // Enemy first.
+      let a = alive;
+      let struck: u64 = 0;
+      for (let k = 0; k < squads && killed + k < m; k++) {
+        a &= ~((<u64>1) << unchecked(rankOfPos[killed + k]));
+        if (k < squads - 1 && killed + k + 1 < m) {
+          const open = a & ~struck;
+          if (open) {
+            const r = <i32>ctz(open);
+            struck |= (<u64>1) << r;
+            const p = unchecked(posOfRank[r]);
+            if (p < end) dying += unchecked(posHit[p]);
+          }
+        }
+      }
+      // Army first: one strike before the first kill.
+      a = alive;
+      struck = 1;
+      if (unchecked(posOfRank[0]) < end) dying += unchecked(posHit[posOfRank[0]]);
+      for (let k = 0; k < squads && killed + k < m; k++) {
+        a &= ~((<u64>1) << unchecked(rankOfPos[killed + k]));
+        if (k < squads - 1 && killed + k + 1 < m) {
+          const open = a & ~struck;
+          if (open) {
+            const r = <i32>ctz(open);
+            struck |= (<u64>1) << r;
+            const p = unchecked(posOfRank[r]);
+            if (p < end) dying += unchecked(posHit[p]);
+          }
+        }
+      }
+      for (let k = killed; k < end; k++) alive &= ~((<u64>1) << unchecked(rankOfPos[k]));
+      first = false;
+    } else {
+      let struck: u64 = 0;
+      for (let k = 0; k < squads && killed + k < m; k++) {
+        alive &= ~((<u64>1) << unchecked(rankOfPos[killed + k]));
+        if (k < squads - 1 && killed + k + 1 < m) {
+          const open = alive & ~struck;
+          if (open) {
+            const r = <i32>ctz(open);
+            struck |= (<u64>1) << r;
+            const p = unchecked(posOfRank[r]);
+            if (p < end) dying += 2.0 * unchecked(posHit[p]);
+          }
+        }
+      }
+    }
+    killed = end;
+  }
+  return survived + dying * 0.5;
+}
+
+// ---- weights to counts ----------------------------------------------------------------------------------------
+const c = new StaticArray<f64>(MAX);
+const capped = new StaticArray<i32>(MAX);
+const need = new StaticArray<f64>(3);
+const left = new StaticArray<f64>(3);
+const scale = new StaticArray<f64>(3);
+
+function build(w: StaticArray<f64>): void {
+  for (let p = 0; p < 3; p++) { unchecked(need[p] = 0); unchecked(left[p] = budget[p]); }
+  for (let i = 0; i < n; i++) {
+    unchecked(capped[i] = 0);
+    unchecked(need[unitPool[i]] += w[i] * costPerHp[i]);
+  }
+  let again = true;
+  while (again) {
+    again = false;
+    for (let i = 0; i < n; i++) {
+      const p = unchecked(unitPool[i]);
+      if (p == 2 || unchecked(w[i]) <= 0 || unchecked(capped[i])) continue;
+      if (unchecked(unitCap[i]) >= 1e17) continue;
+      const want = ((unchecked(w[i]) * unchecked(perHp[i])) * unchecked(left[p])) / unchecked(need[p]);
+      if (want > unchecked(unitCap[i])) {
+        unchecked(capped[i] = 1);
+        unchecked(c[i] = unitCap[i]);
+        unchecked(left[p] -= unitCap[i] * unitCost[i]);
+        unchecked(need[p] -= w[i] * costPerHp[i]);
+        again = true;
+      }
+    }
+  }
+  const f0 = unchecked(left[0]) / unchecked(need[0]);
+  const f1 = unchecked(left[1]) / unchecked(need[1]);
+  for (let i = 0; i < n; i++) {
+    const p = unchecked(unitPool[i]);
+    if (unchecked(w[i]) <= 0) unchecked(c[i] = 0);
+    else if (p != 2 && !unchecked(capped[i])) unchecked(c[i] = floor(w[i] * perHp[i] * (p == 0 ? f0 : f1)));
+  }
+  const unit = unchecked(need[0]) > 0 ? unchecked(left[0]) / unchecked(need[0]) : 1.0;
+  let spent: f64 = 0;
+  for (let i = 0; i < n; i++) {
+    if (unchecked(unitPool[i]) != 2 || unchecked(w[i]) <= 0) continue;
+    unchecked(c[i] = min(unitCap[i], floor(w[i] * unit * perHp[i])));
+    spent += unchecked(c[i] * unitCost[i]);
+  }
+  if (spent > unchecked(budget[2]))
+    for (let i = 0; i < n; i++)
+      if (unchecked(unitPool[i]) == 2 && unchecked(w[i]) > 0) unchecked(c[i] = floor((c[i] * budget[2]) / spent));
+}
+
+function rescale(w: StaticArray<f64>): void {
+  build(w);
+  settle(w);
+}
+/** After build(w): put the weights in HP units. */
+function settle(w: StaticArray<f64>): void {
+  for (let p = 0; p < 2; p++)
+    unchecked(scale[p] = need[p] > 0 && left[p] > 0 ? left[p] / need[p] : 1.0);
+  unchecked(scale[2] = need[0] > 0 ? scale[0] : 1.0);
+  for (let i = 0; i < n; i++) unchecked(w[i] *= scale[unitPool[i]]);
+}
+
+// ---- the search -----------------------------------------------------------------------------------------------
+let state: u32 = 0;
+function rand(): f64 {
+  state += 0x6d2b79f5;
+  let t = state;
+  t = (t ^ (t >>> 15)) * (t | 1);
+  t ^= t + (t ^ (t >>> 7)) * (t | 61);
+  return <f64>(t ^ (t >>> 14)) / 4294967296.0;
+}
+
+const usable = new StaticArray<i32>(MAX);
+let usableCount = 0;
+const w = new StaticArray<f64>(MAX);
+const next = new StaticArray<f64>(MAX);
+const bestW = new StaticArray<f64>(MAX);
+const ratio = new StaticArray<f64>(MAX);
+const levels = new StaticArray<f64>(MAX);
+const scratch = new StaticArray<i32>(MAX);
+let best: f64 = 0;
+let maxStacks = 0;
+export let tries: f64 = 0;
+export let restarts: i32 = 3;
+export let probeShare: f64 = 0.3;
+export let hot: f64 = 0.012;
+export let warm: f64 = 0.003;
+export let cool: f64 = 0.0005;
+export let roundMs: f64 = 150;
+export let annealShare: f64 = 0.75;
+export let polishHot: f64 = 0.00003;
+const kept = new StaticArray<f64>(MAX);
+
+function pick(): i32 { return unchecked(usable[<i32>(rand() * <f64>usableCount)]); }
+function pickOn(v: StaticArray<f64>): i32 {
+  for (;;) { const i = pick(); if (unchecked(v[i]) > 0) return i; }
+  return 0;
+}
+function copy(from: StaticArray<f64>, to: StaticArray<f64>): void {
+  memory.copy(changetype<usize>(to), changetype<usize>(from), MAX << 3);
+}
+/** next is in HP units after rescale, so a weight is compared across pools directly. */
+function mutate(): void {
+  const i = pickOn(next);
+  const j = pickOn(next);
+  const r = rand();
+  const up = rand() < 0.5 ? 1.0 : -1.0;
+  const a = rand();
+  const b = rand();
+  const eps = 1.0 + up * (0.0005 + a * b * 0.05);
+  const hpj = unchecked(next[j]);
+  if (r < 0.2) unchecked(next[i] = hpj * eps);
+  else if (r < 0.34) unchecked(next[i] = hpj * (ratio[j] / ratio[i]) * eps);
+  else if (r < 0.38) {
+    const share = rand() < 0.5 ? 1.0 : rand();
+    let k = 0;
+    for (let u = 0; u < n; u++)
+      if (unchecked(next[u]) > 0 && rand() < share) { unchecked(scratch[k] = u); unchecked(levels[k] = next[u]); k++; }
+    for (let x = 1; x < k; x++) {
+      const v = unchecked(levels[x]);
+      let at = x - 1;
+      while (at >= 0 && unchecked(levels[at]) < v) { unchecked(levels[at + 1] = levels[at]); at--; }
+      unchecked(levels[at + 1] = v);
+      const s = unchecked(scratch[x]);
+      at = x - 1;
+      while (at >= 0 && unchecked(ratio[scratch[at]]) < unchecked(ratio[s])) { unchecked(scratch[at + 1] = scratch[at]); at--; }
+      unchecked(scratch[at + 1] = s);
+    }
+    for (let x = 0; x < k; x++) unchecked(next[scratch[x]] = levels[x] * (1.0 - <f64>x * 1e-4));
+  } else if (r < 0.56) {
+    const spread = rand() < 0.5 ? 0.06 : 0.8;
+    unchecked(next[i] *= Math.exp((rand() - 0.5) * spread));
+  } else if (r < 0.66) {
+    const t = unchecked(next[i]);
+    unchecked(next[i] = next[j]);
+    unchecked(next[j] = t);
+  } else if (r < 0.8) {
+    const k = pick();
+    if (unchecked(next[k]) <= 0) {
+      unchecked(next[k] = next[i] * (rand() < 0.5 ? 1.0 : eps));
+      unchecked(next[i] = 0);
+    }
+  } else if (r < 0.86) {
+    const k = pick();
+    if (unchecked(next[k]) <= 0) unchecked(next[k] = hpj * eps);
+  } else if (r < 0.88) unchecked(next[i] = 0);
+  else if (r < 0.92) {
+    let low: f64 = Infinity;
+    for (let k = 0; k < n; k++) if (unchecked(next[k]) > 0) low = min(low, unchecked(next[k]));
+    const size = low * (rand() < 0.3 ? 0.9 + rand() * 0.099 : 0.02 + rand() * 0.5);
+    for (let more = rand() < 0.5 ? 2 : 1; more > 0; more--) {
+      const k = pick();
+      if (unchecked(next[k]) <= 0) unchecked(next[k] = size * (1.0 - <f64>more * 0.01));
+    }
+  } else {
+    const at = unchecked(next[i]);
+    const f = Math.exp((rand() - 0.5) * 0.2);
+    const above = rand() < 0.5;
+    for (let k = 0; k < n; k++)
+      if (unchecked(next[k]) > 0 && (unchecked(next[k]) >= at) == above) unchecked(next[k] *= f);
+  }
+}
+
+function anneal(from: f64, until: f64, hot: f64): void {
+  rescale(w);
+  let current = fight(c);
+  const span = until - from;
+  let temp = hot;
+  let step = 0;
+  for (;;) {
+    if ((step & 255) == 0) {
+      const t = now();
+      if (t >= until) break;
+      temp = hot * Math.pow(0.0001 / hot, (t - from) / span);
+    }
+    step++;
+    copy(w, next);
+    mutate();
+    if (rand() < 0.35) mutate();
+    let k = 0;
+    let same = true;
+    for (let i = 0; i < n; i++) {
+      if (unchecked(next[i]) > 0) k++;
+      if (unchecked(next[i] != w[i])) same = false;
+    }
+    if (same) continue;
+    if (k > maxStacks || k < 2) continue;
+    build(next);
+    const v = fight(c);
+    if (!isFinite(v)) continue;
+    if (v > current || (v > current * (1.0 - 8.0 * temp) && rand() < Math.exp((v - current) / (current * temp)))) {
+      current = v;
+      copy(next, w);
+      settle(w);
+      if (v > best) { best = v; copy(w, bestW); }
+    }
+  }
+  tries += <f64>step;
+}
+
+/** `resume`: carry on from the counts left in `answer`. */
+export function run(units: i32, enemySquads: i32, limit: i32, seed: u32, ms: f64, resume: bool): f64 {
+  n = units;
+  squads = enemySquads;
+  maxStacks = limit;
+  state = seed;
+  best = 0;
+  tries = 0;
+  usableCount = 0;
+  memory.fill(changetype<usize>(c), 0, MAX << 3);
+  memory.fill(changetype<usize>(bestW), 0, MAX << 3);
+  for (let i = 0; i < n; i++) {
+    unchecked(hpOrder[i] = i);
+    unchecked(keyOrder[i] = i);
+    unchecked(ratio[i] = unitKey[i] / unitHp[i]);
+    unchecked(perHp[i] = 1.0 / unitHp[i]);
+    unchecked(costPerHp[i] = unitCost[i] / unitHp[i]);
+    if (unchecked(budget[unitPool[i]]) > 0 && unchecked(unitCap[i]) > 0) unchecked(usable[usableCount++] = i);
+  }
+  const t0 = now();
+  const end = t0 + ms * annealShare;
+  const probe = resume ? 0.0 : (end - t0) * probeShare;
+  if (resume) {
+    for (let i = 0; i < n; i++) unchecked(w[i] = answer[i] * unitHp[i]);
+    build(w);
+    best = fight(c);
+    copy(w, bestW);
+  }
+  const runs = resume ? 0 : restarts;
+  for (let r = 0; r < runs; r++) {
+    memory.fill(changetype<usize>(w), 0, MAX << 3);
+    for (let k = 0; k < usableCount; k++) unchecked(scratch[k] = usable[k]);
+    for (let k = usableCount - 1; k > 0; k--) {
+      const x = <i32>(rand() * <f64>(k + 1));
+      const t = unchecked(scratch[k]);
+      unchecked(scratch[k] = scratch[x]);
+      unchecked(scratch[x] = t);
+    }
+    const size = max(2, min(maxStacks, usableCount) - <i32>(rand() * 4));
+    const count = min(size, usableCount);
+    for (let x = 1; x < count; x++) {
+      const s = unchecked(scratch[x]);
+      let at = x - 1;
+      while (at >= 0 && unchecked(ratio[scratch[at]]) < unchecked(ratio[s])) { unchecked(scratch[at + 1] = scratch[at]); at--; }
+      unchecked(scratch[at + 1] = s);
+    }
+    for (let x = 0; x < count; x++) unchecked(w[scratch[x]] = 1.0 - <f64>x * 1e-3);
+    rescale(w); // turns the weights into HP units and finds each pool's scale
+    for (let x = 0; x < count; x++) unchecked(w[scratch[x]] = (1.0 - <f64>x * 1e-3) * scale[unitPool[scratch[x]]]);
+    const from = now();
+    anneal(from, from + probe / <f64>restarts, hot);
+  }
+  const rest = end - now();
+  const rounds = max(1, <i32>Math.round(rest / roundMs));
+  const slice = rest / <f64>rounds;
+  for (let round = 0; round < rounds; round++) {
+    copy(bestW, w);
+    const from = now();
+    anneal(from, from + slice, round % 2 ? cool : warm);
+  }
+
+  // integer polish
+  build(bestW);
+  copy(c, answer);
+  let score = fight(answer);
+  let top = score;
+  copy(answer, kept);
+  let allow: f64 = 0;
+  const began = now();
+  const used = new StaticArray<f64>(3);
+  for (let i = 0; i < n; i++) unchecked(used[unitPool[i]] += answer[i] * unitCost[i]);
+  const stop = t0 + ms;
+  for (let turn = 0; ; turn++) {
+    if ((turn & 255) == 0) {
+      const t = now();
+      if (t >= stop) break;
+      allow = polishHot * Math.pow(0.02, (t - began) / (stop - began));
+    }
+    if (score > top) { top = score; copy(answer, kept); }
+    const i = pickOn(answer);
+    const j = pickOn(answer);
+    const p = unchecked(unitPool[j]);
+    if (i != j && rand() < 0.4) {
+      const per = rand() < 0.5 ? unitHp : unitKey;
+      const want = floor((unchecked(answer[i]) * unchecked(per[i])) / unchecked(per[j])) + floor(rand() * 5) - 2;
+      const k = pickOn(answer);
+      const q = unchecked(unitPool[k]);
+      const oldJ = unchecked(answer[j]);
+      const oldK = unchecked(answer[k]);
+      const nj = max(1.0, min(unchecked(unitCap[j]), want));
+      if (k == j || unchecked(used[p] + (nj - oldJ) * unitCost[j] > budget[p])) continue;
+      unchecked(answer[j] = nj);
+      unchecked(used[p] += (nj - oldJ) * unitCost[j]);
+      const nk = max(1.0, min(unchecked(unitCap[k]), oldK + floor(unchecked((budget[q] - used[q]) / unitCost[k]))));
+      unchecked(answer[k] = nk);
+      unchecked(used[q] += (nk - oldK) * unitCost[k]);
+      const got = unchecked(used[q] <= budget[q]) ? fight(answer) : 0.0;
+      if (got > score * (1.0 + allow * Math.log(rand() + 1e-12))) score = got;
+      else {
+        unchecked(answer[k] = oldK);
+        unchecked(answer[j] = oldJ);
+        unchecked(used[q] -= (nk - oldK) * unitCost[k]);
+        unchecked(used[p] -= (nj - oldJ) * unitCost[j]);
+      }
+      continue;
+    }
+    const beforeI = unchecked(answer[i]);
+    const beforeJ = unchecked(answer[j]);
+    const size = max(1.0, floor(beforeI * Math.pow(0.5, floor(2 + rand() * 14))));
+    let freed = unchecked(budget[p] - used[p]);
+    let take: f64 = 0;
+    if (i != j && unchecked(unitPool[i]) == p && rand() < 0.8) {
+      take = min(size, beforeI - 1);
+      freed += take * unchecked(unitCost[i]);
+      unchecked(answer[i] = beforeI - take);
+    }
+    const give = max(0.0, min(unchecked(unitCap[j]) - beforeJ, floor(freed / unchecked(unitCost[j]))));
+    unchecked(answer[j] = beforeJ + (rand() < 0.7 ? give : min(give, size)));
+    const v = fight(answer);
+    if (v > score * (1.0 + allow * Math.log(rand() + 1e-12))) {
+      unchecked(used[p] += (answer[j] - beforeJ) * unitCost[j] - take * unitCost[i]);
+      score = v;
+    } else {
+      unchecked(answer[j] = beforeJ);
+      unchecked(answer[i] = beforeI);
+    }
+  }
+  if (score > top) return score;
+  copy(kept, answer);
+  return top;
+}
