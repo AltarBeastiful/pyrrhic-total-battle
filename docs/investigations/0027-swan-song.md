@@ -52,6 +52,13 @@ The controlled probe for (1): Spearman III ×150,000 (melee health +900 %) and A
 +100 %). With no epic bonus their server answered 56.2 M (the archers strike first); with +1,000 % it answered 359 M (the
 spearmen strike first). Our arithmetic predicts 56.16 M, and 216 M excluding the bonus against 358.7 M including it.
 
+**Confirmed live** (experiment 387, §6): with the bonus at 500 % the order of strikes in their Battle Journal is base
+damage **with** the bonus (W2 before A2 and AB; without it A2, AB, W2). The same journal shows that everything else is
+our model to the unit: death order is total HP descending, and at 0 % their enemy-first total (47,306,235) and army-first
+total (49,557,065) equal our engine's min and max for the same counts. Their average is higher than ours only by the
+expected double damage, and with the account's guardsmen chance left out (they were not given it) the rule reproduces
+their shown figure **exactly on all 11 live armies**.
+
 **Which is right in the game is unknown.** Our rule was settled on reports of 2026-09-11 and 09-13
 (`docs/research/battle-model-observations.md` §1c) whose bonuses had no epic-monster strength, so the two rules could not
 differ there. If the game follows theirs, our order is wrong whenever that bonus is above zero and stacks carry different
@@ -93,11 +100,48 @@ One march, average of the two openings. "Our search" is `searchPriority` (averag
   attack-order rule matters most.
 - **Silver.** Swan usually costs more: +16 % on Early, +10 % on Mid, within ±3 % on nine accounts. Damage a silver is
   still better than our search's on 11 of 15 (range −11 % … +13 %). Gold is about equal.
-- Their Damage / Silver priority and Deep search figures: **unknown** (not on the benchmark).
+- Their Damage / Silver priority and Deep search figures: not on the benchmark (Damage / Silver measured live in §6).
 
 Per account: `tools/theorycraft/out/384-swan-song.md`, `386-swan-vs-total-optimization.md`.
 
-## 6. Why we do not find these armies (measured)
+## 6. Live, on the owner's army (measured, experiment 387)
+
+Run on 2026-12-29 in the owner's signed-in browser (free Pro trial; no quota counter shown). The calculator was blank,
+so the army was entered from the export of 2026-10-22: 11,815 / 2,000 / 2,000, G1–G3, S1–S2, M3, six mercenaries with
+their stocks as caps, "By Battle Report" bonuses equal to the export's totals, four standard enemy stacks. The site's
+local state was put back afterwards (no difference left); nothing was saved to a profile or preset.
+
+One march, their counts replayed in our engine (average of the two openings; silver and gold priced by our recovery
+rules, from the export's settings, so they differ from the site's):
+
+| march | shown by them | our average | our min | silver | gold | stacks | hired |
+|---|---|---|---|---|---|---|---|
+| Swan Song, max damage | 48,914,646 | 48,431,650 | 47,306,235 | 5,716,119 | 17,508 | 17 | 344 |
+| Swan Song, damage / silver | 40,783,353 | 40,291,352 | 39,186,033 | 4,141,313 | 17,577 | 20 | 349 |
+| Total Optimization, max damage | 46,025,145 | 45,738,747 | 45,738,747 | 5,681,976 | 17,414 | 17 | 323 |
+| Total Optimization, damage / silver | 39,872,224 | 39,598,701 | 39,598,701 | 4,072,398 | 14,882 | 17 | 308 |
+| M's Preservation, max damage | 43,601,272 | 43,314,873 | 42,666,246 | 5,686,978 | 17,423 | 17 | 321 |
+| Elite Preservation, max damage | 43,497,678 | 43,114,233 | 42,386,725 | 5,646,883 | 17,542 | 16 | 351 |
+| **our priority search** (max damage) | – | 42,382,030 | 42,382,030 | 5,646,433 | 17,542 | 16 | 351 |
+| free climb from our search | – | 45,595,083 | 44,935,482 | 5,651,638 | 17,427 | 17 | 322 |
+| free climb from Swan's counts | – | 48,447,520 | 47,322,105 | 5,715,234 | 17,508 | 17 | 344 |
+| our plan, repeated march of 4 | – | 28,107,425 | 28,107,425 | 4,827,043 | 13,592 | 15 | 199 |
+
+- **Swan is +14.3 % over our priority search** (+11.6 % worst case) for +1.2 % silver, the same gold and 7 fewer mercs.
+  Our search is also 7.3 % under their Total Optimization.
+- **Swan is close to a local optimum:** 60 s of climbing from its counts gains 0.03 %. Climbing from our search reaches
+  45.6 M (+7.6 %), still 5.9 % short, so random pair moves from a flat ladder are not enough.
+- **Damage / Silver:** 17 % less damage for 28 % less silver than Swan's max damage. In our engine it is level with Total
+  Optimization's damage / silver per silver spent (9.73 and 9.72); by their figures 2 % better (7.681 and 7.531).
+- **The plan row is not the same question:** it spreads the merc stock over four marches. TotalStack has no stock: a
+  march uses the caps as they are, and the same inputs gave the same army three times. What four Swan marches in a row
+  would do, lowering the caps each time, is **unmeasured**.
+- **Merc caps** are upper bounds: arbalesters 107 of 114 at max damage, 85 with 500 % against epic monsters; authority
+  used 446 of 2,000. No tiny stacks on this army beyond the six Epic Monster Hunters and eight sphynxes.
+- **Deep search** was locked on this account, so its gain is **unknown**.
+- Total Optimization's card now reads "Leaving soon".
+
+## 7. Why we do not find these armies (measured)
 
 It is **not** the choice of unit types: our sizer on exactly Swan's types does worse than our search on all 15 accounts.
 It is the **counts**. `sizeStacks` (`src/engine/stacker.ts`) gives each pool a flat HP ladder in a fixed kill order
@@ -123,7 +167,7 @@ A blunt climb over the counts (`tools/theorycraft/swan-climb.ts`: move housing b
 +12.1 % average and +24.8 % worst case, for +16.8 % silver (damage a silver −4 %). This is one march: what it does to the
 plan's mercenary stock over four marches is **unmeasured**. Climb results move a little between runs (wall-clock budget).
 
-## 7. Recommendation
+## 8. Recommendation
 
 1. **Settle the attack-order rule in game first** (§3). It decides what a count optimiser would optimise, and it may be
    a bug in our engine today.
@@ -133,13 +177,14 @@ plan's mercenary stock over four marches is **unmeasured**. Climb results move a
    stacks across a neighbour), then check it against the benchmark and the plan stops before shipping.
 3. Keep expected double damage out of our summary (our design), but add it when comparing with their figures.
 
+Live (§6), climbing from our search alone reached only +7.6 % of Swan’s +14.3 % in 60 s, so the seeds and the moves are
+the real work.
+
 Nothing in `src/` was changed.
 
-## 8. Not determined
+## 9. Not determined
 
-- Their search algorithm, what Deep search adds, and how Damage / Silver works with it (server-side).
-- Swan Song on the owner's own army: the browser was not signed in to TotalStack and the method is Pro. To fill this,
-  the owner signs in, runs Swan Song on the live setup and shares the counts and bonus totals; experiment 385 can then
-  be set beside it. The compare form also prices any army of ours without signing in.
+- Their search algorithm and what Deep search adds (server-side, and locked on this account).
+- Four Swan marches in a row against our plan, with the merc stock running down.
 - How their "ceiling" is computed.
 - Which attack-order rule the game follows with an epic-monster strength bonus (§3 test).
