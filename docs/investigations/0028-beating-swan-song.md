@@ -57,6 +57,11 @@ A second encoding was then tried (`mode` 1: the death order is the state, HP is 
 `mode` 2: that, then the weights). Alone it wins 7 of 15, hybrids 6 to 8, and threads split between the two encodings 7,
 8 and 10 over three seeds: the same level. An exact HP solve (LP) for a given death and strike order is still untried.
 
+**More time on the same search** (16 threads, both encodings, one run each): 8 s wins 10 of 15, 30 s wins 12 of 15.
+Siege engines, Split bonuses and High Authority still lose at 30 s although winning armies for them exist, so speed alone
+does not close this. Their winners share a raised block of three or four high-attack stacks; a move lifting such a block
+was tried and changed nothing beyond seed noise (not kept).
+
 ```
 pnpm exec asc kernel/swan/lastStrike.ts -o ls.wasm -O3 --noAssert --runtime stub --exportRuntime
 THEORY=1 OUT=accounts.json pnpm vitest run tools/theorycraft/393-swan-accounts.test.ts
