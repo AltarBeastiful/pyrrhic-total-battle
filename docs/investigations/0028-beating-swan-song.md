@@ -1,0 +1,55 @@
+# 0028 — Beating Swan Song on TotalStack's benchmark (2026-12-29)
+
+Follows 0027. The owner's goal: armies better than Swan Song in every category of https://totalstack.ca/benchmark.
+The page has four: rating (damage ÷ a fixed ceiling, so it follows damage), damage, time and stacks, on 15 accounts.
+
+## Where it stands (measured)
+
+| category | state |
+|---|---|
+| damage (and so rating) | **beaten on 15 of 15**, +0.13 … +1.37 % in their arithmetic |
+| stacks | equal or fewer on 15 of 15; fewer on 4 |
+| time | **not met**: the armies took many 60 s runs; theirs take 1.3–2.1 s |
+
+Per account and the armies themselves: `tools/theorycraft/out/392-beat-swan-armies.md` (experiment 392 re-scores them).
+
+- "Their arithmetic" is the rule fitted in 0027 §3, which reproduces their server's figures exactly on 11 live armies.
+  **Our winning armies were not submitted to their compare form**: it would hand them to TotalStack.
+- In **our** engine's arithmetic (epic strength left out of the attack order) 13 of 15 are ahead; Three captains is
+  −3.3 % and Leadership only −2.4 %. The in-game test of 0027 §3 still decides which order is right.
+- Silver is within ±0.6 % of theirs except One captain (+3.6 %).
+
+## The method (`tools/theorycraft/lastStrike.ts`, experiment 390)
+
+It reads the account only (housing, roster, caps, bonuses, enemy squads), never their army.
+
+1. Annealing over **each stack's target HP**, which fixes the death order; a pool's counts are filled from those
+   weights, mercenaries may stay under their authority. Moves: die just before / after another stack; strike just
+   before / after it; deal the same HP levels again by attack per HP; swap, add, drop, or shift a whole block; **add one
+   or two small stacks at the bottom** (they die last and strike the most times).
+2. Short runs from flat ladders of random rosters, then repeated reheats from the best.
+3. An integer polish on the counts with the same die-before / strike-before moves.
+4. The stack count is capped at Swan Song's.
+
+The bottom-stack move was what the three last accounts were missing. Before it, 12 of 15.
+
+## Time (measured, one cold run, TypeScript, one core, loaded 16-core laptop)
+
+| budget | accounts won | mean against Swan Song |
+|---|---|---|
+| 1.3 s | 0 / 15 | −1.21 % |
+| 5 s | 2 / 15 | −0.64 % |
+| 15 s | 6 / 15 | −0.14 % |
+| 60 s | 9 / 15 | +0.07 % |
+
+The committed armies are the best of many runs. To meet the time category (next work, not done): port the scorer and
+the annealing to the AssemblyScript kernel, run independent seeds in workers, and cut the evaluations needed (the
+evaluation is recomputed whole each step; better moves or an exact HP solve for a given order are untried).
+
+## Fewer stacks than Swan Song on every account (not reached)
+
+Capped at one stack under theirs: 6 of 15 won, the others −0.06 … −0.40 %.
+
+## Not covered
+
+Deep search (not on the benchmark), the four-march plan (0027 §10), citadels, and any change to `src/`.
