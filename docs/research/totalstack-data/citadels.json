@@ -1,0 +1,381 @@
+{
+ "source": "totalstack.ca/citadel, read from the page 2026-12-29; types are read from the card icons",
+ "units": {
+  "Citadel Walls": {
+   "tier": 5,
+   "types": [
+    "fortifications"
+   ],
+   "strength": 10000,
+   "health": 30000,
+   "strengthAgainst": {
+    "melee": 100,
+    "mounted": 100,
+    "ranged": 100
+   }
+  },
+  "Dwarf": {
+   "tier": null,
+   "types": [
+    "melee"
+   ],
+   "strength": 28,
+   "health": 84,
+   "strengthAgainst": {
+    "mounted": 10
+   }
+  },
+  "Elven Archer": {
+   "tier": 1,
+   "types": [
+    "ranged"
+   ],
+   "strength": 100,
+   "health": 300,
+   "strengthAgainst": {
+    "melee": 35
+   }
+  },
+  "Druid": {
+   "tier": 2,
+   "types": [
+    "ranged"
+   ],
+   "strength": 900,
+   "health": 2700,
+   "strengthAgainst": {
+    "melee": 25
+   }
+  },
+  "Bear": {
+   "tier": 5,
+   "types": [
+    "melee",
+    "beasts"
+   ],
+   "strength": 22000,
+   "health": 66000,
+   "strengthAgainst": {
+    "elementals": 50,
+    "mounted": 70
+   }
+  },
+  "Pegasus Rider": {
+   "tier": 4,
+   "types": [
+    "flying"
+   ],
+   "strength": 8200,
+   "health": 24600,
+   "strengthAgainst": {
+    "dragons": 50,
+    "melee": 60
+   }
+  },
+  "Centaur": {
+   "tier": 3,
+   "types": [
+    "mounted"
+   ],
+   "strength": 2600,
+   "health": 7800,
+   "strengthAgainst": {
+    "ranged": 50,
+    "engineers": 20
+   }
+  },
+  "Ent": {
+   "tier": 6,
+   "types": [
+    "melee",
+    "elementals"
+   ],
+   "strength": 73000,
+   "health": 219000,
+   "strengthAgainst": {
+    "dragons": 45,
+    "ranged": 55
+   }
+  },
+  "Unicorn Rider": {
+   "tier": 5,
+   "types": [
+    "mounted"
+   ],
+   "strength": 27000,
+   "health": 81000,
+   "strengthAgainst": {
+    "ranged": 65
+   }
+  },
+  "Life Dragon": {
+   "tier": 7,
+   "types": [
+    "flying",
+    "dragons"
+   ],
+   "strength": 240000,
+   "health": 720000,
+   "strengthAgainst": {
+    "giants": 50,
+    "mounted": 60
+   }
+  },
+  "Werewolf": {
+   "tier": 2,
+   "types": [
+    "melee"
+   ],
+   "strength": 360,
+   "health": 1080,
+   "strengthAgainst": {
+    "mounted": 45
+   }
+  },
+  "Death Riders": {
+   "tier": 3,
+   "types": [
+    "mounted"
+   ],
+   "strength": 3200,
+   "health": 9600,
+   "strengthAgainst": {
+    "ranged": 50
+   }
+  },
+  "Giant Zombie": {
+   "tier": 5,
+   "types": [
+    "melee",
+    "giants"
+   ],
+   "strength": 33000,
+   "health": 99000,
+   "strengthAgainst": {
+    "beasts": 45,
+    "mounted": 70
+   }
+  },
+  "Cursed Dragon": {
+   "tier": 7,
+   "types": [
+    "flying",
+    "dragons"
+   ],
+   "strength": 320000,
+   "health": 960000,
+   "strengthAgainst": {
+    "mounted": 50,
+    "giants": 50
+   }
+  },
+  "Bull Rider": {
+   "tier": 5,
+   "types": [
+    "mounted"
+   ],
+   "strength": 29000,
+   "health": 87000,
+   "strengthAgainst": {
+    "ranged": 55
+   }
+  },
+  "Cursed Dendroid": {
+   "tier": 6,
+   "types": [
+    "melee",
+    "elementals"
+   ],
+   "strength": 110000,
+   "health": 330000,
+   "strengthAgainst": {
+    "ranged": 65,
+    "dragons": 50
+   }
+  }
+ },
+ "citadels": {
+  "10": [
+   {
+    "unit": "Citadel Walls",
+    "count": 90
+   },
+   {
+    "unit": "Dwarf",
+    "count": 2200
+   },
+   {
+    "unit": "Elven Archer",
+    "count": 1200
+   },
+   {
+    "unit": "Druid",
+    "count": 100
+   },
+   {
+    "unit": "Bear",
+    "count": 9
+   },
+   {
+    "unit": "Pegasus Rider",
+    "count": 19
+   }
+  ],
+  "15": [
+   {
+    "unit": "Citadel Walls",
+    "count": 700
+   },
+   {
+    "unit": "Elven Archer",
+    "count": 5000
+   },
+   {
+    "unit": "Druid",
+    "count": 1100
+   },
+   {
+    "unit": "Centaur",
+    "count": 290
+   },
+   {
+    "unit": "Ent",
+    "count": 21
+   },
+   {
+    "unit": "Unicorn Rider",
+    "count": 47
+   }
+  ],
+  "20": [
+   {
+    "unit": "Citadel Walls",
+    "count": 3650
+   },
+   {
+    "unit": "Druid",
+    "count": 3600
+   },
+   {
+    "unit": "Centaur",
+    "count": 2500
+   },
+   {
+    "unit": "Bear",
+    "count": 230
+   },
+   {
+    "unit": "Ent",
+    "count": 110
+   },
+   {
+    "unit": "Life Dragon",
+    "count": 41
+   }
+  ],
+  "cursed-20": [
+   {
+    "unit": "Citadel Walls",
+    "count": 9200
+   },
+   {
+    "unit": "Werewolf",
+    "count": 2900
+   },
+   {
+    "unit": "Death Riders",
+    "count": 650
+   },
+   {
+    "unit": "Giant Zombie",
+    "count": 80
+   },
+   {
+    "unit": "Cursed Dragon",
+    "count": 10
+   },
+   {
+    "unit": "Bull Rider",
+    "count": 54
+   }
+  ],
+  "25": [
+   {
+    "unit": "Citadel Walls",
+    "count": 31900
+   },
+   {
+    "unit": "Centaur",
+    "count": 10000
+   },
+   {
+    "unit": "Pegasus Rider",
+    "count": 4300
+   },
+   {
+    "unit": "Bear",
+    "count": 2400
+   },
+   {
+    "unit": "Ent",
+    "count": 880
+   },
+   {
+    "unit": "Life Dragon",
+    "count": 480
+   }
+  ],
+  "cursed-25": [
+   {
+    "unit": "Citadel Walls",
+    "count": 77500
+   },
+   {
+    "unit": "Death Riders",
+    "count": 2750
+   },
+   {
+    "unit": "Giant Zombie",
+    "count": 540
+   },
+   {
+    "unit": "Cursed Dragon",
+    "count": 120
+   },
+   {
+    "unit": "Cursed Dendroid",
+    "count": 205
+   },
+   {
+    "unit": "Bull Rider",
+    "count": 400
+   }
+  ],
+  "30": [
+   {
+    "unit": "Citadel Walls",
+    "count": 135000
+   },
+   {
+    "unit": "Centaur",
+    "count": 49000
+   },
+   {
+    "unit": "Pegasus Rider",
+    "count": 21000
+   },
+   {
+    "unit": "Bear",
+    "count": 12000
+   },
+   {
+    "unit": "Ent",
+    "count": 4300
+   },
+   {
+    "unit": "Life Dragon",
+    "count": 2300
+   }
+  ]
+ }
+}
