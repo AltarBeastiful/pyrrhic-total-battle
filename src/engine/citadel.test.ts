@@ -5,7 +5,7 @@ import { emptyTotals } from './bonuses';
 import { replayCitadel, type CitadelStack } from './citadel';
 import { REFERENCE_FIGHTS } from './citadel.fixtures';
 
-export function army(counts: Record<string, number>): CitadelStack[] {
+function army(counts: Record<string, number>): CitadelStack[] {
   return Object.entries(counts).map(([id, count]) => {
     const unit = unitById(id);
     if (unit === undefined) throw new Error(`unknown unit ${id}`);

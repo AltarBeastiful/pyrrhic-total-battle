@@ -315,6 +315,8 @@ const SHAPES: Record<TableFile, (value: Json) => Json> = {
   'citadels.json': (value) => {
     const out = order(value, ['siege', 'units', 'citadels']) as JsonObject;
     if ('siege' in out) out.siege = order(out.siege as Json, ['multiplier', 'fortifications']);
+    // By id like every table's rows; `citadels` keeps the order the page offers them in, by family and level.
+    if (Array.isArray(out.units)) out.units = sortRows('troops.json', out.units);
     return out;
   },
   'orders.json': (value) => order(value, ['troops', 'monsters', 'captains']),

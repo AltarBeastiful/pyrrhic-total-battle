@@ -6,7 +6,7 @@ import { Text, VisuallyHidden } from '@mantine/core';
 import { ChevronUp } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import type { CitadelRequest } from '@/engine/citadelPlan';
+import type { CitadelPlan, CitadelRequest } from '@/engine/citadelPlan';
 import { buildCitadelRequest } from '@/state/derive';
 import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
 import { Glyph } from '@/ui/domain';
@@ -22,7 +22,7 @@ import { fabState } from '@/ui/shell/state';
 import { barForm } from '@/ui/shell/useGenerateRun';
 
 import { CitadelAnswer } from './CitadelAnswer';
-import { fingerprintOf, useCitadelStore } from './citadelStore';
+import { fingerprintOf, useCitadelStore, usePlanFor } from './citadelStore';
 
 /** The request the page would plan now, or `null` without a profile. */
 function useRequest(): CitadelRequest | null {
@@ -37,8 +37,7 @@ function useRequest(): CitadelRequest | null {
   );
 }
 
-function summary(): string {
-  const { plan, chosen } = useCitadelStore.getState();
+function summary(plan: CitadelPlan | null, chosen: number): string {
   if (plan === null) return 'No attack yet';
   if (plan.kind === 'noArmy') return 'No army wins';
   const army = plan.armies[chosen] ?? plan.armies[0];
@@ -46,11 +45,12 @@ function summary(): string {
 }
 
 function QuickSummary({ stale }: { stale: boolean }) {
-  useCitadelStore();
+  const { plan } = usePlanFor();
+  const chosen = useCitadelStore((state) => state.chosen);
   return (
     <Text component="span" size="sm" fw={700} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
       {stale && <Glyph kind="warning" label="Setup changed since this attack" />}
-      {summary()}
+      {summary(plan, chosen)}
       <ChevronUp size={16} aria-hidden style={{ flex: '0 0 auto' }} />
     </Text>
   );
@@ -59,7 +59,8 @@ function QuickSummary({ stale }: { stale: boolean }) {
 function useCitadelBar(): { frame: BarFrame; press: () => void } {
   const bar = useCommandBar();
   const request = useRequest();
-  const { running, plan, asked, generate } = useCitadelStore();
+  const { running, generate } = useCitadelStore();
+  const { plan, asked } = usePlanFor();
   const hint = request === null ? 'No march is selected' : bar.message;
   const fingerprint = useMemo(() => (request === null ? '' : fingerprintOf(request)), [request]);
   const lastRunFingerprint = useMemo(() => (asked === null ? null : fingerprintOf(asked)), [asked]);
@@ -111,7 +112,7 @@ export interface CitadelBarsProps {
 
 export function CitadelBars({ wide, barWide }: CitadelBarsProps) {
   const { frame, press } = useCitadelBar();
-  const plan = useCitadelStore((state) => state.plan);
+  const { plan } = usePlanFor();
   const [open, setOpen] = useState(false);
   const [pulse, setPulse] = useState(0);
 
@@ -164,7 +165,9 @@ export function CitadelBars({ wide, barWide }: CitadelBarsProps) {
       {!wide && (
         <>
           <VisuallyHidden role="status">
-            {open || plan === null ? '' : `Attack planned: ${summary()}. Open the attack to read it.`}
+            {open || plan === null
+              ? ''
+              : `Attack planned: ${summary(plan, useCitadelStore.getState().chosen)}. Open the attack to read it.`}
           </VisuallyHidden>
           <MarchSheet
             opened={open}

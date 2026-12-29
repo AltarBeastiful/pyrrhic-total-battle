@@ -131,3 +131,15 @@ seven, the game-data extract, rallies with clan members, and any call to TotalSt
 - TotalStack's Pro trial ends about 2027-01-05. Capture any further reference fights before then.
 - TotalStack's armies show a useful pattern for the search: one large stack to absorb hits, and counter stacks
   sized to kill a squad before its first strike.
+
+## Settled while building (2026-12-29)
+
+The three captured fights replay hit by hit with these rules, which replace the open points above:
+
+- A side's "target" is the one it takes the most health from in that hit (capped at what the target has left),
+  ties going to the one that hits back hardest. It is not the highest matchup bonus alone.
+- Damage carries over between hits.
+- An army is offered only if it wins at full strength and 5 % weaker, both strike orders. "Lost" and the price are
+  each stack's worst of those four fights; the log can show each of them.
+- A shortfall ("about … more leadership") comes from a shorter search than the plan itself, so it can overstate.
+- Not checked against an in-game battle report yet.

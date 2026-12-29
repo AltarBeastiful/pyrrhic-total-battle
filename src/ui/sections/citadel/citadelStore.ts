@@ -8,6 +8,7 @@
 import { create } from 'zustand';
 
 import type { CitadelPlan, CitadelRequest } from '@/engine/citadelPlan';
+import { selectActiveProfile, useStore } from '@/state/store';
 import { createCalcClient, isAbortError, type CalcClient } from '@/worker/client';
 
 export interface CitadelState {
@@ -31,6 +32,14 @@ export const fingerprintOf = (request: CitadelRequest): string =>
     units: request.units.map((unit) => unit.id),
     nextTiers: undefined,
   });
+
+/** The last plan, only while it is for the citadel now picked: an army for another one is not an answer. */
+export function usePlanFor(): { plan: CitadelPlan | null; asked: CitadelRequest | null } {
+  const citadelId = useStore((state) => selectActiveProfile(state)?.citadel.citadelId);
+  const plan = useCitadelStore((state) => state.plan);
+  const asked = useCitadelStore((state) => state.asked);
+  return asked !== null && asked.citadelId === citadelId ? { plan, asked } : { plan: null, asked: null };
+}
 
 let client: CalcClient | null = null;
 let job: AbortController | null = null;

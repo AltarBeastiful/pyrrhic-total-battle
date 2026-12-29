@@ -370,6 +370,21 @@ describe('integrity', () => {
     expect([...orders.captains].sort()).toEqual(captains.map((captain) => captain.id).sort());
   });
 
+  it('only stands known units in the citadels, walls first among them', () => {
+    const known = new Set(citadels.units.map((unit) => unit.id));
+    for (const citadel of citadels.citadels) {
+      for (const squad of [citadel.walls, ...citadel.squads]) {
+        expect(known.has(squad.unit), `${citadel.id}: ${squad.unit}`).toBe(true);
+      }
+    }
+    for (const id of Object.keys(citadels.siege.fortifications)) {
+      expect(
+        troops.some((unit) => unit.id === id),
+        id,
+      ).toBe(true);
+    }
+  });
+
   it('only references known mercenary events', () => {
     const known = new Set(events.map((event) => event.id));
     for (const mercenary of mercenaries) {

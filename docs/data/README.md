@@ -177,6 +177,15 @@ The import reads `researchKnown.json` for the outcomes of an id it cannot place:
 
 ## Fields
 
+### `citadels.json`
+
+| Field                  | Meaning                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| `siege.multiplier`     | What an engineer's strength is multiplied by against walls.                                 |
+| `siege.fortifications` | Engineer id → its bonus against fortifications, percent.                                    |
+| `units`                | The citadel's unit sheets: `id`, `name`, `tier`, `types`, `strength`, `health`, `strengthAgainst`. |
+| `citadels`             | `id`, `family` (`elven`, `cursed`), `level`, `walls` and `squads` (`unit`, `count`), in the order the page offers them. |
+
 ### Units (`troops.json`, `monsters.json`, `mercenaries.json`)
 
 | Field                | Meaning                                                                             |

@@ -15,6 +15,41 @@
   },
   "units": [
     {
+      "id": "bear",
+      "name": "Bear",
+      "tier": 5,
+      "types": ["melee", "beasts"],
+      "strength": 22000,
+      "health": 66000,
+      "strengthAgainst": {
+        "elementals": 50,
+        "mounted": 70
+      }
+    },
+    {
+      "id": "bull-rider",
+      "name": "Bull Rider",
+      "tier": 5,
+      "types": ["mounted"],
+      "strength": 29000,
+      "health": 87000,
+      "strengthAgainst": {
+        "ranged": 55
+      }
+    },
+    {
+      "id": "centaur",
+      "name": "Centaur",
+      "tier": 3,
+      "types": ["mounted"],
+      "strength": 2600,
+      "health": 7800,
+      "strengthAgainst": {
+        "ranged": 50,
+        "engineers": 20
+      }
+    },
+    {
       "id": "citadel-walls",
       "name": "Citadel Walls",
       "tier": 5,
@@ -25,6 +60,52 @@
         "melee": 100,
         "mounted": 100,
         "ranged": 100
+      }
+    },
+    {
+      "id": "cursed-dendroid",
+      "name": "Cursed Dendroid",
+      "tier": 6,
+      "types": ["melee", "elementals"],
+      "strength": 110000,
+      "health": 330000,
+      "strengthAgainst": {
+        "ranged": 65,
+        "dragons": 50
+      }
+    },
+    {
+      "id": "cursed-dragon",
+      "name": "Cursed Dragon",
+      "tier": 7,
+      "types": ["flying", "dragons"],
+      "strength": 320000,
+      "health": 960000,
+      "strengthAgainst": {
+        "mounted": 50,
+        "giants": 50
+      }
+    },
+    {
+      "id": "death-riders",
+      "name": "Death Riders",
+      "tier": 3,
+      "types": ["mounted"],
+      "strength": 3200,
+      "health": 9600,
+      "strengthAgainst": {
+        "ranged": 50
+      }
+    },
+    {
+      "id": "druid",
+      "name": "Druid",
+      "tier": 2,
+      "types": ["ranged"],
+      "strength": 900,
+      "health": 2700,
+      "strengthAgainst": {
+        "melee": 25
       }
     },
     {
@@ -49,53 +130,6 @@
       }
     },
     {
-      "id": "druid",
-      "name": "Druid",
-      "tier": 2,
-      "types": ["ranged"],
-      "strength": 900,
-      "health": 2700,
-      "strengthAgainst": {
-        "melee": 25
-      }
-    },
-    {
-      "id": "bear",
-      "name": "Bear",
-      "tier": 5,
-      "types": ["melee", "beasts"],
-      "strength": 22000,
-      "health": 66000,
-      "strengthAgainst": {
-        "elementals": 50,
-        "mounted": 70
-      }
-    },
-    {
-      "id": "pegasus-rider",
-      "name": "Pegasus Rider",
-      "tier": 4,
-      "types": ["flying"],
-      "strength": 8200,
-      "health": 24600,
-      "strengthAgainst": {
-        "dragons": 50,
-        "melee": 60
-      }
-    },
-    {
-      "id": "centaur",
-      "name": "Centaur",
-      "tier": 3,
-      "types": ["mounted"],
-      "strength": 2600,
-      "health": 7800,
-      "strengthAgainst": {
-        "ranged": 50,
-        "engineers": 20
-      }
-    },
-    {
       "id": "ent",
       "name": "Ent",
       "tier": 6,
@@ -105,51 +139,6 @@
       "strengthAgainst": {
         "dragons": 45,
         "ranged": 55
-      }
-    },
-    {
-      "id": "unicorn-rider",
-      "name": "Unicorn Rider",
-      "tier": 5,
-      "types": ["mounted"],
-      "strength": 27000,
-      "health": 81000,
-      "strengthAgainst": {
-        "ranged": 65
-      }
-    },
-    {
-      "id": "life-dragon",
-      "name": "Life Dragon",
-      "tier": 7,
-      "types": ["flying", "dragons"],
-      "strength": 240000,
-      "health": 720000,
-      "strengthAgainst": {
-        "giants": 50,
-        "mounted": 60
-      }
-    },
-    {
-      "id": "werewolf",
-      "name": "Werewolf",
-      "tier": 2,
-      "types": ["melee"],
-      "strength": 360,
-      "health": 1080,
-      "strengthAgainst": {
-        "mounted": 45
-      }
-    },
-    {
-      "id": "death-riders",
-      "name": "Death Riders",
-      "tier": 3,
-      "types": ["mounted"],
-      "strength": 3200,
-      "health": 9600,
-      "strengthAgainst": {
-        "ranged": 50
       }
     },
     {
@@ -165,38 +154,49 @@
       }
     },
     {
-      "id": "cursed-dragon",
-      "name": "Cursed Dragon",
+      "id": "life-dragon",
+      "name": "Life Dragon",
       "tier": 7,
       "types": ["flying", "dragons"],
-      "strength": 320000,
-      "health": 960000,
+      "strength": 240000,
+      "health": 720000,
       "strengthAgainst": {
-        "mounted": 50,
-        "giants": 50
+        "giants": 50,
+        "mounted": 60
       }
     },
     {
-      "id": "bull-rider",
-      "name": "Bull Rider",
+      "id": "pegasus-rider",
+      "name": "Pegasus Rider",
+      "tier": 4,
+      "types": ["flying"],
+      "strength": 8200,
+      "health": 24600,
+      "strengthAgainst": {
+        "dragons": 50,
+        "melee": 60
+      }
+    },
+    {
+      "id": "unicorn-rider",
+      "name": "Unicorn Rider",
       "tier": 5,
       "types": ["mounted"],
-      "strength": 29000,
-      "health": 87000,
+      "strength": 27000,
+      "health": 81000,
       "strengthAgainst": {
-        "ranged": 55
+        "ranged": 65
       }
     },
     {
-      "id": "cursed-dendroid",
-      "name": "Cursed Dendroid",
-      "tier": 6,
-      "types": ["melee", "elementals"],
-      "strength": 110000,
-      "health": 330000,
+      "id": "werewolf",
+      "name": "Werewolf",
+      "tier": 2,
+      "types": ["melee"],
+      "strength": 360,
+      "health": 1080,
       "strengthAgainst": {
-        "ranged": 65,
-        "dragons": 50
+        "mounted": 45
       }
     }
   ],

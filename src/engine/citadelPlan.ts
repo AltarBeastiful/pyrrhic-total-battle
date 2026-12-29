@@ -414,10 +414,10 @@ function polish(search: Search, pick: CitadelPick): void {
   for (;;) {
     const from = search.winners.get(pick);
     if (from === undefined) return;
-    const attempt = (change: (counts: number[]) => void): void => {
+    const attempt = (edit: (counts: number[]) => void): void => {
       const standing = search.winners.get(pick) as Candidate;
       const counts = [...standing.counts];
-      change(counts);
+      edit(counts);
       if (counts.some((count, i) => count !== standing.counts[i])) {
         evaluate(search, counts, { army: standing, pick });
       }
@@ -576,7 +576,7 @@ const wins = (request: CitadelRequest): boolean => {
 };
 
 /** Two figures of precision, rounded up: "about how much". */
-function about(amount: number): number {
+function roundedUp(amount: number): number {
   const unit = 10 ** Math.max(0, Math.floor(Math.log10(amount)) - 1);
   return Math.ceil(amount / unit) * unit;
 }
@@ -603,7 +603,7 @@ function poolShort(request: CitadelRequest, pool: 'leadership' | 'dominance'): n
       if (wins(grown(middle))) won = middle;
       else lost = middle;
     }
-    return about(won - has);
+    return roundedUp(won - has);
   }
   return undefined;
 }

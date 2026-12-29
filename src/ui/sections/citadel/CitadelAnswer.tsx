@@ -14,7 +14,7 @@ import { count } from '@/ui/domain/format';
 import { ChoiceList, Disclosure, Sections } from '@/ui/kit';
 import { duration } from '@/ui/sections/march/format';
 
-import { useCitadelStore } from './citadelStore';
+import { useCitadelStore, usePlanFor } from './citadelStore';
 
 const PICK_WORDS: Record<CitadelPick, string> = {
   best: 'Best overall',
@@ -120,7 +120,8 @@ function Stacks({ army, request }: { army: CitadelArmy; request: CitadelRequest 
           <Table.Tr>
             <Table.Th>Unit</Table.Th>
             <Table.Th ta="right">Count</Table.Th>
-            <Table.Th ta="right">Lost</Table.Th>
+            {/* The most any of the four fights takes, which is what the price covers. */}
+            <Table.Th ta="right">Lost at most</Table.Th>
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>
@@ -152,6 +153,7 @@ function Stacks({ army, request }: { army: CitadelArmy; request: CitadelRequest 
 
 function Log({ army, request }: { army: CitadelArmy; request: CitadelRequest }) {
   const [first, setFirst] = useState<FirstStrike>('enemy');
+  const [strength, setStrength] = useState('1');
   const fight = useMemo(
     () =>
       replayCitadel(
@@ -160,9 +162,9 @@ function Log({ army, request }: { army: CitadelArmy; request: CitadelRequest }) 
           const unit = unitOf(request, unitId);
           return unit === undefined ? [] : [{ unit, count: units }];
         }),
-        { totals: request.totals, first },
+        { totals: request.totals, first, strength: Number(strength) },
       ),
-    [army, request, first],
+    [army, request, first, strength],
   );
   const nameOf = (actor: 'army' | 'enemy', id: string): string =>
     actor === 'army' ? (unitOf(request, id)?.name ?? id) : citadelUnit(id).name;
@@ -178,6 +180,15 @@ function Log({ army, request }: { army: CitadelArmy; request: CitadelRequest }) 
         data={[
           { value: 'enemy', label: 'Citadel first' },
           { value: 'army', label: 'You first' },
+        ]}
+      />
+      <SegmentedControl
+        aria-label="Your strength"
+        value={strength}
+        onChange={setStrength}
+        data={[
+          { value: '1', label: 'Full strength' },
+          { value: '0.95', label: '5 % weaker' },
         ]}
       />
       <Table.ScrollContainer minWidth={320} type="native">
@@ -222,7 +233,8 @@ export interface CitadelAnswerProps {
 }
 
 export function CitadelAnswer({ titled = true }: CitadelAnswerProps = {}) {
-  const { plan, asked, chosen, running, error, choose } = useCitadelStore();
+  const { chosen, running, error, choose } = useCitadelStore();
+  const { plan, asked } = usePlanFor();
   const titleId = useId();
   const army = plan?.kind === 'armies' ? (plan.armies[chosen] ?? plan.armies[0]) : undefined;
 
@@ -257,13 +269,18 @@ export function CitadelAnswer({ titled = true }: CitadelAnswerProps = {}) {
               items={plan.armies.map((offered, i) => ({
                 value: String(i),
                 title: picksName(offered),
-                description: `${count(offered.cost.silver)} silver`,
+                // Said in the row only where there is something to compare it with.
+                ...(plan.armies.length > 1 ? { description: `${count(offered.cost.silver)} silver` } : {}),
               }))}
               onChange={(value) => {
                 choose(Number(value));
               }}
             />
             <Costs army={army} />
+            {/* ADR-0006: until three in-game reports match the fight walk. */}
+            <Text size="xs" c="dimmed">
+              Model confidence: checked against TotalStack battle logs, not yet against a game report.
+            </Text>
           </>
         )}
       </Stack>

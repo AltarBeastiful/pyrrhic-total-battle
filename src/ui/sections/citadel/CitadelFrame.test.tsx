@@ -92,6 +92,13 @@ test('pick a citadel, plan, read the choices and the fight', { timeout: 60_000 }
 
   await user.click(within(answer).getByRole('button', { name: /Battle log/ }));
   expect(await within(answer).findByRole('table', { name: 'Battle log' })).toBeTruthy();
+  // Every fight the price covers can be read: either side first, at full strength or 5 % down.
+  expect(within(answer).getByRole('radiogroup', { name: 'Your strength' })).toBeTruthy();
+
+  // Another citadel: the army planned for the last one is not offered against it.
+  await user.click(within(picker).getByRole('radio', { name: 'Elven 15' }));
+  expect(within(answer).queryByRole('table', { name: 'Stacks' })).toBeNull();
+  expect(within(answer).getByText('Generate to plan the attack.')).toBeTruthy();
 });
 
 test('without engineers it says the walls are why', { timeout: 30_000 }, async () => {
