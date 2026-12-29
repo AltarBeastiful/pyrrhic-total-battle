@@ -55,6 +55,8 @@ if (!isMainThread) {
     const params = JSON.parse(process.env.PARAMS ?? '{}');
     let elite = [];
     let total = 0;
+    let last = [];
+    const starts = process.env.STARTS ? JSON.parse(readFileSync(process.env.STARTS, 'utf8'))[account.name] : undefined;
     for (let epoch = 0; epoch < epochs; epoch += 1) {
       const slice = epochs === 1 ? budget : epoch === 0 ? budget * first : (budget * (1 - first)) / (epochs - 1);
       const results = await Promise.all(pool.map((worker, t) => new Promise((done) => {
@@ -63,13 +65,16 @@ if (!isMainThread) {
         const mix = JSON.parse(process.env.PORTFOLIO ?? '[]');
         worker.postMessage({ account, ms: slice, seed: Number(seed) * 1000 + epoch * 100 + t,
           params: mix.length ? { ...params, ...mix[t % mix.length] } : params,
-          start: epoch ? elite[t % elite.length].counts : undefined });
+          start: starts ? account.units.map((u) => starts[t % starts.length][u.id] ?? 0) : epoch ? elite[t % elite.length].counts : undefined });
       })));
+      last = results;
       total += results.reduce((s, r) => s + r.tries, 0);
       elite = [...elite, ...results].sort((x, y) => y.value - x.value)
         .filter((r, i, all) => i === 0 || r.value !== all[i - 1].value).slice(0, keep);
     }
     const wall = (performance.now() - t0) / 1000;
+    // DUMP: every thread's army, for an outside exact solve; STARTS: resume each thread from one of those.
+    if (process.env.DUMP) for (const r of last) console.log(`ALL ${account.name}|${JSON.stringify(Object.fromEntries(account.units.map((u, i) => [u.id, r.counts[i]]).filter(([, v]) => v > 0)))}`);
     const top = elite[0];
     const gain = (top.value / account.swan - 1) * 100;
     const stacks = top.counts.filter((v) => v > 0).length;

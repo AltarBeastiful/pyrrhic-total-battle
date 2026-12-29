@@ -55,7 +55,7 @@ which accounts fall short changes with the seed, by under about 1 % in general. 
 settings of the anneal and the polish, a mix of temperatures across threads, and passing the best armies round midway.
 A second encoding was then tried (`mode` 1: the death order is the state, HP is filled from the order and the housing;
 `mode` 2: that, then the weights). Alone it wins 7 of 15, hybrids 6 to 8, and threads split between the two encodings 7,
-8 and 10 over three seeds: the same level. An exact HP solve (LP) for a given death and strike order is still untried.
+8 and 10 over three seeds: the same level. 
 
 **More time on the same search** (16 threads, both encodings, one run each): 8 s wins 10 of 15, 30 s wins 12 of 15.
 Siege engines, Split bonuses and High Authority still lose at 30 s although winning armies for them exist, so speed alone
@@ -67,6 +67,11 @@ pnpm exec asc kernel/swan/lastStrike.ts -o ls.wasm -O3 --noAssert --runtime stub
 THEORY=1 OUT=accounts.json pnpm vitest run tools/theorycraft/393-swan-accounts.test.ts
 node tools/theorycraft/393-swan-run.mjs ls.wasm accounts.json 0 16
 ```
+
+**Exact solve for the chosen orders** (experiment 394). Keeping the death and strike orders of the search's four best
+threads and solving the counts exactly gains nothing to speak of with whole units (at most 0.05 points): the search is
+already at the optimum of the orders it picks. With fractional units the same orders would gain about 0.3 to 1.6 points,
+which whole units cannot reach. What limits the fast search is **which orders it finds**.
 
 ## Fewer stacks than Swan Song on every account (not reached)
 
