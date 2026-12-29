@@ -53,7 +53,9 @@ cheaper than in TypeScript: a stack's earlier rounds follow from its death posit
 **One run wins 8 to 10 of 15 (mean −0.2 … +0.1 % against Swan Song).** The time category is therefore **not met**:
 which accounts fall short changes with the seed, by under about 1 % in general. Tried with no gain beyond seed noise:
 settings of the anneal and the polish, a mix of temperatures across threads, and passing the best armies round midway.
-What is left is a better search (an exact HP solve for a given death and strike order is untried), not more of this one.
+A second encoding was then tried (`mode` 1: the death order is the state, HP is filled from the order and the housing;
+`mode` 2: that, then the weights). Alone it wins 7 of 15, hybrids 6 to 8, and threads split between the two encodings 7,
+8 and 10 over three seeds: the same level. An exact HP solve (LP) for a given death and strike order is still untried.
 
 ```
 pnpm exec asc kernel/swan/lastStrike.ts -o ls.wasm -O3 --noAssert --runtime stub --exportRuntime

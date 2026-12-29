@@ -234,6 +234,11 @@ export let warm: f64 = 0.003;
 export let cool: f64 = 0.0005;
 export let roundMs: f64 = 150;
 export let annealShare: f64 = 0.75;
+/** 0: anneal stack weights; 1: anneal the death order itself. */
+export let mode: i32 = 0;
+export let seqShare: f64 = 0.5; // mode 2: this much of the anneal on the order, then on the weights
+export let seqHot: f64 = 0.012;
+export let seqCold: f64 = 0.0002;
 export let polishHot: f64 = 0.00003;
 const kept = new StaticArray<f64>(MAX);
 
@@ -344,6 +349,201 @@ function anneal(from: f64, until: f64, hot: f64): void {
   tries += <f64>step;
 }
 
+
+// ---- the other search: the death order is the state ------------------------------------------------------------
+// seq[p] is the type dying p-th, drop[p] its HP relative to the stack before (1 = tied). HP follows from the order:
+// equal levels, raised ahead of the first stack of whichever pool fills first.
+const seq = new StaticArray<i32>(MAX);
+const drop = new StaticArray<f64>(MAX);
+const seq2 = new StaticArray<i32>(MAX);
+const drop2 = new StaticArray<f64>(MAX);
+const bestSeq = new StaticArray<i32>(MAX);
+const bestDrop = new StaticArray<f64>(MAX);
+let len = 0;
+let len2 = 0;
+let bestLen = 0;
+const shape = new StaticArray<f64>(MAX);
+const level = new StaticArray<f64>(MAX);
+const at = new StaticArray<i32>(MAX); // position of each type in seq2, or -1
+const tail = new StaticArray<f64>(3);
+const sum = new StaticArray<f64>(3);
+
+function decode(q: StaticArray<i32>, d: StaticArray<f64>, m: i32): void {
+  let h: f64 = 1;
+  for (let p = 0; p < m; p++) { h *= unchecked(d[p]); unchecked(shape[p] = h); }
+  unchecked(tail[0] = 0); unchecked(tail[1] = 0); unchecked(tail[2] = 0);
+  let end = m;
+  let floorLevel: f64 = 0;
+  while (end > 0) {
+    unchecked(sum[0] = 0); unchecked(sum[1] = 0); unchecked(sum[2] = 0);
+    for (let p = 0; p < end; p++) {
+      const i = unchecked(q[p]);
+      unchecked(sum[unitPool[i]] += shape[p] * costPerHp[i]);
+    }
+    let t: f64 = Infinity;
+    let full = -1;
+    for (let k = 0; k < 3; k++) {
+      if (unchecked(sum[k]) <= 0) continue;
+      const v = unchecked((budget[k] - tail[k]) / sum[k]);
+      if (v < t) { t = v; full = k; }
+    }
+    t = max(t, floorLevel);
+    let first = 0;
+    while (first < end && unchecked(unitPool[q[first]]) != full) first++;
+    for (let p = first; p < end; p++) {
+      const i = unchecked(q[p]);
+      unchecked(level[p] = t * shape[p]);
+      unchecked(tail[unitPool[i]] += t * shape[p] * costPerHp[i]);
+    }
+    end = first;
+    floorLevel = t;
+  }
+  memory.fill(changetype<usize>(c), 0, MAX << 3);
+  for (let p = 0; p < m; p++) {
+    const i = unchecked(q[p]);
+    unchecked(c[i] = max(1.0, min(unitCap[i], floor(level[p] * perHp[i]))));
+  }
+}
+
+function seqValue(q: StaticArray<i32>, d: StaticArray<f64>, m: i32): f64 {
+  decode(q, d, m);
+  // A minimum of one unit may overshoot a pool: such an order is not legal.
+  unchecked(sum[0] = 0); unchecked(sum[1] = 0); unchecked(sum[2] = 0);
+  for (let p = 0; p < m; p++) { const i = unchecked(q[p]); unchecked(sum[unitPool[i]] += c[i] * unitCost[i]); }
+  for (let k = 0; k < 3; k++) if (unchecked(sum[k] > budget[k])) return 0;
+  return fight(c);
+}
+
+function insert(p: i32, i: i32, d: f64): void {
+  for (let k = len2; k > p; k--) { unchecked(seq2[k] = seq2[k - 1]); unchecked(drop2[k] = drop2[k - 1]); }
+  unchecked(seq2[p] = i);
+  unchecked(drop2[p] = d);
+  len2++;
+}
+function cut(p: i32): void {
+  for (let k = p; k < len2 - 1; k++) { unchecked(seq2[k] = seq2[k + 1]); unchecked(drop2[k] = drop2[k + 1]); }
+  len2--;
+}
+function below(n_: i32): i32 { return <i32>(rand() * <f64>n_); }
+function someDrop(): f64 {
+  const r = rand();
+  if (r < 0.45) return 1.0 - 1e-6;
+  if (r < 0.75) return 1.0 - rand() * 0.02;
+  if (r < 0.93) return 1.0 - rand() * 0.25;
+  return 0.02 + rand() * 0.7;
+}
+function absent(): i32 {
+  for (let t = 0; t < 8; t++) {
+    const i = pick();
+    let found = false;
+    for (let p = 0; p < len2; p++) if (unchecked(seq2[p]) == i) { found = true; break; }
+    if (!found) return i;
+  }
+  return -1;
+}
+function mutateSeq(): void {
+  const r = rand();
+  const a = below(len2);
+  if (r < 0.2) {
+    const b = rand() < 0.6 ? min(len2 - 1, a + 1 + below(3)) : below(len2);
+    const t = unchecked(seq2[a]);
+    unchecked(seq2[a] = seq2[b]);
+    unchecked(seq2[b] = t);
+  } else if (r < 0.38) {
+    const i = unchecked(seq2[a]);
+    const d = unchecked(drop2[a]);
+    cut(a);
+    insert(below(len2 + 1), i, d);
+  } else if (r < 0.55) {
+    const i = absent();
+    if (i >= 0) unchecked(seq2[a] = i);
+  } else if (r < 0.66) {
+    const i = absent();
+    if (i >= 0 && len2 < maxStacks) insert(rand() < 0.3 ? len2 : below(len2 + 1), i, someDrop());
+  } else if (r < 0.72) {
+    if (len2 > 2) cut(a);
+  } else if (r < 0.95) {
+    unchecked(drop2[a] = a == 0 ? 1.0 : someDrop());
+  } else {
+    // A stretch in attack-per-HP order.
+    const b = min(len2, a + 2 + below(8));
+    for (let x = a + 1; x < b; x++) {
+      const v = unchecked(seq2[x]);
+      let k = x - 1;
+      while (k >= a && unchecked(ratio[seq2[k]] < ratio[v])) { unchecked(seq2[k + 1] = seq2[k]); k--; }
+      unchecked(seq2[k + 1] = v);
+    }
+  }
+}
+
+function annealSeq(from: f64, until: f64, hot_: f64): void {
+  memory.copy(changetype<usize>(seq2), changetype<usize>(seq), MAX << 2);
+  copy(drop, drop2);
+  let current = seqValue(seq, drop, len);
+  const span = until - from;
+  let temp = hot_;
+  let step = 0;
+  for (;;) {
+    if ((step & 255) == 0) {
+      const t = now();
+      if (t >= until) break;
+      temp = hot_ * Math.pow(seqCold / hot_, (t - from) / span);
+    }
+    step++;
+    memory.copy(changetype<usize>(seq2), changetype<usize>(seq), MAX << 2);
+    copy(drop, drop2);
+    len2 = len;
+    mutateSeq();
+    if (rand() < 0.35) mutateSeq();
+    const v = seqValue(seq2, drop2, len2);
+    if (v > current || (v > current * (1.0 - 8.0 * temp) && rand() < Math.exp((v - current) / (current * temp)))) {
+      current = v;
+      memory.copy(changetype<usize>(seq), changetype<usize>(seq2), MAX << 2);
+      copy(drop2, drop);
+      len = len2;
+      if (v > best) {
+        best = v;
+        bestLen = len;
+        memory.copy(changetype<usize>(bestSeq), changetype<usize>(seq), MAX << 2);
+        copy(drop, bestDrop);
+      }
+    }
+  }
+  tries += <f64>step;
+}
+
+function searchSeq(t0: f64, end: f64): void {
+  const runs = 3;
+  const probe = (end - t0) * probeShare;
+  for (let r = 0; r <= runs; r++) {
+    if (r < runs) {
+      // A random roster, most attack per HP dying first.
+      len2 = 0;
+      const size = max(2, min(maxStacks, usableCount) - below(4));
+      while (len2 < size) {
+        const i = absent();
+        if (i < 0) break;
+        let p = 0;
+        while (p < len2 && unchecked(ratio[seq2[p]] >= ratio[i])) p++;
+        insert(p, i, 1.0 - 1e-6);
+      }
+      unchecked(drop2[0] = 1.0);
+      memory.copy(changetype<usize>(seq), changetype<usize>(seq2), MAX << 2);
+      copy(drop2, drop);
+      len = len2;
+      const from = now();
+      annealSeq(from, from + probe / <f64>runs, seqHot);
+    } else {
+      memory.copy(changetype<usize>(seq), changetype<usize>(bestSeq), MAX << 2);
+      copy(bestDrop, drop);
+      len = bestLen;
+      const from = now();
+      annealSeq(from, end, seqHot * 0.5);
+    }
+  }
+  decode(bestSeq, bestDrop, bestLen);
+}
+
 /** `resume`: carry on from the counts left in `answer`. */
 export function run(units: i32, enemySquads: i32, limit: i32, seed: u32, ms: f64, resume: bool): f64 {
   n = units;
@@ -373,7 +573,12 @@ export function run(units: i32, enemySquads: i32, limit: i32, seed: u32, ms: f64
     copy(w, bestW);
   }
   const runs = resume ? 0 : restarts;
-  for (let r = 0; r < runs; r++) {
+  const weighted = mode != 0 ? 0 : runs;
+  if (mode != 0 && !resume) {
+    searchSeq(t0, mode == 2 ? t0 + (end - t0) * seqShare : end);
+    for (let i = 0; i < n; i++) unchecked(bestW[i] = c[i] * unitHp[i]);
+  }
+  for (let r = 0; r < weighted; r++) {
     memory.fill(changetype<usize>(w), 0, MAX << 3);
     for (let k = 0; k < usableCount; k++) unchecked(scratch[k] = usable[k]);
     for (let k = usableCount - 1; k > 0; k--) {
@@ -397,7 +602,7 @@ export function run(units: i32, enemySquads: i32, limit: i32, seed: u32, ms: f64
     anneal(from, from + probe / <f64>restarts, hot);
   }
   const rest = end - now();
-  const rounds = max(1, <i32>Math.round(rest / roundMs));
+  const rounds = mode == 1 ? 0 : max(1, <i32>Math.round(rest / roundMs));
   const slice = rest / <f64>rounds;
   for (let round = 0; round < rounds; round++) {
     copy(bestW, w);
@@ -406,7 +611,8 @@ export function run(units: i32, enemySquads: i32, limit: i32, seed: u32, ms: f64
   }
 
   // integer polish
-  build(bestW);
+  if (mode == 1 && !resume) decode(bestSeq, bestDrop, bestLen);
+  else build(bestW);
   copy(c, answer);
   let score = fight(answer);
   let top = score;
