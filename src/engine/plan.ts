@@ -836,6 +836,8 @@ export interface PlanRow extends PlanTotals {
    * bill — damage, silver, gold, hired burn, dragon coins, queue). Absent on a stop it left alone.
    */
   retyped?: { marches: number; rating: number } | undefined;
+  /** This stop's marches were re-arranged for last strikes (`engine/lastStrike.ts`): shown as they are, never raised. */
+  struck?: true | undefined;
 }
 
 /**
@@ -2739,6 +2741,19 @@ function priceMarch(
     strikes: Math.round(totals.strikes),
     stacks: rungs.length + mercs.filter((merc) => merc.count > 0).length,
   };
+}
+
+/** One march from its counts, priced as every march of a plan is (`priceMarch`). */
+export function priceCounts(request: StackRequest, counts: Record<string, number>): PlanMarch {
+  const fields = effectiveTable(request)
+    .filter((entry) => (counts[entry.id] ?? 0) > 0)
+    .map((entry) => ({ entry, count: counts[entry.id] ?? 0 }));
+  return priceMarch(
+    request.recovery,
+    fields.filter((field) => field.entry.pool === 'leadership'),
+    fields.filter((field) => field.entry.pool !== 'leadership'),
+    marchOf(fields, enemySquadCount(request.enemy)),
+  );
 }
 
 /**

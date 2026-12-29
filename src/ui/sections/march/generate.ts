@@ -11,6 +11,7 @@
  * half of the page, and everything it reads or writes already lives in a store.
  */
 import { largestSustained, planMarch, planRepeats, shelterCounts, withMethod } from '@/engine';
+import { strikeBar, withBar } from '@/engine/lastStrike';
 import type { CampaignPlan, PlanRow } from '@/engine/plan';
 import type { BattleSummary, StackRequest, StackResult } from '@/engine/types';
 import { buildPlanRequest, buildStackRequest } from '@/state/derive';
@@ -23,7 +24,7 @@ import { isAbortError, type CalcClient } from '@/worker/client';
 import { countsKey } from '@/worker/jobs';
 import type { CalcPool, PoolJob } from '@/worker/pool';
 
-import { advisorPoolIfIdle } from './advisorSearch';
+import { advisorPoolIfIdle, advisorPoolUnlessBusy } from './advisorSearch';
 import type { PositionTrades } from './positions';
 import {
   openingPosition,
@@ -51,8 +52,7 @@ const PLAN_BUDGET_MS = CAMPAIGN.budgets.plan;
 
 /**
  * **The bar's Tight tables, one per stop, in stop order** (W18 P1.5): side by side over the advisor's pool when
- * a pass has made one and none is running, else on the run's one client, which takes them one after another. The pool is never made here: a page that never asked for advice
- * keeps one worker. A stop whose pricing fails is `null` ("no table"); a cancel rejects.
+ * one is made and no pass is running, else on the run's one client, which takes them one after another. A stop whose pricing fails is `null` ("no table"); a cancel rejects.
  */
 export async function priceBar(
   client: CalcClient,
@@ -61,12 +61,25 @@ export async function priceBar(
   rows: readonly PlanRow[],
   signal: AbortSignal,
 ): Promise<(PositionTrades | null)[]> {
+  return overBar(client, pool, rows, signal, (worker, row, jobSignal) =>
+    worker.positions({ request, counts: row.counts, ...(row.struck ? { settled: true } : {}) }, jobSignal),
+  );
+}
+
+/** One job a stop, in stop order, over the pool or the one client; a failed job is `null`, a cancel rejects. */
+async function overBar<T>(
+  client: CalcClient,
+  pool: CalcPool | null,
+  rows: readonly PlanRow[],
+  signal: AbortSignal,
+  job: (worker: CalcClient, row: PlanRow, signal: AbortSignal) => Promise<T>,
+): Promise<(T | null)[]> {
   if (pool !== null) {
     const outcomes = await pool.map(
       rows.map(
-        (row): PoolJob<PositionTrades> =>
+        (row): PoolJob<T> =>
           (worker, jobSignal) =>
-            worker.positions({ request, counts: row.counts }, jobSignal),
+            job(worker, row, jobSignal),
       ),
       { signal },
     );
@@ -74,10 +87,38 @@ export async function priceBar(
   }
   return Promise.all(
     rows.map((row) =>
-      client.positions({ request, counts: row.counts }, signal).catch((error: unknown) => {
+      job(client, row, signal).catch((error: unknown) => {
         if (isAbortError(error)) throw error;
         return null;
       }),
+    ),
+  );
+}
+
+/**
+ * **The plan with its stops re-arranged for last strikes** (investigation 0028, `engine/lastStrike.ts`), one job a
+ * stop. Off the main thread only: a page with no worker keeps the plan as it is rather than freeze. A stop whose
+ * job fails keeps its march.
+ */
+export async function strikePlan(
+  client: CalcClient,
+  pool: CalcPool | null,
+  request: StackRequest,
+  plan: CampaignPlan,
+  tries: number,
+  signal: AbortSignal,
+): Promise<CampaignPlan> {
+  if (tries <= 0 || client.mode !== 'worker') return plan;
+  const rows = plan.alternatives;
+  const found = await overBar(client, pool, rows, signal, (worker, row, jobSignal) =>
+    worker.strike({ request, row, tries }, jobSignal),
+  );
+  return withBar(
+    plan,
+    strikeBar(
+      rows,
+      rows.map((row, at) => found[at]?.shown ?? row),
+      rows.map((row, at) => (found[at]?.struck.struck ? found[at].struck : row)),
     ),
   );
 }
@@ -127,8 +168,16 @@ export async function runGenerate(): Promise<void> {
     // that budget buys. Either way the march on screen is the plan's own first march, so a March edit
     // re-sizes exactly what is drawn.
     if (setup.options.method === 'plan') {
-      const planned = await client.plan(
+      const searched = await client.plan(
         { ...buildPlanRequest(profile, setup), budgetMs: PLAN_BUDGET_MS },
+        controller.signal,
+      );
+      const planned = await strikePlan(
+        client,
+        CAMPAIGN.lastStrike.tries > 0 && client.mode === 'worker' ? advisorPoolUnlessBusy() : null,
+        withMethod(request, 'elite'),
+        searched,
+        CAMPAIGN.lastStrike.tries,
         controller.signal,
       );
       /**

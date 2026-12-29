@@ -37,13 +37,31 @@ const rankOfPos = new StaticArray<i32>(MAX);
 const posOfRank = new StaticArray<i32>(MAX);
 const posHit = new StaticArray<f64>(MAX);
 
+// The orders of the army last kept: a try that is dropped leaves no trace, so the next sort starts nearly sorted.
+const hpKept = new StaticArray<i32>(MAX);
+const keyKept = new StaticArray<i32>(MAX);
+function keepOrders(): void {
+  memory.copy(changetype<usize>(hpKept), changetype<usize>(hpOrder), MAX << 2);
+  memory.copy(changetype<usize>(keyKept), changetype<usize>(keyOrder), MAX << 2);
+}
 function fight(c: StaticArray<f64>): f64 {
+  const v = fightAt(c, -1);
+  keepOrders();
+  return v;
+}
+
+/**
+ * The army's damage, or 0 as soon as it cannot exceed `atLeast`. The first stack killed in a round never strikes in it
+ * (only the army-first opening lets the very first one), so the death order alone bounds the damage: most losing tries
+ * stop there, before the strike order is sorted and the dying rounds are played.
+ */
+function fightAt(c: StaticArray<f64>, atLeast: f64): f64 {
+  memory.copy(changetype<usize>(hpOrder), changetype<usize>(hpKept), MAX << 2);
   let m: i32 = 0;
   for (let i = 0; i < n; i++) {
     const k = unchecked(c[i]);
     unchecked(liveHp[i] = k * unitHp[i]);
-    unchecked(liveKey[i] = k * unitKey[i]);
-    if (k > 0) m++;
+    m += i32(k > 0);
   }
   for (let a = 1; a < n; a++) {
     const i = unchecked(hpOrder[a]);
@@ -63,6 +81,19 @@ function fight(c: StaticArray<f64>): f64 {
     unchecked(posOf[i] = p);
     unchecked(posHit[p] = c[i] * unitHit[i]);
   }
+  // Every round a stack survives it strikes; only the round it dies in has to be played.
+  let survived: f64 = 0;
+  let bound: f64 = 0.5 * unchecked(posHit[0]);
+  for (let p = 0, r = 0; p < m; p += squads, r++) {
+    let rest: f64 = 0;
+    const e = min(p + squads, m);
+    for (let q = p + 1; q < e; q++) rest += unchecked(posHit[q]);
+    survived += (rest + unchecked(posHit[p])) * <f64>r;
+    bound += rest;
+  }
+  if (survived + bound < atLeast) return 0;
+  memory.copy(changetype<usize>(keyOrder), changetype<usize>(keyKept), MAX << 2);
+  for (let i = 0; i < n; i++) unchecked(liveKey[i] = c[i] * unitKey[i]);
   for (let a = 1; a < n; a++) {
     const i = unchecked(keyOrder[a]);
     const v = unchecked(liveKey[i]);
@@ -83,9 +114,6 @@ function fight(c: StaticArray<f64>): f64 {
     unchecked(rankOfPos[p] = r);
     alive |= (<u64>1) << r;
   }
-  // Every round a stack survives it strikes; only the round it dies in has to be played.
-  let survived: f64 = 0;
-  for (let p = 0; p < m; p++) survived += unchecked(posHit[p]) * <f64>(p / squads);
   let dying: f64 = 0;
   let killed = 0;
   let first = true;
@@ -151,42 +179,42 @@ const capped = new StaticArray<i32>(MAX);
 const need = new StaticArray<f64>(3);
 const left = new StaticArray<f64>(3);
 const scale = new StaticArray<f64>(3);
+const factor = new StaticArray<f64>(3);
 
+let anyCap = false; // a leadership or dominance type with a cap
 function build(w: StaticArray<f64>): void {
   for (let p = 0; p < 3; p++) { unchecked(need[p] = 0); unchecked(left[p] = budget[p]); }
-  for (let i = 0; i < n; i++) {
-    unchecked(capped[i] = 0);
-    unchecked(need[unitPool[i]] += w[i] * costPerHp[i]);
-  }
-  let again = true;
-  while (again) {
-    again = false;
-    for (let i = 0; i < n; i++) {
-      const p = unchecked(unitPool[i]);
-      if (p == 2 || unchecked(w[i]) <= 0 || unchecked(capped[i])) continue;
-      if (unchecked(unitCap[i]) >= 1e17) continue;
-      const want = ((unchecked(w[i]) * unchecked(perHp[i])) * unchecked(left[p])) / unchecked(need[p]);
-      if (want > unchecked(unitCap[i])) {
-        unchecked(capped[i] = 1);
-        unchecked(c[i] = unitCap[i]);
-        unchecked(left[p] -= unitCap[i] * unitCost[i]);
-        unchecked(need[p] -= w[i] * costPerHp[i]);
-        again = true;
+  for (let i = 0; i < n; i++) unchecked(need[unitPool[i]] += w[i] * costPerHp[i]);
+  const mercs = unchecked(need[2]) > 0;
+  if (anyCap) {
+    for (let i = 0; i < n; i++) unchecked(capped[i] = 0);
+    let again = true;
+    while (again) {
+      again = false;
+      for (let i = 0; i < n; i++) {
+        const p = unchecked(unitPool[i]);
+        if (p == 2 || unchecked(w[i]) <= 0 || unchecked(capped[i]) || unchecked(unitCap[i]) >= 1e17) continue;
+        const want = ((unchecked(w[i]) * unchecked(perHp[i])) * unchecked(left[p])) / unchecked(need[p]);
+        if (want > unchecked(unitCap[i])) {
+          unchecked(capped[i] = 1);
+          unchecked(left[p] -= unitCap[i] * unitCost[i]);
+          unchecked(need[p] -= w[i] * costPerHp[i]);
+          again = true;
+        }
       }
     }
   }
-  const f0 = unchecked(left[0]) / unchecked(need[0]);
-  const f1 = unchecked(left[1]) / unchecked(need[1]);
-  for (let i = 0; i < n; i++) {
-    const p = unchecked(unitPool[i]);
-    if (unchecked(w[i]) <= 0) unchecked(c[i] = 0);
-    else if (p != 2 && !unchecked(capped[i])) unchecked(c[i] = floor(w[i] * perHp[i] * (p == 0 ? f0 : f1)));
-  }
-  const unit = unchecked(need[0]) > 0 ? unchecked(left[0]) / unchecked(need[0]) : 1.0;
+  for (let p = 0; p < 2; p++) unchecked(factor[p] = need[p] > 0 ? left[p] / need[p] : 0);
+  unchecked(factor[2] = need[0] > 0 ? factor[0] : 1.0);
+  for (let i = 0; i < n; i++) unchecked(c[i] = floor(w[i] * perHp[i] * factor[unitPool[i]]));
+  if (anyCap)
+    for (let i = 0; i < n; i++)
+      if (unchecked(w[i]) > 0 && (unchecked(capped[i]) || unchecked(c[i] > unitCap[i]))) unchecked(c[i] = unitCap[i]);
+  if (!mercs) return;
   let spent: f64 = 0;
   for (let i = 0; i < n; i++) {
-    if (unchecked(unitPool[i]) != 2 || unchecked(w[i]) <= 0) continue;
-    unchecked(c[i] = min(unitCap[i], floor(w[i] * unit * perHp[i])));
+    if (unchecked(unitPool[i]) != 2) continue;
+    unchecked(c[i] = min(unitCap[i], c[i]));
     spent += unchecked(c[i] * unitCost[i]);
   }
   if (spent > unchecked(budget[2]))
@@ -232,7 +260,9 @@ export let probeShare: f64 = 0.3;
 export let hot: f64 = 0.012;
 export let warm: f64 = 0.003;
 export let cool: f64 = 0.0005;
-export let roundMs: f64 = 150;
+export let roundMs: f64 = 400;
+export let balanceShare: f64 = 0.8;
+export let balanceTop: f64 = 0.1; // of those, how often the biggest stack takes the difference
 export let annealShare: f64 = 0.75;
 /** 0: anneal stack weights; 1: anneal the death order itself. */
 export let mode: i32 = 0;
@@ -312,6 +342,29 @@ function mutate(): void {
   }
 }
 
+/**
+ * Give or take what a move changed from one other stack of the pool, so that every other stack keeps its place in both
+ * orders. Without it the whole pool is rescaled and its orders against the other pools shift at every try.
+ */
+function balance(): void {
+  for (let p = 0; p < 2; p++) {
+    let sum: f64 = 0;
+    let k = 0;
+    let top = -1;
+    for (let i = 0; i < n; i++) {
+      if (unchecked(unitPool[i]) != p || unchecked(next[i]) <= 0) continue;
+      sum += unchecked(next[i] * costPerHp[i]);
+      if (unchecked(next[i] == w[i])) unchecked(scratch[k++] = i);
+      if (top < 0 || unchecked(next[i] > next[top])) top = i;
+    }
+    const extra = sum - unchecked(budget[p]);
+    if (k == 0 || Math.abs(extra) < unchecked(budget[p]) * 1e-9) continue;
+    const i = rand() < balanceTop && unchecked(next[top] == w[top]) ? top : unchecked(scratch[<i32>(rand() * <f64>k)]);
+    const v = unchecked(next[i]) - extra / unchecked(costPerHp[i]);
+    if (v > 0) unchecked(next[i] = v);
+  }
+}
+
 function anneal(from: f64, until: f64, hot: f64): void {
   rescale(w);
   let current = fight(c);
@@ -328,6 +381,7 @@ function anneal(from: f64, until: f64, hot: f64): void {
     copy(w, next);
     mutate();
     if (rand() < 0.35) mutate();
+    if (rand() < balanceShare) balance();
     let k = 0;
     let same = true;
     for (let i = 0; i < n; i++) {
@@ -337,9 +391,10 @@ function anneal(from: f64, until: f64, hot: f64): void {
     if (same) continue;
     if (k > maxStacks || k < 2) continue;
     build(next);
-    const v = fight(c);
-    if (!isFinite(v)) continue;
-    if (v > current || (v > current * (1.0 - 8.0 * temp) && rand() < Math.exp((v - current) / (current * temp)))) {
+    const bar = current * (1.0 + temp * Math.log(rand() + 1e-12));
+    const v = fightAt(c, bar);
+    if (v > bar) {
+      keepOrders();
       current = v;
       copy(next, w);
       settle(w);
@@ -553,11 +608,15 @@ export function run(units: i32, enemySquads: i32, limit: i32, seed: u32, ms: f64
   best = 0;
   tries = 0;
   usableCount = 0;
+  anyCap = false;
   memory.fill(changetype<usize>(c), 0, MAX << 3);
   memory.fill(changetype<usize>(bestW), 0, MAX << 3);
   for (let i = 0; i < n; i++) {
     unchecked(hpOrder[i] = i);
     unchecked(keyOrder[i] = i);
+    unchecked(hpKept[i] = i);
+    unchecked(keyKept[i] = i);
+    if (unchecked(unitPool[i]) != 2 && unchecked(unitCap[i]) < 1e17) anyCap = true;
     unchecked(ratio[i] = unitKey[i] / unitHp[i]);
     unchecked(perHp[i] = 1.0 / unitHp[i]);
     unchecked(costPerHp[i] = unitCost[i] / unitHp[i]);
@@ -646,8 +705,9 @@ export function run(units: i32, enemySquads: i32, limit: i32, seed: u32, ms: f64
       const nk = max(1.0, min(unchecked(unitCap[k]), oldK + floor(unchecked((budget[q] - used[q]) / unitCost[k]))));
       unchecked(answer[k] = nk);
       unchecked(used[q] += (nk - oldK) * unitCost[k]);
-      const got = unchecked(used[q] <= budget[q]) ? fight(answer) : 0.0;
-      if (got > score * (1.0 + allow * Math.log(rand() + 1e-12))) score = got;
+      const bar = score * (1.0 + allow * Math.log(rand() + 1e-12));
+      const got = unchecked(used[q] <= budget[q]) ? fightAt(answer, bar) : 0.0;
+      if (got > bar) { score = got; keepOrders(); }
       else {
         unchecked(answer[k] = oldK);
         unchecked(answer[j] = oldJ);
@@ -668,8 +728,10 @@ export function run(units: i32, enemySquads: i32, limit: i32, seed: u32, ms: f64
     }
     const give = max(0.0, min(unchecked(unitCap[j]) - beforeJ, floor(freed / unchecked(unitCost[j]))));
     unchecked(answer[j] = beforeJ + (rand() < 0.7 ? give : min(give, size)));
-    const v = fight(answer);
-    if (v > score * (1.0 + allow * Math.log(rand() + 1e-12))) {
+    const bar = score * (1.0 + allow * Math.log(rand() + 1e-12));
+    const v = fightAt(answer, bar);
+    if (v > bar) {
+      keepOrders();
       unchecked(used[p] += (answer[j] - beforeJ) * unitCost[j] - take * unitCost[i]);
       score = v;
     } else {

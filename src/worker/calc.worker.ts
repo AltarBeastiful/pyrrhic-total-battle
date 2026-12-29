@@ -20,6 +20,7 @@ import {
   runResize,
   runSearch,
   runStack,
+  runStrike,
 } from './jobs';
 import { DEEP_PROFILING, reportTiming, timedJob } from './jobTiming';
 import { errorPayload, isCalcRequestMessage } from './protocol';
@@ -106,6 +107,10 @@ function run(message: Exclude<CalcRequestMessage, { kind: 'cancel' }>): void {
     }
     if (message.kind === 'positions') {
       post({ kind: 'positions', id, result: runPositions(message.request) });
+      return;
+    }
+    if (message.kind === 'strike') {
+      post({ kind: 'strike', id, result: runStrike(message.request) });
       return;
     }
     if (message.kind === 'plan') {

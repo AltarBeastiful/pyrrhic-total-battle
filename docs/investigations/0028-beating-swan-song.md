@@ -9,7 +9,7 @@ The page has four: rating (damage ÷ a fixed ceiling, so it follows damage), dam
 |---|---|
 | damage (and so rating) | **beaten on 15 of 15**, +0.13 … +1.37 % in their arithmetic |
 | stacks | equal or fewer on 15 of 15; fewer on 4 |
-| time | **not met**: at their time, one run wins 8–10 of 15 (all 15 take many 60 s runs) |
+| time | **not met**: at their time, one run wins 9–11 of 15 (all 15 take many 60 s runs) |
 
 Per account and the armies themselves: `tools/theorycraft/out/392-beat-swan-armies.md` (experiment 392 re-scores them).
 
@@ -73,10 +73,62 @@ threads and solving the counts exactly gains nothing to speak of with whole unit
 already at the optimum of the orders it picks. With fractional units the same orders would gain about 0.3 to 1.6 points,
 which whole units cannot reach. What limits the fast search is **which orders it finds**.
 
+### Profile, language and two gains (measured, one thread, `node --cpu-prof`)
+
+Where the search spends its time: `fight` 67 %, `build` 14 %, `mutate` 9 %, the rest 8 %. Two changes followed:
+
+- **A bound.** The first stack killed in a round never strikes in it, so the kill order alone gives a ceiling on the
+  damage; an army whose ceiling is under what the anneal would accept is dropped before the fight. About ×1.4.
+- **The `balance` move.** After a move, one other stack of the same pool takes up the housing difference, so every other
+  stack keeps its place in both orders.
+
+At Swan Song's time with 16 threads the search then won 10, 10, 9 and 11 of 15, against 8, 7, 8, 6, 6 and 4 before in the
+same session (laptop on battery). An independent scorer re-checked one run's 15 armies: value and legality agree.
+
+The same algorithm in another language, thousands of tries a second:
+
+| build | rate | against AssemblyScript |
+|---|---|---|
+| AssemblyScript, before | 855 | |
+| AssemblyScript, now | 1,213 | 1 |
+| C to wasm | 1,422 | ×1.17 |
+| C to wasm, SIMD | 1,494 | ×1.23 |
+| C, native | 1,890 | ×1.56 |
+
+**A port is worth about 20 % in a browser**, less than either change above; it was not done.
+
+## In the app (`src/engine/lastStrike.ts`, the kernel's `lastStrike`; experiments 395 to 397)
+
+Generate ends with one more pass. Each stop's march, **as the March would show it (Tight)**, is re-arranged by a seeded
+anneal over its counts, with the same moves, scored by the plan's own battle and bill. An answer is kept only when the
+worst and the average damage do not fall and silver, gold, mercenaries lost, dragon coins and queue do not rise. The
+last march and the all-in's marches get the same pass on the stock the earlier marches leave.
+
+- `CAMPAIGN.lastStrike.tries` is work, not a clock: every device finds the same march. `0` turns the pass off.
+- The march is then shown as it is (`PlanRow.struck`): raising it again would undo the order.
+- The bar keeps its order and its names (`strikeBar`). A stop another one now beats may leave the bar; the sweet spot and
+  the silver saver never do.
+- Where Tight fields stock the later marches do not have, the stop is replaced only by a march that fits the stock and
+  is still as good.
+
+**Measured on 78 stops of the benchmark armies** (`tools/theorycraft/out/397-strike-in-the-app.md`), march shown before
+against march shown now: 57 rate better, 21 equal, **none worse, none dearer in any cost**, one stop left out. Rating
++6.3 on average, +0.5 at the median: the 20,000-dominance army gains 57 to 71 % and carries most of that
+average, the owner's account 0.6 to 7.7 % damage a stop, a troops-heavy army almost nothing.
+
+**Time**, headless Chromium on the 16-thread laptop, a whole Generate after the first: 0.51 → 0.83 s on the owner's
+account, 0.38 → 0.71 s on the exactness fixture, with the advisor's pool of workers. On one worker it is 2.1 and 1.5 s, which
+is what a Generate pressed during an advisor pass gets.
+
+**Limits.** A March edit (a type taken out or put back) re-sizes with the old sizer and loses the arrangement. The
+advisor's baseline does not include the pass. A page with no worker skips it. Which attack order the game uses with
+the epic strength (0027 §3) is still open; the pass uses the app's.
+
 ## Fewer stacks than Swan Song on every account (not reached)
 
 Capped at one stack under theirs: 6 of 15 won, the others −0.06 … −0.40 %.
 
 ## Not covered
 
-Deep search (not on the benchmark), the four-march plan (0027 §10), citadels, and any change to `src/`.
+Deep search (not on the benchmark), citadels, and Swan Song's campaigns against the app's plan with the last strike in
+it (0027 §10 compared them before).

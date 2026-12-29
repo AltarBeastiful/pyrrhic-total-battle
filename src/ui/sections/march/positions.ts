@@ -253,10 +253,14 @@ export function positionTrades(
   modes: readonly Exclude<RaiseMode, 'off'>[] = POSITIONS,
   /** The player's burn ceiling (`liftedCounts`); every row is priced under it, `own` stays the march as is. */
   burnCap?: number,
+  /** The march is shown as it is (`PlanRow.struck`): a raise would undo the order its stacks strike in. */
+  settled = false,
 ): PositionTrades {
   const own = countsOf(base);
   const rows = CODES.filter(({ mode }) => modes.includes(mode)).map(({ mode }) => {
-    const lifted = liftedCounts(request, base, { authority: mode, dominance: mode }, burnCap);
+    const lifted = settled
+      ? null
+      : liftedCounts(request, base, { authority: mode, dominance: mode }, burnCap);
     // A position that moves nothing is the plan's own march: the row is drawn with its figures unchanged
     // rather than left out, because "this one changes nothing here" is an answer a player is owed.
     const counts = lifted?.counts ?? own;

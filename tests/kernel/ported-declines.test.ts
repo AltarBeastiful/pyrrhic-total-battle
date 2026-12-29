@@ -370,6 +370,7 @@ function counted(kernel: PlanKernel): { kernel: PlanKernel; declines: Record<str
       note('marchBill', out === null);
       return out;
     },
+    lastStrike: (request, counts, caps, tries) => kernel.lastStrike(request, counts, caps, tries),
     retypeWalk: (request, rates, troops, slots, hired, base, guard) => {
       const out = kernel.retypeWalk(request, rates, troops, slots, hired, base, guard);
       note('retypeWalk', out === null);

@@ -156,6 +156,17 @@ export interface PlanKernel {
    */
   marchBill(request: StackRequest, counts: Record<string, number>): Bill | null;
   /**
+   * `counts` re-arranged so that more stacks strike in the round they die (investigation 0028): `tries` tries of a
+   * seeded anneal over the counts, each type up to its cap (never under its own count). At least the march's worst
+   * and average damage for no more of any cost; `null` when nothing better was found or the request cannot be packed.
+   */
+  lastStrike(
+    request: StackRequest,
+    counts: Record<string, number>,
+    caps: Readonly<Record<string, number>>,
+    tries: number,
+  ): Record<string, number> | null;
+  /**
    * **The exhaustive walk of `retypeMarch`, whole** (W18 P3.5): every injective assignment of `troops` to the
    * `slots` (each type sized `ceil(slotHp / hp)`, the leadership within housing, the hired counts kept as they
    * are), battled and rated by `rates` against `base`, admissible as `retypeMarch` says (damage held, the

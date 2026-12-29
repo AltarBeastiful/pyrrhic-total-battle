@@ -24,6 +24,7 @@ export function decliningKernel(real: PlanKernel = createPlanKernel(loadKernelMo
     march: () => null,
     bill: () => null,
     marchBill: (request, counts) => real.marchBill(request, counts),
+    lastStrike: (request, counts, caps, tries) => real.lastStrike(request, counts, caps, tries),
     retypeWalk: () => null,
     retypeClimb: () => null,
     sizePool: (slots, capacity, ceiling, spread) => real.sizePool(slots, capacity, ceiling, spread),

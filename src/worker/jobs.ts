@@ -15,6 +15,7 @@ import { readProbe } from '@/engine/advisor';
 import type { ShownBill, ShownMarch } from '@/engine/advisor';
 import { screenLineups } from '@/engine/captains';
 import type { Pricer } from '@/engine/captains';
+import { strikeRow, type StruckRow } from '@/engine/lastStrike';
 import type { CampaignInput, CampaignPlan, ResizedMarch } from '@/engine/plan';
 import type {
   BattleSummary,
@@ -43,6 +44,7 @@ import type {
   ProbeReading,
   ResizeInput,
   StackOutcome,
+  StrikeInput,
 } from './protocol';
 
 /** Message shown when a search is asked for before S-40 wires the search engine in. */
@@ -126,7 +128,16 @@ export function runPositions(input: PositionsInput): PositionTrades {
     planMarch(input.request, input.counts).result,
     OFFERED_POSITIONS,
     input.burnCap,
+    input.settled,
   );
+}
+
+/**
+ * **One stop's marches re-arranged for last strikes** (`engine/lastStrike.ts`), starting from the march the player
+ * would be shown (`shownMarch`), so the answer is never worse than it nor dearer.
+ */
+export function runStrike({ request, row, tries }: StrikeInput): StruckRow {
+  return strikeRow(request, row, shownMarch(request, row.counts).counts, tries);
 }
 
 /**

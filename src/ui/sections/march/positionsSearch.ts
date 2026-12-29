@@ -197,7 +197,7 @@ function ask(
     const row = plan.alternatives[index];
     if (row === undefined) continue;
     calc()
-      .positions({ request, counts: row.counts }, signal)
+      .positions({ request, counts: row.counts, ...(row.struck ? { settled: true } : {}) }, signal)
       .then(
         (trades) => {
           usePositionsStore.getState().settle(key, index, trades);

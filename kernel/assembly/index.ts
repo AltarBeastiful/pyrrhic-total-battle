@@ -3727,3 +3727,276 @@ export function raise(
 }
 
 
+
+// ---- the last strike (investigation 0028) -------------------------------------------------------------------
+
+// A march re-arranged at the count level: which stack dies when, and whether it strikes in the round it dies, decide
+// what its housing is worth, and no ladder can choose that stack by stack. An anneal over the counts, scored by the
+// kernel's own battle and bill, whose answers never cost more than the march they start from, in any cost.
+// Work is a count of tries, never a clock, so every device finds the same march.
+
+let lsState: u32 = 0;
+@inline function lsRand(): f64 {
+  lsState += 0x6d2b79f5;
+  let t = lsState;
+  t = (t ^ (t >>> 15)) * (t | 1);
+  t ^= t + (t ^ (t >>> 7)) * (t | 61);
+  return <f64>(t ^ (t >>> 14)) / 4294967296.0;
+}
+@inline function lsBelow(n: i32): i32 {
+  return <i32>(lsRand() * <f64>n);
+}
+@inline function lsSet(base: usize, i: i32, v: f64): void {
+  store<f64>(base + ((<usize>i) << 3), v);
+}
+
+let lsTypes: i32 = -1;
+let lsNow: usize = 0; // f64 × types: the march the anneal stands on
+let lsNext: usize = 0; // f64 × types: the try
+let lsLive: usize = 0; // i32 × types: the try's fielded rows
+let lsWas: usize = 0; // the record of the march it starts from
+let lsIs: usize = 0; // the try's record
+let lsOver: f64 = 0.0; // how far the last try is above a cost, in percent summed over the costs
+
+let lsKept: usize = 0; // i32 × types: every row in the kill order of the march the anneal stands on
+let lsRow: usize = 0; // i32 × types: the same for the try, sorted from it (nearly sorted already)
+let lsHp: usize = 0; // f64 × types: the try's HP by row
+let lsRank: usize = 0; // i32 × types: strike rank by death position
+
+/**
+ * Points of the try in `lsNext`: damage gained in percent (worst opening), less three times `lsOver`; −∞ outside the
+ * housing, or as soon as it cannot reach `atLeast`. The figures are `battle`'s own, without its army-first opening.
+ *
+ * The first stack killed in a round never strikes in it, whatever the strike order, so the kill order alone bounds
+ * the damage: most losing tries stop there, before the bill, the strike order and the rounds.
+ */
+function lsJudge(atLeast: f64): f64 {
+  let leadership: f64 = 0.0;
+  let authority: f64 = 0.0;
+  let dominance: f64 = 0.0;
+  let hired: f64 = 0.0;
+  let k = 0;
+  for (let t = 0; t < types; t += 1) {
+    const count = f64At(lsNext, t);
+    lsSet(lsHp, t, count * cell(t, T_HP));
+    if (count == 0) continue;
+    k += 1;
+    const used = count * cell(t, T_COST);
+    const pool = <i32>cell(t, T_POOL);
+    if (pool == 0) leadership += used;
+    else if (pool == 1) {
+      authority += used;
+      hired += chunks(count);
+    } else dominance += used;
+  }
+  if (
+    leadership > header(H_HOUSING_LEADERSHIP) ||
+    authority > header(H_HOUSING_AUTHORITY) ||
+    dominance > header(H_HOUSING_DOMINANCE)
+  )
+    return -Infinity;
+
+  memory.copy(lsRow, lsKept, (<usize>types) << 2);
+  for (let i = 1; i < types; i += 1) {
+    const type = i32At(lsRow, i);
+    const hp = f64At(lsHp, type);
+    let j = i - 1;
+    while (j >= 0) {
+      const other = i32At(lsRow, j);
+      const its = f64At(lsHp, other);
+      if (hp < its) break;
+      if (hp == its) {
+        const mine = cell(type, T_RANK);
+        const theirs = cell(other, T_RANK);
+        if (mine > theirs || (mine == theirs && type > other)) break;
+      }
+      store<i32>(lsRow + ((<usize>(j + 1)) << 2), other);
+      j -= 1;
+    }
+    store<i32>(lsRow + ((<usize>(j + 1)) << 2), type);
+  }
+
+  const was = f64At(lsWas, R_MIN_DAMAGE);
+  let survived: f64 = 0.0;
+  let dying: f64 = 0.0;
+  for (let s = 0, place = 0, round = 0; s < k; s += 1) {
+    const type = i32At(lsRow, s);
+    const count = f64At(lsNext, type);
+    const damage = jsRound((count * cell(type, T_BASE_STRENGTH) * cell(type, T_BRACKET)) / 100.0);
+    store<i32>(stackType + ((<usize>s) << 2), type);
+    lsSet(stackCount, s, count);
+    lsSet(stackDamage, s, damage);
+    lsSet(stackBase, s, count * cell(type, T_STR));
+    survived += damage * <f64>round;
+    if (place != 0) dying += damage;
+    place += 1;
+    if (place == enemySquads) {
+      place = 0;
+      round += 1;
+    }
+  }
+  const most = ((survived + dying) / was - 1.0) * 100.0;
+  if (most < atLeast) return -Infinity;
+
+  recoveryOf(k);
+  lsOver =
+    lsAbove(R_SILVER, bSilver) +
+    lsAbove(R_GOLD, bGold) +
+    lsAbove(R_HIRED, hired) +
+    lsAbove(R_DRAGON_COINS, bDragonCoins) +
+    lsAbove(R_SECONDS, bSeconds);
+  if (most - 3.0 * lsOver < atLeast) return -Infinity;
+
+  for (let i = 0; i < k; i += 1) {
+    const base = f64At(stackBase, i);
+    let j = i - 1;
+    while (j >= 0 && f64At(stackBase, i32At(attackers, j)) < base) {
+      store<i32>(attackers + ((<usize>(j + 1)) << 2), i32At(attackers, j));
+      j -= 1;
+    }
+    store<i32>(attackers + ((<usize>(j + 1)) << 2), i);
+  }
+  return ((k <= 64 ? survived + lsDying(k) : journalDamage(k, false)) / was - 1.0) * 100.0 - 3.0 * lsOver;
+}
+
+/** Percent of cost `slot` above the march the search started from. */
+@inline function lsAbove(slot: i32, now: f64): f64 {
+  const was = f64At(lsWas, slot);
+  return now > was ? (was > 0 ? (now / was - 1.0) * 100.0 : 100.0) : 0.0;
+}
+
+/** What the stacks deal in the round they die, enemy first: one bit a strike rank, the strongest the lowest. */
+function lsDying(k: i32): f64 {
+  let alive: u64 = 0;
+  for (let r = 0; r < k; r += 1) {
+    store<i32>(lsRank + ((<usize>i32At(attackers, r)) << 2), r);
+    alive |= (<u64>1) << r;
+  }
+  let total: f64 = 0.0;
+  for (let killed = 0; killed < k; killed += enemySquads) {
+    const end = min(killed + enemySquads, k);
+    let struck: u64 = 0;
+    for (let s = killed; s < end - 1; s += 1) {
+      alive &= ~((<u64>1) << i32At(lsRank, s));
+      const open = alive & ~struck;
+      if (open == 0) break;
+      const r = <i32>ctz(open);
+      struck |= (<u64>1) << r;
+      const place = i32At(attackers, r);
+      if (place < end) total += f64At(stackDamage, place);
+    }
+    for (let s = killed; s < end; s += 1) alive &= ~((<u64>1) << i32At(lsRank, s));
+  }
+  return total;
+}
+
+/** The count of `a` that puts its stack about level with `b`'s, in HP (`slot` T_HP) or in base damage (T_STR). */
+@inline function lsLevel(slot: i32, a: i32, b: i32): f64 {
+  return Math.floor((f64At(lsNext, b) * cell(b, slot)) / cell(a, slot)) + <f64>lsBelow(4) - 1.0;
+}
+
+/**
+ * Re-arrange the march at `basePtr` (f64 × types) under `capsPtr` (f64 × types, never below the march) with `tries`
+ * tries. The answer at `outPtr` deals at least the march's damage in both openings' mean and in the worst one, for no
+ * more of any cost; returns the worst opening's gain in percent, 0 when the march itself comes back.
+ */
+export function lastStrike(basePtr: usize, capsPtr: usize, outPtr: usize, tries: i32, seed: u32): f64 {
+  const bytes = (<usize>types) << 3;
+  if (lsTypes != types) {
+    lsTypes = types;
+    lsNow = heap.alloc(bytes);
+    lsNext = heap.alloc(bytes);
+    lsLive = heap.alloc((<usize>types) << 2);
+    lsKept = heap.alloc((<usize>types) << 2);
+    lsRow = heap.alloc((<usize>types) << 2);
+    lsRank = heap.alloc((<usize>types) << 2);
+    lsHp = heap.alloc(bytes);
+    lsWas = heap.alloc((<usize>RECORD_SIZE) << 3);
+    lsIs = heap.alloc((<usize>RECORD_SIZE) << 3);
+  }
+  memory.copy(outPtr, basePtr, bytes);
+  battle(basePtr, lsWas);
+  if (!(f64At(lsWas, R_MIN_DAMAGE) > 0)) return 0.0;
+  for (let t = 0; t < types; t += 1) store<i32>(lsKept + ((<usize>t) << 2), t);
+  lsState = seed;
+  const HOT = 1.5;
+  const COLD = 0.01;
+  const ROUNDS = 4;
+  let top: f64 = 0.0;
+  const span = tries / ROUNDS;
+  for (let round = 0; round < ROUNDS; round += 1) {
+    memory.copy(lsNow, outPtr, bytes);
+    let value = top;
+    let temp = HOT;
+    for (let step = 0; step < span; step += 1) {
+      if ((step & 63) == 0) temp = HOT * Math.pow(COLD / HOT, <f64>step / <f64>span);
+      memory.copy(lsNext, lsNow, bytes);
+      let live = 0;
+      for (let t = 0; t < types; t += 1)
+        if (f64At(lsNext, t) > 0) {
+          store<i32>(lsLive + ((<usize>live) << 2), t);
+          live += 1;
+        }
+      if (live == 0) return top;
+      for (let turn = lsRand() < 0.35 ? 2 : 1; turn > 0; turn -= 1) {
+        const i = i32At(lsLive, lsBelow(live));
+        const j = i32At(lsLive, lsBelow(live));
+        const k = lsBelow(types);
+        const absent = f64At(lsNext, k) == 0;
+        const r = lsRand();
+        if (r < 0.25) lsSet(lsNext, i, lsLevel(T_HP, i, j));
+        else if (r < 0.45) lsSet(lsNext, i, lsLevel(T_STR, i, j));
+        else if (r < 0.65) {
+          const wide = lsRand() < 0.5 ? 0.1 : 0.8;
+          lsSet(lsNext, i, Math.floor(f64At(lsNext, i) * Math.exp((lsRand() - 0.5) * wide) + 0.5));
+        } else if (r < 0.75) {
+          const a = lsLevel(T_HP, i, j);
+          const b = lsLevel(T_HP, j, i);
+          lsSet(lsNext, i, a);
+          lsSet(lsNext, j, b);
+        } else if (r < 0.87 && absent) {
+          lsSet(lsNext, k, lsLevel(T_HP, k, i));
+          lsSet(lsNext, i, 0.0);
+        } else if (r < 0.93 && absent) {
+          const share = lsRand() < 0.5 ? 1.0 : lsRand();
+          lsSet(lsNext, k, Math.floor((f64At(lsNext, j) * cell(j, T_HP) * share) / cell(k, T_HP)));
+        } else if (r < 0.96) lsSet(lsNext, i, 0.0);
+        // One other stack of the pool gives or takes the difference, so the rest keep their places in both orders.
+        const other = i32At(lsLive, lsBelow(live));
+        if (lsRand() < 0.8 && other != i && cell(other, T_POOL) == cell(i, T_POOL))
+          lsSet(
+            lsNext,
+            other,
+            f64At(lsNext, other) +
+              Math.floor(((f64At(lsNow, i) - f64At(lsNext, i)) * cell(i, T_COST)) / cell(other, T_COST)),
+          );
+      }
+      for (let t = 0; t < types; t += 1)
+        // A mercenary or monster type the march fields stays in it: the plan drops no hired type (S-58 B).
+        lsSet(
+          lsNext,
+          t,
+          max(cell(t, T_POOL) != 0 && f64At(basePtr, t) > 0 ? 1.0 : 0.0, min(f64At(capsPtr, t), f64At(lsNext, t))),
+        );
+      const atLeast = value + temp * Math.log(1.0 - lsRand());
+      const got = lsJudge(atLeast);
+      if (got >= atLeast) {
+        const order = lsKept;
+        lsKept = lsRow;
+        lsRow = order;
+        const swap = lsNow;
+        lsNow = lsNext;
+        lsNext = swap;
+        value = got;
+        if (lsOver == 0.0 && got > top + 1e-9) {
+          battle(lsNow, lsIs);
+          if (f64At(lsIs, R_AVG_DAMAGE) >= f64At(lsWas, R_AVG_DAMAGE)) {
+            top = got;
+            memory.copy(outPtr, lsNow, bytes);
+          }
+        }
+      }
+    }
+  }
+  return top;
+}

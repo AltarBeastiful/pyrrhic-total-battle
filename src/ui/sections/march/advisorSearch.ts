@@ -133,6 +133,15 @@ export function advisorPoolIfIdle(): CalcPool | null {
 }
 
 /**
+ * The card's pool, made if need be, or `null` while a pass runs on it: the last-strike search (`generate.ts`) is a
+ * second of work a bar on one worker and a third of one on the pool. Its workers end after their idle minute.
+ */
+export function advisorPoolUnlessBusy(): CalcPool | null {
+  const made = advisorPool();
+  return made.busy ? null : made;
+}
+
+/**
  * **A pass is offered only off the main thread.** The pool falls back to one inline client when the platform
  * has no `Worker`, and 30 whole plans on the page's own thread is a frozen page; the card says why instead.
  */

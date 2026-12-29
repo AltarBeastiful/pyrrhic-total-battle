@@ -2,7 +2,7 @@
  * Worker protocol (S-25). Every message is plain structured-cloneable data — the engine contract is
  * already plain data (ADR-0006), so nothing here needs a serialiser.
  *
- * Request:  { kind: 'stack' | 'search' | 'plan' | 'resize' | 'raise' | 'positions' | 'probe' | 'captains' | 'arena', id, request }
+ * Request:  { kind: 'stack' | 'search' | 'plan' | 'resize' | 'raise' | 'positions' | 'strike' | 'probe' | 'captains' | 'arena', id, request }
  *           and  { kind: 'cancel', id }
  * Response: { kind: 'stack', id, result, summary }
  *           { kind: 'progress', id, progress }   (searches only, zero or more)
@@ -11,6 +11,7 @@
  *           { kind: 'resize', id, result }   (`null` when no shape could be built)
  *           { kind: 'raise', id, result }    (`null` when there is no box to search)
  *           { kind: 'positions', id, result }  (`PositionTrades`, S-147)
+ *           { kind: 'strike', id, result }     (`StruckRow`, investigation 0028)
  *           { kind: 'probe', id, result }      (`ProbeAnswer`, W17 C3)
  *           { kind: 'captains', id, result }   (`CaptainScreenAnswer`, W17 C5a)
  *           { kind: 'arena', id, result }      (`PrimeArenaPlan`, B-37)
@@ -27,7 +28,7 @@ import type { CompleteMethod } from '@/engine/campaign';
 import type { ScreenStop, ScreenLineup, LineupScreen } from '@/engine/captains';
 import type { PrimeArenaPlan, PrimeArenaPlanInput } from '@/engine/primeArenaPlanner';
 import type { CitadelPlan, CitadelRequest } from '@/engine/citadelPlan';
-import type { CampaignInput, CampaignPlan, MarchWithin, ResizedMarch } from '@/engine/plan';
+import type { CampaignInput, CampaignPlan, MarchWithin, PlanRow, ResizedMarch } from '@/engine/plan';
 import type { MarkerRates } from '@/engine/rating';
 import type {
   BattleSummary,
@@ -37,6 +38,7 @@ import type {
   StackRequest,
   StackResult,
 } from '@/engine/types';
+import type { StruckRow } from '@/engine/lastStrike';
 import type { ExactRaiseAnswer, ExactRaiseInput } from '@/ui/sections/march/exact';
 import type { PositionTrades } from '@/ui/sections/march/positions';
 
@@ -118,6 +120,22 @@ export interface PositionsInput {
   counts: Record<string, number>;
   /** The player's burn ceiling in authority chunks (`positionTrades`); none when left out. */
   burnCap?: number;
+  /** The march is shown as it is (`PlanRow.struck`): every position answers its own counts. */
+  settled?: boolean;
+}
+
+/** **One stop's marches re-arranged for last strikes** (`engine/lastStrike.ts`), from the march the player would see. */
+export interface StrikeJob {
+  kind: 'strike';
+  id: JobId;
+  request: StrikeInput;
+}
+
+export interface StrikeInput {
+  request: StackRequest;
+  row: PlanRow;
+  /** Tries a march (`CAMPAIGN.lastStrike.tries`). */
+  tries: number;
 }
 
 /**
@@ -226,6 +244,7 @@ export type CalcRequestMessage =
   | ResizeJob
   | RaiseJob
   | PositionsJob
+  | StrikeJob
   | ProbeJob
   | CaptainsJob
   | ArenaJob
@@ -303,6 +322,13 @@ export interface PositionsDoneMessage {
   result: PositionTrades;
 }
 
+/** One stop, re-arranged (`strikeRow`). */
+export interface StrikeDoneMessage {
+  kind: 'strike';
+  id: JobId;
+  result: StruckRow;
+}
+
 /** The advisor's job, answered (`runProbe`). */
 export interface ProbeDoneMessage {
   kind: 'probe';
@@ -332,6 +358,7 @@ export type CalcResponseMessage =
   | ResizeDoneMessage
   | RaiseDoneMessage
   | PositionsDoneMessage
+  | StrikeDoneMessage
   | ProbeDoneMessage
   | CaptainsDoneMessage
   | ArenaDoneMessage
@@ -378,6 +405,7 @@ export function isCalcRequestMessage(value: unknown): value is CalcRequestMessag
     case 'resize':
     case 'raise':
     case 'positions':
+    case 'strike':
     case 'probe':
     case 'captains':
     case 'arena':
@@ -401,6 +429,7 @@ export function isCalcResponseMessage(value: unknown): value is CalcResponseMess
     case 'search':
     case 'plan':
     case 'positions':
+    case 'strike':
     case 'probe':
     case 'captains':
     case 'arena':

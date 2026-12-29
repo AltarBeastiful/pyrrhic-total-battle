@@ -9,6 +9,7 @@ import type { PrimeArenaPlan, PrimeArenaPlanInput } from '@/engine/primeArenaPla
 import type { CitadelPlan, CitadelRequest } from '@/engine/citadelPlan';
 import type { CampaignInput, CampaignPlan, ResizedMarch } from '@/engine/plan';
 import type { SearchProgress, SearchRequest, StackRequest, SearchResult } from '@/engine/types';
+import type { StruckRow } from '@/engine/lastStrike';
 import type { ExactRaiseAnswer, ExactRaiseInput } from '@/ui/sections/march/exact';
 import type { PositionTrades } from '@/ui/sections/march/positions';
 
@@ -25,6 +26,7 @@ import {
   runResize,
   runSearch,
   runStack,
+  runStrike,
 } from './jobs';
 import {
   errorPayload,
@@ -39,6 +41,7 @@ import {
   type ProbeInput,
   type ResizeInput,
   type StackOutcome,
+  type StrikeInput,
 } from './protocol';
 
 export type ProgressHandler = (progress: SearchProgress) => void;
@@ -63,6 +66,8 @@ export interface CalcClient {
    * the one the exhaustive raise uses.
    */
   positions(request: PositionsInput, signal?: AbortSignal): Promise<PositionTrades>;
+  /** One stop's marches re-arranged for last strikes; `generate.ts` asks once a stop. */
+  strike(request: StrikeInput, signal?: AbortSignal): Promise<StruckRow>;
   /**
    * W17 C3: one job of the progression advisor — a campaign planned in full and its bar read as the March shows
    * it, and the probe read against the baseline's bar when one is given. The advisor's pool runs many at once.
@@ -132,6 +137,7 @@ function createWorkerClient(worker: Worker): CalcClient {
       case 'resize':
       case 'raise':
       case 'positions':
+      case 'strike':
       case 'probe':
       case 'captains':
       case 'arena':
@@ -200,6 +206,8 @@ function createWorkerClient(worker: Worker): CalcClient {
       send<ExactRaiseAnswer | null>({ kind: 'raise', id: nextJobId('raise'), request }, signal),
     positions: (request, signal) =>
       send<PositionTrades>({ kind: 'positions', id: nextJobId('positions'), request }, signal),
+    strike: (request, signal) =>
+      send<StruckRow>({ kind: 'strike', id: nextJobId('strike'), request }, signal),
     probe: (request, signal) => send<ProbeAnswer>({ kind: 'probe', id: nextJobId('probe'), request }, signal),
     captains: (request, signal) =>
       send<CaptainScreenAnswer>({ kind: 'captains', id: nextJobId('captains'), request }, signal),
@@ -257,6 +265,7 @@ export function createInlineClient(): CalcClient {
     resize: (request, signal) => run(() => runResize(request), signal),
     raise: (request, signal) => run(() => runRaise(request), signal),
     positions: (request, signal) => run(() => runPositions(request), signal),
+    strike: (request, signal) => run(() => runStrike(request), signal),
     probe: (request, signal) =>
       run(() => runProbe(request, { onProgress: () => undefined, cancelled: () => aborted(signal) }), signal),
     captains: (request, signal) =>

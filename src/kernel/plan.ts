@@ -42,6 +42,7 @@ interface PlanExports {
   alloc(bytes: number): number;
   setTable(ptr: number): void;
   battle(countsPtr: number, outPtr: number): void;
+  lastStrike(basePtr: number, capsPtr: number, outPtr: number, tries: number, seed: number): number;
   march(
     n: number,
     rowsPtr: number,
@@ -356,7 +357,12 @@ interface Bound {
   ladder: LadderScratch | null;
   /** The sizer shape's scratch (W18 P3.4), reserved on the first `sizerShape` over this instance. */
   shape: ShapeScratch | null;
+  /** `lastStrike`'s three count vectors, reserved on the first one over this instance. */
+  strikePtrs?: { base: number; caps: number; out: number };
 }
+
+/** The last-strike search is seeded: an unseeded search is not a result. */
+const STRIKE_SEED = 20_261_229;
 
 function views(bound: Bound): void {
   const buffer = bound.raw.memory.buffer;
@@ -852,6 +858,36 @@ export function createPlanKernel(module: WebAssembly.Module): PlanKernel {
         dragonCoins: out[R.dragonCoins] as number,
         seconds: out[R.seconds] as number,
       };
+    },
+
+    lastStrike(request, counts, caps, tries) {
+      let bound = byRequest.get(request);
+      if (!bound) {
+        effectiveTable(request);
+        bound = byRequest.get(request);
+        if (!bound) return null;
+      }
+      const { raw, ids, types } = bound;
+      if (types === 0) return null;
+      bound.strikePtrs ??= {
+        base: raw.alloc(types * 8),
+        caps: raw.alloc(types * 8),
+        out: raw.alloc(types * 8),
+      };
+      const at = bound.strikePtrs;
+      const base = new Float64Array(raw.memory.buffer, at.base, types);
+      const most = new Float64Array(raw.memory.buffer, at.caps, types);
+      ids.forEach((id, row) => {
+        base[row] = counts[id] ?? 0;
+        most[row] = Math.max(base[row] as number, caps[id] ?? Number.MAX_SAFE_INTEGER);
+      });
+      if (!(raw.lastStrike(at.base, at.caps, at.out, tries, STRIKE_SEED) > 0)) return null;
+      const found = new Float64Array(raw.memory.buffer, at.out, types);
+      const next: Record<string, number> = {};
+      ids.forEach((id, row) => {
+        if ((found[row] as number) > 0) next[id] = found[row] as number;
+      });
+      return next;
     },
 
     sizeStacks(request, units, caps, options: StackingOptions) {
