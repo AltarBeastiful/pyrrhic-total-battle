@@ -540,6 +540,11 @@ export function dropTypedVip(profile: Record<string, unknown>): Record<string, u
   return { ...profile, sources: rest };
 }
 
+/** `30 → 31` for one profile (B-99): the citadel page starts on the first citadel. */
+export function addCitadel(profile: Record<string, unknown>): Record<string, unknown> {
+  return isPlainObject(profile.citadel) ? profile : { ...profile, citadel: { citadelId: 'elven-10' } };
+}
+
 /** `29 → 30` for one profile (B-87): the permanent sources gain the empty "Frames and skins" row. */
 export function addFramesAndSkins(profile: Record<string, unknown>): Record<string, unknown> {
   const sources = profile.sources;
@@ -589,6 +594,8 @@ function migrateProfiles(doc: Record<string, unknown>, step: Migration): unknown
  * `26 → 27`: the permanent sources gain the "Other Arena bonus" row and the arena an empty enemy (B-46).
  * `27 → 28`: the arena's stack cap is dropped.
  * `28 → 29`: the typed VIP values go; the level and the game table give the bonus (B-71).
+ * `29 → 30`: the permanent sources gain the "Frames and skins" row (B-87).
+ * `30 → 31`: every profile gains the citadel last picked (B-99).
  */
 export const migrations: MigrationTable = {
   0: (doc) => ({ ...doc, schemaVersion: 1 }),
@@ -621,6 +628,7 @@ export const migrations: MigrationTable = {
   27: (doc) => ({ ...doc, schemaVersion: 28, profiles: migrateProfiles(doc, dropArenaStackCap) }),
   28: (doc) => ({ ...doc, schemaVersion: 29, profiles: migrateProfiles(doc, dropTypedVip) }),
   29: (doc) => ({ ...doc, schemaVersion: 30, profiles: migrateProfiles(doc, addFramesAndSkins) }),
+  30: (doc) => ({ ...doc, schemaVersion: 31, profiles: migrateProfiles(doc, addCitadel) }),
 };
 
 /**
@@ -662,6 +670,7 @@ export const profileMigrations: MigrationTable = {
   27: dropArenaStackCap,
   28: dropTypedVip,
   29: addFramesAndSkins,
+  30: addCitadel,
 };
 /**
  * A saved stack carries a *whole setup*, so `3 → 4`, `4 → 5`, `5 → 6` and `7 → 8` reach inside it: the
@@ -702,6 +711,7 @@ export const savedStackMigrations: MigrationTable = {
   27: identity,
   28: identity,
   29: identity,
+  30: identity,
 };
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

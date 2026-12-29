@@ -32,7 +32,7 @@ import { UNIT_FAMILIES } from '../engine/types';
 import type { Method, Objective, RecoveryMode } from '../engine/types';
 
 /** Bumped whenever a stored shape changes; every bump needs a `migrations[n]` entry and a fixture test. */
-export const SCHEMA_VERSION = 30;
+export const SCHEMA_VERSION = 31;
 
 // ---- Small building blocks -----------------------------------------------------------------------
 export const bonusKeySchema = z.enum(BONUS_KEYS);
@@ -619,6 +619,9 @@ export const primeArenaSchema = z.object({
 });
 export type PrimeArenaSaved = z.infer<typeof primeArenaSchema>;
 
+/** The citadel page's inputs (schema v31, B-99): only the citadel picked; the army and bonuses are the march's own. */
+export const citadelSavedSchema = z.object({ citadelId: z.string().catch('elven-10') });
+
 // ---- Profile --------------------------------------------------------------------------------------
 /**
  * The parts of a profile two devices can change independently (S-49e). Each gets its own edit time in
@@ -636,6 +639,7 @@ export const PROFILE_SECTIONS = [
   'settings',
   'talents',
   'primeArena',
+  'citadel',
 ] as const;
 export type ProfileSection = (typeof PROFILE_SECTIONS)[number];
 
@@ -658,6 +662,8 @@ export const profileSchema = syncMetaSchema.extend({
   talents: talentsSchema,
   /** The Prime Arena page's inputs (schema v17, B-36). */
   primeArena: primeArenaSchema,
+  /** The citadel page's inputs (schema v31, B-99). */
+  citadel: citadelSavedSchema,
   /** When each section was last edited; absent on a profile no edit has stamped yet (S-49e). */
   sectionUpdatedAt: z.partialRecord(z.enum(PROFILE_SECTIONS), timestamp).optional(),
 });

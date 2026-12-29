@@ -36,6 +36,7 @@ import {
   vip as vipTable,
 } from '../data';
 import { CAMPAIGN } from '../config';
+import type { CitadelRequest } from '../engine/citadelPlan';
 import { BONUS_KEYS, CATEGORIES, SPECIAL_KEYS } from '../data/types';
 import type {
   ArtifactCapacity,
@@ -711,6 +712,56 @@ export function buildPlanRequest(
     // The put-back pass, at the owner's own exchange rates between damage, silver and the training queue
     // (`CAMPAIGN.putBack`): the engine has no opinion about them, so the app is what hands them over.
     putBack: CAMPAIGN.putBack,
+  };
+}
+
+// ---- buildCitadelRequest --------------------------------------------------------------------------------
+/** The troops and monsters of the rows the account has, above the highest tier it has in each. */
+function tiersAbove(troops: ProfileTroops): UnitDef[] {
+  const excluded = new Set(troops.excludedUnitIds);
+  return getUnits().filter((unit) => {
+    const row = rowOf(unit);
+    const range = row === undefined ? null : troops[row];
+    return range !== null && unit.tier > range.max && !excluded.has(unit.id);
+  });
+}
+
+/**
+ * The citadel planner's request (B-99): the same army, capacities, stocks, bonuses and recovery settings as the
+ * march, less what cannot apply to a citadel: the Dragon, the events and the captains limited to group marches or
+ * epic monsters.
+ */
+export function buildCitadelRequest(
+  profile: Profile,
+  setup: BattleSetup,
+  citadelId: string,
+  tables: DeriveTables = DEFAULT_TABLES,
+): CitadelRequest {
+  const { units, caps } = buildUnits(profile);
+  const limited = new Set(
+    profile.sources.captains
+      .filter((entry) => byId(tables.captains, entry.captainId)?.onlyOn !== undefined)
+      .map((entry) => entry.id),
+  );
+  const citadelSetup: BattleSetup = {
+    ...setup,
+    marchType: 'unspecified',
+    active: {
+      ...setup.active,
+      dragon: false,
+      events: [],
+      captains: setup.active.captains.filter((id) => !limited.has(id)),
+    },
+  };
+  return {
+    citadelId,
+    units,
+    nextTiers: tiersAbove(profile.troops),
+    caps,
+    housing: { ...setup.housing },
+    totals: aggregateBonuses(resolveSources(profile, citadelSetup, tables)),
+    recovery: recoverySettings(profile, setup),
+    rates: CAMPAIGN.markerRates,
   };
 }
 

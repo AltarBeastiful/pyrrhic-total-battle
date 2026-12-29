@@ -1,0 +1,108 @@
+// @vitest-environment jsdom
+/**
+ * B-99: the citadel page in the calculator's frame, checked as a player meets it: by role and by name, through the
+ * real `Shell`. The army is invented.
+ */
+import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, expect, test } from 'vitest';
+
+import { newProfile, newRoot } from '@/state/defaults';
+import { selectActiveProfile, useStore } from '@/state/store';
+import { ThemeHarness } from '@/ui/kit/testRender';
+import { DESKTOP_BAR } from '@/ui/shell/command';
+import { Shell } from '@/ui/shell/Shell';
+import { TWO_PANES } from '@/ui/shell/useMediaQuery';
+import { useUiStore } from '@/ui/uiStore';
+
+import { useCitadelStore } from './citadelStore';
+
+const realMatchMedia = window.matchMedia;
+
+function desktop(): void {
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    writable: true,
+    value: (media: string) => ({
+      media,
+      matches: media === TWO_PANES || media === DESKTOP_BAR || media === '(min-width: 40em)',
+      onchange: null,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      dispatchEvent: () => false,
+    }),
+  });
+}
+
+function seed(engineers: boolean): void {
+  const root = newRoot();
+  const profile = newProfile('citadel');
+  profile.troops = {
+    ...profile.troops,
+    guardsmen: { min: 1, max: 3 },
+    specialists: null,
+    engineers: engineers ? { min: 1, max: 3 } : null,
+    monsters: null,
+  };
+  profile.setups[0]!.housing = { leadership: 40_000, authority: 0, dominance: 0 };
+  root.profiles = [profile];
+  root.activeProfileId = profile.id;
+  useStore.setState({ doc: root });
+}
+
+const show = (): void => {
+  desktop();
+  useUiStore.setState({ page: 'citadel' });
+  render(
+    <ThemeHarness>
+      <Shell />
+    </ThemeHarness>,
+  );
+};
+
+beforeEach(() => {
+  useCitadelStore.getState().reset();
+});
+
+afterEach(() => {
+  cleanup();
+  useUiStore.setState({ page: 'calculator' });
+  Object.defineProperty(window, 'matchMedia', { configurable: true, writable: true, value: realMatchMedia });
+});
+
+test('pick a citadel, plan, read the choices and the fight', { timeout: 60_000 }, async () => {
+  seed(true);
+  show();
+  const user = userEvent.setup();
+
+  const picker = await screen.findByRole('radiogroup', { name: 'Citadel' });
+  await user.click(within(picker).getByRole('radio', { name: 'Elven 15' }));
+  expect(selectActiveProfile(useStore.getState())?.citadel.citadelId).toBe('elven-15');
+  await user.click(within(picker).getByRole('radio', { name: 'Elven 10' }));
+  const enemies = screen.getByRole('region', { name: 'Enemy squads' });
+  expect(within(enemies).getByText('Pegasus Rider')).toBeTruthy();
+
+  await user.click(screen.getByRole('button', { name: 'Generate attack' }));
+
+  const answer = await screen.findByRole('region', { name: 'Attack' }, { timeout: 30_000 });
+  expect(await within(answer).findByText(/Best overall/, {}, { timeout: 30_000 })).toBeTruthy();
+  expect(within(answer).getByRole('table', { name: 'Stacks' })).toBeTruthy();
+
+  await user.click(within(answer).getByRole('button', { name: /Battle log/ }));
+  expect(await within(answer).findByRole('table', { name: 'Battle log' })).toBeTruthy();
+});
+
+test('without engineers it says the walls are why', { timeout: 30_000 }, async () => {
+  seed(false);
+  show();
+  const user = userEvent.setup();
+
+  await user.click(await screen.findByRole('button', { name: 'Generate attack' }));
+
+  expect(await screen.findByRole('alert')).toHaveProperty(
+    'textContent',
+    expect.stringMatching(/No engineers/),
+  );
+});

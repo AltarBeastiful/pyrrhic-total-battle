@@ -14,6 +14,7 @@ import { z } from 'zod';
 import {
   BONUS_KEYS,
   CATEGORIES,
+  CITADEL_TYPES,
   CUSTOMIZATION_KINDS,
   EQUIPMENT_SLOTS,
   GROUPS,
@@ -36,6 +37,7 @@ import type {
   CapacityTable,
   CaptainProgression,
   CaptainRecord,
+  CitadelTable,
   DataVersion,
   DragonGrade,
   DragonLevel,
@@ -330,6 +332,31 @@ export const capacitiesSchema = z.strictObject({
   hero: capacityLadder,
 }) satisfies z.ZodType<Loose<CapacityTable>>;
 
+const citadelSquadSchema = z.strictObject({ unit: id, count: z.int().positive() });
+export const citadelsSchema = z.strictObject({
+  siege: z.strictObject({ multiplier: z.int().positive(), fortifications: z.record(id, amount) }),
+  units: z.array(
+    z.strictObject({
+      id,
+      name,
+      tier: tier.optional(),
+      types: z.array(z.enum(CITADEL_TYPES)).min(1),
+      strength: amount,
+      health: z.int().positive(),
+      strengthAgainst: strengthAgainstSchema,
+    }),
+  ),
+  citadels: z.array(
+    z.strictObject({
+      id,
+      family: z.enum(['elven', 'cursed']),
+      level: z.int().min(1).max(100),
+      walls: citadelSquadSchema,
+      squads: z.array(citadelSquadSchema).min(1),
+    }),
+  ),
+}) satisfies z.ZodType<Loose<CitadelTable>>;
+
 export const ordersSchema = z.strictObject({
   troops: z.array(id),
   monsters: z.array(id),
@@ -476,6 +503,7 @@ export const TABLE_SCHEMAS = {
   'battleSelection.json': battleSelectionSchema,
   'capacities.json': capacitiesSchema,
   'captains.json': captainsTableSchema,
+  'citadels.json': citadelsSchema,
   'dragons.json': dragonsTableSchema,
   'customizations.json': customizationsTableSchema,
   'equipment.json': equipmentTableSchema,

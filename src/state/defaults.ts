@@ -213,6 +213,7 @@ function buildProfile(id: string, deviceId: string, name: string, now: number, s
     settings: { ...DEFAULT_SETTINGS },
     talents: structuredClone(DEFAULT_TALENTS),
     primeArena: defaultPrimeArena(deviceId),
+    citadel: { citadelId: 'elven-10' },
   };
 }
 

@@ -35,8 +35,8 @@ export interface GameLogEntry {
 export const GAME_LOG_CAP = 50;
 let logId = 0;
 
-/** The page the shell shows: the calculator (the sections and the March), the hero talent planner (B-21) or the Prime Arena planner (B-35). */
-export type Page = 'calculator' | 'talents' | 'primeArena';
+/** The page the shell shows: the calculator (the sections and the March), the hero talent planner (B-21), the Prime Arena planner (B-35) or the citadel planner (B-99). */
+export type Page = 'calculator' | 'talents' | 'primeArena' | 'citadel';
 
 export interface UiState {
   page: Page;

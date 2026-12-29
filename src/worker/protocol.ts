@@ -14,6 +14,7 @@
  *           { kind: 'probe', id, result }      (`ProbeAnswer`, W17 C3)
  *           { kind: 'captains', id, result }   (`CaptainScreenAnswer`, W17 C5a)
  *           { kind: 'arena', id, result }      (`PrimeArenaPlan`, B-37)
+ *           { kind: 'citadel', id, result }    (`CitadelPlan`, B-99; asked for as `{ kind: 'citadel', id, request }`)
  *           { kind: 'cancelled', id }
  *           { kind: 'error', id, error: { message, code? } }   (`code: 'kernel-unavailable'`: the worker has no kernel)
  *
@@ -25,6 +26,7 @@ import type { AdvisorRow, ProbeInfo, ShownStop } from '@/engine/advisor';
 import type { CompleteMethod } from '@/engine/campaign';
 import type { ScreenStop, ScreenLineup, LineupScreen } from '@/engine/captains';
 import type { PrimeArenaPlan, PrimeArenaPlanInput } from '@/engine/primeArenaPlanner';
+import type { CitadelPlan, CitadelRequest } from '@/engine/citadelPlan';
 import type { CampaignInput, CampaignPlan, MarchWithin, ResizedMarch } from '@/engine/plan';
 import type { MarkerRates } from '@/engine/rating';
 import type {
@@ -204,6 +206,13 @@ export interface ArenaJob {
   request: PrimeArenaPlanInput;
 }
 
+/** **The citadel planner** (B-99): a search of a few seconds, on a client of the page's own as the arena's is. */
+export interface CitadelJob {
+  kind: 'citadel';
+  id: JobId;
+  request: CitadelRequest;
+}
+
 /** Cooperative cancel: the worker stops at its next checkpoint and answers `cancelled`. */
 export interface CancelJob {
   kind: 'cancel';
@@ -220,6 +229,7 @@ export type CalcRequestMessage =
   | ProbeJob
   | CaptainsJob
   | ArenaJob
+  | CitadelJob
   | CancelJob;
 
 export interface StackDoneMessage {
@@ -252,6 +262,13 @@ export interface ResizeDoneMessage {
   kind: 'resize';
   id: JobId;
   result: ResizedMarch | null;
+}
+
+/** The citadel plan, answered (`planCitadel`). */
+export interface CitadelDoneMessage {
+  kind: 'citadel';
+  id: JobId;
+  result: CitadelPlan;
 }
 
 export interface CancelledMessage {
@@ -318,6 +335,7 @@ export type CalcResponseMessage =
   | ProbeDoneMessage
   | CaptainsDoneMessage
   | ArenaDoneMessage
+  | CitadelDoneMessage
   | CancelledMessage
   | ErrorMessage;
 
@@ -363,6 +381,7 @@ export function isCalcRequestMessage(value: unknown): value is CalcRequestMessag
     case 'probe':
     case 'captains':
     case 'arena':
+    case 'citadel':
       return isRecord(value.request);
     case 'cancel':
       return true;
@@ -385,6 +404,7 @@ export function isCalcResponseMessage(value: unknown): value is CalcResponseMess
     case 'probe':
     case 'captains':
     case 'arena':
+    case 'citadel':
       return isRecord(value.result);
     // The two answers that may be nothing: an army with no troop type to field over gets no march at all,
     // and a raise with no stack it may move gets no better counts than the ones already on screen.

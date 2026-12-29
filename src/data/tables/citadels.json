@@ -1,0 +1,422 @@
+{
+  "siege": {
+    "multiplier": 20,
+    "fortifications": {
+      "catapult-1": 65,
+      "catapult-2": 98,
+      "catapult-3": 146,
+      "catapult-4": 219,
+      "catapult-5": 329,
+      "siege-ballistae-6": 494,
+      "siege-ballistae-7": 740,
+      "josephine-1": 1111,
+      "josephine-2": 1667
+    }
+  },
+  "units": [
+    {
+      "id": "citadel-walls",
+      "name": "Citadel Walls",
+      "tier": 5,
+      "types": ["fortifications"],
+      "strength": 10000,
+      "health": 30000,
+      "strengthAgainst": {
+        "melee": 100,
+        "mounted": 100,
+        "ranged": 100
+      }
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "types": ["melee"],
+      "strength": 28,
+      "health": 84,
+      "strengthAgainst": {
+        "mounted": 10
+      }
+    },
+    {
+      "id": "elven-archer",
+      "name": "Elven Archer",
+      "tier": 1,
+      "types": ["ranged"],
+      "strength": 100,
+      "health": 300,
+      "strengthAgainst": {
+        "melee": 35
+      }
+    },
+    {
+      "id": "druid",
+      "name": "Druid",
+      "tier": 2,
+      "types": ["ranged"],
+      "strength": 900,
+      "health": 2700,
+      "strengthAgainst": {
+        "melee": 25
+      }
+    },
+    {
+      "id": "bear",
+      "name": "Bear",
+      "tier": 5,
+      "types": ["melee", "beasts"],
+      "strength": 22000,
+      "health": 66000,
+      "strengthAgainst": {
+        "elementals": 50,
+        "mounted": 70
+      }
+    },
+    {
+      "id": "pegasus-rider",
+      "name": "Pegasus Rider",
+      "tier": 4,
+      "types": ["flying"],
+      "strength": 8200,
+      "health": 24600,
+      "strengthAgainst": {
+        "dragons": 50,
+        "melee": 60
+      }
+    },
+    {
+      "id": "centaur",
+      "name": "Centaur",
+      "tier": 3,
+      "types": ["mounted"],
+      "strength": 2600,
+      "health": 7800,
+      "strengthAgainst": {
+        "ranged": 50,
+        "engineers": 20
+      }
+    },
+    {
+      "id": "ent",
+      "name": "Ent",
+      "tier": 6,
+      "types": ["melee", "elementals"],
+      "strength": 73000,
+      "health": 219000,
+      "strengthAgainst": {
+        "dragons": 45,
+        "ranged": 55
+      }
+    },
+    {
+      "id": "unicorn-rider",
+      "name": "Unicorn Rider",
+      "tier": 5,
+      "types": ["mounted"],
+      "strength": 27000,
+      "health": 81000,
+      "strengthAgainst": {
+        "ranged": 65
+      }
+    },
+    {
+      "id": "life-dragon",
+      "name": "Life Dragon",
+      "tier": 7,
+      "types": ["flying", "dragons"],
+      "strength": 240000,
+      "health": 720000,
+      "strengthAgainst": {
+        "giants": 50,
+        "mounted": 60
+      }
+    },
+    {
+      "id": "werewolf",
+      "name": "Werewolf",
+      "tier": 2,
+      "types": ["melee"],
+      "strength": 360,
+      "health": 1080,
+      "strengthAgainst": {
+        "mounted": 45
+      }
+    },
+    {
+      "id": "death-riders",
+      "name": "Death Riders",
+      "tier": 3,
+      "types": ["mounted"],
+      "strength": 3200,
+      "health": 9600,
+      "strengthAgainst": {
+        "ranged": 50
+      }
+    },
+    {
+      "id": "giant-zombie",
+      "name": "Giant Zombie",
+      "tier": 5,
+      "types": ["melee", "giants"],
+      "strength": 33000,
+      "health": 99000,
+      "strengthAgainst": {
+        "beasts": 45,
+        "mounted": 70
+      }
+    },
+    {
+      "id": "cursed-dragon",
+      "name": "Cursed Dragon",
+      "tier": 7,
+      "types": ["flying", "dragons"],
+      "strength": 320000,
+      "health": 960000,
+      "strengthAgainst": {
+        "mounted": 50,
+        "giants": 50
+      }
+    },
+    {
+      "id": "bull-rider",
+      "name": "Bull Rider",
+      "tier": 5,
+      "types": ["mounted"],
+      "strength": 29000,
+      "health": 87000,
+      "strengthAgainst": {
+        "ranged": 55
+      }
+    },
+    {
+      "id": "cursed-dendroid",
+      "name": "Cursed Dendroid",
+      "tier": 6,
+      "types": ["melee", "elementals"],
+      "strength": 110000,
+      "health": 330000,
+      "strengthAgainst": {
+        "ranged": 65,
+        "dragons": 50
+      }
+    }
+  ],
+  "citadels": [
+    {
+      "id": "elven-10",
+      "family": "elven",
+      "level": 10,
+      "walls": {
+        "unit": "citadel-walls",
+        "count": 90
+      },
+      "squads": [
+        {
+          "unit": "dwarf",
+          "count": 2200
+        },
+        {
+          "unit": "elven-archer",
+          "count": 1200
+        },
+        {
+          "unit": "druid",
+          "count": 100
+        },
+        {
+          "unit": "bear",
+          "count": 9
+        },
+        {
+          "unit": "pegasus-rider",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "id": "elven-15",
+      "family": "elven",
+      "level": 15,
+      "walls": {
+        "unit": "citadel-walls",
+        "count": 700
+      },
+      "squads": [
+        {
+          "unit": "elven-archer",
+          "count": 5000
+        },
+        {
+          "unit": "druid",
+          "count": 1100
+        },
+        {
+          "unit": "centaur",
+          "count": 290
+        },
+        {
+          "unit": "ent",
+          "count": 21
+        },
+        {
+          "unit": "unicorn-rider",
+          "count": 47
+        }
+      ]
+    },
+    {
+      "id": "elven-20",
+      "family": "elven",
+      "level": 20,
+      "walls": {
+        "unit": "citadel-walls",
+        "count": 3650
+      },
+      "squads": [
+        {
+          "unit": "druid",
+          "count": 3600
+        },
+        {
+          "unit": "centaur",
+          "count": 2500
+        },
+        {
+          "unit": "bear",
+          "count": 230
+        },
+        {
+          "unit": "ent",
+          "count": 110
+        },
+        {
+          "unit": "life-dragon",
+          "count": 41
+        }
+      ]
+    },
+    {
+      "id": "elven-25",
+      "family": "elven",
+      "level": 25,
+      "walls": {
+        "unit": "citadel-walls",
+        "count": 31900
+      },
+      "squads": [
+        {
+          "unit": "centaur",
+          "count": 10000
+        },
+        {
+          "unit": "pegasus-rider",
+          "count": 4300
+        },
+        {
+          "unit": "bear",
+          "count": 2400
+        },
+        {
+          "unit": "ent",
+          "count": 880
+        },
+        {
+          "unit": "life-dragon",
+          "count": 480
+        }
+      ]
+    },
+    {
+      "id": "elven-30",
+      "family": "elven",
+      "level": 30,
+      "walls": {
+        "unit": "citadel-walls",
+        "count": 135000
+      },
+      "squads": [
+        {
+          "unit": "centaur",
+          "count": 49000
+        },
+        {
+          "unit": "pegasus-rider",
+          "count": 21000
+        },
+        {
+          "unit": "bear",
+          "count": 12000
+        },
+        {
+          "unit": "ent",
+          "count": 4300
+        },
+        {
+          "unit": "life-dragon",
+          "count": 2300
+        }
+      ]
+    },
+    {
+      "id": "cursed-20",
+      "family": "cursed",
+      "level": 20,
+      "walls": {
+        "unit": "citadel-walls",
+        "count": 9200
+      },
+      "squads": [
+        {
+          "unit": "werewolf",
+          "count": 2900
+        },
+        {
+          "unit": "death-riders",
+          "count": 650
+        },
+        {
+          "unit": "giant-zombie",
+          "count": 80
+        },
+        {
+          "unit": "cursed-dragon",
+          "count": 10
+        },
+        {
+          "unit": "bull-rider",
+          "count": 54
+        }
+      ]
+    },
+    {
+      "id": "cursed-25",
+      "family": "cursed",
+      "level": 25,
+      "walls": {
+        "unit": "citadel-walls",
+        "count": 77500
+      },
+      "squads": [
+        {
+          "unit": "death-riders",
+          "count": 2750
+        },
+        {
+          "unit": "giant-zombie",
+          "count": 540
+        },
+        {
+          "unit": "cursed-dragon",
+          "count": 120
+        },
+        {
+          "unit": "cursed-dendroid",
+          "count": 205
+        },
+        {
+          "unit": "bull-rider",
+          "count": 400
+        }
+      ]
+    }
+  ]
+}

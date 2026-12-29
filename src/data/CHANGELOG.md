@@ -6,6 +6,14 @@ a renamed or removed `id` must be called out explicitly.
 
 How to read a line: **what changed** — how it was verified.
 
+## v3 — 2026-12-29
+
+- **Citadels** (`citadels.json`, B-99) — the seven citadels (10, 15, 20, 25, 30 Elven; 20, 25 Cursed), their enemy
+  units and squad counts, read off the TotalStack citadel page (`docs/research/totalstack-data/citadels.json`), and each
+  engineer's bonus against fortifications with the ×20 siege multiplier, read from TotalStack's public client bundle.
+  Three captured fights replay hit by hit with these figures (`citadel.test.ts`). To be checked against a game battle
+  report and replaced by a game-data extract. No existing value changed.
+
 ## v2 — 2026-11-27
 
 - **Heroes schema 3: the star bonuses of the six captains** (2026-12-22, same build `dc490b2d0d20`) — `version.json`

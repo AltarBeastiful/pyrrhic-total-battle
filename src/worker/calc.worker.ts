@@ -9,6 +9,7 @@
  * than a `kind` on this one — it is the only job measured in tens of seconds, and on this thread it would
  * sit in front of the next Generate (`raiseSearch.ts`).
  */
+import { planCitadel } from '@/engine/citadelPlan';
 import { planPrimeArena } from '@/engine/primeArenaPlanner';
 import {
   runCaptainScreen,
@@ -119,6 +120,10 @@ function run(message: Exclude<CalcRequestMessage, { kind: 'cancel' }>): void {
     }
     if (message.kind === 'arena') {
       post({ kind: 'arena', id, result: planPrimeArena(message.request) });
+      return;
+    }
+    if (message.kind === 'citadel') {
+      post({ kind: 'citadel', id, result: planCitadel(message.request) });
       return;
     }
     if (message.kind === 'captains') {

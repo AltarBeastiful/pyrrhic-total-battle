@@ -70,6 +70,17 @@ const ArenaBars = lazy(() =>
   import('../sections/primeArena/PrimeArenaFrame').then((module) => ({ default: module.ArenaBars })),
 );
 
+// The citadel planner (B-99) fills the same frame, as one more chunk.
+const CitadelSetup = lazy(() =>
+  import('../sections/citadel/CitadelFrame').then((module) => ({ default: module.CitadelSetup })),
+);
+const CitadelAnswer = lazy(() =>
+  import('../sections/citadel/CitadelFrame').then((module) => ({ default: module.CitadelAnswer })),
+);
+const CitadelBars = lazy(() =>
+  import('../sections/citadel/CitadelFrame').then((module) => ({ default: module.CitadelBars })),
+);
+
 // Most sessions are not opened on a share link, and the ones that are can wait a frame for the
 // prompt: the decoder and the dialog are a chunk of their own (ui-foundation plan §6).
 const LoadSharedDialog = lazy(() =>
@@ -199,6 +210,27 @@ export function Shell() {
               <ArenaSetup />
             </LazySurface>
           )
+        ) : page === 'citadel' ? (
+          wide ? (
+            <Grid gap="xl">
+              <Grid.Col span="auto" miw={0}>
+                <LazySurface isOpen reserve="panel">
+                  <CitadelSetup />
+                </LazySurface>
+              </Grid.Col>
+              <Grid.Col span="content">
+                <MarchPane>
+                  <LazySurface isOpen reserve="panel">
+                    <CitadelAnswer />
+                  </LazySurface>
+                </MarchPane>
+              </Grid.Col>
+            </Grid>
+          ) : (
+            <LazySurface isOpen reserve="panel">
+              <CitadelSetup />
+            </LazySurface>
+          )
         ) : wide ? (
           <Grid gap="xl">
             <Grid.Col span="auto" miw={0}>
@@ -229,6 +261,10 @@ export function Shell() {
         // The arena's bar and its sheet, in the calculator's places and at its widths.
         <LazySurface isOpen>
           <ArenaBars wide={wide} barWide={barWide} />
+        </LazySurface>
+      ) : page === 'citadel' ? (
+        <LazySurface isOpen>
+          <CitadelBars wide={wide} barWide={barWide} />
         </LazySurface>
       ) : page !== 'calculator' ? null : barWide ? (
         <CommandDock>

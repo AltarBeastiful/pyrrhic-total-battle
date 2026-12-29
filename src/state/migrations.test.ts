@@ -1424,4 +1424,20 @@ describe('migrateProfile', () => {
       expect(migrateProfile(JSON.parse(JSON.stringify(once)) as Record<string, unknown>, 29)).toEqual(once);
     });
   });
+
+  describe('v30 → v31: the citadel last picked (B-99)', () => {
+    const v30Doc = (): Record<string, unknown> => {
+      const doc = JSON.parse(JSON.stringify(newRoot('device'))) as Record<string, unknown>;
+      delete (doc.profiles as Record<string, unknown>[])[0]!.citadel;
+      return { ...doc, schemaVersion: 30 };
+    };
+
+    it('starts every profile on the first citadel, once', () => {
+      const migrated = migrate(v30Doc());
+      expect(migrated.profiles[0]!.citadel).toEqual({ citadelId: 'elven-10' });
+      const profile = (v30Doc().profiles as Record<string, unknown>[])[0]!;
+      const once = migrateProfile(profile, 30);
+      expect(migrateProfile(JSON.parse(JSON.stringify(once)) as Record<string, unknown>, 30)).toEqual(once);
+    });
+  });
 });

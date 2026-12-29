@@ -1,0 +1,117 @@
+/**
+ * TotalStack's three citadel battle logs (`docs/research/totalstack-data/citadel-battle-logs.md`): enemy first, no
+ * bonuses. One row a hit, in log order (the first is the siege): who struck, at what, for how much, and the units it
+ * killed where the log prints them.
+ */
+export interface ReferenceFight {
+  citadel: string;
+  army: Record<string, number>;
+  hits: [actor: 'army' | 'enemy', attacker: string, target: string, damage: number, kills?: number][];
+}
+
+export const REFERENCE_FIGHTS: ReferenceFight[] = [
+  {
+    citadel: 'elven-20',
+    army: {
+      'catapult-3': 2748,
+      'fearsome-manticore': 214,
+      'spearman-5': 7310,
+      'archer-5': 5200,
+      'flaming-centaur': 33,
+      'desert-vanquisher': 27,
+      ettin: 1,
+    },
+    hits: [
+      ['army', 'catapult-3', 'citadel-walls', 109500000, 3650],
+      ['enemy', 'life-dragon', 'fearsome-manticore', 9840000, 71],
+      ['army', 'fearsome-manticore', 'life-dragon', 23220340, 32],
+      ['enemy', 'ent', 'archer-5', 8112000, 5200],
+      ['army', 'spearman-5', 'bear', 15180000, 230],
+      ['enemy', 'centaur', 'catapult-3', 7800000, 1604],
+      ['army', 'flaming-centaur', 'druid', 7477800, 2769],
+      ['enemy', 'druid', 'spearman-5', 934875, 599],
+      ['army', 'desert-vanquisher', 'ent', 4808160, 21],
+      ['army', 'catapult-3', 'centaur', 926640, 118],
+      ['army', 'ettin', 'centaur', 208320, 27],
+      ['enemy', 'ent', 'fearsome-manticore', 6497000, 47],
+      ['army', 'fearsome-manticore', 'life-dragon', 6299660, 9],
+      ['enemy', 'centaur', 'spearman-5', 6123000, 3925],
+      ['army', 'flaming-centaur', 'druid', 2242200, 831],
+      ['army', 'spearman-5', 'centaur', 4302698, 552],
+      ['army', 'desert-vanquisher', 'ent', 4808160, 22],
+      ['army', 'catapult-3', 'centaur', 926640, 118],
+      ['army', 'ettin', 'centaur', 208320, 27],
+      ['enemy', 'ent', 'fearsome-manticore', 4891000, 35],
+      ['army', 'fearsome-manticore', 'ent', 2806000, 13],
+      ['enemy', 'centaur', 'catapult-3', 5172960, 1065],
+      ['army', 'flaming-centaur', 'centaur', 1452000, 186],
+      ['army', 'spearman-5', 'centaur', 4302698, 552],
+      ['army', 'desert-vanquisher', 'ent', 4808160, 22],
+      ['army', 'catapult-3', 'centaur', 63990, 8],
+      ['army', 'ettin', 'centaur', 208320, 27],
+      ['enemy', 'ent', 'desert-vanquisher', 3387200, 26],
+      ['army', 'fearsome-manticore', 'ent', 2806000, 13],
+      ['enemy', 'centaur', 'spearman-5', 2301000, 1475],
+      ['army', 'flaming-centaur', 'centaur', 1452000, 186],
+      ['army', 'spearman-5', 'centaur', 2024708, 260],
+      ['army', 'catapult-3', 'ent', 63990],
+      ['army', 'ettin', 'centaur', 208320, 26],
+      ['army', 'desert-vanquisher', 'ent', 178080, 1],
+      ['enemy', 'ent', 'fearsome-manticore', 1314000, 10],
+      ['army', 'fearsome-manticore', 'ent', 2346000, 11],
+      ['enemy', 'centaur', 'fearsome-manticore', 1073800, 8],
+      ['army', 'flaming-centaur', 'centaur', 1452000, 186],
+      ['army', 'spearman-5', 'centaur', 1763345, 227],
+      ['army', 'catapult-3', 'ent', 63990],
+      ['army', 'ettin', 'ent', 48000],
+      ['army', 'desert-vanquisher', 'ent', 178080, 1],
+      ['enemy', 'ent', 'fearsome-manticore', 438000, 3],
+      ['army', 'fearsome-manticore', 'ent', 1175380, 6],
+    ],
+  },
+  {
+    citadel: 'elven-25',
+    army: {
+      'catapult-3': 24100,
+      'archer-5': 217000,
+      'battle-griffin-5': 5200,
+      'spearman-5': 95000,
+      'fearsome-manticore': 1112,
+      'gorgon-medusa': 4260,
+    },
+    hits: [
+      ['army', 'catapult-3', 'citadel-walls', 957000000, 31900],
+      ['enemy', 'life-dragon', 'archer-5', 115200000, 73846],
+      ['army', 'archer-5', 'life-dragon', 326791951, 453],
+      ['enemy', 'ent', 'archer-5', 99572000, 63828],
+      ['army', 'battle-griffin-5', 'centaur', 78000000, 10000],
+      ['enemy', 'bear', 'spearman-5', 52800000, 33846],
+      ['army', 'fearsome-manticore', 'pegasus-rider', 105780000, 4300],
+      ['army', 'gorgon-medusa', 'ent', 192720000, 880],
+      ['army', 'spearman-5', 'bear', 158400000, 2400],
+      ['army', 'catapult-3', 'life-dragon', 18808049, 27],
+    ],
+  },
+  {
+    citadel: 'cursed-20',
+    army: {
+      'catapult-3': 7000,
+      'spearman-5': 21000,
+      'spearman-4': 19800,
+      'emerald-dragon': 1261,
+      'spearman-3': 20000,
+    },
+    hits: [
+      ['army', 'catapult-3', 'citadel-walls', 276000000, 9200],
+      ['enemy', 'cursed-dragon', 'spearman-5', 3200000, 2051],
+      ['army', 'spearman-5', 'cursed-dragon', 9600000, 10],
+      ['enemy', 'giant-zombie', 'spearman-5', 2640000, 1692],
+      ['army', 'spearman-4', 'death-riders', 6240000, 650],
+      ['enemy', 'bull-rider', 'spearman-5', 1566000, 1004],
+      ['army', 'emerald-dragon', 'giant-zombie', 7920000, 80],
+      ['enemy', 'werewolf', 'spearman-5', 1044000, 669],
+      ['army', 'catapult-3', 'bull-rider', 4698000, 54],
+      ['army', 'spearman-3', 'werewolf', 3132000, 2900],
+    ],
+  },
+];

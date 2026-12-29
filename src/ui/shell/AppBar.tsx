@@ -10,7 +10,7 @@
  * eighty pixels above it is what `v4-desktop.jpg` shows and design rule 5 forbids.
  */
 import { Box, Button, Title } from '@mantine/core';
-import { LogIn, Shield, Sparkles, Swords } from 'lucide-react';
+import { Castle, LogIn, Shield, Sparkles, Swords } from 'lucide-react';
 
 import { useAccountStore } from '@/account/state';
 
@@ -110,6 +110,34 @@ function ArenaButton() {
   );
 }
 
+/** Opens the citadel planner (B-99), or comes back to the March calculator from it. */
+function CitadelButton() {
+  const page = useUiStore((state) => state.page);
+  const setPage = useUiStore((state) => state.setPage);
+  const onCitadel = page === 'citadel';
+  const label = onCitadel ? 'March calculator' : 'Citadel';
+  return (
+    <Button
+      variant="default"
+      radius="xl"
+      size="compact-md"
+      h={36}
+      aria-label={label}
+      classNames={{
+        root: shellClasses.pageButton,
+        section: shellClasses.pageSection,
+        label: shellClasses.pageLabel,
+      }}
+      leftSection={onCitadel ? <Swords size={16} aria-hidden /> : <Castle size={16} aria-hidden />}
+      onClick={() => {
+        setPage(onCitadel ? 'calculator' : 'citadel');
+      }}
+    >
+      {label}
+    </Button>
+  );
+}
+
 export function AppBar() {
   return (
     <BarSurface
@@ -125,6 +153,7 @@ export function AppBar() {
         <>
           <PageButton />
           <ArenaButton />
+          <CitadelButton />
           <SignInButton />
           <SyncButton />
           <DiagnosticsDialog />

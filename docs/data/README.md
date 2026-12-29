@@ -36,6 +36,7 @@ Fame counts both.
 | `monsters.json`   | Dominance monsters                                         | Unit sheet in the Lair                                       |
 | `mercenaries.json`| Authority mercenaries                                      | Unit sheet in the Mercenary Camp                             |
 | `captains.json`   | Captain health / strength / special progressions           | Captain screen, level and star rows                          |
+| `citadels.json`   | The seven citadels (B-99): enemy squads and counts, unit sheets, the siege rule | Hand-kept from TotalStack's public pages; `pnpm data:fetch` leaves it alone |
 | `equipment.json`  | The game's equipment pieces by game id (generated, B-76)   | Equipment item popup (rebuilt by `pnpm data:fetch`)          |
 | `equipmentAliases.json` | Pyrrhic's equipment sets by quality, and the game piece each stands for | Equipment item popup, quality by quality |
 | `customizations.json` | Frames, skins and clan appearances (generated, B-76)  | Profile and clan appearance screens (rebuilt by `pnpm data:fetch`) |

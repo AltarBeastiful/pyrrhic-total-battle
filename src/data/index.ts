@@ -10,6 +10,7 @@ import battleSelectionJson from './tables/battleSelection.json';
 import capacitiesJson from './tables/capacities.json';
 import dragonsJson from './tables/dragons.json';
 import captainsJson from './tables/captains.json';
+import citadelsJson from './tables/citadels.json';
 import customizationsJson from './tables/customizations.json';
 import equipmentJson from './tables/equipment.json';
 import equipmentAliasesJson from './tables/equipmentAliases.json';
@@ -36,6 +37,7 @@ import type {
   BonusKey,
   CapacityTable,
   CaptainRecord,
+  CitadelTable,
   Category,
   DataVersion,
   CustomizationRecord,
@@ -178,6 +180,8 @@ export function equipmentIdAt(equipmentId: string, quality: Quality): string {
   return id === undefined ? equipmentId : String(id);
 }
 export const artifacts = table<ArtifactRecord[]>(artifactsJson);
+/** The citadels and what stands in them (B-99). Hand-kept from a capture: `data:fetch` never writes it. */
+export const citadels = table<CitadelTable>(citadelsJson);
 export const dragons = table<DragonRecord[]>(dragonsJson);
 export const capacities = table<CapacityTable>(capacitiesJson);
 export const titles = table<TitleRecord[]>(titlesJson);

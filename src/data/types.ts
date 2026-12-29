@@ -195,7 +195,10 @@ export type EquipmentSlot = (typeof EQUIPMENT_SLOTS)[number];
  * One piece of equipment as the game lists it (B-76, built by `pnpm data:fetch`): its game id, the quality it is, the
  * set it belongs to (grouping only: a set adds no bonus) and the figures the app totals, in percent.
  */
-export interface EquipmentPiece extends Pick<BonusContribution, 'health' | 'strength' | 'special' | 'matchup'> {
+export interface EquipmentPiece extends Pick<
+  BonusContribution,
+  'health' | 'strength' | 'special' | 'matchup'
+> {
   id: number;
   name: string;
   slot: EquipmentSlot;
@@ -487,4 +490,49 @@ export interface ItemsKnown {
   equipment: { gives?: string[]; units?: number[]; pieces: { id: number; name: string }[] }[];
   /** Captains (the hero included) whose every level is empty. */
   captains: number[];
+}
+
+// ---- Citadels (B-99) -----------------------------------------------------------------------------
+/** What an enemy squad of a citadel is: its attack types, a race when it has one, or the walls themselves. */
+export const CITADEL_TYPES = [
+  ...CATEGORIES,
+  'beasts',
+  'elementals',
+  'dragons',
+  'giants',
+  'fortifications',
+] as const;
+export type CitadelType = (typeof CITADEL_TYPES)[number];
+
+export interface CitadelUnit {
+  id: string;
+  name: string;
+  tier?: number;
+  types: CitadelType[];
+  strength: number;
+  health: number;
+  strengthAgainst: StrengthAgainstMap;
+}
+
+export interface CitadelSquad {
+  unit: string;
+  count: number;
+}
+
+export interface Citadel {
+  id: string;
+  family: 'elven' | 'cursed';
+  level: number;
+  walls: CitadelSquad;
+  squads: CitadelSquad[];
+}
+
+export interface CitadelTable {
+  /**
+   * Engineers against walls: `strength × (1 + bonuses + fortifications / 100) × multiplier`. The percentage is
+   * per engineer unit id; a unit not listed does not break walls.
+   */
+  siege: { multiplier: number; fortifications: Record<string, number> };
+  units: CitadelUnit[];
+  citadels: Citadel[];
 }

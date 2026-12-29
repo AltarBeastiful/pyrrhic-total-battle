@@ -12,6 +12,7 @@ import { useUiStore, type Page } from './uiStore';
 const PAGE_HASHES: Readonly<Record<Exclude<Page, 'calculator'>, string>> = {
   talents: 'talents',
   primeArena: 'prime-arena',
+  citadel: 'citadel',
 };
 
 /** The page a fragment names; anything else (empty, a share code, the kit, nonsense) is the calculator. */

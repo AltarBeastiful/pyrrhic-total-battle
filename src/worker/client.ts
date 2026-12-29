@@ -6,6 +6,7 @@
  * jobs on the main thread. Callers get one interface and never branch on it.
  */
 import type { PrimeArenaPlan, PrimeArenaPlanInput } from '@/engine/primeArenaPlanner';
+import type { CitadelPlan, CitadelRequest } from '@/engine/citadelPlan';
 import type { CampaignInput, CampaignPlan, ResizedMarch } from '@/engine/plan';
 import type { SearchProgress, SearchRequest, StackRequest, SearchResult } from '@/engine/types';
 import type { ExactRaiseAnswer, ExactRaiseInput } from '@/ui/sections/march/exact';
@@ -13,6 +14,7 @@ import type { PositionTrades } from '@/ui/sections/march/positions';
 
 import { KernelUnavailableError } from '@/kernel/boot';
 
+import { planCitadel } from '@/engine/citadelPlan';
 import { planPrimeArena } from '@/engine/primeArenaPlanner';
 import {
   runCaptainScreen,
@@ -73,6 +75,8 @@ export interface CalcClient {
   captains(request: CaptainScreenInput, signal?: AbortSignal): Promise<CaptainScreenAnswer>;
   /** B-37: the Prime Arena planner, a search of up to a minute; the arena page keeps a client of its own for it. */
   arena(request: PrimeArenaPlanInput, signal?: AbortSignal): Promise<PrimeArenaPlan>;
+  /** B-99: the citadel planner, a search of a few seconds; the citadel page keeps a client of its own for it. */
+  citadel(request: CitadelRequest, signal?: AbortSignal): Promise<CitadelPlan>;
   /** Terminate the worker and reject every job still in flight. */
   dispose(): void;
 }
@@ -131,6 +135,7 @@ function createWorkerClient(worker: Worker): CalcClient {
       case 'probe':
       case 'captains':
       case 'arena':
+      case 'citadel':
         entry.resolve(message.result as never);
         return;
       case 'cancelled':
@@ -200,6 +205,8 @@ function createWorkerClient(worker: Worker): CalcClient {
       send<CaptainScreenAnswer>({ kind: 'captains', id: nextJobId('captains'), request }, signal),
     arena: (request, signal) =>
       send<PrimeArenaPlan>({ kind: 'arena', id: nextJobId('arena'), request }, signal),
+    citadel: (request, signal) =>
+      send<CitadelPlan>({ kind: 'citadel', id: nextJobId('citadel'), request }, signal),
     dispose() {
       disposed = true;
       for (const [id, entry] of pending) {
@@ -258,6 +265,7 @@ export function createInlineClient(): CalcClient {
         signal,
       ),
     arena: (request, signal) => run(() => planPrimeArena(request), signal),
+    citadel: (request, signal) => run(() => planCitadel(request), signal),
     dispose() {
       disposed = true;
     },
