@@ -191,6 +191,23 @@ Generate, median, with it / hidden: laptop 0.53 / 0.51 s, one core 2.5 / 1.35 s,
 **Known limits.** The advisor's campaigns have no such stop: with it selected, the advice is read on the sweet spot. Tight took minutes on
 armies with many monsters; fixed the same day (B-109).
 
+## A bigger budget (experiment 402)
+
+37 armies (ours, two of the owner's exports, TotalStack's 15), four marches, campaign totals against today's budget:
+
+| budget | TotalStack's armies: damage · rating | ours: damage · rating | stops better / same / worse rated | s an army, one thread |
+|---|---|---|---|---|
+| normal stops ×4 | +2.00 · +2.51 | +0.35 · +0.58 | 80 / 24 / 15 | 0.35 → 0.89 |
+| normal stops ×16 | +3.49 · +4.10 | +0.56 · +0.78 | 84 / 25 / 10 | 3.0 |
+| normal stops ×64 | +4.39 · +4.84 | +0.58 · +0.82 | 86 / 24 / 9 | 11.5 |
+| Max damage ×4 | +0.66 · +0.69 | +0.30 · −0.35 | 25 / 8 / 4 | 1.6 → 6.5 |
+| Max damage ×16 | +1.04 · +1.23 | +0.43 · −0.46 | 26 / 6 / 5 | 26 |
+
+- Better on average, not on every stop: a longer walk is another walk. Keeping the better of both searches would end that.
+- Normal stops get no dearer on average (silver −0.1 to −0.2 %, mercs lost −0.8 to −1.4 %). Max damage may buy damage with mercs.
+- The plan's own search ×4 changes 7 of 118 stops, and two disappear: not worth it.
+- Accounts ahead of Swan Song do not move with Max damage (13 of 15 at ×1, ×4 and ×16); the hardest normal stop goes from 2 to 3.
+
 ## Fewer stacks than Swan Song on every account (not reached)
 
 Capped at one stack under theirs: 6 of 15 won, the others −0.06 … −0.40 %.
