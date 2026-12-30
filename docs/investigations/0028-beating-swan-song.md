@@ -213,6 +213,14 @@ kept. Generate on the owner's 10-07 account, median, laptop on battery (all time
 3.5 to 5.1 (two runs) → 7.5 s, a quarter of a core 24 to 26 → 34.5 s. A third more waiting or worse, for +0.35 % damage on our armies. It
 also needs one test loosened: on T9 Mercenaries the burn saver, raised by Tight, already hits harder than the sweet spot.
 
+## Max damage one step further (experiment 403)
+
+A second search of today's size, the harder march kept (`tools/theorycraft/out/403-max-damage-further.md`, 36 armies,
+four marches). Starting from the march already found beats starting over from the stop: +0.22 % damage on average (26
+armies harder, at most +2.6 %) against +0.10 % (17 harder). It buys that damage with +1.9 % mercs lost and +1.7 % gold.
+A third and fourth step reach +0.29 and +0.33 %. Accounts ahead of Swan Song stay at 13 of 15. A step is 1.1 s of one
+thread, the same as today's Max damage.
+
 ## Fewer stacks than Swan Song on every account (not reached)
 
 Capped at one stack under theirs: 6 of 15 won, the others −0.06 … −0.40 %.
