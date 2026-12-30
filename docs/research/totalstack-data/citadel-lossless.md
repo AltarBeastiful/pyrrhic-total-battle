@@ -2,8 +2,8 @@
 
 ## How a lossless army works
 
-A unit dies only when the damage its stack takes reaches one unit's health. So one unit whose health is above the
-largest enemy hit absorbs that hit for free.
+A unit dies only when the damage its stack has taken reaches one unit's health. Wounds add up over the fight, so
+one unit whose health is above everything it has to take absorbs those hits for free.
 
 - Elven 10's largest hit is Bear: 9 × 22,000 = 198,000 (before matchup bonuses).
 - "No health bonus needed" rows use a unit already above it: tier VI mercenaries Archdemon (540,000), Abomination
