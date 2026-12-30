@@ -51,9 +51,9 @@ import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store'
 import { Disclosure } from '@/ui/kit';
 import { useResultStore } from '@/ui/resultStore';
 
-import { MaxDamageLine } from './MaxDamageLine';
 import { PlanBar } from './PlanBar';
 import { PlanTrade } from './PlanTrade';
+import { useComingStop } from './comingStop';
 import { amount, compact, compactRatio, duration, ratio } from './format';
 import { putBackWords, spendsStock } from './picks';
 
@@ -223,6 +223,7 @@ export function PlanFold() {
   );
   const [whyOpen, setWhyOpen] = useState(false);
   const whyId = useId();
+  const coming = useComingStop(plan);
   if (plan === null) return null;
 
   const shown = pickOf(plan, position);
@@ -374,8 +375,9 @@ export function PlanFold() {
             fewest at one end and most at the other (owner, 2026-09-17) — so a position on it is the choice.
             The two words under the bar name that resource (`BAR_ENDS`, `./picks`), never silver on a list
             silver does not order. */}
-      {rows.length > 1 && (
+      {rows.length + (coming === null ? 0 : 1) > 1 && (
         <PlanBar
+          coming={coming}
           rows={rows}
           position={position}
           hovered={hovered}
@@ -385,9 +387,7 @@ export function PlanFold() {
         />
       )}
 
-      <PlanTrade rows={rows} position={position} hovered={hovered} onSelect={read} />
-
-      <MaxDamageLine plan={plan} />
+      <PlanTrade rows={rows} position={position} hovered={hovered} onSelect={read} coming={coming} />
 
       {/* What the sequence adds up to if it is fought to the end — one line, not a headline: nobody commits
             to a hundred marches at once, and the figures above are the ones they march. It is the one line of

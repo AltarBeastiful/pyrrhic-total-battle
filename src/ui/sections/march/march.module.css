@@ -344,3 +344,28 @@
   color: var(--mantine-color-anchor);
   font-weight: 800;
 }
+
+/* The stop that is still to come ("Max damage", `comingStop.ts`): its dot, the last on the bar, and its row, both
+   stepped back to the muted ink, breathing faintly while it computes. */
+.comingBar :global(.mantine-Slider-markWrapper:last-child .mantine-Slider-mark) {
+  border-style: dashed;
+  border-color: var(--mantine-color-dimmed);
+  background: var(--mantine-color-body);
+}
+
+.comingRow {
+  color: var(--mantine-color-dimmed);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comingBar[data-searching] :global(.mantine-Slider-markWrapper:last-child .mantine-Slider-mark),
+  .comingRow[data-searching] {
+    animation: coming 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes coming {
+  50% {
+    opacity: 0.45;
+  }
+}

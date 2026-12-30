@@ -29,6 +29,7 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 
 import type { PlanRow } from '@/engine/plan';
 
+import type { ComingStop } from './comingStop';
 import { compact } from './format';
 import { barEnds, bestForWords, planWords, sequenceWords, spendsStock } from './picks';
 import classes from './march.module.css';
@@ -71,6 +72,8 @@ export interface PlanBarProps {
   onSelect: (index: number) => void;
   /** Where the sweet spot sits among `rows`, or `null` when the engine weighed no two resources. */
   sweet: number | null;
+  /** A stop still to come: drawn last, greyed, and never stood on. */
+  coming?: ComingStop | null;
 }
 
 /** The nearest stop to a distance along the track, and never off either end of it. */
@@ -95,7 +98,10 @@ function tipTransform(x: number, band: number): string {
   return `translateX(clamp(0px, calc(${x.toFixed(1)}px - 50%), calc(${band.toFixed(1)}px - 100%)))`;
 }
 
-export function PlanBar({ rows, position, hovered, onHover, onSelect, sweet }: PlanBarProps) {
+export function PlanBar({ rows, position, hovered, onHover, onSelect, sweet, coming = null }: PlanBarProps) {
+  /** The places on the track: the plans, and the one still to come. The thumb keeps to the plans. */
+  const slots = rows.length + (coming === null ? 0 : 1);
+  const lastPlan = rows.length - 1;
   // What the stops are really ordered by (S-112): the hired stock where there is one, silver where there is
   // not. It names the two ends and decides whether the tip carries a gold line at all.
   const spendsHired = spendsStock(rows);
@@ -113,7 +119,8 @@ export function PlanBar({ rows, position, hovered, onHover, onSelect, sweet }: P
   // A fresh search can carry fewer plans than the bar the pointer last left (five at most, and two stops
   // that are one plan collapse to one), so the remembered stop is clamped: a tip pointing off the end of the
   // track is worse than a stale one.
-  const row = rows[Math.min(tipAt, Math.max(0, rows.length - 1))];
+  const onComing = coming !== null && tipAt >= rows.length;
+  const row = onComing ? undefined : rows[Math.min(tipAt, Math.max(0, lastPlan))];
   /** Which of the two efficiencies the tip's stop is the bar's best at, or `null` (`./picks`). */
   const efficiency = row === undefined ? null : bestForWords(row);
   /**
@@ -179,7 +186,7 @@ export function PlanBar({ rows, position, hovered, onHover, onSelect, sweet }: P
     if (live === null) return null;
     // `clientX` is in client coordinates and `origin` is in the band's own; mixing the two is a bug that
     // only shows on a bar that is not at the page's left edge, which is every bar this app draws.
-    return { index: stopAt((clientX - live.left) / live.span, rows.length), live };
+    return { index: stopAt((clientX - live.left) / live.span, slots), live };
   };
 
   /**
@@ -199,7 +206,7 @@ export function PlanBar({ rows, position, hovered, onHover, onSelect, sweet }: P
     const under = stopUnder(event.clientX);
     if (under === null) return;
     slider.current?.querySelector<HTMLElement>('.mantine-Slider-thumb')?.focus();
-    onSelect(under.index);
+    if (under.index <= lastPlan) onSelect(under.index);
     raise(under.index, under.live);
   };
 
@@ -213,7 +220,8 @@ export function PlanBar({ rows, position, hovered, onHover, onSelect, sweet }: P
   return (
     <Box
       ref={band}
-      className={classes.barBand}
+      className={coming === null ? classes.barBand : `${classes.barBand ?? ''} ${classes.comingBar ?? ''}`}
+      data-searching={coming?.searching === true ? 'true' : undefined}
       onPointerDown={press}
       onPointerMove={move}
       onPointerLeave={() => {
@@ -224,10 +232,11 @@ export function PlanBar({ rows, position, hovered, onHover, onSelect, sweet }: P
       <Slider
         ref={slider}
         min={0}
-        max={rows.length - 1}
+        max={slots - 1}
         step={1}
         value={position}
-        onChange={(value) => {
+        onChange={(chosen) => {
+          const value = Math.min(chosen, lastPlan);
           onSelect(value);
           // The arrow keys and a press on the track both land here, and both are a pointer of their own:
           // a keyboard user has no hover, so the tip follows the value instead (design rule 24).
@@ -260,7 +269,7 @@ export function PlanBar({ rows, position, hovered, onHover, onSelect, sweet }: P
           // pointer is asking for.
           if (hovered === null) setUp(false);
         }}
-        marks={rows.map((_row, index) =>
+        marks={Array.from({ length: slots }, (_unused, index) =>
           index === sweet
             ? {
                 value: index,
@@ -280,7 +289,7 @@ export function PlanBar({ rows, position, hovered, onHover, onSelect, sweet }: P
                       transform:
                         sweet === 0
                           ? 'translateX(50%)'
-                          : sweet === rows.length - 1
+                          : sweet === slots - 1
                             ? 'translateX(-50%)'
                             : undefined,
                     }}
@@ -296,55 +305,65 @@ export function PlanBar({ rows, position, hovered, onHover, onSelect, sweet }: P
       {/* The tip: the plan under the pointer, above the bar it points at. `aria-hidden`, because it is the
           same answer twice — the trade below prints it as a table, and `aria-valuetext` above carries the
           value for a screen reader (design rule 24). Decoration, so it never takes a click either. */}
-      {frame !== null && row !== undefined && (
+      {frame !== null && (row !== undefined || onComing) && (
         <Box
           className={classes.tip}
           data-shown={up ? 'true' : undefined}
           style={{
-            transform: tipTransform(
-              frame.origin + frame.span * (tipAt / Math.max(1, rows.length - 1)),
-              frame.band,
-            ),
+            transform: tipTransform(frame.origin + frame.span * (tipAt / Math.max(1, slots - 1)), frame.band),
           }}
           aria-hidden="true"
         >
-          <Text size="sm" fw={600}>
-            {planWords(row)}
-          </Text>
-          {/* **The efficiency this stop is the bar's best at**, where the trade puts it: under the name
+          {row === undefined ? (
+            <>
+              <Text size="sm" fw={600}>
+                {coming?.name}
+              </Text>
+              <Text size="xs" opacity={0.75}>
+                {coming?.words}
+              </Text>
+            </>
+          ) : (
+            <>
+              <Text size="sm" fw={600}>
+                {planWords(row)}
+              </Text>
+              {/* **The efficiency this stop is the bar's best at**, where the trade puts it: under the name
               (`PlanTrade.tsx`, `PlanRow.bestFor`). The bar and the table are one thing (0020 §D-2), so a
               stop that says "best a silver" on the row below says it here too, in the same words — the
               owner's 2026-09-17 reason for the note existing at all is that the two efficiencies are what
               the bar balances, and a player reading the bar is exactly who is asking. */}
-          {efficiency !== null && (
-            <Text size="xs" opacity={0.75}>
-              {efficiency}
-            </Text>
-          )}
-          {/* Two lines and no third. It closed with "the sweet spot" over a tip already naming the plan
+              {efficiency !== null && (
+                <Text size="xs" opacity={0.75}>
+                  {efficiency}
+                </Text>
+              )}
+              {/* Two lines and no third. It closed with "the sweet spot" over a tip already naming the plan
               **Sweet spot**, above a bar whose mark says "Sweet spot" in the same brass — the same words
               three times in one glance (design rule 5, the owner's own cut of 2026-09-16). */}
-          <Text size="xs" opacity={0.75}>
-            {/* **The plan's damage is its worst opening**, and it says so (S-94, 2026-09-19): the figure
+              <Text size="xs" opacity={0.75}>
+                {/* **The plan's damage is its worst opening**, and it says so (S-94, 2026-09-19): the figure
               is the enemy-first journal's, the same number and the same words the recap prints under
               "Worst opening" when this stop is on screen (design rules 5 and 26 — one name a thing,
               through the whole flow). */}
-            {`${compact(row.repeat.damage)} damage a march`}
-          </Text>
-          {/* The gold a march costs was read here from S-112 until 2026-09-21, because the trade had no
+                {`${compact(row.repeat.damage)} damage a march`}
+              </Text>
+              {/* The gold a march costs was read here from S-112 until 2026-09-21, because the trade had no
               column for it. It has one now (`PlanTrade.tsx`, "Gold"), with the dragon coins under it and the
               cheapest stop marked, so the tip does not say it a second time (design rule 5). The tip keeps
               what no cell carries: which answer this stop is, what it deals, and how it is fought. */}
-          {/* **A stop the figures above do not describe four times over says so** (S-74, widened in S-89).
+              {/* **A stop the figures above do not describe four times over says so** (S-74, widened in S-89).
               Most stops are the march above repeated, so "6.9M worst opening a march" names the campaign;
               `all-in` shelters every mercenary it can on the first march and then marches on what the stock
               has left, and a repeated stop the horizon outruns marches on troops alone once its stock is
               spent — for both, the three figures above are one march's and multiplying them out would be
               false. One line, in the words the fold's own summary uses (`sequenceWords`, `./picks`). */}
-          {sequence !== null && (
-            <Text size="xs" opacity={0.75}>
-              {sequence}
-            </Text>
+              {sequence !== null && (
+                <Text size="xs" opacity={0.75}>
+                  {sequence}
+                </Text>
+              )}
+            </>
           )}
         </Box>
       )}

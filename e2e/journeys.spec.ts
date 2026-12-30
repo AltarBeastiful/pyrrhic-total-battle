@@ -462,7 +462,9 @@ async function journey6(page: Page, phone: boolean): Promise<void> {
   // The head row, then one row per stop — never a table with nothing in it, and every row named. One kind
   // of name: a row is **which answer it is** and nothing else (`src/ui/sections/march/picks.ts`), five
   // stops at most along the merc stock the bar runs on.
-  const rows = await trade.getByRole('row').count();
+  // The greyed last row is not a plan: it holds the place of "Max damage", computed after the march.
+  const plans = trade.getByRole('row').and(trade.locator('tr:not([data-coming])'));
+  const rows = await plans.count();
   expect(rows).toBeGreaterThan(1);
   await expect(
     // Anchored at the start of the accessible name: every row's name *ends* with "… N mercs lost a march",
@@ -476,7 +478,7 @@ async function journey6(page: Page, phone: boolean): Promise<void> {
   // **The whole row is the control** (design rule 8), not a button in its first cell: each row is the one
   // focusable thing on its line and says which plan is on screen with `aria-selected`.
   await expect(trade.getByRole('row', { selected: true })).toHaveCount(1);
-  await expect(trade.getByRole('button')).toHaveCount(0);
+  await expect(trade.locator('tr:not([data-coming])').getByRole('button')).toHaveCount(0);
   // "the sweet spot" is no longer printed under a row already named "Sweet spot" (design rule 5): the
   // name is the word, and the bar above it carries the marker.
   await expect(trade.getByRole('row', { name: /the sweet spot/ })).toHaveCount(0);

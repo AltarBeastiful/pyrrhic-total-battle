@@ -223,9 +223,10 @@ thread, the same as today's Max damage.
 
 ## Max damage after the march (shipped 2026-12-30)
 
-Generate no longer waits for it, and the menu's Show | Hide is gone. Once the march is drawn, a line under the trade
-says it is being computed, with a Cancel that ends the workers; then the stop is added at the end of the bar, or the
-line says it adds under 1 %. The stop on screen does not move.
+Generate no longer waits for it, and the menu's Show | Hide is gone. Once the march is drawn, the stop's place is
+already there, greyed and pulsing faintly: a dashed dot at the end of the bar and a last row in the trade, both with a
+tooltip. The row says "computing", with a Cancel that ends the workers; then it fills in. It says "under 1 % more" or,
+cancelled, "not computed" with a Compute. The stop on screen does not move.
 
 - It starts from the bar's hardest stop as re-arranged, which is as good as starting from the plan's (11.38 against
   11.39 % over the hardest stop, experiment 405).

@@ -50,13 +50,14 @@
  *
  * The row on screen is raised with `--pyr-raised` exactly as the objectives strip's row is.
  */
-import { Group, Progress, Table, Text } from '@mantine/core';
+import { Button, Group, Loader, Progress, Table, Text, Tooltip } from '@mantine/core';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 
 import type { PlanRow } from '@/engine/plan';
 
 import { Glyph } from '@/ui/domain';
 
+import type { ComingStop } from './comingStop';
 import { amount, compact, compactRatio, duration, per, ratio } from './format';
 import { bestForWords, planWords, spendsStock, tableMarks } from './picks';
 import classes from './march.module.css';
@@ -69,6 +70,8 @@ export interface PlanTradeProps {
   /** The row the bar's pointer is on, lit here so the bar and the table read as one thing. */
   hovered: number | null;
   onSelect: (index: number) => void;
+  /** A stop still to come: a greyed last row that says where it stands. */
+  coming?: ComingStop | null;
 }
 
 /**
@@ -80,7 +83,10 @@ export interface PlanTradeProps {
  */
 const PER_SILVER_DECIMALS = 3;
 
-export function PlanTrade({ rows, position, hovered, onSelect }: PlanTradeProps) {
+/** A thumb and a keyboard open the hint as a pointer does (design rules 18 and 24). */
+const TOOLTIP_EVENTS = { hover: true, focus: true, touch: true };
+
+export function PlanTrade({ rows, position, hovered, onSelect, coming = null }: PlanTradeProps) {
   // Whether this bar trades a merc stock at all; the two stock columns hang off it (S-112, `./picks`).
   const spendsHired = spendsStock(rows);
   /**
@@ -117,6 +123,8 @@ export function PlanTrade({ rows, position, hovered, onSelect }: PlanTradeProps)
    * **never on Per merc**: 0019 §2.3 measured that ratio rising while the march collapses.
    */
   const marks = tableMarks(rows);
+  /** Damage, silver and per silver, plus the gold and the two stock columns where they are drawn. */
+  const figureColumns = 3 + (spendsGold ? 1 : 0) + (spendsHired ? 2 : 0);
   const loudest = Math.max(1, ...rows.map((row) => row.repeat.damage));
   // Two module classes on one cell: the name's own width rules, and the pin that keeps it on the left edge
   // while the figures scroll. Composed here because `className` may only ever carry a module value
@@ -421,6 +429,32 @@ export function PlanTrade({ rows, position, hovered, onSelect }: PlanTradeProps)
               </Table.Tr>
             );
           })}
+          {coming !== null && (
+            <Tooltip label={coming.hint} withinPortal multiline w={260} events={TOOLTIP_EVENTS}>
+              <Table.Tr
+                className={classes.comingRow}
+                data-coming="true"
+                data-searching={coming.searching ? 'true' : undefined}
+              >
+                <Table.Th scope="row" className={nameCell}>
+                  {coming.name}
+                </Table.Th>
+                <Table.Td colSpan={figureColumns}>
+                  <Group gap="xs" wrap="nowrap">
+                    {coming.searching && <Loader size={12} color="gray" aria-hidden />}
+                    <Text span inherit role="status">
+                      {coming.words}
+                    </Text>
+                    {coming.action && (
+                      <Button variant="subtle" size="compact-xs" onClick={coming.action.run}>
+                        {coming.action.label}
+                      </Button>
+                    )}
+                  </Group>
+                </Table.Td>
+              </Table.Tr>
+            </Tooltip>
+          )}
         </Table.Tbody>
         {/* **What the mark means, said once, under the thing it marks** (design rule 5). A mark nobody can
             decode is decoration, and the alternative — a key beside every head — is the width this table
