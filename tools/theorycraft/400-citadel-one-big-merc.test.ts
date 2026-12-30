@@ -88,7 +88,7 @@ test.runIf(process.env.EXP400)('fewest deaths with one Archdemon VI', { timeout:
   };
   let best = { dead: Infinity, army: '' };
   for (let restart = 0; restart < 40; restart += 1) {
-    const c = pool.map((u, i) => (i === big ? 1 : 0));
+    const c: number[] = pool.map((_, i) => (i === big ? 1 : 0));
     let now = score(c);
     for (let move = 0; move < 20_000; move += 1) {
       const next = [...c];
