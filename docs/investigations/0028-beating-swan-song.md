@@ -167,6 +167,19 @@ Generate with the pass, against Swan Song's army for the account, in our engine 
 - The pass cannot close that: it may not raise a cost, and most of these bars hold one stop that leaves housing or
   dragon coins unused. A stop that spends up to the housing for the most damage would be a new stop on the bar.
 
+**Prototype, not in the app: the same search with no cost limit**, from the hardest stop's march, one thread, one seed, our
+engine, worst opening. It is a one-line change to the kernel (`lsOver = 0`), run in a throwaway checkout:
+
+| tries | accounts ahead of Swan Song | time an account |
+|---|---|---|
+| 100,000 | 6 of 15 | 0.03 s |
+| 400,000 | 10 of 15 | 0.12 s |
+| 1,600,000 | **13 of 15** (T9 Mercenaries −1.4 %, One captain −0.9 %) | 0.47 s |
+
+At 1.6 million tries silver is within −6 and +7 % of theirs and coins level or lower. It often fields more stacks. One
+captain won at 400,000 (+3.0 %), so several seeds side by side should help. Whether the bar gets such a "Max damage" stop is
+the owner's decision.
+
 ## Fewer stacks than Swan Song on every account (not reached)
 
 Capped at one stack under theirs: 6 of 15 won, the others −0.06 … −0.40 %.
