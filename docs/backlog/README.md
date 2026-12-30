@@ -64,6 +64,14 @@ Rule of the order: a wrong number beats a missing nicety; then cheap items with 
 | 34 | [[B-46-prime-arena-real-rules-all-round-planner]] | Prime Arena: the game's battle rules, counted bonuses, all-round planner and counter-pick — **done** | L | 2026-11-27 grilling on two battle reports; battle rules can start now | sources and planner: b38-game-artifacts merge |
 | 99 | [[B-99-citadel-calculator]] | Citadel calculator: enemy squads, cheapest winning army, fight log | L | 2026-12-29 grilling, ready for agent | owner battle report for the final check |
 | 100 | [[B-100-citadel-losses]] | Citadel: choose what to spend, up to a lossless army | L | 2026-12-30 grilling, ready for agent | B-99; a lossless battle report for the final check |
+| 101 | [[B-101-citadel-recovery-rule]] | Citadel recovery rule | M | part of B-100 | none |
+| 102 | [[B-102-citadel-choice-selector]] | Citadel choices: Balanced, Silver only, Least loss | L | part of B-100 | B-101 |
+| 103 | [[B-103-citadel-more-mercs-monsters]] | Citadel choices: More mercs and More monsters | M | part of B-100 | B-102 |
+| 104 | [[B-104-citadel-merc-share]] | Citadel merc share | S | part of B-100 | none |
+| 105 | [[B-105-citadel-lossless]] | Citadel Lossless choice | L | part of B-100 | B-102 |
+| 106 | [[B-106-citadel-lossless-gear]] | Citadel gear for Lossless | L | part of B-100 | B-105 |
+| 107 | [[B-107-citadel-missing-health]] | Citadel health missing for Lossless | M | part of B-100 | B-106 |
+| 108 | [[B-108-citadel-losses-final-check]] | Citadel losses: final check | M | part of B-100 | B-103, B-104, B-107 |
 
 T-18, T-19 and T-20 are sub-asks of the equipment revamp and live inside B-12.
 
