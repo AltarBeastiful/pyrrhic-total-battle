@@ -41,7 +41,7 @@ import { computeCaptainWorth } from './captainSearch';
 import { runGenerate } from './generate';
 import { downloadTrace, traceOf } from './profileTrace';
 import { computeOther, otherKey } from './otherSearch';
-import { pickOf, useRunStore } from './runStore';
+import { advicePick, useRunStore } from './runStore';
 
 export interface ProfileReport {
   /** Wall time on the page, CPU time in the workers and how many were busy, per phase. */
@@ -81,7 +81,7 @@ async function runPhases(spans: PhaseSpan[]): Promise<void> {
   if (!canAdvise()) return;
 
   const input = buildPlanRequest(profile, setup);
-  const headline = pickOf(plan, planPick).pick;
+  const headline = advicePick(plan, planPick);
   const upgrades = profile.upgrades;
 
   await phase('upgrades-default', spans, () =>

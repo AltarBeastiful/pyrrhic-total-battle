@@ -36,6 +36,8 @@ import { signedPercent } from './format';
  *
  * **"Thrifty"** (2026-10-14) is the stop that beats the sweet spot on every cost — a shorter queue, less silver, gold and
  * coins — and gives up some damage for it. A working name: the owner has not named it.
+ *
+ * **"Max damage"** (owner, 2026-12-30) is the most damage the housing and the stock allow, whatever it costs.
  */
 const PICK_WORD: Record<PlanPick, string> = {
   'burn-saver': 'Merc saver',
@@ -45,6 +47,7 @@ const PICK_WORD: Record<PlanPick, string> = {
   'steady-max': 'Steady max',
   'all-in': 'All in',
   thrifty: 'Thrifty',
+  'max-damage': 'Max damage',
 };
 
 /**

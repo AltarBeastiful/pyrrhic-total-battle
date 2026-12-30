@@ -50,7 +50,7 @@ import { isAbortError } from '@/worker/client';
 
 import { advisorKey, advisorPool, type AdvisorStatus } from './advisorSearch';
 import { frameBatch, type FrameBatch } from './frameBatch';
-import { pickOf, useRunStore } from './runStore';
+import { advicePick, useRunStore } from './runStore';
 
 /** What a finished captain pass holds: the lineup advice, and the upgrades read against its lead lineup. */
 export interface CaptainPassResult {
@@ -318,7 +318,7 @@ export function useCaptainAdvice(): CaptainView {
         : null,
     [plan, input, profile, setup],
   );
-  const headline: PlanPick | null = plan === null ? null : pickOf(plan, position).pick;
+  const headline: PlanPick | null = plan === null ? null : advicePick(plan, position);
 
   const held = useCaptainStore((state) => state.entry);
   useEffect(() => {

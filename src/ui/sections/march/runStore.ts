@@ -43,6 +43,15 @@ export function pickOf(plan: CampaignPlan, position: number): PlanRow {
   return rows[at] ?? { ...plan, pick: 'sweet-spot', label: '', bestFor: { silver: false, hired: false } };
 }
 
+/**
+ * The stop the advisor's answers are read on for a position. Its campaigns carry no "Max damage" stop (the last-strike
+ * pass adds it after the plan), so there they are read on the sweet spot, and say so.
+ */
+export function advicePick(plan: CampaignPlan, position: number): PlanPick {
+  const { pick } = pickOf(plan, position);
+  return pick === 'max-damage' ? 'sweet-spot' : pick;
+}
+
 /** Where a plan's own figures sit on the frontier it was carried with (`null` when the list has no copy). */
 function positionOf(plan: CampaignPlan, wanted: { silver: number; totalDamage: number }): number | null {
   const at = plan.alternatives.findIndex(

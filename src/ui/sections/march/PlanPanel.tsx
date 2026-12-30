@@ -206,7 +206,6 @@ export function PlanFold() {
   const raised = useRunStore(
     (state) => state.raiseModes.authority !== 'off' || state.raiseModes.dominance !== 'off',
   );
-  const edited = byHand || raised;
   // Which of the trade's rows the bar's pointer is on. It lives here because the bar and the table are one
   // thing (invariants 0020 §D-2): the bar says which plan, the table says what it is worth, and the two
   // must be reading the same row.
@@ -226,6 +225,8 @@ export function PlanFold() {
   if (plan === null) return null;
 
   const shown = pickOf(plan, position);
+  // A re-arranged stop is shown as it is: no raise moves it (`PlanRow.struck`).
+  const edited = byHand || (raised && shown.struck !== true);
   const rows = plan.alternatives.map((row, index) => {
     const stop = priced?.[index];
     const mode = modes.authority;

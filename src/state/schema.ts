@@ -441,6 +441,10 @@ export type PoolLineDefault = (typeof POOL_LINE_DEFAULTS)[number];
 export const POOL_LINE_RULES = ['push', 'round'] as const;
 export type PoolLineRule = (typeof POOL_LINE_RULES)[number];
 
+/** Whether a Generate adds the "Max damage" stop to the bar (owner, 2026-12-30). */
+export const MAX_DAMAGE_DEFAULTS = ['show', 'hide'] as const;
+export type MaxDamageDefault = (typeof MAX_DAMAGE_DEFAULTS)[number];
+
 /**
  * The account's preferences (schema v9): few knobs, sane defaults. `poolLineRule` is not chosen in a menu —
  * it is the rule the player last switched on from a pool line, so the setting opens the one he uses.
@@ -448,6 +452,8 @@ export type PoolLineRule = (typeof POOL_LINE_RULES)[number];
 export const profileSettingsSchema = z.object({
   poolLine: z.enum(POOL_LINE_DEFAULTS),
   poolLineRule: z.enum(POOL_LINE_RULES),
+  /** The bar's "Max damage" stop on the next Generate; absent is shown. Hidden, it is not searched either. */
+  maxDamage: z.enum(MAX_DAMAGE_DEFAULTS).optional(),
   /** What the game-profile import remembers (B-81): hashes of profiles, never the profile itself. Absent until one is picked. */
   gameImport: z
     .object({

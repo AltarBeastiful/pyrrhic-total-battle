@@ -74,7 +74,7 @@ vi.mock('./otherSearch', () => ({
   },
 }));
 vi.mock('./runStore', () => ({
-  pickOf: () => ({ pick: 'sweet-spot' }),
+  advicePick: () => 'sweet-spot',
   useRunStore: { getState: () => ({ plan: { silver: 1 }, planPick: 0 }) },
 }));
 vi.mock('@/state/derive', () => ({ buildPlanRequest: () => ({}) }));

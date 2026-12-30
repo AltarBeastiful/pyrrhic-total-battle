@@ -126,7 +126,7 @@ average, the owner's account 0.9 to 5.5 % damage a stop, a troops-heavy army alm
 | the pass now (100,000) | **0.49 s** | **1.3 s** |
 
 The second column stands in for a weak device (four cores visible, one core's worth of time in all, `CPUQuota=100%`); **no
-real phone was timed**. The first Generate of a page takes 0.7 s and 1.9 s. Held further down: at half a core 2.4 s without
+real phone was timed** at that point (since then the owner's phone: "instant"). The first Generate of a page takes 0.7 s and 1.9 s. Held further down: at half a core 2.4 s without
 the pass and 2.9 s with it; at a quarter 5.5 and 7.1 s (first Generate 6.4 and 10 s).
 
 What made it cheaper (experiment 398, 152 searches of the benchmark armies replayed):
@@ -167,18 +167,29 @@ Generate with the pass, against Swan Song's army for the account, in our engine 
 - The pass cannot close that: it may not raise a cost, and most of these bars hold one stop that leaves housing or
   dragon coins unused. A stop that spends up to the housing for the most damage would be a new stop on the bar.
 
-**Prototype, not in the app: the same search with no cost limit**, from the hardest stop's march, one thread, one seed, our
-engine, worst opening. It is a one-line change to the kernel (`lsOver = 0`), run in a throwaway checkout:
+### The "Max damage" stop (experiment 401, shipped 2026-12-30)
 
-| tries | accounts ahead of Swan Song | time an account |
-|---|---|---|
-| 100,000 | 6 of 15 | 0.03 s |
-| 400,000 | 10 of 15 | 0.12 s |
-| 1,600,000 | **13 of 15** (T9 Mercenaries −1.4 %, One captain −0.9 %) | 0.47 s |
+The owner's answer: a last stop on the bar with the most damage the housing and the stock allow, whatever it costs, and an
+option to hide it (menu, "Max damage on Generate"). Same search, costs not counted, from the hardest stop's march, on
+several seeds side by side on the worker pool; the best campaign wins, and it is left out when it adds under 1 %. Hidden,
+it is not searched. The other stops and the recommendation do not move. First march against Swan Song's army, worst opening:
 
-At 1.6 million tries silver is within −6 and +7 % of theirs and coins level or lower. It often fields more stacks. One
-captain won at 400,000 (+3.0 %), so several seeds side by side should help. Whether the bar gets such a "Max damage" stop is
-the owner's decision.
+| seeds × tries | ahead, planned over 1 march | over 4 marches | time an account, one thread |
+|---|---|---|---|
+| 1 × 400,000 | 9 of 15 | 8 of 15 | 0.10 to 0.15 s |
+| 4 × 400,000 | 12 | 12 | 0.4 to 0.6 s |
+| **4 × 800,000 (shipped)** | **14** | **13** | 0.8 to 1.2 s |
+| 8 × 400,000 | 13 | 12 | 0.8 to 1.2 s |
+| 16 × 200,000 | 10 | 10 | 0.8 to 1.2 s |
+
+It deals 13 % more than the hardest other stop on average. Starting from a second stop as well adds nothing. Over four
+marches the mercenaries must last, and Swan Song's armies are one march: that is where one more account is lost.
+
+Owner's 10-07 account: 37.6M a march for 3.4M silver and 17 mercs, against 34.6M, 3.1M and 14 for Steady max.
+Generate, median, with it / hidden: laptop 0.53 / 0.51 s, one core 2.5 / 1.35 s, a quarter of a core 12 / 6.3 s.
+
+**Known limits.** The advisor's campaigns have no such stop: with it selected, the advice is read on the sweet spot. Tight
+takes minutes on the "Max account" (B-109), before this search and without it.
 
 ## Fewer stacks than Swan Song on every account (not reached)
 

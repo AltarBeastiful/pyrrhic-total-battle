@@ -21,19 +21,26 @@ const lost = (count: number): number => Math.ceil(count / 10);
 /**
  * `shown` re-arranged within `caps`: the march it starts from when nothing better was found, or `null` when `shown`
  * itself is over the caps (Tight may field stock the later marches have not got) and nothing within them is as good.
+ * `free`: the most damage within the caps, whatever it costs.
  */
-function rearrange(request: StackRequest, shown: Counts, caps: Counts, tries: number): Counts | null {
+function rearrange(
+  request: StackRequest,
+  shown: Counts,
+  caps: Counts,
+  tries: number,
+  free?: { seed: number },
+): Counts | null {
   const start: Counts = {};
   let clipped = false;
   for (const [id, count] of Object.entries(shown)) {
     start[id] = Math.min(count, caps[id] ?? count);
     if (start[id] < count) clipped = true;
   }
-  const next = requiredPlanKernel().lastStrike(request, start, caps, tries);
+  const next = requiredPlanKernel().lastStrike(request, start, caps, tries, free);
   const troops = (c: Counts): boolean =>
     request.units.some((unit) => unit.pool === 'leadership' && (c[unit.id] ?? 0) > 0);
   const march = next === null || (troops(shown) && !troops(next)) ? start : next;
-  return clipped && !asGood(request, march, shown) ? null : march;
+  return clipped && !free && !asGood(request, march, shown) ? null : march;
 }
 
 /** `now` deals at least what `was` deals, worst and average, keeps its hired types, and costs no more of anything. */
@@ -122,8 +129,15 @@ function reprice(
 /**
  * One stop with its marches re-arranged and re-priced, or the same row when none moved. `shown` is the stop's march
  * as the March draws it (raised by Tight): the search starts there, so it is compared with what the player would see.
+ * `free` searches for the most damage the housing and the stock allow, whatever it costs (the `max-damage` stop).
  */
-export function strikeRow(request: StackRequest, row: PlanRow, shown: Counts, tries: number): StruckRow {
+export function strikeRow(
+  request: StackRequest,
+  row: PlanRow,
+  shown: Counts,
+  tries: number,
+  free?: { seed: number },
+): StruckRow {
   const repeats = planRepeats(row);
   const was = reprice(request, row, { ...row, counts: shown }, [
     { times: repeats, from: row.counts, to: shown },
@@ -135,7 +149,7 @@ export function strikeRow(request: StackRequest, row: PlanRow, shown: Counts, tr
   const move = (from: Counts, start: Counts, caps: Counts, times: number): Counts | null => {
     // The march on screen gets the whole search; behind it, a march of a sequence half, the last march a quarter.
     const share = start === shown ? 1 : row.sequence ? 2 : 4;
-    const next = rearrange(request, start, caps, Math.round(tries / share));
+    const next = rearrange(request, start, caps, Math.round(tries / share), free);
     if (next === null) return null;
     if (!sameCounts(next, start)) found = true;
     if (!sameCounts(next, from)) moved.push({ times, from, to: next });
@@ -144,12 +158,14 @@ export function strikeRow(request: StackRequest, row: PlanRow, shown: Counts, tr
 
   let next: PlanRow;
   if (row.sequence) {
-    // Marches that differ, each on the stock the ones before it left: no type loses more than the plan had it lose.
+    // Marches that differ, each on the stock the ones before it left: no type loses more than the plan had it lose,
+    // or, when costs do not count, no type fields more than is left.
     const left = { ...request.caps } as Counts;
     const sequence: Counts[] = [];
     for (const [at, counts] of row.sequence.entries()) {
       const caps: Counts = {};
-      for (const id of Object.keys(left)) caps[id] = Math.min(left[id] as number, 10 * lost(counts[id] ?? 0));
+      for (const id of Object.keys(left))
+        caps[id] = free ? (left[id] as number) : Math.min(left[id] as number, 10 * lost(counts[id] ?? 0));
       const march = move(counts, at === 0 ? shown : counts, caps, 1);
       if (march === null) return same;
       for (const unit of request.units)
@@ -246,14 +262,16 @@ export function strikeBar(
   };
   walk(0, [], 0);
 
+  return named(best.bar);
+}
+
+/** `bar` with its two efficiencies said on the stops that have them (`PlanRow.bestFor`). */
+function named(bar: readonly PlanRow[]): PlanRow[] {
   const top = (of: (row: PlanRow) => number): PlanRow | undefined =>
-    best.bar.reduce<PlanRow | undefined>(
-      (most, row) => (most && of(most) >= of(row) ? most : row),
-      undefined,
-    );
+    bar.reduce<PlanRow | undefined>((most, row) => (most && of(most) >= of(row) ? most : row), undefined);
   const silver = top(({ repeat }) => (repeat.silver > 0 ? repeat.damage / repeat.silver : 0));
   const hired = top(({ repeat }) => (repeat.mercLost > 0 ? repeat.hiredDamage / repeat.mercLost : 0));
-  return best.bar.map((row) => ({ ...row, bestFor: { silver: row === silver, hired: row === hired } }));
+  return bar.map((row) => ({ ...row, bestFor: { silver: row === silver, hired: row === hired } }));
 }
 
 /**
@@ -282,4 +300,25 @@ export function withBar(plan: CampaignPlan, bar: readonly PlanRow[]): CampaignPl
     alternatives: [...bar],
     ...(recommend ? { recommend } : {}),
   };
+}
+
+/** Under this much more than the hardest stop already there, "Max damage" would be the same answer twice: 1 %. */
+const MAX_DAMAGE_ADDS = 1.01;
+
+/**
+ * The plan with its **"Max damage"** stop at the end of the bar (owner, 2026-12-30): the hardest campaign of `found`,
+ * whatever it costs, within the housing and the stock. Left out when it adds less than 1 % to the hardest stop there.
+ * The other stops, the recommendation and the plan's own totals stay as they are.
+ */
+export function withMaxDamage(plan: CampaignPlan, found: readonly PlanRow[]): CampaignPlan {
+  const best = found.reduce<PlanRow | undefined>(
+    (most, row) => (most && most.totalDamage >= row.totalDamage ? most : row),
+    undefined,
+  );
+  const bar = plan.alternatives;
+  if (!best || best.totalDamage < MAX_DAMAGE_ADDS * Math.max(...bar.map((row) => row.totalDamage)))
+    return plan;
+  // What the passes did to the stop it started from says nothing about this march.
+  const { putBack: _putBack, retyped: _retyped, ...march } = best;
+  return { ...plan, alternatives: named([...bar, { ...march, pick: 'max-damage', struck: true }]) };
 }

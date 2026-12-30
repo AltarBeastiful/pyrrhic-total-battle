@@ -11,7 +11,7 @@
  * half of the page, and everything it reads or writes already lives in a store.
  */
 import { largestSustained, planMarch, planRepeats, shelterCounts, withMethod } from '@/engine';
-import { strikeBar, withBar } from '@/engine/lastStrike';
+import { strikeBar, withBar, withMaxDamage } from '@/engine/lastStrike';
 import type { CampaignPlan, PlanRow } from '@/engine/plan';
 import type { BattleSummary, StackRequest, StackResult } from '@/engine/types';
 import { buildPlanRequest, buildStackRequest } from '@/state/derive';
@@ -23,6 +23,7 @@ import { CENSUS, noteCensus, pricingKey } from '@/worker/census';
 import { isAbortError, type CalcClient } from '@/worker/client';
 import { countsKey } from '@/worker/jobs';
 import type { CalcPool, PoolJob } from '@/worker/pool';
+import type { StrikeInput } from '@/worker/protocol';
 
 import { advisorPoolIfIdle, advisorPoolUnlessBusy } from './advisorSearch';
 import type { PositionTrades } from './positions';
@@ -61,18 +62,18 @@ export async function priceBar(
   rows: readonly PlanRow[],
   signal: AbortSignal,
 ): Promise<(PositionTrades | null)[]> {
-  return overBar(client, pool, rows, signal, (worker, row, jobSignal) =>
+  return overBar(client, pool, rows, signal, (worker, row: PlanRow, jobSignal) =>
     worker.positions({ request, counts: row.counts, ...(row.struck ? { settled: true } : {}) }, jobSignal),
   );
 }
 
 /** One job a stop, in stop order, over the pool or the one client; a failed job is `null`, a cancel rejects. */
-async function overBar<T>(
+async function overBar<R, T>(
   client: CalcClient,
   pool: CalcPool | null,
-  rows: readonly PlanRow[],
+  rows: readonly R[],
   signal: AbortSignal,
-  job: (worker: CalcClient, row: PlanRow, signal: AbortSignal) => Promise<T>,
+  job: (worker: CalcClient, row: R, signal: AbortSignal) => Promise<T>,
 ): Promise<(T | null)[]> {
   if (pool !== null) {
     const outcomes = await pool.map(
@@ -98,7 +99,7 @@ async function overBar<T>(
 /**
  * **The plan with its stops re-arranged for last strikes** (investigation 0028, `engine/lastStrike.ts`), one job a
  * stop. Off the main thread only: a page with no worker keeps the plan as it is rather than freeze. A stop whose
- * job fails keeps its march.
+ * job fails keeps its march. `maxDamage` adds the stop of that name, searched beside them whatever it costs.
  */
 export async function strikePlan(
   client: CalcClient,
@@ -107,19 +108,36 @@ export async function strikePlan(
   plan: CampaignPlan,
   tries: number,
   signal: AbortSignal,
+  maxDamage: { tries: number; seeds: number } | null = null,
 ): Promise<CampaignPlan> {
   if (tries <= 0 || client.mode !== 'worker') return plan;
   const rows = plan.alternatives;
-  const found = await overBar(client, pool, rows, signal, (worker, row, jobSignal) =>
-    worker.strike({ request, row, tries }, jobSignal),
+  const top = rows.reduce((most, row) => (row.totalDamage > most.totalDamage ? row : most));
+  const seeds = maxDamage?.seeds ?? 0;
+  const searches: Omit<StrikeInput, 'request'>[] = [
+    // The longest searches first, so the pool ends together.
+    ...Array.from({ length: seeds }, (_, at) => ({
+      row: top,
+      tries: maxDamage?.tries ?? 0,
+      free: { seed: at + 1 },
+    })),
+    ...rows.map((row) => ({ row, tries })),
+  ];
+  const done = await overBar(client, pool, searches, signal, (worker, search, jobSignal) =>
+    worker.strike({ request, ...search }, jobSignal),
   );
-  return withBar(
+  const found = done.slice(seeds);
+  const struck = withBar(
     plan,
     strikeBar(
       rows,
       rows.map((row, at) => found[at]?.shown ?? row),
       rows.map((row, at) => (found[at]?.struck.struck ? found[at].struck : row)),
     ),
+  );
+  return withMaxDamage(
+    struck,
+    done.slice(0, seeds).flatMap((one) => (one === null ? [] : [one.struck])),
   );
 }
 
@@ -181,6 +199,7 @@ export async function runGenerate(): Promise<void> {
         searched,
         CAMPAIGN.lastStrike.tries,
         controller.signal,
+        profile.settings.maxDamage === 'hide' ? null : CAMPAIGN.lastStrike.maxDamage,
       );
       /**
        * **Where the bar opens** (`openingPosition`, owner 2026-09-20): the stop the player last read, and

@@ -21,7 +21,7 @@
  * the card: its pool shares nothing with `getCalcClient()`, and Generate prices its bar on it only when no pass
  * is running (`advisorPoolIfIdle`).
  *
- * **The headline stop is not stored**: it is the stop selected on the bar (`pickOf(plan, planPick).pick`), read
+ * **The headline stop is not stored**: it is the stop selected on the bar (`advicePick`), read
  * at render, so a move of the bar re-ranks the same rows (`rankAdvice`) without a new pass.
  */
 import { useCallback, useEffect, useMemo } from 'react';
@@ -39,7 +39,7 @@ import { createCalcPool, type CalcPool } from '@/worker/pool';
 
 import { frameBatch, type FrameBatch } from './frameBatch';
 import { planId } from './positionsSearch';
-import { pickOf, useRunStore } from './runStore';
+import { advicePick, useRunStore } from './runStore';
 
 /** Which pass: the player's typed upgrades, or the generic probes at their default increase. */
 export type AdvisorKind = 'mine' | 'default';
@@ -372,7 +372,7 @@ export function useAdvisor(): AdvisorView {
     () => (plan !== null && input !== null ? advisorKey(plan, input) : null),
     [plan, input],
   );
-  const headline = plan === null ? null : pickOf(plan, position).pick;
+  const headline = plan === null ? null : advicePick(plan, position);
 
   useEffect(() => {
     const keys: Record<AdvisorKind, string | null> = { mine: mineKey, default: defaultKey };

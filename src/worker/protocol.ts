@@ -136,6 +136,8 @@ export interface StrikeInput {
   row: PlanRow;
   /** Tries a march (`CAMPAIGN.lastStrike.tries`). */
   tries: number;
+  /** The most damage the housing and the stock allow, whatever it costs, on this seed (the "Max damage" stop). */
+  free?: { seed: number };
 }
 
 /**

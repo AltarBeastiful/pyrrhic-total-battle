@@ -42,7 +42,14 @@ interface PlanExports {
   alloc(bytes: number): number;
   setTable(ptr: number): void;
   battle(countsPtr: number, outPtr: number): void;
-  lastStrike(basePtr: number, capsPtr: number, outPtr: number, tries: number, seed: number): number;
+  lastStrike(
+    basePtr: number,
+    capsPtr: number,
+    outPtr: number,
+    tries: number,
+    seed: number,
+    free: number,
+  ): number;
   march(
     n: number,
     rowsPtr: number,
@@ -860,7 +867,7 @@ export function createPlanKernel(module: WebAssembly.Module): PlanKernel {
       };
     },
 
-    lastStrike(request, counts, caps, tries) {
+    lastStrike(request, counts, caps, tries, free) {
       let bound = byRequest.get(request);
       if (!bound) {
         effectiveTable(request);
@@ -881,7 +888,10 @@ export function createPlanKernel(module: WebAssembly.Module): PlanKernel {
         base[row] = counts[id] ?? 0;
         most[row] = Math.max(base[row] as number, caps[id] ?? Number.MAX_SAFE_INTEGER);
       });
-      if (!(raw.lastStrike(at.base, at.caps, at.out, tries, STRIKE_SEED) > 0)) return null;
+      if (
+        !(raw.lastStrike(at.base, at.caps, at.out, tries, STRIKE_SEED + (free?.seed ?? 0), free ? 1 : 0) > 0)
+      )
+        return null;
       const found = new Float64Array(raw.memory.buffer, at.out, types);
       const next: Record<string, number> = {};
       ids.forEach((id, row) => {

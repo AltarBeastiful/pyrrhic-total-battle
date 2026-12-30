@@ -3756,6 +3756,7 @@ let lsNext: usize = 0; // f64 × types: the try, the same march but for its touc
 let lsLive: usize = 0; // i32 × types: the fielded rows of the march the anneal stands on, table order
 let lsWas: usize = 0; // the record of the march it starts from
 let lsIs: usize = 0; // the try's record
+let lsFree: bool = false; // no cost counts: the most damage the housing and the stock allow
 let lsOver: f64 = 0.0; // how far the last try is above a cost, in percent summed over the costs
 
 // A try moves a few rows, so everything a row alone decides is kept by row, and only the touched ones are redone.
@@ -4003,13 +4004,15 @@ function lsJudge(atLeast: f64): f64 {
   const most = (sum / was - 1.0) * 100.0;
   if (most < atLeast) return -Infinity;
 
-  for (let m = 0; m < lsMoved; m += 1) {
-    const t = i32At(lsTouched, m);
-    lsPrice(lsTried, t, f64At(lsNext, t));
+  if (!lsFree) {
+    for (let m = 0; m < lsMoved; m += 1) {
+      const t = i32At(lsTouched, m);
+      lsPrice(lsTried, t, f64At(lsNext, t));
+    }
+    lsDerived = 2;
+    lsBill(k);
+    if (most - 3.0 * lsOver < atLeast) return -Infinity;
   }
-  lsDerived = 2;
-  lsBill(k);
-  if (most - 3.0 * lsOver < atLeast) return -Infinity;
 
   let survived: f64 = 0.0;
   for (let s = 0; s < k; s += 1) {
@@ -4180,9 +4183,17 @@ export function lsBurst(basePtr: usize, capsPtr: usize, outPtr: usize, steps: i3
 /**
  * Re-arrange the march at `basePtr` (f64 × types) under `capsPtr` (f64 × types, never below the march) with `tries`
  * tries. The answer at `outPtr` deals at least the march's damage in both openings' mean and in the worst one, for no
- * more of any cost; returns the worst opening's gain in percent, 0 when the march itself comes back.
+ * more of any cost, or whatever it costs when `free`; returns the worst opening's gain in percent, 0 when the march
+ * itself comes back.
  */
-export function lastStrike(basePtr: usize, capsPtr: usize, outPtr: usize, tries: i32, seed: u32): f64 {
+export function lastStrike(
+  basePtr: usize,
+  capsPtr: usize,
+  outPtr: usize,
+  tries: i32,
+  seed: u32,
+  free: bool,
+): f64 {
   const bytes = (<usize>types) << 3;
   if (lsTypes != types) {
     lsTypes = types;
@@ -4207,6 +4218,8 @@ export function lastStrike(basePtr: usize, capsPtr: usize, outPtr: usize, tries:
     lsWas = heap.alloc((<usize>RECORD_SIZE) << 3);
     lsIs = heap.alloc((<usize>RECORD_SIZE) << 3);
   }
+  lsFree = free;
+  lsOver = 0.0;
   memory.copy(outPtr, basePtr, bytes);
   battle(basePtr, lsWas);
   if (!(f64At(lsWas, R_MIN_DAMAGE) > 0)) return 0.0;

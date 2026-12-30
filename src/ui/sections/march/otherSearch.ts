@@ -38,7 +38,7 @@ import { isAbortError } from '@/worker/client';
 
 import { advisorKey, advisorPool, type AdvisorStatus } from './advisorSearch';
 import { frameBatch, type FrameBatch } from './frameBatch';
-import { pickOf, useRunStore } from './runStore';
+import { advicePick, useRunStore } from './runStore';
 
 /** The five questions, in the order the card draws them. */
 export type OtherQuestion = 'dominance' | 'leadership' | 'tier' | 'merc' | 'horizon' | 'silver';
@@ -253,7 +253,7 @@ export function useOtherAdvice(): OtherView {
     [profile, setup],
   );
   const key = useMemo(() => (plan !== null && input !== null ? otherKey(plan, input) : null), [plan, input]);
-  const headline: PlanPick | null = plan === null ? null : pickOf(plan, position).pick;
+  const headline: PlanPick | null = plan === null ? null : advicePick(plan, position);
 
   const held = useOtherStore((state) => state.entry);
   useEffect(() => {

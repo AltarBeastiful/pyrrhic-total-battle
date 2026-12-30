@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 
 import { CAMPAIGN } from '@/config';
 import { planCampaign, planMarch, planRepeats, withMethod } from '@/engine';
-import { strikeBar, withBar, type StruckRow } from '@/engine/lastStrike';
+import { strikeBar, withBar, withMaxDamage, type StruckRow } from '@/engine/lastStrike';
 import type { CampaignPlan, PlanRow } from '@/engine/plan';
 import type { StackRequest } from '@/engine/types';
 import { runPositions, runStrike } from '@/worker/jobs';
@@ -195,5 +195,77 @@ describe('the bar over it', () => {
     const tables = runPositions({ request, counts: after.counts, settled: true });
     for (const row of tables.rows)
       for (const unit of request.units) expect(row.counts[unit.id] ?? 0).toBe(after.counts[unit.id] ?? 0);
+  });
+});
+
+describe('the "Max damage" stop', () => {
+  const found = all.map((one) => {
+    const plan = withBar(one.plan, barOf(one));
+    const row = one.plan.alternatives.reduce((a, b) => (b.totalDamage > a.totalDamage ? b : a));
+    const free = [1, 2].map((seed) => runStrike({ ...one, row, tries: 100_000, free: { seed } }).struck);
+    return { ...one, plan, next: withMaxDamage(plan, free) };
+  });
+  const added = found.flatMap(({ label, request, plan, next }) =>
+    next.alternatives
+      .filter((row) => row.pick === 'max-damage')
+      .map((row) => ({ label, request, plan, next, row })),
+  );
+
+  it('is added last, over every other stop by 1 % or more, and moves none of them', () => {
+    expect(added.length).toBeGreaterThan(10);
+    for (const { label, plan, next, row } of added) {
+      expect(next.alternatives.at(-1), label).toBe(row);
+      const others = next.alternatives.slice(0, -1);
+      for (const other of others)
+        expect(row.totalDamage / other.totalDamage, label).toBeGreaterThanOrEqual(1.01);
+      const figures = (rows: PlanRow[]) => rows.map(({ bestFor: _bestFor, ...rest }) => rest);
+      expect(figures(others), label).toEqual(figures(plan.alternatives));
+      expect(next.recommend, label).toEqual(plan.recommend);
+      expect(next.totalDamage, label).toBe(plan.totalDamage);
+      expect(
+        next.alternatives.filter((one) => one.bestFor.silver),
+        label,
+      ).toHaveLength(1);
+    }
+  });
+
+  it('is not added where it says nothing new', () => {
+    for (const { label, plan, next } of found)
+      if (next.alternatives.every((row) => row.pick !== 'max-damage')) expect(next, label).toBe(plan);
+    const { plan } = found[0] as (typeof found)[number];
+    expect(withMaxDamage(plan, [])).toBe(plan);
+    expect(withMaxDamage(plan, plan.alternatives)).toBe(plan);
+  });
+
+  it('can be marched: whole units in the housing, on the stock each march has left, at the figures it says', () => {
+    for (const { label, request, row } of added) {
+      const marches: Counts[] = row.sequence ?? [
+        ...Array.from({ length: planRepeats(row) }, () => row.counts),
+        ...(row.finaleCounts ? [row.finaleCounts] : []),
+        ...Array.from({ length: row.tail?.marches ?? 0 }, () => row.tail?.counts ?? {}),
+      ];
+      const left: Counts = { ...request.caps } as Counts;
+      let total = 0;
+      for (const [at, counts] of marches.entries()) {
+        const name = `${label} march ${at + 1}`;
+        for (const pool of ['leadership', 'authority', 'dominance'] as const)
+          expect(
+            request.units
+              .filter((unit) => unit.pool === pool)
+              .reduce((sum, unit) => sum + (counts[unit.id] ?? 0) * unit.cost, 0),
+            `${name} ${pool}`,
+          ).toBeLessThanOrEqual(request.housing[pool] + 1e-9);
+        for (const unit of request.units) {
+          const count = counts[unit.id] ?? 0;
+          expect(Number.isInteger(count), name).toBe(true);
+          if (unit.pool !== 'authority' || left[unit.id] === undefined) continue;
+          expect(count, `${name} ${unit.id}`).toBeLessThanOrEqual(left[unit.id] as number);
+          left[unit.id] = (left[unit.id] as number) - chunks(count);
+        }
+        total += Math.round(read(request, counts).minDamage);
+      }
+      expect(Math.abs(row.totalDamage - total), label).toBeLessThanOrEqual(marches.length);
+      expect(row.repeat.damage, label).toBe(Math.round(read(request, row.counts).minDamage));
+    }
   });
 });

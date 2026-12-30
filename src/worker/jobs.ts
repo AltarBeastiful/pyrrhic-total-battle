@@ -134,10 +134,12 @@ export function runPositions(input: PositionsInput): PositionTrades {
 
 /**
  * **One stop's marches re-arranged for last strikes** (`engine/lastStrike.ts`), starting from the march the player
- * would be shown (`shownMarch`), so the answer is never worse than it nor dearer.
+ * would be shown (`shownMarch`), so the answer is never worse than it nor, unless `free`, dearer.
  */
-export function runStrike({ request, row, tries }: StrikeInput): StruckRow {
-  return strikeRow(request, row, shownMarch(request, row.counts).counts, tries);
+export function runStrike({ request, row, tries, free }: StrikeInput): StruckRow {
+  // The "Max damage" search leaves the march it starts from far behind: it needs no Tight, which is slow on big armies.
+  const start = free ? row.counts : shownMarch(request, row.counts).counts;
+  return strikeRow(request, row, start, tries, free);
 }
 
 /**

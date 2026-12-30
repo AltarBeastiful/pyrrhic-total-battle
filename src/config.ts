@@ -167,7 +167,14 @@ export const CAMPAIGN = {
    * stacks strike in the round they die, for no more of any cost. `tries` is work a march, never a clock, so every
    * device finds the same march; twice as many finds 3 to 6 % more (experiment 398). `0` turns it off.
    */
-  lastStrike: { tries: 100_000 },
+  lastStrike: {
+    tries: 100_000,
+    /**
+     * The "Max damage" stop: tries a march, on how many seeds side by side. Seeds are worth more than tries, and
+     * starting from a second stop as well adds nothing (experiment 401).
+     */
+    maxDamage: { tries: 800_000, seeds: 4 },
+  },
   /**
    * **The bar** is three stops along the hired units a march burns for good — the thriftiest rung the band
    * keeps, the sweet spot in the middle of the rungs nothing beats on both ratios, and the most damage —
