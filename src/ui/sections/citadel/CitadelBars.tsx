@@ -6,9 +6,7 @@ import { Text, VisuallyHidden } from '@mantine/core';
 import { ChevronUp } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import type { CitadelPlan, CitadelRequest } from '@/engine/citadelPlan';
-import { buildCitadelRequest } from '@/state/derive';
-import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store';
+import type { CitadelPlan } from '@/engine/citadelPlan';
 import { Glyph } from '@/ui/domain';
 import { count } from '@/ui/domain/format';
 import { GenerateControl } from '@/ui/sections/march';
@@ -23,19 +21,7 @@ import { barForm } from '@/ui/shell/useGenerateRun';
 
 import { CitadelAnswer } from './CitadelAnswer';
 import { fingerprintOf, useCitadelStore, usePlanFor } from './citadelStore';
-
-/** The request the page would plan now, or `null` without a profile. */
-function useRequest(): CitadelRequest | null {
-  const profile = useStore(selectActiveProfile);
-  const setup = useStore(selectActiveSetup);
-  return useMemo(
-    () =>
-      profile === undefined || setup === undefined
-        ? null
-        : buildCitadelRequest(profile, setup, profile.citadel.citadelId),
-    [profile, setup],
-  );
-}
+import { useCitadelRequest } from './useCitadelRequest';
 
 function summary(plan: CitadelPlan | null, chosen: number): string {
   if (plan === null) return 'No attack yet';
@@ -58,7 +44,7 @@ function QuickSummary({ stale }: { stale: boolean }) {
 
 function useCitadelBar(): { frame: BarFrame; press: () => void } {
   const bar = useCommandBar();
-  const request = useRequest();
+  const request = useCitadelRequest();
   const { running, generate } = useCitadelStore();
   const { plan, asked } = usePlanFor();
   const hint = request === null ? 'No march is selected' : bar.message;

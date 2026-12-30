@@ -143,3 +143,12 @@ The three captured fights replay hit by hit with these rules, which replace the 
   each stack's worst of those four fights; the log can show each of them.
 - A shortfall ("about … more leadership") comes from a shorter search than the plan itself, so it can overstate.
 - Not checked against an in-game battle report yet.
+
+## Settled with the owner (2026-12-30)
+
+- The answer is laid out as the March is: figures, the armies on a bar (cheapest silver first) with their costs, the
+  pools as stack pills, then the HP profile and the battle story folded. Nothing is edited or saved there.
+- Losses: "Units lost" in the figures; per stack in its tooltip and details.
+- The Dragon, events and group or epic monster captains cannot be used in a citadel, and are not offered.
+- The search is a portfolio: 12 seeded searches, then 6 from everything they found, on the worker pool
+  (`src/engine/citadelPortfolio.ts`). Same request, same armies on any machine; about 10 s in a browser on 16 cores.

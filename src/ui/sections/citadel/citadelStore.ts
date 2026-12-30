@@ -2,21 +2,28 @@
  * The citadel page's view state (B-99): the last plan and the army picked from it. Nothing here is saved: the
  * citadel chosen lives on the profile, and the army, bonuses and capacities are the march's own.
  *
- * Planning runs on a calculation worker of the page's own, so it never sits in front of the calculator's jobs; where
- * the platform has no worker the client runs the same job on the main thread (tests, old browsers).
+ * Planning is a portfolio of searches (`engine/citadelPortfolio.ts`) on a pool of the page's own workers, so it never
+ * sits in front of the calculator's jobs. Where the platform has no worker (tests, old browsers) the main thread runs
+ * one search: a portfolio there would freeze the page for half a minute.
  */
 import { create } from 'zustand';
 
-import type { CitadelPlan, CitadelRequest } from '@/engine/citadelPlan';
+import type { CitadelArmy, CitadelPlan, CitadelRequest } from '@/engine/citadelPlan';
 import { selectActiveProfile, useStore } from '@/state/store';
-import { createCalcClient, isAbortError, type CalcClient } from '@/worker/client';
+import { planCitadelPortfolio } from '@/engine/citadelPortfolio';
+import { createCalcClient, isAbortError } from '@/worker/client';
+import { createCalcPool, type CalcPool } from '@/worker/pool';
 
 export interface CitadelState {
   running: boolean;
+  /** Searches finished and searches in all, while a round is running. */
+  progress: { done: number; total: number } | null;
   plan: CitadelPlan | null;
   /** The request `plan` answers: the page reads stacks, costs and the fight off it. */
   asked: CitadelRequest | null;
   error: string | null;
+  /** The army read before this plan, for the same citadel: the figures say how far they moved. */
+  previous: CitadelArmy | null;
   /** Which of the offered armies is read. */
   chosen: number;
   /** Plans a request; asked while one is running, it cancels that one instead. */
@@ -41,32 +48,74 @@ export function usePlanFor(): { plan: CitadelPlan | null; asked: CitadelRequest 
   return asked !== null && asked.citadelId === citadelId ? { plan, asked } : { plan: null, asked: null };
 }
 
-let client: CalcClient | null = null;
+let pool: CalcPool | null = null;
 let job: AbortController | null = null;
 
-const IDLE = { running: false, plan: null, asked: null, error: null, chosen: 0 } as const;
+async function search(
+  request: CitadelRequest,
+  signal: AbortSignal,
+  onProgress: (done: number, total: number) => void,
+): Promise<CitadelPlan> {
+  if (typeof Worker === 'undefined') return createCalcClient().citadel(request, signal);
+  const workers = (pool ??= createCalcPool());
+  return planCitadelPortfolio(request, async (requests) => {
+    const outcomes = await workers.map(
+      requests.map((asked) => (client, stop) => client.citadel(asked, stop)),
+      {
+        signal,
+        onSettled: (_index, _outcome, done, total) => {
+          onProgress(done, total);
+        },
+      },
+    );
+    return outcomes.map((outcome) => {
+      if (outcome.kind === 'done') return outcome.value;
+      throw new Error(outcome.kind === 'error' ? outcome.message : 'Planning was cut short.');
+    });
+  });
+}
+
+const IDLE = {
+  running: false,
+  progress: null,
+  plan: null,
+  asked: null,
+  previous: null,
+  error: null,
+  chosen: 0,
+} as const;
 
 export const useCitadelStore = create<CitadelState>()((set, get) => ({
   ...IDLE,
   generate: (request) => {
     if (get().running) {
       job?.abort();
-      // The worker cannot be interrupted mid-search: it is ended, and the next plan starts a fresh one.
-      client?.dispose();
-      client = null;
-      set({ running: false });
+      // A worker cannot be interrupted mid-search: they are ended, and the next plan starts fresh ones.
+      pool?.dispose();
+      pool = null;
+      set({ running: false, progress: null });
       return;
     }
-    client ??= createCalcClient();
     job = new AbortController();
-    set({ running: true, error: null });
-    client.citadel(request, job.signal).then(
+    set({ running: true, progress: null, error: null });
+    search(request, job.signal, (done, total) => {
+      set({ progress: { done, total } });
+    }).then(
       (plan) => {
-        set({ running: false, plan, asked: request, chosen: 0 });
+        const before = get();
+        const previous =
+          before.plan?.kind === 'armies' && before.asked?.citadelId === request.citadelId
+            ? (before.plan.armies[before.chosen] ?? null)
+            : null;
+        set({ running: false, progress: null, plan, asked: request, previous, chosen: 0 });
       },
       (error: unknown) => {
         if (isAbortError(error)) return;
-        set({ running: false, error: error instanceof Error ? error.message : 'Planning failed.' });
+        set({
+          running: false,
+          progress: null,
+          error: error instanceof Error ? error.message : 'Planning failed.',
+        });
       },
     );
   },

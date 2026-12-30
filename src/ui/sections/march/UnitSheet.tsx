@@ -140,7 +140,12 @@ export interface UnitSheetProps {
   held?: number | undefined;
   onClose: () => void;
   /** Turns the counts into fields; the sheet closes behind it. */
-  onEditCount: () => void;
+  onEditCount?: () => void;
+  /**
+   * A stack that is only read (a citadel attack): this says what happens to it, in place of the march's block,
+   * and the sheet offers nothing that changes it.
+   */
+  readOnly?: { title: string; text: string };
 }
 
 export function UnitSheet({
@@ -152,6 +157,7 @@ export function UnitSheet({
   held,
   onClose,
   onEditCount,
+  readOnly,
 }: UnitSheetProps) {
   if (unit === null) return null;
 
@@ -215,48 +221,56 @@ export function UnitSheet({
         facets.length === 0 ? '' : ` · ${facets.join(', ')}`
       }`}
       footer={
-        <Group gap="xs">
-          {row === undefined && (
-            <Button
-              variant="default"
-              onClick={() => {
-                putBackInMarch(unit.id);
-                onClose();
-              }}
-            >
-              Put back in the march
-            </Button>
-          )}
-          {row !== undefined && (
-            <Button
-              variant="default"
-              onClick={() => {
-                onEditCount();
-                onClose();
-              }}
-            >
-              Edit count
-            </Button>
-          )}
-          {row !== undefined && (
-            <Button
-              color="red"
-              onClick={() => {
-                removeFromFormation(unit.id);
-                onClose();
-              }}
-            >
-              Leave out
-            </Button>
-          )}
-        </Group>
+        readOnly !== undefined ? undefined : (
+          <Group gap="xs">
+            {row === undefined && (
+              <Button
+                variant="default"
+                onClick={() => {
+                  putBackInMarch(unit.id);
+                  onClose();
+                }}
+              >
+                Put back in the march
+              </Button>
+            )}
+            {row !== undefined && (
+              <Button
+                variant="default"
+                onClick={() => {
+                  onEditCount?.();
+                  onClose();
+                }}
+              >
+                Edit count
+              </Button>
+            )}
+            {row !== undefined && (
+              <Button
+                color="red"
+                onClick={() => {
+                  removeFromFormation(unit.id);
+                  onClose();
+                }}
+              >
+                Leave out
+              </Button>
+            )}
+          </Group>
+        )
       }
     >
       <Sections>
-        <UnitTile unit={unit} size="lg" state={row === undefined ? 'leftOut' : 'on'} />
+        <UnitTile
+          unit={unit}
+          size="lg"
+          state={row === undefined && readOnly === undefined ? 'leftOut' : 'on'}
+        />
 
-        <Block title="In this march">
-          {row === undefined || stack === undefined ? (
+        <Block title={readOnly?.title ?? 'In this march'}>
+          {readOnly !== undefined ? (
+            <Text size="sm">{readOnly.text}</Text>
+          ) : row === undefined || stack === undefined ? (
             <Text size="sm">
               Left out of this march. Putting it back adds it to the march and re-sizes the rest around it.
             </Text>
@@ -353,7 +367,7 @@ export function UnitSheet({
             are read off the march's own totals, so they add up to the percentages on the two bars above. */}
         <Block title="Where the bonuses come from">
           {feeds.length === 0 ? (
-            <Text size="sm">No bonus source on this march reaches this type.</Text>
+            <Text size="sm">No bonus source reaches this type.</Text>
           ) : (
             <Figures
               label="Where the bonuses come from"

@@ -12,8 +12,16 @@
 import type { Pool, UnitDef } from '../data/types';
 import { citadelById, citadelMatchups, citadelUnit, fight, type FirstStrike, type Matchups } from './citadel';
 import type { MarkerRates } from './rating';
-import { chunks, recoveryCosts, retrainOne, reviveOne } from './recovery';
-import type { BonusTotals, Housing, RecoveryCost, RecoveryMode, RecoverySettings, Stack } from './types';
+import { chunks, retrainOne, reviveOne, unitFamily } from './recovery';
+import {
+  UNIT_FAMILIES,
+  type BonusTotals,
+  type Housing,
+  type RecoveryCost,
+  type RecoveryMode,
+  type RecoverySettings,
+  type UnitFamily,
+} from './types';
 
 export interface CitadelRequest {
   citadelId: string;
@@ -27,6 +35,12 @@ export interface CitadelRequest {
   totals: BonusTotals;
   recovery: RecoverySettings;
   rates: MarkerRates;
+  /**
+   * Which independent search this is (B-99, `citadelPortfolio.ts`). Each seed walks its own way to armies the
+   * others miss. `starts` are armies other searches found, as counts by unit id: the search then only improves
+   * on them.
+   */
+  search?: { seed: number; starts?: Record<string, number>[] };
 }
 
 export type CitadelPick = 'best' | 'silver' | 'rare';
@@ -139,6 +153,7 @@ interface Search {
   winners: Map<CitadelPick, Candidate>;
   random: () => number;
   climbs: number;
+  seed: number;
 }
 
 const roomOf = (units: readonly UnitDef[], counts: readonly number[], pool: Pool): number =>
@@ -171,18 +186,30 @@ function bill(
   const asked = search.request.recovery;
   const recovery = mode === undefined ? asked : { ...asked, plan: { mode } };
   const { units } = search.matchups;
+  // The selective plan revives every fielded stack at the top tier of each family it names (`recoveryCosts`).
+  const families = new Set<UnitFamily>(recovery.plan.reviveFamilies ?? UNIT_FAMILIES);
+  const allTiers = new Set<UnitFamily>(recovery.plan.reviveAllTiers ?? []);
+  const topTier: Partial<Record<UnitFamily, number>> = {};
   if (recovery.plan.mode === 'selective') {
-    const stacks: Stack[] = units.flatMap((unit, i) =>
-      (counts[i] ?? 0) > 0 ? [{ unitId: unit.id, count: lost[i] ?? 0 } as Stack] : [],
-    );
-    return recoveryCosts(stacks, units as UnitDef[], recovery).plan;
+    for (let i = 0; i < units.length; i += 1) {
+      const unit = units[i] as UnitDef;
+      const family = unitFamily(unit);
+      if ((counts[i] ?? 0) > 0 && families.has(family)) {
+        topTier[family] = Math.max(topTier[family] ?? 0, unit.tier);
+      }
+    }
   }
-  const price = recovery.plan.mode === 'revive' ? reviveOne : retrainOne;
+  const priceOf = (unit: UnitDef): typeof reviveOne => {
+    if (recovery.plan.mode !== 'selective') return recovery.plan.mode === 'revive' ? reviveOne : retrainOne;
+    const family = unitFamily(unit);
+    return allTiers.has(family) || topTier[family] === unit.tier ? reviveOne : retrainOne;
+  };
   const total = { silver: 0, gold: 0, dragonCoins: 0, seconds: 0 };
   for (let i = 0; i < units.length; i += 1) {
     const dead = lost[i] ?? 0;
     if (dead <= 0) continue;
-    const one = price(units[i] as UnitDef, dead, recovery);
+    const unit = units[i] as UnitDef;
+    const one = priceOf(unit)(unit, dead, recovery);
     total.silver += one.silver;
     total.gold += one.gold;
     total.dragonCoins += one.dragonCoins;
@@ -267,6 +294,7 @@ function killer(search: Search, i: number, s: number): number {
 
 const SCALES = [0.5, 0.75, 0.9, 0.97, 1.03, 1.1, 1.33, 2];
 const STEPS = [-10, -1, 1, 10];
+const ARMY_SCALES = [0.6, 0.8, 0.9, 0.95, 0.98, 1.02, 1.05, 1.15, 1.3];
 
 function pickOne<T>(random: () => number, list: readonly T[]): T {
   return list[Math.floor(random() * list.length)] as T;
@@ -284,6 +312,17 @@ function change(search: Search, counts: number[]): void {
     return;
   }
   if (free.length === 0) return;
+  // The whole army, or one pool of it, a little bigger or smaller: single stacks cannot get there one at a time.
+  if (random() < 0.08) {
+    const by = pickOne(random, ARMY_SCALES);
+    const only = random() < 0.5 ? undefined : pickOne(random, POOLS);
+    for (const i of free) {
+      if ((counts[i] ?? 0) > 0 && (only === undefined || matchups.units[i]?.pool === only)) {
+        put(search, counts, i, (counts[i] ?? 0) * by);
+      }
+    }
+    return;
+  }
   const fielded = free.filter((i) => (counts[i] ?? 0) > 0);
   const i = kind < 3 && fielded.length > 0 ? pickOne(random, fielded) : pickOne(random, free);
   const count = counts[i] ?? 0;
@@ -314,6 +353,22 @@ function change(search: Search, counts: number[]): void {
   }
 }
 
+/** One change aimed at a stack that loses units: keep only what lives, or move its health somewhere else. */
+function relieve(search: Search, counts: number[], lost: readonly number[], i: number): void {
+  const { random, free, matchups } = search;
+  const other = pickOne(random, free);
+  const health = (unit: number): number => matchups.health[unit] ?? 1;
+  const moved = (counts[i] ?? 0) * health(i);
+  const kind = Math.floor(random() * 4);
+  if (kind === 0) put(search, counts, i, (counts[i] ?? 0) - (lost[i] ?? 0));
+  else if (kind === 1) put(search, counts, i, lost[i] ?? 0);
+  else if (other === i) return;
+  else if (kind === 2) {
+    counts[i] = 0;
+    put(search, counts, other, (counts[other] ?? 0) + moved / health(other));
+  } else put(search, counts, other, (moved / health(other)) * pickOne(random, [0.5, 0.9, 1.05, 1.3]));
+}
+
 /** The recovery whose bill moves with every single death, where the others step every ten. */
 const RETRAINED: RecoveryMode = 'retrain';
 
@@ -342,30 +397,36 @@ function climb(search: Search, start: number[], pick: CitadelPick, moves: number
     smooth && army.unbeaten === 0 ? { ...army, cost: bill(search, army.counts, army.lost, RETRAINED) } : army;
   // A generator of its own: a climb added elsewhere must not move this one.
   search.climbs += 1;
-  search.random = generator(20261229 + search.climbs);
+  search.random = generator(20261229 + search.climbs + 1000 * search.seed);
   let standing = evaluate(search, start);
   const scale = felt(search.winners.get(pick) ?? standing);
   let level = height(search, pick, felt(standing), scale);
-  const memory = new Array<number>(MEMORY).fill(level);
+  // Climbs take turns at short and long memories: greedy ones settle, patient ones cross over.
+  const size = MEMORIES[search.climbs % MEMORIES.length] as number;
+  const memory = new Array<number>(size).fill(level);
   for (let move = 0; move < moves; move += 1) {
     const counts = [...standing.counts];
-    change(search, counts);
-    if (search.random() < 0.35) change(search, counts);
+    const dying = search.random() < 0.2 ? search.free.filter((i) => (standing.lost[i] ?? 0) > 0) : [];
+    if (dying.length > 0) relieve(search, counts, standing.lost, pickOne(search.random, dying));
+    else {
+      change(search, counts);
+      if (search.random() < 0.35) change(search, counts);
+    }
     if (counts.every((count, i) => count === standing.counts[i])) continue;
     // A walk that stands on a winner has no use for a loser: the first fight lost ends its trial.
     const beat = standing.unbeaten === 0 ? { army: standing, pick, walking: true } : undefined;
     const next = evaluate(search, counts, beat);
     const found = height(search, pick, felt(next), scale);
-    if (found <= level || found <= (memory[move % MEMORY] ?? level)) {
+    if (found <= level || found <= (memory[move % size] ?? level)) {
       standing = next;
       level = found;
     }
-    if (level < (memory[move % MEMORY] ?? Infinity)) memory[move % MEMORY] = level;
+    if (level < (memory[move % size] ?? Infinity)) memory[move % size] = level;
   }
 }
 
-/** How far back a climb remembers where it stood. */
-const MEMORY = 800;
+/** How far back climbs remember where they stood, one length per climb in turn. */
+const MEMORIES = [100, 800, 3000] as const;
 
 /** An army to start from: `kinds` of the free units share each pool, those that hit this citadel hardest first. */
 function spread(search: Search, kinds: number): number[] {
@@ -458,6 +519,11 @@ function crowded(search: Search, i: number, part: number): number[] {
 }
 
 function run(search: Search, effort: Effort): void {
+  const given = search.request.search?.starts;
+  if (given !== undefined) {
+    refine(search, given, effort);
+    return;
+  }
   // Every unit in turn takes the hits behind the counters: the climbs then start from very different armies.
   const sponges = search.free
     .flatMap((i) => [sponged(search, i), crowded(search, i, 0.25), crowded(search, i, 0.5)])
@@ -491,6 +557,26 @@ function run(search: Search, effort: Effort): void {
 }
 
 // ---- The walls ---------------------------------------------------------------------------------------
+
+/** The second round of a portfolio: the other searches' armies, climbed from and polished. */
+function refine(search: Search, starts: readonly Record<string, number>[], effort: Effort): void {
+  const { units } = search.matchups;
+  for (const start of starts)
+    evaluate(
+      search,
+      units.map((unit) => start[unit.id] ?? 0),
+    );
+  if (!search.winners.has('best')) return;
+  for (let round = 0; round < effort.restarts; round += 1) {
+    for (const pick of PICKS) {
+      const from = [...(search.winners.get(pick)?.counts ?? [])];
+      // A shake first: the same armies reach every seed, and each must leave them its own way.
+      for (let shake = Math.floor(search.random() * 6); shake > 0; shake -= 1) change(search, from);
+      climb(search, from, pick, effort.moves);
+    }
+  }
+  for (const pick of PICKS) polish(search, pick);
+}
 
 /** Each engineer type's count that brings the walls down alone, with the margin. */
 function wallNeeds(request: CitadelRequest, matchups: Matchups): { i: number; need: number }[] {
@@ -563,8 +649,9 @@ function solve(request: CitadelRequest, effort: Effort): Search | CitadelShortfa
     free: usable.flatMap((_unit, i) => ((matchups.siege[i] ?? 0) > 0 ? [] : [i])),
     sieges,
     winners: new Map(),
-    random: generator(20261229),
+    random: generator(20261229 + (request.search?.seed ?? 0)),
     climbs: 0,
+    seed: request.search?.seed ?? 0,
   };
   run(search, effort);
   return search;
@@ -680,4 +767,33 @@ export function planCitadel(request: CitadelRequest): CitadelPlan {
     kind: 'armies',
     armies: [...offered.values()].map(({ winner, picks }) => armyOf(found, winner, picks)),
   };
+}
+
+/** An offered army as the search ranks them. */
+const ranked = (army: CitadelArmy): Candidate => ({
+  counts: [],
+  lost: [],
+  unbeaten: 0,
+  cost: army.cost,
+  mercs: army.mercenariesLost,
+  room: POOLS.reduce((sum, pool) => sum + army.used[pool], 0),
+});
+
+/** Several searches' answers to one request: for each pick, the best army any of them offers for it. */
+export function mergeCitadelPlans(plans: readonly CitadelPlan[], rates: MarkerRates): CitadelPlan {
+  const all = plans.flatMap((plan) => (plan.kind === 'armies' ? plan.armies : []));
+  const offered = new Map<string, CitadelArmy>();
+  for (const pick of PICKS) {
+    let winner: CitadelArmy | undefined;
+    for (const army of all) {
+      if (winner === undefined || better(pick, ranked(winner), ranked(army), rates)) winner = army;
+    }
+    if (winner === undefined) break;
+    const key = billOf(ranked(winner));
+    const entry = offered.get(key);
+    if (entry === undefined) offered.set(key, { ...winner, picks: [pick] });
+    else entry.picks.push(pick);
+  }
+  if (offered.size > 0) return { kind: 'armies', armies: [...offered.values()] };
+  return plans[0] ?? { kind: 'noArmy', reason: { type: 'noEngineers' } };
 }

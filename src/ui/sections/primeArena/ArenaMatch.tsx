@@ -20,7 +20,7 @@ import type { PrimeArenaPlan, PrimeArenaSetScore } from '@/engine/primeArenaPlan
 import { PoolGauge, TierBadge } from '@/ui/domain';
 import { count } from '@/ui/domain/format';
 import { Disclosure, Sections } from '@/ui/kit';
-import { arenaPoolRows, PoolFigure, PoolStacks } from '@/ui/sections/march';
+import { squadPoolRows, PoolFigure, PoolStacks } from '@/ui/sections/march';
 
 import { usePrimeArenaStore } from './primeArenaStore';
 
@@ -226,7 +226,7 @@ export function housingSentence(
 /** The planned army: the March's own pool blocks (pool figure, tier-coloured pills), without its controls. */
 function ArmyBlocks({ plan }: { plan: PrimeArenaPlan }) {
   const housing = usePrimeArenaStore((state) => state.setup.housing);
-  const rows = arenaPoolRows(plan.stacks, plan.spent, housing);
+  const rows = squadPoolRows(plan.stacks, plan.spent, housing);
   return (
     <Stack gap="lg">
       {rows.map((row) => (

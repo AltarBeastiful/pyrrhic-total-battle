@@ -87,17 +87,28 @@ test('pick a citadel, plan, read the choices and the fight', { timeout: 60_000 }
   await user.click(screen.getByRole('button', { name: 'Generate attack' }));
 
   const answer = await screen.findByRole('region', { name: 'Attack' }, { timeout: 30_000 });
-  expect(await within(answer).findByText(/Best overall/, {}, { timeout: 30_000 })).toBeTruthy();
-  expect(within(answer).getByRole('table', { name: 'Stacks' })).toBeTruthy();
+  expect(await within(answer).findByText('Silver to recover', {}, { timeout: 30_000 })).toBeTruthy();
+  // The march summary's own shape: what is lost in the figures, the pools as pills, the counts to copy.
+  expect(within(answer).getByText('Units lost')).toBeTruthy();
+  expect(within(answer).getByRole('group', { name: 'Leadership stacks' })).toBeTruthy();
+  expect(within(answer).getByRole('button', { name: 'Copy all counts' })).toBeTruthy();
 
-  await user.click(within(answer).getByRole('button', { name: /Battle log/ }));
-  expect(await within(answer).findByRole('table', { name: 'Battle log' })).toBeTruthy();
+  // A stack's own loss is in its details.
+  await user.click(within(answer).getAllByRole('button', { name: /^Details: / })[0]!);
+  const sheet = await screen.findByRole('dialog');
+  expect(within(sheet).getByText(/at most .* lost/i)).toBeTruthy();
+  expect(within(sheet).queryByRole('button', { name: 'Leave out' })).toBeNull();
+  await user.keyboard('{Escape}');
+
+  await user.click(within(answer).getByRole('button', { name: /^Details The/ }));
   // Every fight the price covers can be read: either side first, at full strength or 5 % down.
-  expect(within(answer).getByRole('radiogroup', { name: 'Your strength' })).toBeTruthy();
+  expect(await within(answer).findByRole('radiogroup', { name: 'Your strength' })).toBeTruthy();
+  await user.click(within(answer).getByRole('button', { name: /^Raw journal/ }));
+  expect(await within(answer).findByRole('table')).toBeTruthy();
 
   // Another citadel: the army planned for the last one is not offered against it.
   await user.click(within(picker).getByRole('radio', { name: 'Elven 15' }));
-  expect(within(answer).queryByRole('table', { name: 'Stacks' })).toBeNull();
+  expect(within(answer).queryByRole('group', { name: 'Leadership stacks' })).toBeNull();
   expect(within(answer).getByText('Generate to plan the attack.')).toBeTruthy();
 });
 

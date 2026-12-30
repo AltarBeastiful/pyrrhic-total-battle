@@ -28,6 +28,7 @@ import { selectActiveProfile, useStore } from '@/state/store';
 import { Panel, Sections } from '@/ui/kit';
 
 import type { ResolvedSource } from '@/engine/types';
+import type { BattleSetup } from '@/state/schema';
 import type { SetupBinding } from '@/state/setupBinding';
 
 import { BonusesBody } from './BonusesBody';
@@ -47,8 +48,11 @@ export interface BonusesFrame {
   scope: BodyScope;
   /** The sources the fight counts, already resolved, for the TOTAL. */
   sources: ResolvedSource[];
-  /** The fight reads the march's own named setups, so the setup bar stays (the citadel). */
-  setupBar?: boolean;
+  /**
+   * The march's setup as this fight counts it (the citadel): the TOTAL is read off it as the calculator's is, and
+   * the setup bar stays, since it names the same setups.
+   */
+  counted?: BattleSetup;
 }
 
 /**
@@ -61,15 +65,16 @@ export function BonusesSection({ frame }: { frame?: BonusesFrame } = {}) {
   const binding = frame?.binding ?? activeBinding;
   const setup = binding?.setup;
   const titleId = useId();
-  const sources = frame?.sources;
+  const sources = frame?.counted === undefined ? frame?.sources : undefined;
+  const counted = frame?.counted ?? setup;
   const summary = useMemo(
     () =>
       sources !== undefined
         ? totalsSummaryFromSources(sources)
-        : profile && setup
-          ? totalsSummary(profile, setup)
+        : profile && counted
+          ? totalsSummary(profile, counted)
           : null,
-    [profile, setup, sources],
+    [profile, counted, sources],
   );
 
   if (profile === undefined || binding === null || setup === undefined || summary === null) return null;
@@ -103,7 +108,9 @@ export function BonusesSection({ frame }: { frame?: BonusesFrame } = {}) {
               setup at the end of the form"; it stood first, one 16 px gap over the captains, "too
               crowded"). What is on this march is chosen above; which named setup holds that choice —
               keep it, rename it, copy it — is the last thing on the card, with its own room. */}
-          {(frame === undefined || frame.setupBar === true) && <SetupBar profile={profile} setup={setup} />}
+          {(frame === undefined || frame.counted !== undefined) && (
+            <SetupBar profile={profile} setup={setup} />
+          )}
         </Stack>
       </Sections>
     </Panel>

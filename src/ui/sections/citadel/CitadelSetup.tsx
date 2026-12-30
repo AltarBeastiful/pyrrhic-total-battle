@@ -118,8 +118,9 @@ function CitadelBonuses() {
   const profile = useStore(selectActiveProfile);
   const binding = useActiveSetupBinding();
   if (profile === undefined || binding === null) return null;
-  const sources = resolveSources(profile, citadelSetup(profile, binding.setup));
-  return <BonusesSection frame={{ binding, scope: CITADEL_SCOPE, sources, setupBar: true }} />;
+  const counted = citadelSetup(profile, binding.setup);
+  const sources = resolveSources(profile, counted);
+  return <BonusesSection frame={{ binding, scope: CITADEL_SCOPE, sources, counted }} />;
 }
 
 export function CitadelSetup() {

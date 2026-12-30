@@ -20,11 +20,17 @@ import { findUnit } from './units';
 
 export interface HpProfileProps {
   /** Stacks in kill order: the first to fall first. */
-  stacks: readonly StackType[];
+  stacks: readonly Pick<StackType, 'unitId' | 'totalHp'>[];
   units: readonly UnitDef[];
+  /** What the list is, where "first to fall on top" is not true of the fight (a citadel). */
+  caption?: string;
 }
 
-export function HpProfile({ stacks, units }: HpProfileProps) {
+export function HpProfile({
+  stacks,
+  units,
+  caption = 'Total health per stack, first to fall on top. The bars are drawn on a square-root scale so the small stacks stay visible.',
+}: HpProfileProps) {
   if (stacks.length === 0) return null;
   const widest = Math.max(...stacks.map((stack) => stack.totalHp), 1);
   const rows = stacks.flatMap((stack) => {
@@ -48,8 +54,7 @@ export function HpProfile({ stacks, units }: HpProfileProps) {
             were exact would be the block arguing with its own figures. What the list is and how the bars are
             scaled is what is left to say, and it is what a reader cannot read off the bars themselves. */}
         <Text component="figcaption" size="xs" c="dimmed">
-          Total health per stack, first to fall on top. The bars are drawn on a square-root scale so the small
-          stacks stay visible.
+          {caption}
         </Text>
         <Stack component="ul" gap={4} aria-label="Total HP per stack, first to fall first">
           {rows.map(({ stack, unit }) => {

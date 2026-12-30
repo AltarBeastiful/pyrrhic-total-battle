@@ -113,6 +113,8 @@ interface PillEntry {
   count: number;
   /** What the march's bonuses add to this type — the corner mark's tooltip (`UnitBonus`); absent where there is none to show. */
   bonus?: UnitBonus;
+  /** One more line in the corner mark's tooltip: what a citadel attack loses of this stack. */
+  note?: string;
 }
 
 /** One housing pool: what it paid for, and the stacks it is paying for, in the order asked for (`PillOrder`). */
@@ -221,20 +223,22 @@ export function poolRows({
  * calculator does: the same pools in the same order, each pool's stacks in battle selection order. `used` is
  * what the plan spent and `capacity` the squad's housing; the arena has no authority pool.
  */
-export function arenaPoolRows(
+export function squadPoolRows(
   stacks: readonly { unit: UnitDef; count: number }[],
-  spent: { leadership: number; dominance: number },
-  housing: { leadership: number; dominance: number },
+  spent: Partial<Record<Pool, number>>,
+  housing: Partial<Record<Pool, number>>,
 ): PoolRow[] {
   const rows: PoolRow[] = [];
   for (const pool of POOL_ORDER) {
-    if (pool === 'authority') continue;
     const entries = stacks
       .filter((stack) => stack.unit.pool === pool && stack.count > 0)
       .map((stack): PillEntry => ({ unit: stack.unit, count: stack.count }))
       .sort((left, right) => battleRank(left.unit.id) - battleRank(right.unit.id));
-    if (entries.length === 0 && housing[pool] <= 0 && spent[pool] <= 0) continue;
-    rows.push({ pool, used: spent[pool], capacity: housing[pool], entries });
+    const used = spent[pool] ?? 0;
+    const capacity = housing[pool] ?? 0;
+    // A pool the fight has no use for draws nothing: the Prime Arena has no authority.
+    if (entries.length === 0 && capacity <= 0 && used <= 0) continue;
+    rows.push({ pool, used, capacity, entries });
   }
   return rows;
 }

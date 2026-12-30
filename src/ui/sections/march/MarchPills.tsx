@@ -688,9 +688,14 @@ export function PoolStacks({
           count={entry.count}
           // What the march's bonuses give this type, as the corner mark's tooltip — the same two
           // figures the unit sheet draws beside its bars (`bonusLines`, `./format`).
-          {...(entry.bonus === undefined
+          {...(entry.bonus === undefined && entry.note === undefined
             ? {}
-            : { bonus: bonusLines(entry.bonus.health, entry.bonus.strength) })}
+            : {
+                bonus: [
+                  ...(entry.bonus === undefined ? [] : bonusLines(entry.bonus.health, entry.bonus.strength)),
+                  ...(entry.note === undefined ? [] : [entry.note]),
+                ],
+              })}
           editing={editing}
           readOnly={readOnly}
           {...(onCount === undefined
