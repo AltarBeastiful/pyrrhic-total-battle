@@ -188,8 +188,8 @@ marches the mercenaries must last, and Swan Song's armies are one march: that is
 Owner's 10-07 account: 37.6M a march for 3.4M silver and 17 mercs, against 34.6M, 3.1M and 14 for Steady max.
 Generate, median, with it / hidden: laptop 0.53 / 0.51 s, one core 2.5 / 1.35 s, a quarter of a core 12 / 6.3 s.
 
-**Known limits.** The advisor's campaigns have no such stop: with it selected, the advice is read on the sweet spot. Tight
-takes minutes on the "Max account" (B-109), before this search and without it.
+**Known limits.** The advisor's campaigns have no such stop: with it selected, the advice is read on the sweet spot. Tight took minutes on
+armies with many monsters; fixed the same day (B-109).
 
 ## Fewer stacks than Swan Song on every account (not reached)
 

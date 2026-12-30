@@ -3294,6 +3294,19 @@ function raiseClimbSearch(): void {
 const PAIRS_CONVERGED: i32 = 0; // a sweep improved nothing
 const PAIRS_CAPPED: i32 = 1; // `rSweeps` sweeps ran and the last one still improved
 const PAIRS_MERGED: i32 = 2; // a sweep began where an earlier start's did, so it ends where that one ended
+const PAIRS_SPENT: i32 = 3; // the search's budget ran out in the middle of it
+
+/**
+ * **What a wide box may cost** (B-109): once this many vectors are scored no further start is made, and one under way
+ * stops. The descent from the plan's own march is always finished. Work, never a clock: every device answers the same.
+ */
+const RAISE_BUDGET: f64 = 400000.0;
+let rLimited: bool = false; // whether the search is one of the two `Tight`, the positions the app shows
+let rRestarted: bool = false; // whether the descent under way is a restart
+/** A pair of slots is read whole up to this many vectors; past it, on a grid of `PAIR_SIDE` steps a side, refined. */
+const PAIR_WHOLE: f64 = 100.0;
+const PAIR_SIDE: f64 = 5.0;
+const PAIR_FINER: f64 = 3.0;
 
 /**
  * **Don't-look pairs** (experiment 337): `pdMoved[s]` is the tick slot `s` last moved at, `pdSeen[i·rN + j]`
@@ -3374,6 +3387,7 @@ function raisePairwise(): i32 {
     }
     let improved = false;
     for (let i = 0; i < rN; i += 1) {
+      if (rLimited && rRestarted && rScored >= RAISE_BUDGET) return PAIRS_SPENT;
       for (let j = i + 1; j < rN; j += 1) {
         const seenAt = pdSeen + ((<usize>(i * rN + j)) << 2);
         const seen = load<i32>(seenAt);
@@ -3392,23 +3406,42 @@ function raisePairwise(): i32 {
         let winnerOne = startOne;
         let winnerOther = startOther;
         let winnerScore = best;
+        const oneFrom = f64At(rFrom, one);
         const oneTo = f64At(rTo, one);
+        const otherFrom = f64At(rFrom, other);
         const otherTo = f64At(rTo, other);
-        let a = f64At(rFrom, one);
-        while (a <= oneTo) {
-          let b = f64At(rFrom, other);
-          while (b <= otherTo) {
-            raiseSet(i, one, a);
-            raiseSet(j, other, b);
-            const value = raisePointScore();
-            if (value > winnerScore) {
-              winnerOne = a;
-              winnerOther = b;
-              winnerScore = value;
+        // A wide pair is read on a coarse grid, then on finer ones around the best of it, down to single units.
+        const wide = rLimited && (oneTo - oneFrom + 1.0) * (otherTo - otherFrom + 1.0) > PAIR_WHOLE;
+        let stepOne = wide ? Math.max(1.0, Math.ceil((oneTo - oneFrom) / PAIR_SIDE)) : 1.0;
+        let stepOther = wide ? Math.max(1.0, Math.ceil((otherTo - otherFrom) / PAIR_SIDE)) : 1.0;
+        let aFrom = oneFrom;
+        let aTo = oneTo;
+        let bFrom = otherFrom;
+        let bTo = otherTo;
+        while (true) {
+          let a = aFrom;
+          while (a <= aTo) {
+            let b = bFrom;
+            while (b <= bTo) {
+              raiseSet(i, one, a);
+              raiseSet(j, other, b);
+              const value = raisePointScore();
+              if (value > winnerScore) {
+                winnerOne = a;
+                winnerOther = b;
+                winnerScore = value;
+              }
+              b += stepOther;
             }
-            b += 1.0;
+            a += stepOne;
           }
-          a += 1.0;
+          if (stepOne == 1.0 && stepOther == 1.0) break;
+          aFrom = Math.max(oneFrom, winnerOne - stepOne);
+          aTo = Math.min(oneTo, winnerOne + stepOne);
+          bFrom = Math.max(otherFrom, winnerOther - stepOther);
+          bTo = Math.min(otherTo, winnerOther + stepOther);
+          stepOne = Math.ceil(stepOne / PAIR_FINER);
+          stepOther = Math.ceil(stepOther / PAIR_FINER);
         }
         raiseSet(i, one, winnerOne);
         raiseSet(j, other, winnerOther);
@@ -3494,9 +3527,12 @@ function raiseSearch(): bool {
   }
 
   rHow = 2;
+  rLimited = isTight(rAuth) || isTight(rDom);
   mtBegin();
   for (let attempt = 0; attempt <= rRestarts; attempt += 1) {
-    if (attempt > 0) {
+    rRestarted = attempt > 0;
+    if (rRestarted) {
+      if (rLimited && rScored >= RAISE_BUDGET) break;
       for (let s = 0; s < rN; s += 1) {
         const t = i32At(rSlots, s);
         const from = f64At(rFrom, t);

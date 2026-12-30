@@ -269,3 +269,23 @@ describe('the "Max damage" stop', () => {
     }
   });
 });
+
+/** B-109: the Tight raise of a march with many monsters and thousands of free dominance took minutes. */
+it('raises a big monster roster within its budget, and never below the plan', () => {
+  const account = ACCOUNTS.find((one) => one.name === 'Max account') as (typeof ACCOUNTS)[number];
+  const request = withMethod(requestOf(account), 'elite');
+  const { alternatives } = planCampaign({
+    request,
+    marchTarget: 1,
+    ...CAMPAIGN.planFixes,
+    putBack: CAMPAIGN.putBack,
+  });
+  const saver = alternatives.find((row) => row.pick === 'burn-saver') as PlanRow;
+  const { own, rows } = runPositions({ request, counts: saver.counts });
+  for (const row of rows) {
+    expect(row.scored, row.mode).toBeGreaterThan(0);
+    // The budget, and the descent under way when it ran out.
+    expect(row.scored, row.mode).toBeLessThan(1_000_000);
+    expect(row.damage, row.mode).toBeGreaterThanOrEqual(own.damage);
+  }
+});
