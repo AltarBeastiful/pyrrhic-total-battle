@@ -44,8 +44,8 @@ export function pickOf(plan: CampaignPlan, position: number): PlanRow {
 }
 
 /**
- * The stop the advisor's answers are read on for a position. Its campaigns carry no "Max damage" stop (a button
- * adds it after the plan, `maxDamage.ts`), so there they are read on the sweet spot, and say so.
+ * The stop the advisor's answers are read on for a position. Its campaigns carry no "Max damage" stop (it is
+ * added after the march, `maxDamage.ts`), so there they are read on the sweet spot, and say so.
  */
 export function advicePick(plan: CampaignPlan, position: number): PlanPick {
   const { pick } = pickOf(plan, position);

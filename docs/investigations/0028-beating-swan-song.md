@@ -221,16 +221,15 @@ armies harder, at most +2.6 %) against +0.10 % (17 harder). It buys that damage 
 A third and fourth step reach +0.29 and +0.33 %. Accounts ahead of Swan Song stay at 13 of 15. A step is 1.1 s of one
 thread, the same as today's Max damage.
 
-## Max damage behind a button (shipped 2026-12-30)
+## Max damage after the march (shipped 2026-12-30)
 
-Generate no longer searches it, and the menu's Show | Hide is gone. A subtle button under the trade says how much more
-damage a march it would give and, on a press, searches in full and adds the stop.
+Generate no longer waits for it, and the menu's Show | Hide is gone. Once the march is drawn, a line under the trade
+says it is being computed, with a Cancel that ends the workers; then the stop is added at the end of the bar, or the
+line says it adds under 1 %. The stop on screen does not move.
 
-- The figure comes from one search of 200,000 tries, run after the march has landed (median 66 ms, at most 131 ms, one
-  thread). It comes in under the full search by 1.5 points at the median and 21 at most, hence "or more". Its march stays
-  a candidate of the full search (experiment 405). Under 1 %, the button reads "Find max damage".
-- The full search starts from the bar's hardest stop as re-arranged, which is as good as starting from the plan's
-  (11.38 against 11.39 % over the hardest stop).
+- It starts from the bar's hardest stop as re-arranged, which is as good as starting from the plan's (11.38 against
+  11.39 % over the hardest stop, experiment 405).
+- A first version put it behind a button with a figure from a short search (experiment 405); replaced the same day.
 - Against All in, on the 14 armies that have one: experiment 404.
 
 ## Fewer stacks than Swan Song on every account (not reached)

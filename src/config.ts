@@ -170,12 +170,10 @@ export const CAMPAIGN = {
   lastStrike: {
     tries: 100_000,
     /**
-     * The "Max damage" stop, searched only when its button is pressed: tries a march, on how many seeds side by
-     * side. Seeds are worth more than tries, and starting from a second stop as well adds nothing (experiment 401).
-     * `previewTries` is the short search behind the figure on the button (experiment 405); its march stays a
-     * candidate, so the press gives at least that.
+     * The "Max damage" stop, searched once the march has landed: tries a march, on how many seeds side by side.
+     * Seeds are worth more than tries, and starting from a second stop as well adds nothing (experiment 401).
      */
-    maxDamage: { tries: 800_000, seeds: 4, previewTries: 200_000 },
+    maxDamage: { tries: 800_000, seeds: 4 },
   },
   /**
    * **The bar** is three stops along the hired units a march burns for good — the thriftiest rung the band

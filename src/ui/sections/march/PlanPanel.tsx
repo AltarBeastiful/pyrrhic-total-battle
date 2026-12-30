@@ -51,7 +51,7 @@ import { selectActiveProfile, selectActiveSetup, useStore } from '@/state/store'
 import { Disclosure } from '@/ui/kit';
 import { useResultStore } from '@/ui/resultStore';
 
-import { MaxDamageButton } from './MaxDamageButton';
+import { MaxDamageLine } from './MaxDamageLine';
 import { PlanBar } from './PlanBar';
 import { PlanTrade } from './PlanTrade';
 import { amount, compact, compactRatio, duration, ratio } from './format';
@@ -192,40 +192,11 @@ function bindingSentence(binding: CampaignPlan['binding']): string {
   return 'Nothing binds yet: the plan stops where more troops stop paying for themselves.';
 }
 
-/**
- * Reading the plan another way puts *that* plan's march on screen: every plan on the frontier is computed
- * together, so the position is a choice between answers rather than another run. Everything else about the
- * run is left alone.
- *
- * **The request carries the account's own caps** (S-112): the stop's counts used to be written over them
- * here, and that is what stopped a take-out re-computing the mercenaries, because `capOf` reads the caps
- * as the stock a hired type may be spent out of. The stop itself is not lost — it is `pickOf(plan, next)`,
- * a line above — and neither `marchResult` here nor `resizeMarchOver` on the next edit reads caps for it.
- * The note in `runGenerate`'s plan branch carries the whole of the reason.
- */
-function readStop(plan: CampaignPlan, next: number): void {
-  useRunStore.getState().setPlanPick(next);
-  const state = useStore.getState();
-  const profile = selectActiveProfile(state);
-  const setup = selectActiveSetup(state);
-  if (!profile || !setup) return;
-  const request = buildStackRequest(profile, setup);
-  const point = pickOf(plan, next);
-  const its = planMarch(request, point.counts);
-  useRunStore.getState().setIncluded(Object.keys(point.counts), []);
-  useResultStore.getState().setResult({
-    request: withMethod(request, 'elite'),
-    result: its.result,
-    summary: its.summary,
-    profileId: profile.id,
-    setupId: setup.id,
-  });
-}
-
 /** The plan, always on screen: it is part of the answer (design rule 1). */
 export function PlanFold() {
   const plan = useRunStore((state) => state.plan);
   const position = useRunStore((state) => state.planPick);
+  const setPlanPick = useRunStore((state) => state.setPlanPick);
   // The march on screen is not the one the plan sized: a type was left out or put back by hand, or a raise
   // is standing (S-142 — the same fact, and the plan's own figures say neither). An edit read off its own
   // answer (`RunState.resize`): a put-back of a type the stop leaves out is a change too, and an edit and its
@@ -280,8 +251,34 @@ export function PlanFold() {
   // describes nothing on screen, and the "has changed" line below says so instead (Critical 03).
   const putBack = byHand ? null : putBackWords(shown);
 
+  /**
+   * Reading the plan another way puts *that* plan's march on screen: every plan on the frontier is computed
+   * together, so the position is a choice between answers rather than another run. Everything else about the
+   * run is left alone.
+   *
+   * **The request carries the account's own caps** (S-112): the stop's counts used to be written over them
+   * here, and that is what stopped a take-out re-computing the mercenaries, because `capOf` reads the caps
+   * as the stock a hired type may be spent out of. The stop itself is not lost — it is `pickOf(plan, next)`,
+   * a line above — and neither `marchResult` here nor `resizeMarchOver` on the next edit reads caps for it.
+   * The note in `runGenerate`'s plan branch carries the whole of the reason.
+   */
   const read = (next: number): void => {
-    readStop(plan, next);
+    setPlanPick(next);
+    const state = useStore.getState();
+    const profile = selectActiveProfile(state);
+    const setup = selectActiveSetup(state);
+    if (!profile || !setup) return;
+    const request = buildStackRequest(profile, setup);
+    const point = pickOf(plan, next);
+    const its = planMarch(request, point.counts);
+    useRunStore.getState().setIncluded(Object.keys(point.counts), []);
+    useResultStore.getState().setResult({
+      request: withMethod(request, 'elite'),
+      result: its.result,
+      summary: its.summary,
+      profileId: profile.id,
+      setupId: setup.id,
+    });
   };
 
   /**
@@ -390,7 +387,7 @@ export function PlanFold() {
 
       <PlanTrade rows={rows} position={position} hovered={hovered} onSelect={read} />
 
-      <MaxDamageButton plan={plan} rows={rows} onAdded={readStop} />
+      <MaxDamageLine plan={plan} />
 
       {/* What the sequence adds up to if it is fought to the end — one line, not a headline: nobody commits
             to a hundred marches at once, and the figures above are the ones they march. It is the one line of

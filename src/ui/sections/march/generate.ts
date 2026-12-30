@@ -99,7 +99,7 @@ async function overBar<R, T>(
 /**
  * **The plan with its stops re-arranged for last strikes** (investigation 0028, `engine/lastStrike.ts`), one job a
  * stop. Off the main thread only: a page with no worker keeps the plan as it is rather than freeze. A stop whose
- * job fails keeps its march. The "Max damage" stop is not part of this: its button searches it (`maxDamage.ts`).
+ * job fails keeps its march. The "Max damage" stop is not part of this: it is searched after the march (`maxDamage.ts`).
  */
 export async function strikePlan(
   client: CalcClient,
@@ -143,7 +143,7 @@ export async function runGenerate(): Promise<void> {
 
   const run = useRunStore.getState();
   run.cancel();
-  useMaxDamageStore.getState().cancel();
+  useMaxDamageStore.getState().reset();
   /**
    * **The pool line opens as the account's setting asks** (`docs/plans/burn-ceiling.md` §3.1), the moment the
    * new march lands — never before, so the march still on screen keeps its own toggles while the run is out.
@@ -274,6 +274,9 @@ export async function runGenerate(): Promise<void> {
       commitRaise?.();
       useResultStore.getState().setResult({ ...common, request: marchRequest, ...itsMarch });
       useRunStore.getState().finish(Object.keys(chosen.counts), null, planned);
+      // Not awaited: the march is on screen, and the line under the trade says the rest is on its way.
+      if (CAMPAIGN.lastStrike.tries > 0 && client.mode === 'worker')
+        void useMaxDamageStore.getState().start(planned, marchRequest);
       return;
     }
 
