@@ -126,7 +126,8 @@ average, the owner's account 0.9 to 5.5 % damage a stop, a troops-heavy army alm
 | the pass now (100,000) | **0.49 s** | **1.3 s** |
 
 The second column stands in for a weak device (four cores visible, one core's worth of time in all, `CPUQuota=100%`); **no
-real phone was timed**. The first Generate of a page takes 0.7 s and 1.9 s.
+real phone was timed**. The first Generate of a page takes 0.7 s and 1.9 s. Held further down: at half a core 2.4 s without
+the pass and 2.9 s with it; at a quarter 5.5 and 7.1 s (first Generate 6.4 and 10 s).
 
 What made it cheaper (experiment 398, 152 searches of the benchmark armies replayed):
 
@@ -154,6 +155,17 @@ What is left in a try is evenly spread: scoring 45 %, making the move 40 %, the 
 **Limits.** A March edit (a type taken out or put back) re-sizes with the old sizer and loses the arrangement. The
 advisor's baseline does not include the pass. A page with no worker skips it. Which attack order the game uses with
 the epic strength (0027 §3) is still open; the pass uses the app's.
+
+## The app on TotalStack's fifteen accounts (experiment 399)
+
+Generate with the pass, against Swan Song's army for the account, in our engine and in the worst opening
+(`tools/theorycraft/out/399-app-on-the-swan-benchmark.md`):
+
+- **The pass holds**: over four marches 32 stops, 26 better, none worse or dearer, +5.9 % damage on average.
+- **The app does not beat Swan Song on damage**: its hardest stop is ahead on 2 of 15 and behind by 1 to 40 % on the others.
+  It is cheaper in silver on every account, and in coins wherever it spends any. By the owner's rating the best stop is ahead on 8.
+- The pass cannot close that: it may not raise a cost, and most of these bars hold one stop that leaves housing or
+  dragon coins unused. A stop that spends up to the housing for the most damage would be a new stop on the bar.
 
 ## Fewer stacks than Swan Song on every account (not reached)
 

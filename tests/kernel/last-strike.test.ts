@@ -12,6 +12,8 @@ import type { CampaignPlan, PlanRow } from '@/engine/plan';
 import type { StackRequest } from '@/engine/types';
 import { runPositions, runStrike } from '@/worker/jobs';
 
+import { ACCOUNTS } from '../../tools/theorycraft/384-swan-song.data';
+import { requestOf } from '../../tools/theorycraft/swan-climb';
 import { commonScenarios, HORIZON } from '../engine/plan-scenarios';
 
 const TRIES = 60_000;
@@ -26,7 +28,9 @@ interface Case {
 
 function cases(): Case[] {
   const out: Case[] = [];
-  for (const { label, request: asked } of commonScenarios()) {
+  // Our benchmark armies, and the fifteen accounts of TotalStack's own benchmark.
+  const swan = ACCOUNTS.map((account) => ({ label: account.name, request: requestOf(account) }));
+  for (const { label, request: asked } of [...commonScenarios(), ...swan]) {
     let plan: CampaignPlan;
     try {
       plan = planCampaign({
