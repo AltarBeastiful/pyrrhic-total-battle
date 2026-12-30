@@ -15,7 +15,7 @@ import { runStrike } from '../../src/worker/jobs';
 import { ACCOUNTS } from './384-swan-song.data';
 import { armies } from './396-strike-kernel.test';
 import { Report } from './harness';
-import { find, pairs, requestOf } from './swan-climb';
+import { requestOf } from './swan-climb';
 
 /** Damage, then every cost: silver, gold, mercs lost, dragon coins, training time, troops lost. */
 type Figures = readonly [number, number, number, number, number, number, number];

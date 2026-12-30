@@ -12,13 +12,7 @@ import { lazy, useRef, useState, useSyncExternalStore } from 'react';
 
 import { isInstallAvailable, promptInstall, subscribeToInstall } from '@/pwa/install';
 import { applyUpdate, isUpdateReady, subscribeToUpdate } from '@/pwa/register';
-import {
-  POOL_LINE_DEFAULTS,
-  THEMES,
-  type MaxDamageDefault,
-  type PoolLineDefault,
-  type Theme,
-} from '@/state/schema';
+import { POOL_LINE_DEFAULTS, THEMES, type PoolLineDefault, type Theme } from '@/state/schema';
 import { selectActiveProfile, selectTheme, useStore } from '@/state/store';
 
 import { useUiStore } from '../uiStore';
@@ -49,11 +43,6 @@ const POOL_LINE_OPTIONS: { value: PoolLineDefault; label: string }[] = [
   { value: 'mercs', label: 'Mercs' },
   { value: 'monsters', label: 'Monsters' },
   { value: 'neither', label: 'Neither' },
-];
-
-const MAX_DAMAGE_OPTIONS: { value: MaxDamageDefault; label: string }[] = [
-  { value: 'show', label: 'Show' },
-  { value: 'hide', label: 'Hide' },
 ];
 
 function isPoolLineDefault(value: string): value is PoolLineDefault {
@@ -138,17 +127,6 @@ export function MainMenu() {
           onChange: (next) => {
             if (!isPoolLineDefault(next)) return;
             updateProfile(profile.id, (current) => ({ settings: { ...current.settings, poolLine: next } }));
-          },
-        },
-        {
-          kind: 'segment',
-          id: 'max-damage',
-          label: 'Max damage on Generate',
-          value: profile.settings.maxDamage ?? 'show',
-          options: MAX_DAMAGE_OPTIONS,
-          onChange: (next) => {
-            if (next !== 'show' && next !== 'hide') return;
-            updateProfile(profile.id, (current) => ({ settings: { ...current.settings, maxDamage: next } }));
           },
         },
         {

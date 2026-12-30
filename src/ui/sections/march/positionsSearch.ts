@@ -68,6 +68,23 @@ export function planId(plan: CampaignPlan): number {
 }
 
 /**
+ * **`next` is `plan` with a stop added** (the "Max damage" button, `maxDamage.ts`): it keeps the plan's identity,
+ * so the tables and the advisor's answers about the other stops stay. `table` is the added stop's.
+ */
+export function extendPlan(
+  plan: CampaignPlan,
+  next: CampaignPlan,
+  request: StackRequest,
+  table: PositionTrades | null,
+): void {
+  planIds.set(next, planId(plan));
+  const { entry } = usePositionsStore.getState();
+  const key = positionsKey(next, request);
+  if (entry?.key !== key) return;
+  usePositionsStore.setState({ entry: { key, stops: [...entry.stops, table] } });
+}
+
+/**
  * The key of one plan's tables, as one string — the plan's identity, which is what an answer belongs to
  * (`marchId`'s own trick, one level up). Exported so a test can file an answer under the plan it is about.
  *

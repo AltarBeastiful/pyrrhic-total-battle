@@ -787,7 +787,7 @@ export interface PlanCurvePoint {
  *    is the one stop besides the `all-in` that may sit out of the bar's order: it burns more than the sweet spot
  *    and hits less;
  *  - `max-damage` — the most damage the housing and the stock allow, whatever it costs (owner, 2026-12-30). Never the
- *    plan's own: the last-strike pass adds it at the end of the bar (`withMaxDamage`, `engine/lastStrike.ts`).
+ *    plan's own: its button adds it at the end of the bar (`withMaxDamage`, `engine/lastStrike.ts`).
  */
 export type PlanPick =
   | 'burn-saver'

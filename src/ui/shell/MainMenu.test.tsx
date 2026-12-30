@@ -81,18 +81,6 @@ test('the pool line row opens on Neither and writes the pools a Generate opens w
   expect(screen.getByRole('menu')).toBeTruthy();
 });
 
-test('the Max damage row opens on Show and Hide is kept with the profile', async () => {
-  const user = userEvent.setup();
-  const menu = await openMenu();
-  const row = within(menu).getByRole('radiogroup', { name: 'Max damage on Generate' });
-  expect(within(row).getByRole('radio', { name: 'Show' })).toHaveProperty('checked', true);
-  await user.click(within(row).getByRole('radio', { name: 'Hide' }));
-  await waitFor(() => {
-    expect(useStore.getState().doc.profiles[0]?.settings.maxDamage).toBe('hide');
-  });
-  expect(screen.getByRole('menu')).toBeTruthy();
-});
-
 test('the Game account section picks a profile file and the app reads it', async () => {
   const { useUiStore } = await import('../uiStore');
   const { inventedProfileText, KNOWN_LEVELS } = await import('@/gameImport/fixtures');
