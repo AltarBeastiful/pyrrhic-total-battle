@@ -208,6 +208,11 @@ armies with many monsters; fixed the same day (B-109).
 - The plan's own search ×4 changes 7 of 118 stops, and two disappear: not worth it.
 - Accounts ahead of Swan Song do not move with Max damage (13 of 15 at ×1, ×4 and ×16); the hardest normal stop goes from 2 to 3.
 
+**Built, timed, not shipped** (local branch `strike-x4`): today's search and one four times as long on every normal stop, the better
+kept. Generate on the owner's 10-07 account, median, laptop on battery (all times about double those above): 1.0 → 1.4 s, one core
+3.5 to 5.1 (two runs) → 7.5 s, a quarter of a core 24 to 26 → 34.5 s. A third more waiting or worse, for +0.35 % damage on our armies. It
+also needs one test loosened: on T9 Mercenaries the burn saver, raised by Tight, already hits harder than the sweet spot.
+
 ## Fewer stacks than Swan Song on every account (not reached)
 
 Capped at one stack under theirs: 6 of 15 won, the others −0.06 … −0.40 %.
