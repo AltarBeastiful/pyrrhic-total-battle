@@ -81,6 +81,7 @@ beforeEach(() => {
     map: () => Promise.resolve([]),
     alive: 0,
     busy: false,
+    warm: () => undefined,
     dispose: () => undefined,
   } as CalcPool);
   useStore.getState().replaceDocument(newRoot());

@@ -112,13 +112,29 @@ last march and the all-in's marches get the same pass on the stock the earlier m
   is still as good.
 
 **Measured on 78 stops of the benchmark armies** (`tools/theorycraft/out/397-strike-in-the-app.md`), march shown before
-against march shown now: 57 rate better, 21 equal, **none worse, none dearer in any cost**, one stop left out. Rating
-+6.3 on average, +0.5 at the median: the 20,000-dominance army gains 57 to 71 % and carries most of that
-average, the owner's account 0.6 to 7.7 % damage a stop, a troops-heavy army almost nothing.
+against march shown now: 57 rate better, 21 equal, **none worse, none dearer in any cost**, two stops left out. Rating
++5.1 on average, +0.4 at the median: the 20,000-dominance army gains 55 to 65 % and carries most of that
+average, the owner's account 0.6 to 7.3 % damage a stop, a troops-heavy army almost nothing.
 
-**Time**, headless Chromium on the 16-thread laptop, a whole Generate after the first: 0.51 → 0.83 s on the owner's
-account, 0.38 → 0.71 s on the exactness fixture, with the advisor's pool of workers. On one worker it is 2.1 and 1.5 s, which
-is what a Generate pressed during an advisor pass gets.
+**Time.** A whole Generate on the owner's account in headless Chromium, median of six after the first, two rounds:
+
+| build | 16-thread laptop | browser held to one laptop core |
+|---|---|---|
+| without the pass | 0.49 s | 0.97 s |
+| the pass as first shipped | 0.76 s | 3.0 s |
+| the pass now | **0.53 s** | **1.6 s** |
+
+The second column stands in for a weak device (four cores visible, one core's worth of time in all, `CPUQuota=100%`); **no
+real phone was timed**. The first Generate of a page takes 0.7 s and 2.2 s. What made it cheaper (experiment 398):
+
+- A try redoes only the rows it moved: ×1.4 a search, and the same march on all 150 searches replayed.
+- 200,000 tries instead of 300,000, which keeps 98 % of the gain; the march on screen gets them all, the later marches
+  of an all-in half, a last march a quarter.
+- The workers boot while the plan is being searched.
+- The search runs in short calls, so a fresh worker leaves V8's slow first code sooner (8 ms on its first search).
+
+Starting and final temperatures, the number of rounds and the share of double moves were swept: no setting beats the
+others beyond noise.
 
 **Limits.** A March edit (a type taken out or put back) re-sizes with the old sizer and loses the arrangement. The
 advisor's baseline does not include the pass. A page with no worker skips it. Which attack order the game uses with

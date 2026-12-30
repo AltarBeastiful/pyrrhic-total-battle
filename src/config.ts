@@ -165,9 +165,9 @@ export const CAMPAIGN = {
   /**
    * **The last strike** (`engine/lastStrike.ts`, investigation 0028): every stop's marches re-arranged so that more
    * stacks strike in the round they die, for no more of any cost. `tries` is work a march, never a clock, so every
-   * device finds the same march; 300 000 finds most of what a million does (experiment 396). `0` turns it off.
+   * device finds the same march; 200 000 finds 98 % of what 300 000 does (experiment 398). `0` turns it off.
    */
-  lastStrike: { tries: 300_000 },
+  lastStrike: { tries: 200_000 },
   /**
    * **The bar** is three stops along the hired units a march burns for good — the thriftiest rung the band
    * keeps, the sweet spot in the middle of the rungs nothing beats on both ratios, and the most damage —

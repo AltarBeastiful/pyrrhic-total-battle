@@ -81,6 +81,7 @@ function timedPool(inner: CalcPool, batches: number[][]): CalcPool {
     get busy() {
       return inner.busy;
     },
+    warm: () => inner.warm(),
     dispose: () => inner.dispose(),
     map: async (jobs, options) => {
       const durations: number[] = [];

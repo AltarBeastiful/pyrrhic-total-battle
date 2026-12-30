@@ -61,6 +61,7 @@ describe.skipIf(!process.env.THEORY)('263 — the champion pass, wave by wave', 
       get busy() {
         return inner.busy;
       },
+      warm: () => inner.warm(),
       dispose: () => inner.dispose(),
       map: async (jobs, options) => {
         const batch = { wave, wall: 0, jobs: [] as number[] };

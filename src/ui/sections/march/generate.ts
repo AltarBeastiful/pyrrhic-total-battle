@@ -168,6 +168,8 @@ export async function runGenerate(): Promise<void> {
     // that budget buys. Either way the march on screen is the plan's own first march, so a March edit
     // re-sizes exactly what is drawn.
     if (setup.options.method === 'plan') {
+      // The last-strike search follows the plan: its workers boot while the plan is searched.
+      if (CAMPAIGN.lastStrike.tries > 0 && client.mode === 'worker') advisorPoolUnlessBusy()?.warm();
       const searched = await client.plan(
         { ...buildPlanRequest(profile, setup), budgetMs: PLAN_BUDGET_MS },
         controller.signal,

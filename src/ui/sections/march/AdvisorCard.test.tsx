@@ -510,6 +510,7 @@ describe('where the March mounts it', () => {
       map: () => Promise.resolve([]),
       alive: 0,
       busy: false,
+      warm: () => undefined,
       dispose: () => undefined,
     } as CalcPool);
     renderWithTheme(<AdvisorFold />);
@@ -522,6 +523,7 @@ describe('where the March mounts it', () => {
       map: () => Promise.resolve([]),
       alive: 0,
       busy: false,
+      warm: () => undefined,
       dispose: () => undefined,
     } as CalcPool);
     useRunStore.setState({ plan: PLAN, planPick: 0 });
@@ -725,6 +727,7 @@ describe('the captain section', () => {
       map: () => Promise.resolve([]),
       alive: 0,
       busy: false,
+      warm: () => undefined,
       dispose: () => undefined,
     } as CalcPool);
     useRunStore.setState({

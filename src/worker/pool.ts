@@ -38,6 +38,8 @@ export interface PoolMapOptions<T> {
 export interface CalcPool {
   /** Runs `jobs` across the workers; one pass at a time, a second waits for the first. */
   map<T>(jobs: readonly PoolJob<T>[], options?: PoolMapOptions<T>): Promise<PoolOutcome<T>[]>;
+  /** Starts the workers now, so that a pass known to be coming finds them booted. */
+  warm(): void;
   /** Workers currently alive (0 before the first pass and after the idle timeout). */
   readonly alive: number;
   /** A pass is running or waiting: a new `map` would queue behind it. */
@@ -151,7 +153,18 @@ export function createCalcPool(options: PoolOptions = {}): CalcPool {
     return outcomes.map((outcome) => outcome ?? { kind: 'cut' });
   };
 
+  const idle = (): void => {
+    if (disposed || clients.length === 0) return;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(stopAll, idleMs);
+  };
+
   return {
+    warm() {
+      if (disposed || pending > 0) return;
+      start();
+      idle();
+    },
     map<T>(jobs: readonly PoolJob<T>[], mapOptions: PoolMapOptions<T> = {}) {
       pending += 1;
       const result = queue.then(() => run(jobs, mapOptions));
@@ -163,11 +176,7 @@ export function createCalcPool(options: PoolOptions = {}): CalcPool {
         () => undefined,
         () => undefined,
       );
-      void queue.then(() => {
-        if (disposed || clients.length === 0) return;
-        clearTimeout(idleTimer);
-        idleTimer = setTimeout(stopAll, idleMs);
-      });
+      void queue.then(idle);
       return result;
     },
     get alive() {

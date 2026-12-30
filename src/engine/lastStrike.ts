@@ -133,7 +133,9 @@ export function strikeRow(request: StackRequest, row: PlanRow, shown: Counts, tr
   let found = false;
   /** One march: `from` as the plan has it, `start` as it is shown. */
   const move = (from: Counts, start: Counts, caps: Counts, times: number): Counts | null => {
-    const next = rearrange(request, start, caps, tries);
+    // The march on screen gets the whole search; behind it, a march of a sequence half, the last march a quarter.
+    const share = start === shown ? 1 : row.sequence ? 2 : 4;
+    const next = rearrange(request, start, caps, Math.round(tries / share));
     if (next === null) return null;
     if (!sameCounts(next, start)) found = true;
     if (!sameCounts(next, from)) moved.push({ times, from, to: next });

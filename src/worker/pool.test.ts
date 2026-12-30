@@ -52,6 +52,25 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+describe('warm', () => {
+  test('boots the workers ahead of the pass, which reuses them, and lets idle ones go', async () => {
+    vi.useFakeTimers();
+    const createClient = vi.fn(() => fakeClient());
+    const pool = createCalcPool({ size: 3, createClient, idleMs: 1_000 });
+    pool.warm();
+    expect(pool.alive).toBe(3);
+    expect(pool.busy).toBe(false);
+    await pool.map([() => Promise.resolve('a')]);
+    expect(createClient).toHaveBeenCalledTimes(3);
+    await vi.advanceTimersByTimeAsync(1_001);
+    expect(pool.alive).toBe(0);
+    pool.warm();
+    await vi.advanceTimersByTimeAsync(1_001);
+    expect(pool.alive).toBe(0);
+    pool.dispose();
+  });
+});
+
 describe('poolSize', () => {
   test('leaves a core to the page, at least one worker and at most six', () => {
     expect(poolSize(1)).toBe(1);

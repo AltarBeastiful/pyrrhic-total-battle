@@ -124,6 +124,7 @@ beforeEach(() => {
     map: () => Promise.resolve([]),
     alive: 0,
     busy: false,
+    warm: () => undefined,
     dispose: () => undefined,
   } as CalcPool);
   // A plan needs a mercenary stock to plan from (`planCampaign` refuses an army with none), as the
