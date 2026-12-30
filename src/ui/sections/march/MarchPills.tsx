@@ -490,6 +490,29 @@ export function MarchRoundControl({
   );
 }
 
+/** The one view choice on the pools: the kill order in place of the battle selection's. */
+export function OrderByHealth({
+  checked,
+  onChange,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <Checkbox
+      size="14px"
+      label="Order by health"
+      checked={checked}
+      onChange={(event) => {
+        onChange(event.currentTarget.checked);
+      }}
+      styles={{
+        label: { color: 'var(--mantine-color-dimmed)', fontSize: '0.6875rem', paddingInlineStart: 6 },
+      }}
+    />
+  );
+}
+
 /**
  * The march at a glance: the pools, their stacks, and what was left out. On a desktop the whole
  * pane stays on screen while the setup scrolls past it (`shell/MarchPane.tsx`), so this block and
@@ -561,23 +584,7 @@ export function MarchPills({
                   its own — a march whose first drawn pool is a hired one has the two on one line, which is what
                   this group is for. A pool with nothing to push draws neither: the offer is `null` there. */}
               <Group gap={6} wrap="nowrap" align="center">
-                {index === 0 && (
-                  <Checkbox
-                    size="14px"
-                    label="Order by health"
-                    checked={byHealth}
-                    onChange={(event) => {
-                      onByHealth(event.currentTarget.checked);
-                    }}
-                    styles={{
-                      label: {
-                        color: 'var(--mantine-color-dimmed)',
-                        fontSize: '0.6875rem',
-                        paddingInlineStart: 6,
-                      },
-                    }}
-                  />
-                )}
+                {index === 0 && <OrderByHealth checked={byHealth} onChange={onByHealth} />}
                 {pool !== null && rounding !== null && offersRound(rounding.trade, rounding.pressed) && (
                   <MarchRoundControl
                     pool={pool}

@@ -4,7 +4,7 @@
  */
 import { Text, VisuallyHidden } from '@mantine/core';
 import { ChevronUp } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import type { CitadelPlan } from '@/engine/citadelPlan';
 import { Glyph } from '@/ui/domain';
@@ -42,7 +42,7 @@ function QuickSummary({ stale }: { stale: boolean }) {
   );
 }
 
-function useCitadelBar(): { frame: BarFrame; press: () => void } {
+function useCitadelBar(): { frame: BarFrame; press: () => void; sheetAction: ReactNode } {
   const bar = useCommandBar();
   const request = useCitadelRequest();
   const { running, generate } = useCitadelStore();
@@ -63,6 +63,15 @@ function useCitadelBar(): { frame: BarFrame; press: () => void } {
     lastRunFingerprint,
   });
 
+  const control = {
+    state,
+    hint,
+    running,
+    noun: 'attack',
+    tooltip: 'Plan the attack on this citadel',
+    onPress: press,
+  };
+
   const frame: BarFrame = {
     label: 'This attack',
     pools: POOLS,
@@ -72,21 +81,11 @@ function useCitadelBar(): { frame: BarFrame; press: () => void } {
     setPool: bar.setPool,
     objective: null,
     form: barForm(press),
-    generate: (
-      <GenerateControl
-        size="sm"
-        state={state}
-        hint={hint}
-        running={running}
-        noun="attack"
-        tooltip="Plan the attack on this citadel"
-        onPress={press}
-      />
-    ),
+    generate: <GenerateControl size="sm" {...control} />,
     answer: <QuickSummary stale={state === 'stale'} />,
     answerLabel: 'Open the attack',
   };
-  return { frame, press };
+  return { frame, press, sheetAction: <GenerateControl fullWidth {...control} /> };
 }
 
 export interface CitadelBarsProps {
@@ -97,7 +96,7 @@ export interface CitadelBarsProps {
 }
 
 export function CitadelBars({ wide, barWide }: CitadelBarsProps) {
-  const { frame, press } = useCitadelBar();
+  const { frame, press, sheetAction } = useCitadelBar();
   const { plan } = usePlanFor();
   const [open, setOpen] = useState(false);
   const [pulse, setPulse] = useState(0);
@@ -162,7 +161,7 @@ export function CitadelBars({ wide, barWide }: CitadelBarsProps) {
             }}
             title="Attack"
           >
-            <CitadelAnswer titled={false} />
+            <CitadelAnswer titled={false} action={sheetAction} />
           </MarchSheet>
         </>
       )}

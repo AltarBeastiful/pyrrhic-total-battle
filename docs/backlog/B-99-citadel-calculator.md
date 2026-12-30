@@ -152,3 +152,8 @@ The three captured fights replay hit by hit with these rules, which replace the 
 - The Dragon, events and group or epic monster captains cannot be used in a citadel, and are not offered.
 - The search is a portfolio: 12 seeded searches, then 6 from everything they found, on the worker pool
   (`src/engine/citadelPortfolio.ts`). Same request, same armies on any machine; about 10 s in a browser on 16 cores.
+- **First game report (2026-12-30, Elven 10): replayed 12 of 12 hits, every damage figure and loss exact**, with the
+  report's own bonuses plus what it shows only in the damage lines. The siege is additive, `20 × (1 + bonuses + 98 %)`
+  for Catapult II, confirmed to the unit by the wall hit's bonus share. The report is not kept in the repo.
+  Kingdom Strength Bonus (+25 %) was on and is not in the report's list.
+  TotalStack's 54 catapults with 197 % army strength does not follow from this. ADR-0006 asks for two more reports.

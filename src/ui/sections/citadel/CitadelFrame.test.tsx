@@ -19,13 +19,13 @@ import { useCitadelStore } from './citadelStore';
 
 const realMatchMedia = window.matchMedia;
 
-function desktop(): void {
+function desktop(wide = true): void {
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     writable: true,
     value: (media: string) => ({
       media,
-      matches: media === TWO_PANES || media === DESKTOP_BAR || media === '(min-width: 40em)',
+      matches: media === '(min-width: 40em)' || (wide && (media === TWO_PANES || media === DESKTOP_BAR)),
       onchange: null,
       addEventListener: () => undefined,
       removeEventListener: () => undefined,
@@ -52,8 +52,8 @@ function seed(engineers: boolean): void {
   useStore.setState({ doc: root });
 }
 
-const show = (): void => {
-  desktop();
+const show = (wide = true): void => {
+  desktop(wide);
   useUiStore.setState({ page: 'citadel' });
   render(
     <ThemeHarness>
@@ -92,6 +92,10 @@ test('pick a citadel, plan, read the choices and the fight', { timeout: 60_000 }
   expect(within(answer).getByText('Units lost')).toBeTruthy();
   expect(within(answer).getByRole('group', { name: 'Leadership stacks' })).toBeTruthy();
   expect(within(answer).getByRole('button', { name: 'Copy all counts' })).toBeTruthy();
+
+  // The march's one view choice on the pools.
+  await user.click(within(answer).getByRole('checkbox', { name: 'Order by health' }));
+  expect(within(answer).getByRole('checkbox', { name: 'Order by health' })).toHaveProperty('checked', true);
 
   // A stack's own loss is in its details.
   await user.click(within(answer).getAllByRole('button', { name: /^Details: / })[0]!);
@@ -140,4 +144,16 @@ test('the Bonuses card offers nothing a citadel does not count', async () => {
   expect(within(bonuses).queryByRole('checkbox', { name: /Ragnarok/ })).toBeNull();
   // The total is the plan's: the Dragon that is switched on for marches is not in it.
   expect(within(bonuses).queryByText('50 %')).toBeNull();
+});
+
+test('on a phone the sheet keeps Generate with the answer', { timeout: 60_000 }, async () => {
+  seed(true);
+  show(false);
+  const user = userEvent.setup();
+
+  await user.click(await screen.findByRole('button', { name: 'Generate attack' }));
+
+  const sheet = await screen.findByRole('dialog', {}, { timeout: 30_000 });
+  expect(await within(sheet).findByText('Silver to recover')).toBeTruthy();
+  expect(within(sheet).getByRole('button', { name: 'Generate attack' })).toBeTruthy();
 });

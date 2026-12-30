@@ -5,7 +5,7 @@
  */
 import { Alert, Group, Stack, Text, Title } from '@mantine/core';
 import { Copy } from 'lucide-react';
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 
 import type { UnitDef } from '@/data/types';
 import type { CitadelArmy, CitadelRequest, CitadelShortfall } from '@/engine/citadelPlan';
@@ -17,7 +17,7 @@ import { count } from '@/ui/domain/format';
 import { Disclosure, Sections } from '@/ui/kit';
 import { copyText } from '@/ui/profile/download';
 import { HpProfile } from '@/ui/sections/march/HpProfile';
-import { MarchAction, PoolFigure, PoolStacks } from '@/ui/sections/march/MarchPills';
+import { MarchAction, OrderByHealth, PoolFigure, PoolStacks } from '@/ui/sections/march/MarchPills';
 import marchClasses from '@/ui/sections/march/march.module.css';
 import { squadPoolRows, unitBonus } from '@/ui/sections/march/rows';
 import { UnitSheet } from '@/ui/sections/march/UnitSheet';
@@ -59,6 +59,7 @@ function Army({ army, request, stale }: { army: CitadelArmy; request: CitadelReq
   const setup = useStore(selectActiveSetup);
   const [opened, setOpened] = useState<UnitDef | null>(null);
   const [details, setDetails] = useState(false);
+  const [byHealth, setByHealth] = useState(false);
   const stacks = stacksOf(army, request);
   const lostOf = (id: string): number => army.stacks.find((stack) => stack.unitId === id)?.lost ?? 0;
   const rows = squadPoolRows(stacks, army.used, request.housing).map((row) => ({
@@ -69,6 +70,14 @@ function Army({ army, request, stale }: { army: CitadelArmy; request: CitadelReq
       note: lostOf(entry.unit.id) === 0 ? 'Loses none' : `Lost at most: ${count(lostOf(entry.unit.id))}`,
     })),
   }));
+  const totalHp = new Map(
+    stacks.map(({ unit, count: units }) => [
+      unit.id,
+      units * unit.health * healthMultiplier(unit, request.totals),
+    ]),
+  );
+  const hpOf = (id: string): number => totalHp.get(id) ?? 0;
+  if (byHealth) for (const row of rows) row.entries.sort((a, b) => hpOf(b.unit.id) - hpOf(a.unit.id));
   const sources = useMemo(
     () =>
       profile === undefined || setup === undefined
@@ -81,9 +90,12 @@ function Army({ army, request, stale }: { army: CitadelArmy; request: CitadelReq
   return (
     <>
       <Stack gap="lg" data-stale={String(stale)} className={stale ? marchClasses.outOfDate : undefined}>
-        {rows.map((row) => (
+        {rows.map((row, index) => (
           <Stack key={row.pool} gap="xs">
-            <PoolFigure row={row} />
+            <Group justify="space-between" wrap="nowrap" align="center" gap={8}>
+              <PoolFigure row={row} />
+              {index === 0 && <OrderByHealth checked={byHealth} onChange={setByHealth} />}
+            </Group>
             <PoolStacks row={row} readOnly onDetails={setOpened} />
           </Stack>
         ))}
@@ -99,11 +111,8 @@ function Army({ army, request, stale }: { army: CitadelArmy; request: CitadelReq
             <HpProfile
               units={request.units}
               caption="Total health per stack. The bars are drawn on a square-root scale so the small stacks stay visible."
-              stacks={stacks
-                .map(({ unit, count: units }) => ({
-                  unitId: unit.id,
-                  totalHp: units * unit.health * healthMultiplier(unit, request.totals),
-                }))
+              stacks={[...totalHp]
+                .map(([unitId, hp]) => ({ unitId, totalHp: hp }))
                 .sort((a, b) => b.totalHp - a.totalHp)}
             />
             <CitadelStory army={army} request={request} />
@@ -123,9 +132,9 @@ function Army({ army, request, stale }: { army: CitadelArmy; request: CitadelReq
           : {
               readOnly: {
                 title: 'In this attack',
-                text: `${count(openedStack.count)} ${opened.name} go in, and at most ${count(
-                  openedStack.lost,
-                )} are lost.`,
+                text: `${count(openedStack.count)} ${opened.name} go in, and ${
+                  openedStack.lost === 0 ? 'none' : `at most ${count(openedStack.lost)}`
+                } are lost.`,
               },
             })}
       />
@@ -160,9 +169,11 @@ function Actions({ army, request }: { army: CitadelArmy; request: CitadelRequest
 export interface CitadelAnswerProps {
   /** True where the March has a pane to put a heading in; the sheet's own header is the heading below it. */
   titled?: boolean;
+  /** Generate, under the figures, in the sheet: it covers the bar, and the answer and the action travel together. */
+  action?: ReactNode;
 }
 
-export function CitadelAnswer({ titled = true }: CitadelAnswerProps = {}) {
+export function CitadelAnswer({ titled = true, action }: CitadelAnswerProps = {}) {
   const { chosen, previous, running, progress, error, choose } = useCitadelStore();
   const { plan, asked } = usePlanFor();
   const request = useCitadelRequest();
@@ -210,6 +221,7 @@ export function CitadelAnswer({ titled = true }: CitadelAnswerProps = {}) {
           </Alert>
         )}
         {army !== undefined && <CitadelRecap army={army} previous={previous} stale={stale} />}
+        {action}
       </Stack>
       {plan?.kind === 'armies' && army !== undefined && (
         <ArmyBar armies={plan.armies} chosen={plan.armies.indexOf(army)} onChoose={choose} />
@@ -218,7 +230,7 @@ export function CitadelAnswer({ titled = true }: CitadelAnswerProps = {}) {
       {/* ADR-0006: until three in-game reports match the fight walk. */}
       {army !== undefined && (
         <Text size="xs" c="dimmed">
-          Model confidence: checked against TotalStack battle logs, not yet against a game report.
+          Model confidence: one game report matches hit for hit; three are needed to confirm it.
         </Text>
       )}
     </Sections>
