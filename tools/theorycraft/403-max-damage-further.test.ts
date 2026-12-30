@@ -45,7 +45,8 @@ describe.skipIf(!process.env.THEORY)('403 Max damage, one step further', () => {
       ...armies().map((a) => ({ ...a, army: null })),
     ];
     const { tries, seeds } = CAMPAIGN.lastStrike.maxDamage;
-    const done: { label: string; swan: number | null; ways: Bill[][]; first: number[][]; ms: number[] }[] = [];
+    const done: { label: string; swan: number | null; ways: Bill[][]; first: number[][]; ms: number[] }[] =
+      [];
     for (const { label, input, army } of all) {
       const request = withMethod(input.request, 'elite');
       let rows: PlanRow[];
