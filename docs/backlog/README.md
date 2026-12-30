@@ -63,6 +63,7 @@ Rule of the order: a wrong number beats a missing nicety; then cheap items with 
 | 33 | [[B-45-arena-captain-quick-select]] | Prime Arena captain quick select — **done** | M | independent, can start now | none |
 | 34 | [[B-46-prime-arena-real-rules-all-round-planner]] | Prime Arena: the game's battle rules, counted bonuses, all-round planner and counter-pick — **done** | L | 2026-11-27 grilling on two battle reports; battle rules can start now | sources and planner: b38-game-artifacts merge |
 | 99 | [[B-99-citadel-calculator]] | Citadel calculator: enemy squads, cheapest winning army, fight log | L | 2026-12-29 grilling, ready for agent | owner battle report for the final check |
+| 100 | [[B-100-citadel-losses]] | Citadel: choose what to spend, up to a lossless army | L | 2026-12-30 grilling, ready for agent | B-99; a lossless battle report for the final check |
 
 T-18, T-19 and T-20 are sub-asks of the equipment revamp and live inside B-12.
 
