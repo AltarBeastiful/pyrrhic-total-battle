@@ -34,7 +34,13 @@ describe.skipIf(!process.env.THEORY)('390 beat swan', () => {
       const score = scorer(request, true);
       const swan = score(request.units.map((u) => theirs[u.id] ?? 0));
       const limit = Object.keys(theirs).length - under;
-      const mine = optimise(request, { ms, seed: Number(process.env.SEED ?? 1), maxStacks: limit, theirs: true, start: earlier(a.name, limit) });
+      const mine = optimise(request, {
+        ms,
+        seed: Number(process.env.SEED ?? 1),
+        maxStacks: limit,
+        theirs: true,
+        start: earlier(a.name, limit),
+      });
       const check = score(request.units.map((u) => mine.counts[u.id] ?? 0));
       if (Math.abs(check / mine.value - 1) > 1e-9) throw new Error(`${a.name}: scorers disagree`);
       const gain = (check / swan - 1) * 100;

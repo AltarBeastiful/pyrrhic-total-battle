@@ -15,7 +15,7 @@ export interface Options {
   /** TotalStack's arithmetic (epic strength in the attack order, expected double damage); false = our engine's. */
   theirs: boolean;
   /** One of our own earlier answers, to carry on from. */
-  start?: Record<string, number>;
+  start?: Record<string, number> | undefined;
 }
 
 export function optimise(request: StackRequest, o: Options) {
@@ -123,9 +123,9 @@ export function optimise(request: StackRequest, o: Options) {
     for (let p = 0; p < 3; p += 1) left[p] = budget[p]!;
     for (let i = 0; i < n; i += 1) {
       capped[i] = 0;
-      need[pool[i]!] += (w[i]! / hp[i]!) * cost[i]!;
+      need[pool[i]!] = need[pool[i]!]! + (w[i]! / hp[i]!) * cost[i]!;
     }
-    for (let again = true; again; ) {
+    for (let again = true; again;) {
       again = false;
       for (let i = 0; i < n; i += 1) {
         const p = pool[i]!;
@@ -163,7 +163,7 @@ export function optimise(request: StackRequest, o: Options) {
     for (let p = 0; p < 2; p += 1) if (need[p]! > 0 && left[p]! > 0) scale[p] = left[p]! / need[p]!;
     scale[2] = need[0]! > 0 ? scale[0]! : 1;
     // Keep the weights in HP units, so they cannot drift off to infinity: only their ratios within a pool matter.
-    for (let i = 0; i < n; i += 1) w[i] *= scale[pool[i]!]!;
+    for (let i = 0; i < n; i += 1) w[i] = w[i]! * scale[pool[i]!]!;
     scale.fill(1);
   };
   /** Attack per HP: with stacks of like HP, dying in this order keeps the strike order and death order together. */
@@ -218,7 +218,7 @@ export function optimise(request: StackRequest, o: Options) {
       scratch.sort((a, b) => ratio[b]! - ratio[a]!);
       scratch.forEach((k, at) => (next[k] = (levels[at]! * (1 - at * 1e-4)) / scale[pool[k]!]!));
     } else if (r < 0.56) {
-      next[i] *= Math.exp((rand() - 0.5) * (rand() < 0.5 ? 0.06 : 0.8));
+      next[i] = next[i]! * Math.exp((rand() - 0.5) * (rand() < 0.5 ? 0.06 : 0.8));
     } else if (r < 0.66) {
       const t = next[i]!;
       next[i] = next[j]!;
@@ -249,7 +249,8 @@ export function optimise(request: StackRequest, o: Options) {
       const at = next[i]! * si;
       const f = Math.exp((rand() - 0.5) * 0.2);
       const above = rand() < 0.5;
-      for (let k = 0; k < n; k += 1) if (next[k]! > 0 && next[k]! * scale[pool[k]!]! >= at === above) next[k] *= f;
+      for (let k = 0; k < n; k += 1)
+        if (next[k]! > 0 && next[k]! * scale[pool[k]!]! >= at === above) next[k] = next[k]! * f;
     }
   };
 
@@ -320,7 +321,7 @@ export function optimise(request: StackRequest, o: Options) {
   const counts = Float64Array.from(c);
   let score = fight(counts);
   const used = new Float64Array(3);
-  for (let i = 0; i < n; i += 1) used[pool[i]!] += counts[i]! * cost[i]!;
+  for (let i = 0; i < n; i += 1) used[pool[i]!] = used[pool[i]!]! + counts[i]! * cost[i]!;
   const stop = t0 + o.ms;
   for (let turn = 0; ; turn += 1) {
     if ((turn & 255) === 0 && performance.now() >= stop) break;
@@ -338,17 +339,17 @@ export function optimise(request: StackRequest, o: Options) {
       const nj = Math.max(1, Math.min(cap[j]!, want));
       if (k === j || used[p]! + (nj - oldJ) * cost[j]! > budget[p]!) continue;
       counts[j] = nj;
-      used[p] += (nj - oldJ) * cost[j]!;
+      used[p] = used[p]! + (nj - oldJ) * cost[j]!;
       const nk = Math.max(1, Math.min(cap[k]!, oldK + Math.floor((budget[q]! - used[q]!) / cost[k]!)));
       counts[k] = nk;
-      used[q] += (nk - oldK) * cost[k]!;
+      used[q] = used[q]! + (nk - oldK) * cost[k]!;
       const got = used[q]! <= budget[q]! ? fight(counts) : 0;
       if (got > score) score = got;
       else {
         counts[k] = oldK;
         counts[j] = oldJ;
-        used[q] -= (nk - oldK) * cost[k]!;
-        used[p] -= (nj - oldJ) * cost[j]!;
+        used[q] = used[q]! - (nk - oldK) * cost[k]!;
+        used[p] = used[p]! - (nj - oldJ) * cost[j]!;
       }
       continue;
     }
@@ -367,7 +368,7 @@ export function optimise(request: StackRequest, o: Options) {
     if (counts[j] === beforeJ && take > 0 && rand() < 0.5) counts[j] = beforeJ;
     const v = fight(counts);
     if (v > score) {
-      used[p] += (counts[j]! - beforeJ) * cost[j]! - take * cost[i]!;
+      used[p] = used[p]! + (counts[j]! - beforeJ) * cost[j]! - take * cost[i]!;
       score = v;
     } else {
       counts[j] = beforeJ;

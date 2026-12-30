@@ -150,13 +150,21 @@ describe('the command line', () => {
 
 /**
  * Where the game's own titles (B-93) differ from TotalStack's capture: the server states the Dog and Punching Bag
- * penalties as -1 % (its text says -10 %) and spells "Noble governor" in lower case. The game data wins.
+ * penalties as -1 % (its text says -10 %), spells "Noble governor" in lower case, and gives Battlemaster and Hero of
+ * Battle bonuses against players, which the capture has no field for. The game data wins.
  */
 const GAME_TITLE_DIFFERENCES = [
+  { id: 'battlemaster', path: 'againstPlayers.health.army', ours: 300, theirs: undefined },
+  { id: 'battlemaster', path: 'againstPlayers.strength.army', ours: 300, theirs: undefined },
   { id: 'dog', path: 'bonus.strength.army', ours: -1, theirs: -10 },
+  { id: 'hero-of-battle', path: 'againstPlayers.health.army', ours: 150, theirs: undefined },
+  { id: 'hero-of-battle', path: 'againstPlayers.strength.army', ours: 150, theirs: undefined },
   { id: 'noble-governor', path: 'name', ours: 'Noble governor', theirs: 'Noble Governor' },
   { id: 'punching-bag', path: 'bonus.health.army', ours: -1, theirs: -10 },
 ];
+
+/** Captains the game's data has and TotalStack's capture does not list. The game data wins. */
+const GAME_ONLY_CAPTAINS = ['artemisia', 'attila', 'boudica', 'hannibal-barca', 'joan-of-arc', 'montezuma'];
 
 describe('comparing a bundle with our tables', () => {
   test('finds every table by content and reports no difference for the unchanged capture', async () => {
@@ -164,18 +172,19 @@ describe('comparing a bundle with our tables', () => {
 
     expect(result.missing).toEqual([]);
     for (const table of result.tables) {
+      const gameOnly = table.file === 'captains.json' ? GAME_ONLY_CAPTAINS : [];
       expect(
         { file: table.file, added: table.added, removed: table.removed, changed: table.changed },
         `${table.file} should match`,
       ).toEqual({
         file: table.file,
         added: [],
-        removed: [],
+        removed: gameOnly,
         changed: table.file === 'titles.json' ? GAME_TITLE_DIFFERENCES : [],
       });
-      expect(table.theirs, `${table.file} record count`).toBe(table.ours);
+      expect(table.theirs, `${table.file} record count`).toBe(table.ours - gameOnly.length);
     }
-    expect(result.differences).toBe(GAME_TITLE_DIFFERENCES.length);
+    expect(result.differences).toBe(GAME_TITLE_DIFFERENCES.length + GAME_ONLY_CAPTAINS.length);
     // Artifacts come from the game's own data: the report says they are not compared.
     expect(result.tables.map((table) => table.file)).not.toContain('artifacts.json');
     expect(renderReport(result)).toContain('`artifacts.json` — generated');
@@ -199,7 +208,7 @@ describe('comparing a bundle with our tables', () => {
     expect(troops.added).toEqual(['archer-10']);
     expect(troops.removed).toEqual(['spearman-1']);
     expect(troops.changed).toEqual([{ id: 'archer-1', path: 'health', ours: 150, theirs: 151 }]);
-    expect(result.differences).toBe(3 + GAME_TITLE_DIFFERENCES.length);
+    expect(result.differences).toBe(3 + GAME_TITLE_DIFFERENCES.length + GAME_ONLY_CAPTAINS.length);
 
     const report = renderReport(result);
     expect(report).toContain('`archer-10` — Archer X');

@@ -170,7 +170,7 @@ export function requestOf(a: SwanAccount): StackRequest {
     caps: Object.fromEntries(mercs.map((m) => [m.unit.id, m.count])),
     housing: { leadership: a.housing[0], dominance: a.housing[1], authority: a.housing[2] },
     totals,
-    options: { method: 'elite', strictMercsAboveMonsters: false, monstersLast: false },
+    options: { method: 'elite', roundTo10: false, strictMercsAboveMonsters: false, monstersLast: false },
     enemy: { melee: 1, ranged: 1, mounted: a.mountedSquads ?? 1, flying: 1 },
     activeEvents: [],
     recovery: { templeLevel: 0, trainingCostReduction: {}, trainingSpeed: {}, plan: { mode: 'retrain' } },

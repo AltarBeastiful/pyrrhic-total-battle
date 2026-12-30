@@ -64,7 +64,8 @@ const SWAN: [string, March[]][] = [
 const counts = (text: string): Record<string, number> =>
   Object.fromEntries(text.split(' ').map((p) => [ID[p.split('.')[0]!]!, Number(p.split('.')[1])]));
 
-interface Campaign extends Required<Bill> {
+type WholeBill = { [K in keyof Bill]-?: NonNullable<Bill[K]> };
+interface Campaign extends WholeBill {
   average: number;
   fielded: number;
   rows: string[];

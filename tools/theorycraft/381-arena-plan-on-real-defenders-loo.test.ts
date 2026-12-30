@@ -53,7 +53,11 @@ describe.skipIf(!process.env.ARENA_PROFILE || !process.env.ARENA_REPORTS)(
       };
       const today = planPrimeArena(base).stacks;
       const even = evenArenaArmy(inputs.level, inputs.housing);
-      const tally = { today: [0, 0], even: [0, 0], real: [0, 0] };
+      const tally: Record<'today' | 'even' | 'real', [number, number]> = {
+        today: [0, 0],
+        even: [0, 0],
+        real: [0, 0],
+      };
       const out = [
         '# 381 — plan on six real defenders, play the seventh\n',
         `today's plan: ${label(today)}`,
